@@ -10,6 +10,7 @@ import { statusOf, type BehaviorStatus } from '../status.js';
 import { UnsupportedError, UnverifiedError } from '../errors.js';
 import { ContextTracker } from './context.js';
 import { WorkerHost } from './worker.js';
+import { ContentScripts } from './content.js';
 import type { Manifest } from '../manifest.js';
 
 export interface TabState {
@@ -84,12 +85,29 @@ export class Browser {
 
   chrome!: typeof chrome;
   readonly worker: WorkerHost;
+  readonly content: ContentScripts;
+  /** Set by buildChrome. */
+  strip!: import('./tabs.js').TabStrip;
+  /** Message channels waiting for a response from these contexts. */
+  readonly openChannels = new Set<{ waiting: Set<string>; close: () => void }>();
+
+  /** A context went away: close channels that only it could still answer. */
+  contextGone(context: string) {
+    for (const ch of [...this.openChannels]) {
+      if (!ch.waiting.delete(context)) continue;
+      if (!ch.waiting.size) {
+        this.openChannels.delete(ch);
+        ch.close();
+      }
+    }
+  }
 
   constructor(options: BrowserOptions = {}) {
     this.options = options;
     this.manifest = options.manifest ?? { manifest_version: 3, name: 'extension', version: '0.0.0' };
     this.extensionId = options.extensionId ?? 'abcdefghijklmnopabcdefghijklmnop';
     this.worker = new WorkerHost(this);
+    this.content = new ContentScripts(this);
     for (const p of this.manifest.permissions ?? []) (isOrigin(p) ? this.grantedOrigins : this.granted).add(p);
     for (const o of this.manifest.host_permissions ?? []) this.grantedOrigins.add(o);
     if (!options.manifest) {

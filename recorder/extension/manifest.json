@@ -15,5 +15,15 @@
   ],
   "action": {
     "default_title": "recorder"
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://cs.test/*"
+      ],
+      "js": [
+        "content.js"
+      ]
+    }
+  ]
 }

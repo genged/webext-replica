@@ -113,7 +113,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "alarms/create-get-clear",
-      "alarms/validation"
+      "alarms/validation",
+      "worker/restart-state"
     ]
   },
   "alarms.create": {
@@ -121,7 +122,8 @@ export const behaviors = {
     "cases": [
       "alarms/create-get-clear",
       "alarms/fire",
-      "alarms/validation"
+      "alarms/validation",
+      "worker/restart-state"
     ]
   },
   "alarms.get": {
@@ -129,7 +131,8 @@ export const behaviors = {
     "cases": [
       "alarms/create-get-clear",
       "alarms/fire",
-      "alarms/validation"
+      "alarms/validation",
+      "worker/restart-state"
     ]
   },
   "alarms.getAll": {
@@ -305,7 +308,9 @@ export const behaviors = {
   "runtime.onMessage": {
     "status": "verified",
     "cases": [
-      "runtime/messaging"
+      "content/send-message",
+      "runtime/messaging",
+      "worker/pending-response"
     ]
   },
   "runtime.onMessageExternal": {
@@ -364,7 +369,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "runtime/messaging",
-      "runtime/send-message-no-receiver"
+      "runtime/send-message-no-receiver",
+      "worker/pending-response"
     ]
   },
   "runtime.sendNativeMessage": {
@@ -392,7 +398,9 @@ export const behaviors = {
       "storage/remove-clear",
       "storage/serialization",
       "storage/set-get",
-      "tabs/validation"
+      "tabs/validation",
+      "worker/pending-response",
+      "worker/restart-state"
     ]
   },
   "storage.local.getBytesInUse": {
@@ -438,7 +446,8 @@ export const behaviors = {
       "storage/remove-clear",
       "storage/serialization",
       "storage/set-get",
-      "tabs/validation"
+      "tabs/validation",
+      "worker/restart-state"
     ]
   },
   "storage.local.setAccessLevel": {
@@ -510,7 +519,8 @@ export const behaviors = {
   "storage.session.get": {
     "status": "verified",
     "cases": [
-      "storage/areas"
+      "storage/areas",
+      "worker/restart-state"
     ]
   },
   "storage.session.getBytesInUse": {
@@ -548,7 +558,8 @@ export const behaviors = {
       "storage/bytes-in-use",
       "storage/edge-values",
       "storage/on-changed",
-      "storage/quota"
+      "storage/quota",
+      "worker/restart-state"
     ]
   },
   "storage.session.setAccessLevel": {
@@ -1061,8 +1072,11 @@ export const behaviors = {
     "cases": []
   },
   "tabs.sendMessage": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "content/send-message",
+      "content/sender-and-navigation"
+    ]
   },
   "tabs.sendRequest": {
     "status": "unsupported",
@@ -1083,6 +1097,7 @@ export const behaviors = {
   "tabs.update": {
     "status": "verified",
     "cases": [
+      "content/sender-and-navigation",
       "generated/tabs-seq-1",
       "generated/tabs-seq-10",
       "generated/tabs-seq-11",

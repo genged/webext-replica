@@ -31,7 +31,8 @@ the data it changes is not observable behavior:
 
 - Tab and window IDs become `$tab1`, `$win1`, … in order of first appearance. Negative
   sentinels (`-1`, `-2`) are kept. IDs inside error messages are mapped the same way.
-- Extension IDs become `$ext`. Random UUIDs (generated notification IDs) become `$uuid1`, …
+- Extension IDs become `$ext`. Random UUIDs (generated notification IDs) become `$uuid1`, …,
+  and document IDs (`documentId`, 32 hex digits per document) become `$doc1`, …
 - `lastAccessed` is dropped from tabs (a timestamp). An alarm's `scheduledTime` becomes
   `$time`, and so does the `when` passed to `alarms.create`. Cases that care about
   times record them relative to `t.now()`.
@@ -118,6 +119,51 @@ Chrome behaviors that are easy to get wrong, each backed by a named case:
   work. With no response, `sendMessage` resolves `undefined`. A message from a service
   worker has a sender with no `origin` (`runtime/messaging`).
 
+**Service worker lifecycle**
+
+Lifecycle cases (`cases/worker/*`) run in phases. Between phases the recorder stops the
+worker over CDP (`Target.closeTarget`) and wakes it with an event. Both worlds run the
+same top-level worker script (`harness/worker-script.ts`).
+- After a restart: module state is gone, and `storage.session`, `storage.local` and alarms
+  survive. The waking event (a new tab's `tabs.onCreated`) reaches the new instance's
+  top-level listener. `runtime.onStartup` does not fire (`worker/restart-state`).
+- If a worker promised a response (its listener returned `true`) and then stops, the
+  sender's `sendMessage` rejects with `A listener indicated an asynchronous response by
+  returning true, but the message channel closed before a response was received`
+  (`worker/pending-response`).
+
+**Content scripts**
+- `tabs.sendMessage` reaches only that tab's content scripts. A tab or frame without one,
+  or a tab that doesn't exist, rejects with `Could not establish connection. Receiving end
+  does not exist.` (`content/send-message`).
+- A content script's message to the extension arrives with `tab`, `frameId: 0`,
+  `documentId`, `documentLifecycle: 'active'`, the page's `url` and `origin`. A message
+  from the worker to a content script carries the worker's `url` *and* `origin`, unlike
+  a worker-to-page message. Navigating away removes the content script, and coming back
+  injects a fresh one (`content/sender-and-navigation`).
+- Content-script match patterns appear in `permissions.getAll().origins`
+  (`permissions/basics`).
+
+**Alarms, notifications, action, permissions**
+- Alarms default to `persistAcrossSessions: true`. `clearAll()` resolves `true` even with
+  nothing to clear. A due or past alarm fires on a later task, not inside `create()`. An
+  alarm without `when`, `delayInMinutes` or `periodInMinutes` rejects with `Must set at
+  least one of when, delayInMinutes, or periodInMinutes.` Unpacked extensions may use
+  delays under 30 seconds (`alarms/*`).
+- A notification missing its icon or message, a `list` without items, or out-of-range
+  `progress` still resolves with its ID, but it is never shown or listed. Generated IDs are
+  UUIDs. `clear()` fires `onClosed` with `byUser: false` (`notifications/lifecycle`).
+- `chrome.action`: per-tab values override global ones, and clearing a per-tab value falls
+  back to the global one. The title defaults to the manifest's `default_title`. `disable()`
+  applies to every tab without its own setting. `getUserSettings()` reports
+  `{isOnToolbar: false}` for a freshly loaded extension (`action/badge-title-popup`).
+- `permissions.request` from the service worker rejects with `This function must be called
+  during a user gesture`. In the replica, `replica.user.*` actions and
+  `replica.user.gesture()` provide one. Unknown permissions and malformed origins have
+  their own messages (`permissions/basics`).
+- `runtime.onInstalled` delivers `{reason: 'install'}` for a freshly loaded unpacked
+  extension (`runtime/on-installed`).
+
 **Argument validation** uses Chromium's own schemas (vendored in `schemas/`, compiled into
 `src/generated/schemas.ts`). Messages match Chrome's bindings, including enum lists sorted
 alphabetically and `null` treated as absent for optional properties (`tabs/validation`).
@@ -133,11 +179,15 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
   needs a window manager is not verified: which window gets focus after the focused one
   closes, and minimize or maximize (Xvfb has no window manager, so `state` changes are
   ignored).
-- **The service worker lifecycle** (`replica.worker`) is modeled, not verified. The recorder extension
-  runs cases inside its own worker, so it can't stop itself. A recorder driver that stops the
-  worker over CDP is on the roadmap.
-- **IDL-defined APIs** (`alarms`, `notifications`, `action`, `permissions`) have no
-  vendored schema, so their arguments aren't validated, and every behavior is unverified.
+- **User-triggered events can't be recorded:** `action.onClicked`, `notifications.onClicked`
+  and `notifications.onButtonClicked`, `permissions.onAdded` and `permissions.onRemoved`
+  (they need a prompt), `runtime.onMessageExternal` (it needs a second extension), and
+  `storage.managed.onChanged` (it needs an administrator's policy change).
+  They stay unverified. `replica.user.*` fires them.
+- **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
+  it only when a test calls `replica.worker.idle()` or `crash()`.
+- **Content scripts** run in frame 0 only, and the replica has no DOM: the script's logic
+  runs, but `document` is whatever your test environment provides (e.g. jsdom).
 
 ## Behaviors
 
@@ -175,9 +225,9 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `alarms.clear` | verified | alarms/create-get-clear, alarms/fire, alarms/validation |  |
-| `alarms.clearAll` | verified | alarms/create-get-clear, alarms/validation |  |
-| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/validation |  |
-| `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/validation |  |
+| `alarms.clearAll` | verified | alarms/create-get-clear, alarms/validation, worker/restart-state |  |
+| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/validation, worker/restart-state |  |
+| `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/validation, worker/restart-state |  |
 | `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
@@ -233,7 +283,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.onConnectExternal` | unsupported | — |  |
 | `runtime.onConnectNative` | unsupported | — |  |
 | `runtime.onInstalled` | verified | runtime/on-installed |  |
-| `runtime.onMessage` | verified | runtime/messaging |  |
+| `runtime.onMessage` | verified | content/send-message, runtime/messaging, worker/pending-response |  |
 | `runtime.onMessageExternal` | unverified | — |  |
 | `runtime.onRestartRequired` | unsupported | — |  |
 | `runtime.onStartup` | unsupported | — |  |
@@ -247,7 +297,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.requestUpdateCheck` | unsupported | — |  |
 | `runtime.restart` | unsupported | — |  |
 | `runtime.restartAfterDelay` | unsupported | — |  |
-| `runtime.sendMessage` | verified | runtime/messaging, runtime/send-message-no-receiver |  |
+| `runtime.sendMessage` | verified | runtime/messaging, runtime/send-message-no-receiver, worker/pending-response |  |
 | `runtime.sendNativeMessage` | unsupported | — |  |
 | `runtime.setUninstallURL` | unsupported | — |  |
 
@@ -258,12 +308,12 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `storage.local.clear` | verified | storage/areas, storage/on-changed, storage/remove-clear |  |
-| `storage.local.get` | verified | storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation |  |
+| `storage.local.get` | verified | storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
 | `storage.local.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/edge-values |  |
 | `storage.local.getKeys` | verified | storage/areas, storage/get-keys |  |
 | `storage.local.onChanged` | verified | storage/areas, storage/edge-values, storage/on-changed |  |
 | `storage.local.remove` | verified | storage/areas, storage/on-changed, storage/remove-clear, tabs/validation |  |
-| `storage.local.set` | verified | storage/areas, storage/bytes-in-use, storage/edge-values, storage/get-keys, storage/on-changed, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation |  |
+| `storage.local.set` | verified | storage/areas, storage/bytes-in-use, storage/edge-values, storage/get-keys, storage/on-changed, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/restart-state |  |
 | `storage.local.setAccessLevel` | verified | storage/areas, storage/edge-values |  |
 | `storage.managed.clear` | verified | storage/areas |  |
 | `storage.managed.get` | verified | storage/areas, storage/edge-values |  |
@@ -275,12 +325,12 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `storage.managed.setAccessLevel` | verified | storage/areas |  |
 | `storage.onChanged` | verified | storage/on-changed |  |
 | `storage.session.clear` | verified | storage/areas |  |
-| `storage.session.get` | verified | storage/areas |  |
+| `storage.session.get` | verified | storage/areas, worker/restart-state |  |
 | `storage.session.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/session-bytes |  |
 | `storage.session.getKeys` | verified | storage/areas, storage/edge-values |  |
 | `storage.session.onChanged` | verified | storage/areas, storage/on-changed |  |
 | `storage.session.remove` | verified | storage/areas |  |
-| `storage.session.set` | verified | storage/areas, storage/bytes-in-use, storage/edge-values, storage/on-changed, storage/quota |  |
+| `storage.session.set` | verified | storage/areas, storage/bytes-in-use, storage/edge-values, storage/on-changed, storage/quota, worker/restart-state |  |
 | `storage.session.setAccessLevel` | verified | storage/areas, storage/edge-values |  |
 | `storage.sync.clear` | verified | storage/areas |  |
 | `storage.sync.get` | verified | storage/areas |  |
@@ -293,7 +343,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### tabs
 
-18 verified · 0 unverified · 24 unsupported
+19 verified · 0 unverified · 23 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -333,12 +383,12 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.reload` | verified | tabs/on-updated-load |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
 | `tabs.removeCSS` | unsupported | — |  |
-| `tabs.sendMessage` | unsupported | — |  |
+| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation |  |
 | `tabs.sendRequest` | unsupported | — |  |
 | `tabs.setZoom` | unsupported | — |  |
 | `tabs.setZoomSettings` | unsupported | — |  |
 | `tabs.ungroup` | unsupported | — |  |
-| `tabs.update` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
+| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
 
 ### windows
 

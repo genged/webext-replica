@@ -6,7 +6,9 @@
       "args": [],
       "call": "permissions.getAll",
       "result": {
-        "origins": [],
+        "origins": [
+          "http://cs.test/*"
+        ],
         "permissions": [
           "alarms",
           "notifications",

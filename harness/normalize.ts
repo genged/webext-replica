@@ -92,6 +92,13 @@ export class IdMap {
     if (!p) m.set(v, (p = `$${kind}${m.size + 1}`));
     return p;
   }
+  private docs = new Map<string, string>();
+  doc(d: string): string {
+    let p = this.docs.get(d);
+    if (!p) this.docs.set(d, (p = `$doc${this.docs.size + 1}`));
+    return p;
+  }
+
   private uuids = new Map<string, string>();
   uuid(u: string): string {
     let p = this.uuids.get(u);
@@ -117,6 +124,10 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none'): Json {
     const k = rawKey.replace(UUID, (u) => ids.uuid(u));
     if (tab && (VOLATILE_TAB_FIELDS as readonly string[]).includes(k)) continue;
     if (win && (VOLATILE_WINDOW_FIELDS as readonly string[]).includes(k)) continue;
+    if (k === 'documentId' && typeof x === 'string' && /^[0-9A-F]{32}$/.test(x)) {
+      out[k] = ids.doc(x);
+      continue;
+    }
     if (k === 'scheduledTime' && isAlarmObject(v)) {
       out[k] = '$time';
       continue;

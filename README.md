@@ -85,6 +85,8 @@ features.
 | `replica.permissions` | `grant`, `revoke`, `answerPrompt`, `requests`, `has` |
 | `replica.notifications` | `shown()`, `active()`. What the user would see. |
 | `replica.page(name)` | Run code as an extension page (`popup`, `options`). |
+| `replica.content.contexts(tabId)` | The content scripts running in a tab, to run code in. |
+| `replica.user.gesture(fn)` | Run code as if the user just clicked (`permissions.request` needs it). |
 | `replica.settle()` | Wait for page loads, woken workers and listener chains. |
 | `replica.events()` | Every event the replica dispatched, in order. |
 
@@ -101,23 +103,43 @@ test('survives service worker restart', async () => {
 
 While the worker is stopped, events it listened to wake it, as in Chrome. A message,
 a tab event or an alarm re-runs your background script from scratch and delivers the
-event to the fresh instance. Code started by `replica.worker` runs in the worker's
+event to the fresh instance. A response the worker promised but never sent rejects the
+sender, with Chrome's message. Code started by `replica.worker` runs in the worker's
 context. The test body runs as an extension page. As in Chrome, a context never receives
 its own `runtime.sendMessage`.
+
+All of this is recorded in real Chrome: the recorder stops its own service worker over
+CDP and wakes it with an event (`cases/worker/*`).
+
+## Content scripts
+
+```ts
+replica({
+  manifest: './manifest.json', // content_scripts: [{ matches: ['https://*/*'], js: ['content.js'] }]
+  contentScripts: { 'content.js': './src/content.ts' },
+});
+```
+
+When a page matching the manifest's `content_scripts` finishes loading, the replica runs
+a fresh instance of your content script for that document. `tabs.sendMessage` reaches it,
+and its `runtime.sendMessage` reaches the worker, with the `tab`, `frameId` and
+`documentId` Chrome reports. Navigating away tears it down.
 
 ## Unverified behavior fails loudly
 
 ```
-✗ chrome.alarms.create is not verified in webext-replica (Chrome 153.0.8010.12)
-  Status: unverified — see SPEC.md#alarms.create
-  Allow with: replica({ allowUnverified: ['alarms.create'] })
+✗ chrome.action.onClicked is not verified in webext-replica (Chrome 153.0.8010.12)
+  Status: unverified — see SPEC.md#action.onClicked
+  Allow with: replica({ allowUnverified: ['action.onClicked'] })
 ```
 
 Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a recording from a named
 Chrome version), **unverified** (implemented, not yet verified), or **unsupported**. A test that
 touches anything but verified behavior fails with a pointer to its SPEC.md entry, unless
-you opt in. `allowUnverified` takes names (`'alarms.create'`), namespaces (`'alarms'`) or
-`'*'`.
+you opt in. `allowUnverified` takes names (`'action.onClicked'`), namespaces (`'action'`) or
+`'*'`. Today the only unverified behaviors are 7 events that only a user, an administrator or
+another extension can trigger (a toolbar click, a managed-policy change), which the
+recorder can't produce in Chrome.
 
 To list every API your extension calls and its status:
 
@@ -128,25 +150,30 @@ npx webext-replica report src
 ```
   ✓ chrome.tabs.query            verified (Chrome 153.0.8010.12)  src/background.ts
   ✓ chrome.storage.local.set     verified (Chrome 153.0.8010.12)  src/background.ts
-  ~ chrome.alarms.create         unverified                            src/background.ts
+  ~ chrome.action.onClicked      unverified                       src/background.ts
 ```
 
 ## What's covered
 
 Release 0.1 is verified against **Chrome for Testing 153.0.8010.12**:
 
-- **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload, and
-  every tab-strip event. Includes pinned regions, multi-selection, openers, permission
-  gating of `url`/`title`, and Chrome's exact argument-validation messages.
+- **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload,
+  sendMessage, and every tab-strip event. Includes pinned regions, multi-selection,
+  openers, permission gating of `url`/`title`, and Chrome's exact argument-validation messages.
 - **windows**: create, get, getAll, getCurrent, getLastFocused, update, remove, focus.
 - **storage**: local, sync, session and managed: get/set/remove/clear/getKeys/getBytesInUse,
   `onChanged`, value conversion, quotas, and session storage's heap-byte accounting.
-- **runtime**: messaging between contexts, getURL, getManifest, id, lastError.
+- **runtime**: messaging between the worker, pages and content scripts; onInstalled;
+  getURL, getManifest, id, lastError.
+- **The service worker lifecycle**: what survives a restart, waking on events, and
+  promised responses that never arrive.
+- **alarms**, **notifications**, **action**, **permissions**: everything that doesn't need a
+  real user click.
 
-`alarms`, `notifications`, `action` and `permissions` are implemented as unverified.
-Everything else in those namespaces exists, so feature detection works, but throws
-`UnsupportedError`. See [SPEC.md](SPEC.md) for each behavior, the case that measured it,
-and what surprised us. For example, `storage.session.getBytesInUse({k: 'v'})` is `0`.
+Functions the replica doesn't implement (tab groups, zoom, script injection, ports, …)
+exist, so feature detection works, but they throw `UnsupportedError`. See [SPEC.md](SPEC.md)
+for each behavior, the case that measured it, and what surprised us. For example,
+`storage.session.getBytesInUse({k: 'v'})` is `0`.
 
 ## How it's verified
 

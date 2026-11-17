@@ -5,7 +5,9 @@ import { buildChrome } from '../src/fake/chrome.js';
 import { WORKER, pageContext } from '../src/fake/context.js';
 import { installResponder } from './responder.js';
 import { advanceClock } from '../src/fake/alarms.js';
-import { runCase, type CaseDef, type World } from './case.js';
+import { phaseCount, runCase, type CaseDef, type TraceEntry, type World } from './case.js';
+import { workerTopLevel, type WorkerInstance } from './worker-script.js';
+import { installContentScript } from './content-script.js';
 import { recordingFile } from './normalize.js';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -22,8 +24,27 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
   const t = parts.strip.newTab(w, 0, { url: 'about:blank', title: 'about:blank', highlighted: true });
   w.activeTabId = t.id;
   b.lastFocusedWindowId = w.id;
+  // The recorder extension's service worker: its top-level code (harness/worker-script.ts),
+  // plus the onInstalled capture. Started before the case, like the real one.
+  let instance: WorkerInstance | undefined;
+  let installedDetails: unknown = null;
+  let first = true;
+  b.worker.register(() => {
+    instance = workerTopLevel(chrome);
+    if (first) {
+      first = false;
+      chrome.runtime.onInstalled.addListener((d) => {
+        installedDetails = d;
+      });
+    }
+  });
+  await b.worker.start();
+  await b.settle();
+  // The recorder extension's manifest content script (http://cs.test/*).
+  b.content.register('content.js', () => installContentScript(chrome));
   const world: World = {
     name: 'replica',
+    worker: () => instance!,
     settle: () => b.settle(),
     url: (host, path = '/') => `http://${host}${path}`,
     now: () => b.now,
@@ -32,16 +53,7 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
       await b.settle();
     },
     async installed() {
-      // Like the recorder extension: a worker that captures onInstalled at install.
-      let details: unknown = null;
-      b.worker.register(() => {
-        chrome.runtime.onInstalled.addListener((d) => {
-          details = d;
-        });
-      });
-      await b.worker.start();
-      await b.settle();
-      return details;
+      return installedDetails;
     },
     async openPage() {
       const win = (await chrome.windows.create({ url: chrome.runtime.getURL('page.html') }))!;
@@ -52,6 +64,19 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
     },
   };
   // The recorder extension runs cases in its service worker.
-  const run = await b.runIn(WORKER, () => runCase(def, chrome, world));
-  return recordingFile(def.name, chromeVersion, run.trace, def.options);
+  const trace: TraceEntry[] = [];
+  for (let phase = 0; phase < phaseCount(def); phase++) {
+    if (phase > 0) {
+      // As the recorder does: stop the worker, then wake it with a new tab.
+      b.worker.stop();
+      const tab = await b.runIn('browser', () => chrome.tabs.create({ url: 'about:blank' }));
+      await b.settle();
+      await b.runIn('browser', () => chrome.tabs.remove(tab.id!));
+      await b.settle();
+      trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
+    }
+    const run = await b.runIn(WORKER, () => runCase(def, chrome, world, phase));
+    trace.push(...run.trace);
+  }
+  return recordingFile(def.name, chromeVersion, trace, def.options);
 }

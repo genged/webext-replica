@@ -10,6 +10,7 @@ import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
 import { WORKER, pageContext } from '../fake/context.js';
 import type { WorkerLoader, WorkerState } from '../fake/worker.js';
+import type { ContentLoader } from '../fake/content.js';
 import type { Manifest } from '../manifest.js';
 
 export interface ReplicaOptions {
@@ -19,6 +20,12 @@ export interface ReplicaOptions {
   allowUnverified?: string[] | '*';
   /** Loads the background script. Must return a fresh module instance on each call. */
   background?: WorkerLoader;
+  /**
+   * Content script loaders, keyed by the js path in the manifest's content_scripts
+   * (e.g. { 'content.js': () => import('./src/content') }). Each matching page load runs
+   * the loader in a fresh content-script context; it must return a fresh module instance.
+   */
+  contentScripts?: Record<string, ContentLoader>;
 }
 
 export interface SeedTab {
@@ -87,6 +94,7 @@ export class Replica {
     this.chrome = built.chrome;
     this.parts = built.parts;
     if (options.background) this.browser.worker.register(options.background);
+    for (const [js, loader] of Object.entries(options.contentScripts ?? {})) this.browser.content.register(js, loader);
   }
 
   private get strip() {
@@ -141,6 +149,9 @@ export class Replica {
         this.browser.tabs.get(ids[0])!.highlighted = true;
       }
       if (opts.focused ?? true) this.strip.focusWindow(w, { silent: true });
+      // Seeded pages are already loaded, so their content scripts are already there.
+      for (const id of w.tabs) this.injectSeeded(id);
+      await this.settle();
       return this.seededWindow(w.id);
     },
 
@@ -148,6 +159,8 @@ export class Replica {
     tab: async (windowId: number, spec: SeedTab = {}, index?: number): Promise<SeededTab> => {
       const w = this.strip.window(windowId);
       const t = this.seedTabInto(windowId, spec, index ?? w.tabs.length, []);
+      this.injectSeeded(t.id);
+      await this.settle();
       return this.seededTab(t);
     },
 
@@ -158,6 +171,20 @@ export class Replica {
         for (const [k, v] of Object.entries(values ?? {})) store.set(k, convert(v));
       }
     },
+  };
+
+  private injectSeeded(tabId: number) {
+    const t = this.browser.tabs.get(tabId)!;
+    if (t.status !== 'complete') return;
+    this.browser.content.inject(t, 'commit');
+    this.browser.content.inject(t, 'complete');
+  }
+
+  /** Content scripts running in a tab, as page contexts you can run code in. */
+  readonly content = {
+    /** Contexts of the content scripts injected into a tab. */
+    contexts: (tabId: number): PageContext[] =>
+      this.browser.content.contextsOf(tabId).map((ctx) => ({ name: ctx, run: async (fn) => this.browser.runIn(ctx, async () => await fn()) })),
   };
 
   private seedTabInto(windowId: number, spec: SeedTab, index: number, siblings: number[]): TabState {

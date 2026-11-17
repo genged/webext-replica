@@ -45,12 +45,18 @@ export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
     for (const p of req.permissions ?? []) if (!perms.has(p)) throw new Error('Only permissions specified in the manifest may be requested.');
     for (const o of req.origins ?? []) if (!origins.some((d) => d === '<all_urls>' || d === o)) throw new Error('Only permissions specified in the manifest may be requested.');
   };
+  const allOrigins = () => {
+    const out = new Set(b.grantedOrigins);
+    for (const cs of (b.manifest.content_scripts as Array<{ matches?: string[] }> | undefined) ?? []) for (const m of cs.matches ?? []) out.add(m);
+    return out;
+  };
   return {
-    // permissions/basics: names sorted, origins listed separately.
-    getAll: api('permissions', 'getAll', () => ({ origins: [...b.grantedOrigins].sort(), permissions: [...b.granted].sort() })),
+    // permissions/basics: names sorted; origins include content_scripts match patterns.
+    getAll: api('permissions', 'getAll', () => ({ origins: [...allOrigins()].sort(), permissions: [...b.granted].sort() })),
     contains: api('permissions', 'contains', (req: chrome.permissions.Permissions) => {
       check(req);
-      return (req.permissions ?? []).every((p) => b.granted.has(p)) && (req.origins ?? []).every((o) => b.grantedOrigins.has(o) || b.grantedOrigins.has('<all_urls>'));
+      const origins = allOrigins();
+      return (req.permissions ?? []).every((p) => b.granted.has(p)) && (req.origins ?? []).every((o) => origins.has(o) || origins.has('<all_urls>'));
     }),
     request: api('permissions', 'request', (req: chrome.permissions.Permissions) => {
       check(req);

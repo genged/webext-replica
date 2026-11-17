@@ -39,6 +39,16 @@
           "service_worker": "sw.js",
           "type": "module"
         },
+        "content_scripts": [
+          {
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://cs.test/*"
+            ]
+          }
+        ],
         "description": "Runs webext-replica cases in real Chrome. Never published.",
         "manifest_version": 3,
         "name": "webext-replica recorder",
