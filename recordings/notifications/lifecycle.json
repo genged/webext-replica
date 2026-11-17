@@ -1,6 +1,6 @@
 {
   "case": "notifications/lifecycle",
-  "chrome": "153.0.8010.12",
+  "chrome": "157.0.8103.78",
   "trace": [
     {
       "args": [
