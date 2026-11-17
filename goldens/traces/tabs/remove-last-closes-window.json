@@ -1,0 +1,38 @@
+{
+  "case": "tabs/remove-last-closes-window",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.remove",
+      "events": [
+        {
+          "args": [
+            "$tab1",
+            {
+              "isWindowClosing": false,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$win1"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$win1"
+      ],
+      "call": "windows.get",
+      "error": "No window with id: $win1."
+    }
+  ]
+}

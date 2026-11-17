@@ -1,0 +1,267 @@
+/**
+ * The case harness. A case is written once and runs in two worlds:
+ *
+ *   - the mandrel: inside the probe extension's service worker in real Chrome
+ *   - replay:      in Node, against the fake
+ *
+ * The harness wraps `chrome` in a recording proxy. Every API call made through it
+ * becomes a trace entry `{ call, args, result | error }`. Events from `t.listen`-ed
+ * emitters that fire while a call is in flight (or until the world settles after it)
+ * are attached to that call as `events: [...]`. That grouping is the ordering rule:
+ * the order of events among themselves is a firm guarantee, but whether an event
+ * arrives just before or just after the call's promise resolves is not.
+ */
+
+export type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
+
+export interface TraceEntry {
+  call?: string;
+  args?: Json[];
+  result?: Json;
+  error?: string;
+  /** Error was thrown synchronously by the binding (argument validation) rather than rejected. */
+  sync?: boolean;
+  event?: string;
+  events?: TraceEntry[];
+  note?: string;
+  value?: Json;
+}
+
+export interface CaseOptions {
+  /** Chrome APIs this case exercises, used by the coverage gate. Derived from calls when omitted. */
+  covers?: string[];
+  /** Permissions the probe needs for this case. Informational for now: the probe holds all of them. */
+  permissions?: string[];
+  /** Number of runs in the mandrel that must agree before a golden is written. */
+  runs?: number;
+}
+
+export interface World {
+  /** 'chrome' in the mandrel, 'replica' in replay. Cases must not branch on this. */
+  readonly name: 'chrome' | 'replica';
+  /** Wait until no listened event has arrived for a while (Chrome) or drain the task queue (fake). */
+  settle(): Promise<void>;
+  /** URL served by the mandrel's local page server. The fake treats it like any other URL. */
+  url(host: string, path?: string): string;
+}
+
+export interface CaseContext {
+  /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */
+  listen(event: chrome.events.Event<(...args: any[]) => void>): void;
+  /** Record a derived value under a label. */
+  record(label: string, value: unknown): void;
+  /** Run setup code whose calls are not recorded. Events from listened emitters still are. */
+  quiet<T>(fn: () => Promise<T>): Promise<T>;
+  /** Create `n` tabs in a window, wait for each to finish loading, return them (not recorded). */
+  createTabs(windowId: number, n: number, opts?: { hosts?: string[] }): Promise<chrome.tabs.Tab[]>;
+  /** Create a window with one loaded page (not recorded). The window's tabs are returned in `tabs`. */
+  createWindow(opts?: { host?: string }): Promise<chrome.windows.Window>;
+  /** Wait (quietly) until a tab has finished loading. Listened events are recorded. */
+  waitForLoad(tabId: number): Promise<void>;
+  /** Run a call that is expected to fail. Its error is recorded by the proxy; the case continues. */
+  attempt(fn: () => unknown): Promise<void>;
+  /** Wait for in-flight events. */
+  settle(): Promise<void>;
+  /** A page URL; see `World.url`. */
+  url(host: string, path?: string): string;
+}
+
+export type CaseFn = (chrome: typeof globalThis.chrome, t: CaseContext) => Promise<void>;
+
+export interface CaseDef {
+  name: string;
+  fn: CaseFn;
+  options: CaseOptions;
+}
+
+export function defineCase(name: string, fn: CaseFn, options: CaseOptions = {}): CaseDef {
+  return { name, fn, options };
+}
+
+const EVENT_PATH = Symbol.for('webext-replica.eventPath');
+
+/** Deep-copy a value into plain JSON, the way it would cross a structured-clone boundary. */
+export function toJson(value: unknown): Json {
+  if (value === undefined) return null;
+  return JSON.parse(
+    JSON.stringify(value, (_k, v) => {
+      if (v === undefined) return null;
+      if (typeof v === 'string' && v.length > LONG_STRING) return `$string(length=${v.length},fnv=${fnv1a(v)})`;
+      return v;
+    }),
+  ) as Json;
+}
+
+/** Strings longer than this are recorded as length + hash, so quota cases keep traces small. */
+const LONG_STRING = 200;
+
+function fnv1a(s: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+function errorMessage(e: unknown): string {
+  if (e && typeof e === 'object' && 'message' in e) return String((e as Error).message);
+  return String(e);
+}
+
+/** Paths whose calls are harness plumbing, never recorded. */
+const isEventMethod = (name: string) =>
+  name === 'addListener' || name === 'removeListener' || name === 'hasListener' || name === 'hasListeners';
+
+export interface CaseRun {
+  trace: TraceEntry[];
+  /** Windows created by the case; the runner closes them afterwards. */
+  windows: number[];
+}
+
+export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome, world: World): Promise<CaseRun> {
+  const trace: TraceEntry[] = [];
+  const windows: number[] = [];
+  let quietDepth = 0;
+  /** Where events go right now: the latest call's `events`, or the top-level trace before any call. */
+  let eventSink: TraceEntry[] | null = null;
+  const listeners: Array<{ ev: chrome.events.Event<any>; fn: (...a: any[]) => void }> = [];
+
+  const wrap = (target: any, path: string): any => {
+    if (target === null || (typeof target !== 'object' && typeof target !== 'function')) return target;
+    return new Proxy(target, {
+      get(obj, prop, _recv) {
+        if (prop === EVENT_PATH) return path;
+        const value = Reflect.get(obj, prop, obj);
+        if (typeof prop === 'symbol') return value;
+        const childPath = path ? `${path}.${prop}` : prop;
+        if (typeof value === 'function') {
+          if (isEventMethod(prop)) return value.bind(obj);
+          return (...args: any[]) => invoke(childPath, value, obj, args);
+        }
+        if (value && typeof value === 'object') return wrap(value, childPath);
+        return value;
+      },
+    });
+  };
+
+  const invoke = (path: string, fn: Function, self: any, args: any[]) => {
+    if (quietDepth > 0) return fn.apply(self, args);
+    const entry: TraceEntry = { call: path, args: args.map(toJson) as Json[] };
+    trace.push(entry);
+    let out: any;
+    try {
+      out = fn.apply(self, args);
+    } catch (e) {
+      entry.error = errorMessage(e);
+      entry.sync = true;
+      throw e;
+    }
+    if (out && typeof out.then === 'function') {
+      const events: TraceEntry[] = [];
+      entry.events = events;
+      // Events belong to the most recently started call until the next call starts,
+      // so a late event (a page finishing loading) lands in the same place however
+      // slow the machine is.
+      eventSink = events;
+      return (async () => {
+        try {
+          const result = await out;
+          entry.result = toJson(result);
+          if (path === 'windows.create' && result && typeof result.id === 'number') windows.push(result.id);
+          return result;
+        } catch (e) {
+          entry.error = errorMessage(e);
+          throw e;
+        } finally {
+          await world.settle();
+        }
+      })();
+    }
+    entry.result = toJson(out);
+    return out;
+  };
+
+  const wrapped = wrap(realChrome, '');
+
+  const t: CaseContext = {
+    listen(ev) {
+      const path = (ev as any)[EVENT_PATH] as string | undefined;
+      if (!path) throw new Error('t.listen: pass an event reached through the case\'s chrome argument');
+      const fn = (...args: any[]) => {
+        const e: TraceEntry = { event: path, args: args.map(toJson) as Json[] };
+        (eventSink ?? trace).push(e);
+      };
+      ev.addListener(fn);
+      listeners.push({ ev, fn });
+    },
+    record(label, value) {
+      trace.push({ note: label, value: toJson(value) });
+    },
+    async quiet(fn) {
+      quietDepth++;
+      try {
+        const r = await fn();
+        await world.settle();
+        return r;
+      } finally {
+        quietDepth--;
+      }
+    },
+    async createWindow(opts = {}) {
+      return t.quiet(async () => {
+        const w = (await realChrome.windows.create({ url: world.url(opts.host ?? 'w.test') }))!;
+        windows.push(w.id!);
+        await waitLoaded(realChrome, w.tabs![0].id!, world);
+        return (await realChrome.windows.get(w.id!, { populate: true }));
+      });
+    },
+    async createTabs(windowId, n, opts = {}) {
+      return t.quiet(async () => {
+        const out: chrome.tabs.Tab[] = [];
+        for (let i = 0; i < n; i++) {
+          const host = opts.hosts?.[i] ?? `t${i}.test`;
+          const tab = await realChrome.tabs.create({ windowId, url: world.url(host), active: false });
+          await waitLoaded(realChrome, tab.id!, world);
+          out.push(await realChrome.tabs.get(tab.id!));
+        }
+        return out;
+      });
+    },
+    async waitForLoad(tabId) {
+      await t.quiet(() => waitLoaded(realChrome, tabId, world));
+    },
+    async attempt(fn) {
+      try {
+        await fn();
+      } catch {
+        // recorded by the proxy
+      }
+    },
+    settle: () => world.settle(),
+    url: (h, p) => world.url(h, p),
+  };
+
+  try {
+    await def.fn(wrapped, t);
+    await world.settle();
+  } catch (e) {
+    trace.push({ note: 'case threw', value: errorMessage(e) });
+  } finally {
+    for (const { ev, fn } of listeners) ev.removeListener(fn);
+  }
+  const prune = (e: TraceEntry) => {
+    if (e.events && !e.events.length) delete e.events;
+  };
+  trace.forEach(prune);
+  return { trace, windows };
+}
+
+async function waitLoaded(c: typeof chrome, tabId: number, world: World) {
+  for (let i = 0; i < 200; i++) {
+    const tab = await c.tabs.get(tabId);
+    if (tab.status === 'complete' && !tab.pendingUrl) return;
+    await world.settle();
+  }
+  throw new Error(`tab ${tabId} did not finish loading`);
+}

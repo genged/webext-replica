@@ -1,0 +1,47 @@
+{
+  "case": "tabs/move-errors",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        "$tab1",
+        {
+          "index": -2
+        }
+      ],
+      "call": "tabs.move",
+      "error": "Error in invocation of tabs.move([integer|array] tabIds, object moveProperties, optional function callback): Error at parameter 'moveProperties': Error at property 'index': Value must be at least -1.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "index": 0
+        }
+      ],
+      "call": "tabs.move",
+      "error": "No tab with id: $tab2."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "index": 0,
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.move",
+      "error": "No window with id: $win1."
+    },
+    {
+      "args": [
+        "$tab1",
+        {}
+      ],
+      "call": "tabs.move",
+      "error": "Error in invocation of tabs.move([integer|array] tabIds, object moveProperties, optional function callback): Error at parameter 'moveProperties': Missing required property 'index'.",
+      "sync": true
+    }
+  ]
+}

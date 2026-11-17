@@ -1,0 +1,25 @@
+/**
+ * Vendors Chromium's extension API schemas for the stamped Chrome version.
+ *   npx tsx tools/fetch-schemas.ts [version]
+ * Used by the fake's argument validation and by the coverage gate.
+ */
+import { writeFileSync } from 'node:fs';
+import { readStamp } from './stamp-lib.js';
+
+const root = new URL('..', import.meta.url).pathname;
+const version = process.argv[2] ?? readStamp(root + 'goldens').chrome;
+const FILES: Record<string, string> = {
+  tabs: 'chrome/common/extensions/api/tabs.json',
+  windows: 'chrome/common/extensions/api/windows.json',
+  storage: 'extensions/common/api/storage.json',
+  runtime: 'extensions/common/api/runtime.json',
+};
+const stripComments = (s: string) => s.replace(/^\s*\/\/.*$/gm, '');
+for (const [ns, path] of Object.entries(FILES)) {
+  const url = `https://raw.githubusercontent.com/chromium/chromium/${version}/${path}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: ${res.status}`);
+  const json = JSON.parse(stripComments(await res.text()));
+  writeFileSync(`${root}schemas/${ns}.json`, JSON.stringify({ source: url, schema: json }, null, 1) + '\n');
+  console.log(`schemas/${ns}.json`);
+}

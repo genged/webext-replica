@@ -1,0 +1,15 @@
+{
+  "case": "runtime/send-message-no-receiver",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "hello": 1
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+/**
+ * chrome.runtime: identity, manifest, and one-time messaging between contexts.
+ *
+ * Messages go from the sending context to listeners registered in every *other*
+ * context (runtime/send-message-no-receiver: a context never receives its own message).
+ */
+import type { Browser } from './browser.js';
+import { WORKER } from './context.js';
+
+export const NO_RECEIVER = 'Could not establish connection. Receiving end does not exist.';
+
+export function senderFor(b: Browser, context: string): chrome.runtime.MessageSender {
+  const origin = `chrome-extension://${b.extensionId}`;
+  if (context === WORKER) return { id: b.extensionId, url: `${origin}/${b.manifest.background?.service_worker ?? 'background.js'}`, origin };
+  const page = context.startsWith('page:') ? context.slice(5) : context;
+  return { id: b.extensionId, url: `${origin}/${page}.html`, origin };
+}
+
+/** Deliver a one-time message to listeners outside `from`. Resolves with the first response. */
+export function deliver(b: Browser, eventName: string, from: string, message: unknown, sender: chrome.runtime.MessageSender): Promise<unknown> {
+  const ev = b.event(eventName);
+  const receivers = ev.listenersIn((c) => c !== from);
+  if (!receivers.length) {
+    if (ev.listenersIn((c) => c === from).length && from !== WORKER) {
+      // A common surprise: the receiver was registered in the same context as the sender.
+      console.warn(
+        `webext-replica: ${eventName} has listeners, but only in the sending context (${from}). ` +
+          `Chrome does not deliver a message to its own context. Start background code with replica.worker.start().`,
+      );
+    }
+    return Promise.reject(new Error(NO_RECEIVER));
+  }
+  const payload = JSON.parse(JSON.stringify(message ?? null));
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    let pending = 0;
+    const respond = (r: unknown) => {
+      if (settled) return;
+      settled = true;
+      resolve(r === undefined ? undefined : JSON.parse(JSON.stringify(r)));
+    };
+    const results = ev.dispatchTo((c) => c !== from, [payload, sender, respond]);
+    for (const r of results) {
+      if (r === true) pending++;
+      else if (r && typeof (r as Promise<unknown>).then === 'function') {
+        pending++;
+        (r as Promise<unknown>).then(respond, (e: Error) => {
+          if (!settled) {
+            settled = true;
+            reject(new Error(e?.message ?? String(e)));
+          }
+        });
+      }
+    }
+    if (!pending) respond(undefined);
+  });
+}
+
+export function createRuntimeApi(b: Browser) {
+  const api = b.api.bind(b);
+  const runtime: Record<string, unknown> = {
+    get id() {
+      return b.extensionId;
+    },
+    get lastError() {
+      return b.lastError;
+    },
+    getURL: api('runtime', 'getURL', (path: string) => `chrome-extension://${b.extensionId}/${path.replace(/^\//, '')}`),
+    getManifest: api('runtime', 'getManifest', () => structuredClone(b.manifest)),
+    getPlatformInfo: api('runtime', 'getPlatformInfo', () => ({ os: 'linux', arch: 'x86-64', nacl_arch: 'x86-64' })),
+    sendMessage: api('runtime', 'sendMessage', (extensionId: string | undefined, message: unknown) => {
+      const from = b.currentContext();
+      if (extensionId !== undefined && extensionId !== b.extensionId) return deliver(b, 'runtime.onMessageExternal', from, message, senderFor(b, from));
+      return deliver(b, 'runtime.onMessage', from, message, senderFor(b, from));
+    }),
+    onMessage: b.event('runtime.onMessage'),
+    onMessageExternal: b.event('runtime.onMessageExternal'),
+    onInstalled: b.event('runtime.onInstalled'),
+    onStartup: b.event('runtime.onStartup'),
+    onSuspend: b.event('runtime.onSuspend'),
+    onSuspendCanceled: b.event('runtime.onSuspendCanceled'),
+    onConnect: b.event('runtime.onConnect'),
+    onConnectExternal: b.event('runtime.onConnectExternal'),
+    onUpdateAvailable: b.event('runtime.onUpdateAvailable'),
+    onRestartRequired: b.event('runtime.onRestartRequired'),
+    onUserScriptMessage: b.event('runtime.onUserScriptMessage'),
+    onUserScriptConnect: b.event('runtime.onUserScriptConnect'),
+  };
+  return runtime;
+}

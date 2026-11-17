@@ -1,0 +1,65 @@
+{
+  "case": "storage/remove-clear",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "a": 1,
+          "b": 2,
+          "c": 3
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "call": "storage.local.remove",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "b": 2,
+        "c": 3
+      }
+    },
+    {
+      "args": [
+        [
+          "b",
+          "nope"
+        ]
+      ],
+      "call": "storage.local.remove",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "c": 3
+      }
+    },
+    {
+      "args": [],
+      "call": "storage.local.clear",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {}
+    }
+  ]
+}

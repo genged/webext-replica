@@ -1,0 +1,50 @@
+{
+  "case": "storage/serialization",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "arr": [
+            null,
+            1
+          ],
+          "big": 0,
+          "date": "1970-01-01T00:00:00.000Z",
+          "inf": null,
+          "map": {},
+          "nan": null,
+          "nested": {
+            "f": 1.5,
+            "u": null
+          },
+          "re": {},
+          "set": {},
+          "undef": null
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "arr": [
+          null,
+          1
+        ],
+        "big": 0,
+        "date": {},
+        "map": {},
+        "nested": {
+          "f": 1.5
+        },
+        "re": {},
+        "set": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "case": "storage/get-keys",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [],
+      "call": "storage.local.getKeys",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "a": 2,
+          "b": 1,
+          "c": 3
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "storage.local.getKeys",
+      "result": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "a": 2,
+        "b": 1,
+        "c": 3
+      }
+    }
+  ]
+}

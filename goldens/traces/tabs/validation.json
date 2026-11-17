@@ -1,0 +1,308 @@
+{
+  "case": "tabs/validation",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "bogus": 1
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Unexpected property: 'bogus'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "status": "nope"
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'status': Value must be one of complete, loading, unloaded.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "windowType": "nope"
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'windowType': Value must be one of app, custom-tab, devtools, normal, panel, popup.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "active": "yes"
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'active': Invalid type: expected boolean, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "index": 1.5
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'index': Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "index": -1
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'index': Value must be at least 0.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "url": 5
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'url': Invalid type: expected [string|array], found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "url": [
+            "*://*/*",
+            5
+          ]
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'url': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {},
+        "notfn"
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x",
+        {
+          "index": 0
+        }
+      ],
+      "call": "tabs.move",
+      "error": "Error in invocation of tabs.move([integer|array] tabIds, object moveProperties, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          "$tab1",
+          "x"
+        ],
+        {
+          "index": 0
+        }
+      ],
+      "call": "tabs.move",
+      "error": "Error in invocation of tabs.move([integer|array] tabIds, object moveProperties, optional function callback): Error at parameter 'tabIds': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        -5,
+        {
+          "index": 0
+        }
+      ],
+      "call": "tabs.move",
+      "error": "Error in invocation of tabs.move([integer|array] tabIds, object moveProperties, optional function callback): Error at parameter 'tabIds': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "index": 1.5
+        }
+      ],
+      "call": "tabs.create",
+      "error": "Error in invocation of tabs.create(object createProperties, optional function callback): Error at parameter 'createProperties': Error at property 'index': Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "url": 7
+        }
+      ],
+      "call": "tabs.create",
+      "error": "Error in invocation of tabs.create(object createProperties, optional function callback): Error at parameter 'createProperties': Error at property 'url': Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "active": null,
+          "index": -3,
+          "url": null,
+          "windowId": null
+        }
+      ],
+      "call": "tabs.create",
+      "error": "Error in invocation of tabs.create(object createProperties, optional function callback): Error at parameter 'createProperties': Error at property 'index': Value must be at least 0.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "active": "yes"
+        }
+      ],
+      "call": "tabs.update",
+      "error": "Error in invocation of tabs.update(optional integer tabId, object updateProperties, optional function callback): Error at parameter 'updateProperties': Error at property 'active': Invalid type: expected boolean, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$tab1",
+        2,
+        3
+      ],
+      "call": "tabs.update",
+      "error": "Error in invocation of tabs.update(optional integer tabId, object updateProperties, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "tabs.get",
+      "error": "Error in invocation of tabs.get(integer tabId, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$tab2"
+      ],
+      "call": "tabs.get",
+      "error": "Error in invocation of tabs.get(integer tabId, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "tabs.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabs": []
+        }
+      ],
+      "call": "tabs.highlight",
+      "error": "No highlighted tab"
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "call": "windows.get",
+      "error": "Error in invocation of windows.get(integer windowId, optional windows.QueryOptions queryOptions, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "type": "bogus"
+        }
+      ],
+      "call": "windows.create",
+      "error": "Error in invocation of windows.create(optional object createData, optional function callback): Error at parameter 'createData': Error at property 'type': Value must be one of normal, panel, popup.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "state": "maximized",
+          "width": 10
+        }
+      ],
+      "call": "windows.create",
+      "error": "Invalid value for state"
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "storage.local.get",
+      "error": "Error in invocation of storage.get(optional [string|array|object] keys, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "call": "storage.local.set",
+      "error": "Error in invocation of storage.set(object items, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "storage.local.set",
+      "error": "Error in invocation of storage.set(object items, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "storage.local.remove",
+      "error": "Error in invocation of storage.remove([string|array] keys, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          "a",
+          5
+        ]
+      ],
+      "call": "storage.local.remove",
+      "error": "Error in invocation of storage.remove([string|array] keys, optional function callback): Error at parameter 'keys': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "runtime.getURL",
+      "error": "Error in invocation of runtime.getURL(string path): No matching signature.",
+      "sync": true
+    }
+  ]
+}
