@@ -11,10 +11,10 @@
  */
 import type { Json, TraceEntry } from './case.js';
 
-type Kind = 'tab' | 'win' | 'group' | 'ext' | 'bm' | 'session' | 'none';
+type Kind = 'tab' | 'win' | 'group' | 'ext' | 'bm' | 'session' | 'req' | 'dl' | 'none';
 
 /** Kinds whose IDs Chrome gives as numeric strings (bookmark '5', session '572367447'). */
-const STRING_KINDS = new Set<Kind>(['bm', 'session']);
+const STRING_KINDS = new Set<Kind>(['bm', 'session', 'req']);
 
 /**
  * Fields dropped from Tab objects: a timestamp, and geometry that depends on the
@@ -38,7 +38,7 @@ const KEY_KINDS: Record<string, Kind> = {
 };
 
 /** Calls whose result is a bare ID. */
-const RESULT_KINDS: Record<string, Kind> = { 'tabs.group': 'group' };
+const RESULT_KINDS: Record<string, Kind> = { 'tabs.group': 'group', 'downloads.download': 'dl', 'downloads.erase': 'dl' };
 
 /** Positional argument kinds for calls and events that take bare IDs. */
 const POSITIONAL: Record<string, Kind[]> = {
@@ -69,6 +69,15 @@ const POSITIONAL: Record<string, Kind[]> = {
   'bookmarks.onMoved': ['bm'],
   'bookmarks.onRemoved': ['bm'],
   'sessions.restore': ['session'],
+  'downloads.pause': ['dl'],
+  'downloads.resume': ['dl'],
+  'downloads.cancel': ['dl'],
+  'downloads.removeFile': ['dl'],
+  'downloads.open': ['dl'],
+  'downloads.show': ['dl'],
+  'downloads.getFileIcon': ['dl'],
+  'downloads.acceptDanger': ['dl'],
+  'downloads.onErased': ['dl'],
   'tabs.goBack': ['tab'],
   'tabs.goForward': ['tab'],
   'tabs.getZoomSettings': ['tab'],
@@ -166,11 +175,22 @@ export class IdMap {
 const NAMESPACE_KEY_KINDS: Record<string, Record<string, Kind>> = {
   bookmarks: { id: 'bm', parentId: 'bm', oldParentId: 'bm' },
   sessions: { sessionId: 'session' },
+  // Browser-wide counters that keep going across runs (webRequest/events, downloads/basics).
+  webRequest: { requestId: 'req' },
+  downloads: { id: 'dl' },
 };
+
+/** An ISO 8601 time (a download's startTime and endTime). */
+const ISO_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/;
 
 function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
   if (Array.isArray(v)) return v.map((x) => normValue(x, ids, kind, ns));
   if (typeof v === 'string' && STRING_KINDS.has(kind) && /^\d+$/.test(v)) return ids.map(kind, v);
+  if (typeof v === 'string' && ns === 'downloads') {
+    if (ISO_TIME.test(v)) return '$time';
+    // Where downloads are saved is the user's setting, not API behavior: keep the file name.
+    if (v.startsWith('/') || /^[A-Z]:\\/.test(v)) return '$downloads/' + v.split(/[\\/]/).pop();
+  }
   if (typeof v === 'string') return v.replace(EXT_ID, '$ext').replace(UUID, (u) => ids.uuid(u));
   if (v === null || typeof v !== 'object') return ids.map(kind, v);
   const out: Record<string, Json> = {};

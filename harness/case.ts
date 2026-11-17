@@ -77,7 +77,8 @@ export interface World {
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */
-  listen(event: chrome.events.Event<(...args: any[]) => void>): void;
+  /** Record an event's dispatches. Extra arguments go to addListener (webRequest's filter). */
+  listen(event: chrome.events.Event<(...args: any[]) => void>, ...addListenerArgs: unknown[]): void;
   /** Record a derived value under a label. */
   record(label: string, value: unknown): void;
   /** Run setup code whose calls are not recorded. Events from listened emitters still are. */
@@ -236,14 +237,14 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
   const wrapped = wrap(realChrome, '');
 
   const t: CaseContext = {
-    listen(ev) {
+    listen(ev, ...extra) {
       const path = (ev as any)[EVENT_PATH] as string | undefined;
       if (!path) throw new Error('t.listen: pass an event reached through the case\'s chrome argument');
       const fn = (...args: any[]) => {
         const e: TraceEntry = { event: path, args: args.map(toJson) as Json[] };
         (eventSink ?? trace).push(e);
       };
-      ev.addListener(fn);
+      (ev.addListener as (...a: unknown[]) => void)(fn, ...extra);
       listeners.push({ ev, fn });
     },
     record(label, value) {

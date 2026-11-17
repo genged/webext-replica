@@ -82,6 +82,10 @@ export interface BrowserOptions {
   messages?: Record<string, Record<string, { message: string; placeholders?: Record<string, { content: string }> }>>;
   /** The browser's UI language. Default 'en-US'. */
   uiLocale?: string;
+  /** Where chrome.downloads saves files. Default '/home/user/Downloads'. */
+  downloadsDir?: string;
+  /** Bodies the fake's server sends for downloads, by URL (default: a small HTML page). */
+  downloads?: Record<string, { body: string; mime: string }>;
   /** userScripts is only available once the user allows it (developer mode). Default false. */
   userScriptsEnabled?: boolean;
   /** Extension ID. Default: a fixed 32-character ID. */
@@ -144,6 +148,8 @@ export class Browser {
   /** Loaders for extension pages by path (offscreen documents), like content script loaders. */
   readonly pageLoaders = new Map<string, () => unknown>();
   /** Called when a tab's navigation commits (history visits). */
+  /** declarativeNetRequest rules, consulted by page loads. */
+  rules?: import('./network.js').RuleState;
   /** What chrome.idle.queryState reports (replica.user.setIdleState changes it). */
   idleState: 'active' | 'idle' | 'locked' = 'active';
   readonly commitHooks: Array<(t: TabState) => void> = [];

@@ -1,6 +1,7 @@
 /**
  * chrome.tabs and chrome.windows. Behavior notes cite the cases that measured them.
  */
+import { faviconRequest, pageRequest } from './network.js';
 import { Browser, isValidPattern, matchPattern, type TabState, type WindowState } from './browser.js';
 import { deliver, senderFor } from './runtime.js';
 import { openPort } from './ports.js';
@@ -20,14 +21,6 @@ export function randomDocumentId(): string {
   return [...bytes].map((x) => x.toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 
-/** The network error for a URL on a failing host (BrowserOptions.failingHosts), if any. */
-function failingHost(b: Browser, url: string): string | undefined {
-  try {
-    return b.options.failingHosts?.[new URL(url).hostname];
-  } catch {
-    return undefined;
-  }
-}
 
 /** The title Chrome shows for a page with no <title> (tabs/on-updated-load, tabs/default-urls). */
 export function defaultTitle(url: string): string {
@@ -201,6 +194,8 @@ export class TabStrip {
       h.entries.push({ url, user: !!opts.user });
       h.index = h.entries.length - 1;
     }
+    // webRequest/events: a navigation the extension started (tabs.update) has it as initiator.
+    const initiator = kind === 'navigate' && !opts.user ? `chrome-extension://${this.b.extensionId}` : undefined;
     if (kind === 'history') kind = 'navigate';
     if (kind === 'create') {
       t.url = '';
@@ -214,6 +209,7 @@ export class TabStrip {
       if (t.loading !== token || !this.b.tabs.has(t.id)) return;
       // webNavigation/events: onBeforeNavigate, then onCommitted (a new document),
       // onDOMContentLoaded and onCompleted; a failing host gets onErrorOccurred instead.
+      const requested = url;
       const nav = (name: string, extra: Record<string, unknown> = {}) =>
         this.ev(`webNavigation.${name}`, {
           ...extra,
@@ -226,9 +222,13 @@ export class TabStrip {
           timeStamp: this.b.now,
           url,
         });
+      url = requested;
       nav('onBeforeNavigate');
+      // declarativeNetRequest/rules: a redirect rule sends the load elsewhere; a block rule fails it.
+      const req = pageRequest(this.b, t, requested, initiator);
+      url = req.url;
       t.documentId = randomDocumentId();
-      const failure = failingHost(this.b, url);
+      const failure = req.error;
       t.navError = failure;
       if (failure) nav('onErrorOccurred', { documentId: t.documentId, error: failure });
       else nav('onCommitted', { documentId: t.documentId, transitionQualifiers: [], transitionType: transition });
@@ -253,6 +253,8 @@ export class TabStrip {
       this.b.network(() => {
         if (t.loading !== token || !this.b.tabs.has(t.id)) return;
         delete t.loading;
+        // declarativeNetRequest/rules: Chrome's error page sets its title before completing.
+        if (t.navError) this.ev('tabs.onUpdated', t.id, { title: t.title }, this.toTab(t));
         t.status = 'complete';
         if (!t.navError) {
           for (const name of ['onDOMContentLoaded', 'onCompleted']) {
@@ -261,6 +263,7 @@ export class TabStrip {
         }
         this.ev('tabs.onUpdated', t.id, { status: 'complete' }, this.toTab(t));
         if (!t.navError) this.b.content.inject(t, 'complete');
+        if (!t.navError) faviconRequest(this.b, t);
       });
     });
   }

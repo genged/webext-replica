@@ -155,6 +155,11 @@ async function restartWorker(extensionName: string, wake: 'tab'): Promise<Worker
   throw new Error(`${extensionName}: no new service worker instance after the restart`);
 }
 
+// Playwright intercepts downloads (into its artifacts directory, renamed to a GUID) whenever
+// it connects. Give Chrome its own behavior back before each case (cases/downloads/*;
+// 'allow' would also ignore the extension's filename).
+const ownDownloads = () => cdp.send('Browser.setDownloadBehavior', { behavior: 'default' });
+
 const names = [...owner.keys()].sort();
 const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
 mkdirSync(recordings, { recursive: true });
@@ -170,9 +175,11 @@ for (const name of selected) {
     let windows: number[] = [];
     const trace: unknown[] = [];
     let worker = await workerOf(ext);
+    await ownDownloads();
     for (let phase = 0; phase < phases; phase++) {
       if (phase > 0) {
         worker = await restartWorker(ext, def.options.lifecycle!.wake);
+        await ownDownloads();
         trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
       }
       const r = await worker.evaluate(([n, p, last, open]) => (self as any).__runCase(n, p, last, open), [name, phase, phase === phases - 1, windows] as const);
