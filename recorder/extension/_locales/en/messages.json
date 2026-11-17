@@ -1,0 +1,6 @@
+{
+  "hello": { "message": "Hello" },
+  "greet": { "message": "Hello, $NAME$! You have $COUNT$ tabs.", "placeholders": { "name": { "content": "$1" }, "count": { "content": "$2" } } },
+  "dollar": { "message": "Costs $$5 and $1" },
+  "only_en": { "message": "English only" }
+}

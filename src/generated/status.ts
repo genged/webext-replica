@@ -64,8 +64,10 @@ export const behaviors = {
     "cases": []
   },
   "action.openPopup": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/icon-popup"
+    ]
   },
   "action.setBadgeBackgroundColor": {
     "status": "verified",
@@ -86,13 +88,16 @@ export const behaviors = {
     ]
   },
   "action.setIcon": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/icon-popup"
+    ]
   },
   "action.setPopup": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/icon-popup"
     ]
   },
   "action.setTitle": {
@@ -201,8 +206,10 @@ export const behaviors = {
     ]
   },
   "permissions.addHostAccessRequest": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "permissions/host-access"
+    ]
   },
   "permissions.contains": {
     "status": "verified",
@@ -231,8 +238,10 @@ export const behaviors = {
     ]
   },
   "permissions.removeHostAccessRequest": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "permissions/host-access"
+    ]
   },
   "permissions.request": {
     "status": "verified",
@@ -250,16 +259,20 @@ export const behaviors = {
     ]
   },
   "runtime.connectNative": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "runtime.getBackgroundPage": {
     "status": "unsupported",
     "cases": []
   },
   "runtime.getContexts": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "runtime.getManifest": {
     "status": "verified",
@@ -285,8 +298,10 @@ export const behaviors = {
     ]
   },
   "runtime.getVersion": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "runtime.markListenerRegistrationComplete": {
     "status": "unsupported",
@@ -367,8 +382,10 @@ export const behaviors = {
     "cases": []
   },
   "runtime.openOptionsPage": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "runtime.Port.disconnect": {
     "status": "verified",
@@ -385,6 +402,7 @@ export const behaviors = {
       "ports/no-receiver",
       "ports/page-to-worker",
       "ports/worker-to-page",
+      "runtime/misc",
       "worker/open-port"
     ]
   },
@@ -410,16 +428,22 @@ export const behaviors = {
     "cases": []
   },
   "runtime.requestUpdateCheck": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "runtime.restart": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "runtime.restartAfterDelay": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "runtime.sendMessage": {
     "status": "verified",
@@ -432,12 +456,16 @@ export const behaviors = {
     ]
   },
   "runtime.sendNativeMessage": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "runtime.setUninstallURL": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/misc"
+    ]
   },
   "storage.local.clear": {
     "status": "verified",
@@ -680,8 +708,10 @@ export const behaviors = {
     ]
   },
   "tabs.captureVisibleTab": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/capture-language"
+    ]
   },
   "tabs.connect": {
     "status": "verified",
@@ -725,12 +755,16 @@ export const behaviors = {
     "cases": []
   },
   "tabs.detectLanguage": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/capture-language"
+    ]
   },
   "tabs.discard": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.duplicate": {
     "status": "verified",
@@ -763,6 +797,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "tabs/default-urls",
+      "tabs/discard-history-zoom",
       "tabs/get-errors",
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
@@ -785,20 +820,28 @@ export const behaviors = {
     "cases": []
   },
   "tabs.getZoom": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.getZoomSettings": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.goBack": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.goForward": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.group": {
     "status": "unsupported",
@@ -930,6 +973,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "runtime/misc",
       "tabs/create",
       "tabs/create-events",
       "tabs/duplicate"
@@ -1036,8 +1080,10 @@ export const behaviors = {
     ]
   },
   "tabs.onReplaced": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.onSelectionChanged": {
     "status": "unsupported",
@@ -1047,14 +1093,17 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "tabs/create-events",
+      "tabs/discard-history-zoom",
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
       "tabs/pin-events"
     ]
   },
   "tabs.onZoomChange": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.query": {
     "status": "verified",
@@ -1149,12 +1198,16 @@ export const behaviors = {
     "cases": []
   },
   "tabs.setZoom": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.setZoomSettings": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/discard-history-zoom"
+    ]
   },
   "tabs.ungroup": {
     "status": "unsupported",
@@ -1186,6 +1239,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "tabs/discard-history-zoom",
       "tabs/get-errors",
       "tabs/highlight-update",
       "tabs/no-tabs-permission",
@@ -1236,8 +1290,10 @@ export const behaviors = {
     ]
   },
   "windows.onBoundsChanged": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "windows/bounds"
+    ]
   },
   "windows.onCreated": {
     "status": "verified",
@@ -1268,6 +1324,7 @@ export const behaviors = {
   "windows.update": {
     "status": "verified",
     "cases": [
+      "windows/bounds",
       "windows/focus",
       "windows/focus-state"
     ]

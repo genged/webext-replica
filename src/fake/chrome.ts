@@ -9,6 +9,7 @@
 import { Browser } from './browser.js';
 import { schemas } from '../generated/schemas.js';
 import { namespaceSurface } from '../generated/type-data.js';
+import { permissionGatedMembers, recordedMembers } from '../generated/surface.js';
 import { TabStrip, createTabsApi, createWindowsApi } from './tabs.js';
 import { StorageState, createStorageApi } from './storage.js';
 import { createRuntimeApi } from './runtime.js';
@@ -35,11 +36,57 @@ const NEVER_IN_WORKER = new Set(['browserAction', 'pageAction', 'devtools']);
 
 function namespaceVisible(b: Browser, key: string): boolean {
   if (ALWAYS.has(key)) return true;
+  // runtime/namespaces: userScripts is absent until the user turns on developer mode
+  // (or "Allow User Scripts") for the extension, even with the permission.
+  if (key === 'userScripts' && !b.options.userScriptsEnabled) return false;
   if (NEVER_IN_WORKER.has(key)) return false;
   if (!b.options.manifest) return true; // no manifest: every permission
   if (MANIFEST_KEY[key]) return b.manifest[MANIFEST_KEY[key]] !== undefined;
   for (const p of b.granted) if (p === key || p.startsWith(key + '.')) return true;
   return false;
+}
+
+/**
+ * Make each namespace show exactly the members Chrome shows a service worker
+ * (runtime/namespaces, src/generated/surface.ts): drop the rest (MV2-only members such as
+ * runtime.getBackgroundPage), add what's missing as unsupported stubs, and hide members
+ * that need a permission the extension doesn't hold.
+ */
+function conformToRecorded(b: Browser, c: Record<string, unknown>) {
+  for (const [ns, members] of Object.entries(recordedMembers)) {
+    const obj = c[ns] as Record<string, unknown> | undefined;
+    if (!obj || typeof obj !== 'object') continue;
+    const keep = new Set(members);
+    for (const k of Object.keys(obj)) if (!keep.has(k)) delete obj[k];
+    for (const k of members) {
+      if (k in obj) continue;
+      if (/^on[A-Z]/.test(k)) obj[k] = b.event(`${ns}.${k}`);
+      else if (/^[A-Z]/.test(k)) {
+        Object.defineProperty(obj, k, {
+          enumerable: true,
+          get: () => {
+            throw b.unsupported(`${ns}.${k}`);
+          },
+        });
+      } else {
+        const stub = b.plain(`${ns}.${k}`, () => {
+          throw b.unsupported(`${ns}.${k}`);
+        });
+        (stub as any)[UNSUPPORTED] = true;
+        obj[k] = stub;
+      }
+    }
+    const gated = Object.entries(permissionGatedMembers).filter(([name]) => name.startsWith(ns + '.'));
+    if (gated.length) {
+      const hidden = (k: string | symbol) => gated.some(([name, perm]) => name === `${ns}.${String(k)}` && !b.hasPermission(perm) && !!b.options.manifest);
+      c[ns] = new Proxy(obj, {
+        get: (t, k) => (hidden(k) ? undefined : Reflect.get(t, k)),
+        has: (t, k) => !hidden(k) && Reflect.has(t, k),
+        ownKeys: (t) => Reflect.ownKeys(t).filter((k) => !hidden(k)),
+        getOwnPropertyDescriptor: (t, k) => (hidden(k) ? undefined : Reflect.getOwnPropertyDescriptor(t, k)),
+      });
+    }
+  }
 }
 
 /** A namespace the replica doesn't implement: it exists, and using any part of it fails loudly. */
@@ -74,7 +121,7 @@ export const UNSUPPORTED = Symbol.for('webext-replica.unsupported');
 /** Events the fake fires. Others exist (feature detection works) but are never dispatched. */
 export const FIRED_EVENTS = new Set([
   'tabs.onCreated', 'tabs.onUpdated', 'tabs.onMoved', 'tabs.onActivated', 'tabs.onHighlighted',
-  'tabs.onDetached', 'tabs.onAttached', 'tabs.onRemoved',
+  'tabs.onDetached', 'tabs.onAttached', 'tabs.onRemoved', 'tabs.onReplaced', 'tabs.onZoomChange', 'windows.onBoundsChanged',
   'windows.onCreated', 'windows.onRemoved', 'windows.onFocusChanged',
   'storage.onChanged', 'storage.local.onChanged', 'storage.sync.onChanged', 'storage.session.onChanged', 'storage.managed.onChanged',
   'runtime.onMessage', 'runtime.onMessageExternal', 'runtime.onInstalled', 'runtime.onConnect',
@@ -157,6 +204,8 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
     (stub as any)[UNSUPPORTED] = true;
     c[f] = stub;
   }
+
+  conformToRecorded(b, c);
 
   // Namespaces appear and disappear with permissions, as in Chrome
   // (tabs/no-tabs-permission: chrome.alarms is undefined without "alarms").

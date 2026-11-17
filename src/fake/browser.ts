@@ -32,6 +32,13 @@ export interface TabState {
   frozen: boolean;
   favIconUrl?: string;
   lastAccessed: number;
+  /** Zoom factor and settings (tabs/discard-history-zoom). */
+  zoom?: number;
+  zoomSettings?: { mode: string; scope: string };
+  /** Session history: entries and whether a user gesture made each navigation. */
+  history?: { entries: Array<{ url: string; user: boolean }>; index: number };
+  /** Language tabs.detectLanguage reports ('und' when the page has no text). */
+  language?: string;
   /** Load in progress: commits on the next network task. */
   loading?: { url: string; reload: boolean };
 }
@@ -54,6 +61,15 @@ export interface BrowserOptions {
   manifest?: Manifest;
   /** Behaviors allowed even though their SPEC.md status is not verified. '*' allows all. */
   allowUnverified?: string[] | '*';
+  /**
+   * The extension's directory, to check files the API loads (action.setIcon({path})).
+   * Without it, any path is assumed to exist.
+   */
+  extensionRoot?: string;
+  /** The browser's UI language. Default 'en-US'. */
+  uiLocale?: string;
+  /** userScripts is only available once the user allows it (developer mode). Default false. */
+  userScriptsEnabled?: boolean;
   /** Extension ID. Default: a fixed 32-character ID. */
   extensionId?: string;
 }
@@ -65,6 +81,12 @@ const macrotask = () => new Promise<void>((r) => realSetTimeout(r, 0));
 export class Browser {
   readonly options: BrowserOptions;
   readonly extensionId: string;
+  /** The browser UI language (i18n.getUILanguage, runtime.getManifest().current_locale). */
+  get uiLocale(): string {
+    return this.options.uiLocale ?? 'en-US';
+  }
+  /** runtime.dynamicId: a per-session ID. */
+  readonly dynamicId = crypto.randomUUID();
   manifest: Manifest;
   readonly granted = new Set<string>();
   readonly grantedOrigins = new Set<string>();
@@ -91,6 +113,15 @@ export class Browser {
   strip!: import('./tabs.js').TabStrip;
   /** Open runtime.Port ends (src/fake/ports.ts). */
   readonly ports = new Set<import('./ports.js').FakePort>();
+  /** Times of recent tabs.captureVisibleTab calls (2 per second, tabs/capture-language). */
+  captureTimes: number[] = [];
+  /** runtime.requestUpdateCheck calls so far: the first says no_update, later ones throttled. */
+  updateChecks = 0;
+  /** runtime.getContexts' contextId for the service worker. */
+  workerContextId = crypto.randomUUID();
+  uninstallUrl = '';
+  /** permissions.addHostAccessRequest entries: tab IDs. */
+  readonly hostAccessRequests = new Set<number>();
   /** Extension pages shown in a tab: context -> the tab and document (their sender carries them). */
   readonly pageTabs = new Map<string, { tabId: number; documentId: string }>();
   /** Message channels waiting for a response from these contexts. */
@@ -321,7 +352,7 @@ export interface PlainOpts {
 /** Chrome extension match patterns: <all_urls>, scheme://host/path with * wildcards. */
 export function matchPattern(pattern: string, url: string): boolean {
   if (pattern === '<all_urls>') return /^(https?|wss?|ftp|file|data|urn):/.test(url);
-  const m = /^(\*|https?|wss?|file|ftp|urn):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.exec(pattern);
+  const m = /^(\*|https?|wss?|file|ftp|urn|chrome-extension):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.exec(pattern);
   if (!m) return false;
   let u: URL;
   try {
@@ -347,5 +378,5 @@ export const isOrigin = (p: string) => p === '<all_urls>' || p.includes('://');
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function isValidPattern(pattern: string): boolean {
-  return pattern === '<all_urls>' || /^(\*|https?|wss?|file|ftp|urn):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.test(pattern);
+  return pattern === '<all_urls>' || /^(\*|https?|wss?|file|ftp|urn|chrome-extension):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.test(pattern);
 }

@@ -1,0 +1,47 @@
+{
+  "case": "tabs/capture-language",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "png",
+      "value": "data:image/png;base64,"
+    },
+    {
+      "note": "jpeg",
+      "value": "data:image/jpeg;base64,"
+    },
+    {
+      "note": "default format",
+      "value": "data:image/jpeg;base64"
+    },
+    {
+      "args": [
+        "$win1"
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "No window with id: $win1."
+    },
+    {
+      "note": "burst",
+      "value": [
+        "ok",
+        "ok",
+        "This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota."
+      ]
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.detectLanguage",
+      "result": "und"
+    },
+    {
+      "args": [
+        "$tab2"
+      ],
+      "call": "tabs.detectLanguage",
+      "error": "No tab with id: $win1."
+    }
+  ]
+}

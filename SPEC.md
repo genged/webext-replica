@@ -212,7 +212,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### action
 
-14 verified · 1 unverified · 3 unsupported
+16 verified · 1 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -227,12 +227,12 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `action.isEnabled` | verified | action/badge-title-popup |  |
 | `action.onClicked` | unverified | — |  |
 | `action.onUserSettingsChanged` | unsupported | — |  |
-| `action.openPopup` | unsupported | — |  |
+| `action.openPopup` | verified | action/icon-popup |  |
 | `action.setBadgeBackgroundColor` | verified | action/badge-title-popup |  |
 | `action.setBadgeText` | verified | action/badge-title-popup |  |
 | `action.setBadgeTextColor` | verified | action/badge-title-popup |  |
-| `action.setIcon` | unsupported | — |  |
-| `action.setPopup` | verified | action/badge-title-popup |  |
+| `action.setIcon` | verified | action/icon-popup |  |
+| `action.setPopup` | verified | action/badge-title-popup, action/icon-popup |  |
 | `action.setTitle` | verified | action/badge-title-popup |  |
 
 ### alarms
@@ -267,34 +267,34 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### permissions
 
-4 verified · 2 unverified · 2 unsupported
+6 verified · 2 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `permissions.addHostAccessRequest` | unsupported | — |  |
+| `permissions.addHostAccessRequest` | verified | permissions/host-access |  |
 | `permissions.contains` | verified | permissions/basics |  |
 | `permissions.getAll` | verified | permissions/basics |  |
 | `permissions.onAdded` | unverified | — |  |
 | `permissions.onRemoved` | unverified | — |  |
 | `permissions.remove` | verified | permissions/basics |  |
-| `permissions.removeHostAccessRequest` | unsupported | — |  |
+| `permissions.removeHostAccessRequest` | verified | permissions/host-access |  |
 | `permissions.request` | verified | permissions/basics |  |
 
 ### runtime
 
-12 verified · 1 unverified · 25 unsupported
+21 verified · 1 unverified · 16 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `runtime.connect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.connectNative` | unsupported | — |  |
+| `runtime.connectNative` | verified | runtime/misc |  |
 | `runtime.getBackgroundPage` | unsupported | — |  |
-| `runtime.getContexts` | unsupported | — |  |
+| `runtime.getContexts` | verified | runtime/misc |  |
 | `runtime.getManifest` | verified | runtime/manifest |  |
 | `runtime.getPackageDirectoryEntry` | unsupported | — |  |
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
 | `runtime.getURL` | verified | runtime/manifest, tabs/validation |  |
-| `runtime.getVersion` | unsupported | — |  |
+| `runtime.getVersion` | verified | runtime/misc |  |
 | `runtime.markListenerRegistrationComplete` | unsupported | — |  |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — |  |
 | `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
@@ -312,18 +312,18 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.onUpdateAvailable` | unsupported | — |  |
 | `runtime.onUserScriptConnect` | unsupported | — |  |
 | `runtime.onUserScriptMessage` | unsupported | — |  |
-| `runtime.openOptionsPage` | unsupported | — |  |
+| `runtime.openOptionsPage` | verified | runtime/misc |  |
 | `runtime.Port.disconnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, worker/open-port |  |
+| `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
 | `runtime.Port.onMessage` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.Port.postMessage` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.reload` | unsupported | — |  |
-| `runtime.requestUpdateCheck` | unsupported | — |  |
-| `runtime.restart` | unsupported | — |  |
-| `runtime.restartAfterDelay` | unsupported | — |  |
+| `runtime.requestUpdateCheck` | verified | runtime/misc |  |
+| `runtime.restart` | verified | runtime/misc |  |
+| `runtime.restartAfterDelay` | verified | runtime/misc |  |
 | `runtime.sendMessage` | verified | ports/page-to-worker, runtime/messaging, runtime/send-message-no-receiver, worker/open-port, worker/pending-response |  |
-| `runtime.sendNativeMessage` | unsupported | — |  |
-| `runtime.setUninstallURL` | unsupported | — |  |
+| `runtime.sendNativeMessage` | verified | runtime/misc |  |
+| `runtime.setUninstallURL` | verified | runtime/misc |  |
 
 ### storage
 
@@ -367,26 +367,26 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### tabs
 
-20 verified · 0 unverified · 24 unsupported
+31 verified · 0 unverified · 13 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `tabs.captureVisibleTab` | unsupported | — |  |
+| `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
 | `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation |  |
 | `tabs.createSplit` | unsupported | — |  |
-| `tabs.detectLanguage` | unsupported | — |  |
-| `tabs.discard` | unsupported | — |  |
+| `tabs.detectLanguage` | verified | tabs/capture-language |  |
+| `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
 | `tabs.executeScript` | unsupported | — |  |
-| `tabs.get` | verified | tabs/default-urls, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation |  |
+| `tabs.get` | verified | tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation |  |
 | `tabs.getAllInWindow` | unsupported | — |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
 | `tabs.getSelected` | unsupported | — |  |
-| `tabs.getZoom` | unsupported | — |  |
-| `tabs.getZoomSettings` | unsupported | — |  |
-| `tabs.goBack` | unsupported | — |  |
-| `tabs.goForward` | unsupported | — |  |
+| `tabs.getZoom` | verified | tabs/discard-history-zoom |  |
+| `tabs.getZoomSettings` | verified | tabs/discard-history-zoom |  |
+| `tabs.goBack` | verified | tabs/discard-history-zoom |  |
+| `tabs.goForward` | verified | tabs/discard-history-zoom |  |
 | `tabs.group` | unsupported | — |  |
 | `tabs.highlight` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-6, tabs/highlight, tabs/highlight-update, tabs/validation |  |
 | `tabs.insertCSS` | unsupported | — |  |
@@ -394,31 +394,31 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.onActivated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active |  |
 | `tabs.onActiveChanged` | unsupported | — |  |
 | `tabs.onAttached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
-| `tabs.onCreated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/duplicate |  |
+| `tabs.onCreated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, runtime/misc, tabs/create, tabs/create-events, tabs/duplicate |  |
 | `tabs.onDetached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
 | `tabs.onHighlightChanged` | unsupported | — |  |
 | `tabs.onHighlighted` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active |  |
 | `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
 | `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
-| `tabs.onReplaced` | unsupported | — |  |
+| `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
 | `tabs.onSelectionChanged` | unsupported | — |  |
-| `tabs.onUpdated` | verified | tabs/create-events, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
-| `tabs.onZoomChange` | unsupported | — |  |
+| `tabs.onUpdated` | verified | tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
+| `tabs.onZoomChange` | verified | tabs/discard-history-zoom |  |
 | `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
 | `tabs.removeCSS` | unsupported | — |  |
 | `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script |  |
 | `tabs.sendRequest` | unsupported | — |  |
-| `tabs.setZoom` | unsupported | — |  |
-| `tabs.setZoomSettings` | unsupported | — |  |
+| `tabs.setZoom` | verified | tabs/discard-history-zoom |  |
+| `tabs.setZoomSettings` | verified | tabs/discard-history-zoom |  |
 | `tabs.ungroup` | unsupported | — |  |
 | `tabs.unsplit` | unsupported | — |  |
-| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
+| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
 
 ### windows
 
-10 verified · 0 unverified · 1 unsupported
+11 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -427,12 +427,12 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `windows.getAll` | verified | windows/focus-state |  |
 | `windows.getCurrent` | verified | windows/focus |  |
 | `windows.getLastFocused` | verified | windows/focus |  |
-| `windows.onBoundsChanged` | unsupported | — |  |
+| `windows.onBoundsChanged` | verified | windows/bounds |  |
 | `windows.onCreated` | verified | tabs/create-events, windows/create-remove |  |
 | `windows.onFocusChanged` | verified | windows/focus |  |
 | `windows.onRemoved` | verified | tabs/remove-last-closes-window, windows/create-remove |  |
 | `windows.remove` | verified | windows/create-remove |  |
-| `windows.update` | verified | windows/focus, windows/focus-state |  |
+| `windows.update` | verified | windows/bounds, windows/focus, windows/focus-state |  |
 
 <!-- END BEHAVIORS -->
 

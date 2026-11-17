@@ -4,12 +4,16 @@
 import { Browser, isValidPattern, matchPattern, type TabState, type WindowState } from './browser.js';
 import { deliver, senderFor } from './runtime.js';
 import { openPort } from './ports.js';
+import { chromeZoomRoundTrip } from './libm.js';
 
 export const TAB_WIDTH = 1280;
 export const TAB_HEIGHT = 633;
 export const WINDOW_WIDTH = 1280;
 export const WINDOW_HEIGHT = 720;
 export const NEW_TAB_URL = 'chrome://newtab/';
+const PNG_1X1 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+const JPEG_1X1 =
+  '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
 
 /** The title Chrome shows for a page with no <title> (tabs/on-updated-load, tabs/default-urls). */
 export function defaultTitle(url: string): string {
@@ -175,7 +179,15 @@ export class TabStrip {
   }
 
   /** Begin loading `url` in a tab; the load commits and completes on later browser tasks. */
-  navigate(t: TabState, url: string, kind: 'create' | 'navigate' | 'reload' = 'navigate') {
+  navigate(t: TabState, url: string, kind: 'create' | 'navigate' | 'reload' | 'history' = 'navigate', opts: { user?: boolean } = {}) {
+    // Session history: a new navigation drops forward entries; reload and back/forward don't add one.
+    if (kind === 'create' || kind === 'navigate') {
+      const h = (t.history ??= { entries: [], index: -1 });
+      h.entries = h.entries.slice(0, h.index + 1);
+      h.entries.push({ url, user: !!opts.user });
+      h.index = h.entries.length - 1;
+    }
+    if (kind === 'history') kind = 'navigate';
     if (kind === 'create') {
       t.url = '';
       t.title = url === NEW_TAB_URL ? 'New Tab' : '';
@@ -197,6 +209,10 @@ export class TabStrip {
       // The old document (and its content scripts) is gone; document_start/end scripts run now.
       this.b.content.destroy(t.id);
       this.ev('tabs.onUpdated', t.id, change, this.toTab(t));
+      // tabs/discard-history-zoom: every new document reports its zoom, even when it didn't change.
+      const z = t.zoom ?? 1;
+      const zs = t.zoomSettings ?? { mode: 'automatic', scope: 'per-origin' };
+      this.ev('tabs.onZoomChange', { newZoomFactor: z, oldZoomFactor: z, tabId: t.id, zoomSettings: { ...zs } });
       this.b.content.inject(t, 'commit');
       this.b.network(() => {
         if (t.loading !== token || !this.b.tabs.has(t.id)) return;
@@ -220,6 +236,38 @@ export class TabStrip {
     if (opts.silent) return;
     this.ev('tabs.onActivated', { tabId: t.id, windowId: w.id });
     this.highlighted(w);
+    if (t.discarded) this.undiscard(t);
+  }
+
+  /**
+   * tabs/discard-history-zoom: discarding replaces the tab, which comes back with a new ID
+   * (onReplaced, then onUpdated {discarded, status: 'unloaded'}). Even the active tab can be discarded.
+   */
+  discard(t: TabState): TabState {
+    const w = this.window(t.windowId);
+    const oldId = t.id;
+    const newId = this.b.id();
+    this.b.content.destroy(oldId);
+    this.b.tabs.delete(oldId);
+    t.id = newId;
+    this.b.tabs.set(newId, t);
+    w.tabs[w.tabs.indexOf(oldId)] = newId;
+    if (w.activeTabId === oldId) w.activeTabId = newId;
+    for (const other of this.b.tabs.values()) if (other.openerTabId === oldId) other.openerTabId = newId;
+    delete t.loading;
+    delete t.pendingUrl;
+    t.discarded = true;
+    t.status = 'unloaded';
+    this.ev('tabs.onReplaced', newId, oldId);
+    this.ev('tabs.onUpdated', newId, { discarded: true, status: 'unloaded' }, this.toTab(t));
+    return t;
+  }
+
+  /** A discarded tab that becomes active reloads its page. */
+  undiscard(t: TabState) {
+    t.discarded = false;
+    this.ev('tabs.onUpdated', t.id, { discarded: false, status: 'unloaded' }, this.toTab(t));
+    this.navigate(t, t.url, 'history');
   }
 
   selection(w: WindowState): number[] {
@@ -455,6 +503,25 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
     return out;
   };
 
+  const activeOr = (tabId?: number): TabState => {
+    if (tabId !== undefined) return strip.tab(tabId);
+    const w = strip.resolveWindow(undefined);
+    return b.tabs.get(w.activeTabId!)!;
+  };
+
+  /** tabs/discard-history-zoom: Back and Forward skip entries made without a user gesture. */
+  const historyMove = (tabId: number | undefined, step: number) => {
+    const t = activeOr(tabId);
+    const h = t.history;
+    const target = h && h.index + step;
+    // The entry being left (back) or entered (forward) must come from a user navigation.
+    const ok = h && target! >= 0 && target! < h.entries.length && (step < 0 ? h.entries[h.index].user : h.entries[target!].user);
+    if (!ok) throw new Error('Cannot find a next page in history.');
+    h.index = target!;
+    strip.navigate(t, h.entries[target!].url, 'history');
+    return undefined;
+  };
+
   const tabsApi: Record<string, unknown> = {
     TAB_ID_NONE: -1,
     TAB_INDEX_NONE: -1,
@@ -602,6 +669,56 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       return undefined;
     }),
 
+    discard: api('tabs', 'discard', (tabId?: number) => {
+      const t = tabId === undefined ? [...b.tabs.values()].find((x) => !x.discarded && strip.window(x.windowId).activeTabId !== x.id) : strip.tab(tabId);
+      if (!t) return undefined;
+      return toTab(strip.discard(t));
+    }),
+
+    goBack: api('tabs', 'goBack', (tabId?: number) => historyMove(tabId, -1)),
+    goForward: api('tabs', 'goForward', (tabId?: number) => historyMove(tabId, +1)),
+
+    getZoom: api('tabs', 'getZoom', (tabId?: number) => activeOr(tabId).zoom ?? 1),
+    setZoom: api('tabs', 'setZoom', (tabId: number | undefined, factor: number) => {
+      const t = activeOr(tabId);
+      const old = t.zoom ?? 1;
+      // Chrome stores a zoom level and converts back (see libm.ts); 0 means the default.
+      t.zoom = factor === 0 ? 1 : chromeZoomRoundTrip(factor);
+      const zs = t.zoomSettings ?? { mode: 'automatic', scope: 'per-origin' };
+      b.event('tabs.onZoomChange').dispatch({ newZoomFactor: t.zoom, oldZoomFactor: old, tabId: t.id, zoomSettings: { ...zs } });
+      return undefined;
+    }),
+    getZoomSettings: api('tabs', 'getZoomSettings', (tabId?: number) => {
+      const zs = activeOr(tabId).zoomSettings ?? { mode: 'automatic', scope: 'per-origin' };
+      return { defaultZoomFactor: 1, ...zs };
+    }),
+    setZoomSettings: api('tabs', 'setZoomSettings', (tabId: number | undefined, settings: { mode?: string; scope?: string }) => {
+      const t = activeOr(tabId);
+      const mode = settings.mode ?? 'automatic';
+      const scope = settings.scope ?? (mode === 'automatic' ? 'per-origin' : 'per-tab');
+      if (scope === 'per-origin' && mode !== 'automatic') throw new Error('Can only set scope to "per-origin" in "automatic" mode.');
+      t.zoomSettings = { mode, scope };
+      const z = t.zoom ?? 1;
+      b.event('tabs.onZoomChange').dispatch({ newZoomFactor: z, oldZoomFactor: z, tabId: t.id, zoomSettings: { mode, scope } });
+      return undefined;
+    }),
+
+    captureVisibleTab: api('tabs', 'captureVisibleTab', (windowId?: number, options?: { format?: string }) => {
+      strip.resolveWindow(windowId);
+      if (!b.hasHostAccess('https://any.test/') && !b.hasPermission('activeTab')) {
+        throw new Error("Either the '<all_urls>' or 'activeTab' permission is required.");
+      }
+      // tabs/capture-language: at most MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND (2) per second.
+      b.captureTimes = b.captureTimes.filter((t) => b.now - t < 1000);
+      if (b.captureTimes.length >= 2) throw new Error('This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota.');
+      b.captureTimes.push(b.now);
+      const format = options?.format ?? 'jpeg'; // jpeg by default
+      // The replica renders nothing: a 1x1 image of the right format.
+      return format === 'png' ? `data:image/png;base64,${PNG_1X1}` : `data:image/jpeg;base64,${JPEG_1X1}`;
+    }),
+
+    detectLanguage: api('tabs', 'detectLanguage', (tabId?: number) => activeOr(tabId).language ?? 'und'),
+
     sendMessage: api('tabs', 'sendMessage', (tabId: number, message: unknown, options?: { frameId?: number; documentId?: string }) => {
       // content/send-message: only that tab's content scripts receive it; a tab without one,
       // a frame without one, or a missing tab all fail with "Receiving end does not exist".
@@ -728,10 +845,13 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
         if (u.state === 'minimized') w.focused = false;
         else if (u.focused !== false) strip.focusWindow(w);
       }
+      // windows/bounds: a real change of position or size fires onBoundsChanged once.
+      const before = [w.left, w.top, w.width, w.height].join();
       if (u.left !== undefined) w.left = u.left;
       if (u.top !== undefined) w.top = u.top;
       if (u.width !== undefined) w.width = u.width;
       if (u.height !== undefined) w.height = u.height;
+      if ([w.left, w.top, w.width, w.height].join() !== before) b.event('windows.onBoundsChanged').dispatch(strip.toWindow(w, false));
       if (u.focused === true) strip.focusWindow(w);
       return strip.toWindow(w, false);
     }),

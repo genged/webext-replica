@@ -1,0 +1,165 @@
+{
+  "case": "runtime/misc",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "runtime.getVersion",
+      "result": "0.1.0"
+    },
+    {
+      "args": [
+        "https://bye.test/"
+      ],
+      "call": "runtime.setUninstallURL",
+      "result": null
+    },
+    {
+      "args": [
+        ""
+      ],
+      "call": "runtime.setUninstallURL",
+      "result": null
+    },
+    {
+      "args": [
+        "ftp://nope.test/"
+      ],
+      "call": "runtime.setUninstallURL",
+      "error": "Invalid URL: \"ftp://nope.test/\"."
+    },
+    {
+      "args": [],
+      "call": "runtime.requestUpdateCheck",
+      "result": {
+        "status": "throttled",
+        "version": ""
+      }
+    },
+    {
+      "args": [],
+      "call": "runtime.restart",
+      "result": null
+    },
+    {
+      "args": [
+        10
+      ],
+      "call": "runtime.restartAfterDelay",
+      "error": "API available only for ChromeOS kiosk mode."
+    },
+    {
+      "args": [
+        "com.example.none",
+        {
+          "hi": 1
+        }
+      ],
+      "call": "runtime.sendNativeMessage",
+      "error": "Specified native messaging host not found."
+    },
+    {
+      "args": [
+        "com.example.none"
+      ],
+      "call": "runtime.connectNative",
+      "events": [
+        {
+          "args": [
+            "native",
+            {
+              "lastError": "Specified native messaging host not found."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "contexts",
+      "value": [
+        {
+          "contextId": "$uuid1",
+          "contextType": "BACKGROUND",
+          "documentUrl": null,
+          "frameId": -1,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "contextTypes": [
+            "TAB"
+          ]
+        }
+      ],
+      "call": "runtime.getContexts",
+      "result": []
+    },
+    {
+      "args": [],
+      "call": "runtime.openOptionsPage",
+      "events": [
+        {
+          "args": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "openerTabId": "$tab2",
+              "pendingUrl": "chrome-extension://$ext/options.html",
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "",
+              "url": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onCreated"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "options tabs",
+      "value": [
+        {
+          "active": true,
+          "inOurWindow": true,
+          "index": 1
+        }
+      ]
+    },
+    {
+      "args": [],
+      "call": "runtime.openOptionsPage",
+      "result": null
+    },
+    {
+      "note": "after a second call",
+      "value": 1
+    }
+  ]
+}
