@@ -128,7 +128,7 @@ and its `runtime.sendMessage` reaches the worker, with the `tab`, `frameId` and
 ## Unverified behavior fails loudly
 
 ```
-✗ chrome.action.onClicked is not verified in webext-replica (Chrome 153.0.8010.12)
+✗ chrome.action.onClicked is not verified in webext-replica (Chrome 157.0.8103.78)
   Status: unverified — see SPEC.md#action.onClicked
   Allow with: replica({ allowUnverified: ['action.onClicked'] })
 ```
@@ -148,14 +148,14 @@ npx webext-replica report src
 ```
 
 ```
-  ✓ chrome.tabs.query            verified (Chrome 153.0.8010.12)  src/background.ts
-  ✓ chrome.storage.local.set     verified (Chrome 153.0.8010.12)  src/background.ts
+  ✓ chrome.tabs.query            verified (Chrome 157.0.8103.78)  src/background.ts
+  ✓ chrome.storage.local.set     verified (Chrome 157.0.8103.78)  src/background.ts
   ~ chrome.action.onClicked      unverified                       src/background.ts
 ```
 
 ## What's covered
 
-Release 0.1 is verified against **Chrome for Testing 153.0.8010.12**:
+Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
 
 - **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload,
   sendMessage, and every tab-strip event. Includes pinned regions, multi-selection,
