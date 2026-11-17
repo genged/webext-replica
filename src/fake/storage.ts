@@ -50,6 +50,24 @@ const bytes = (s: string) => utf8.encode(s).length;
 /** Size of one item: key length plus the JSON of its value (storage/bytes-in-use). */
 const itemSize = (k: string, v: unknown) => bytes(k) + bytes(JSON.stringify(v));
 
+/**
+ * storage.session counts heap bytes of the stored base::Value, not JSON length
+ * (storage/session-bytes): strings up to 22 bytes fit inline (0); longer strings take
+ * ceil((n+1)/16)*16; each list element is 32 bytes; each dict entry is 64 bytes;
+ * plus whatever the nested values and dict keys allocate.
+ */
+const strHeap = (str: string) => {
+  const n = bytes(str);
+  return n <= 22 ? 0 : Math.ceil((n + 1) / 16) * 16;
+};
+function heap(v: unknown): number {
+  if (typeof v === 'string') return strHeap(v);
+  if (Array.isArray(v)) return v.reduce<number>((n, x) => n + 32 + heap(x), 0);
+  if (v && typeof v === 'object') return Object.entries(v).reduce<number>((n, [k, x]) => n + 64 + strHeap(k) + heap(x), 0);
+  return 0;
+}
+const sessionItemSize = (k: string, v: unknown) => strHeap(k) + heap(v);
+
 const deepEqual = (a: unknown, b: unknown) => JSON.stringify(sortKeys(a)) === JSON.stringify(sortKeys(b));
 const sortKeys = (v: unknown): unknown => {
   if (Array.isArray(v)) return v.map(sortKeys);
@@ -109,9 +127,9 @@ export function createStorageApi(b: Browser, state: StorageState) {
     state.syncWrites.push(now);
   };
 
-  const totalSize = (m: Map<string, unknown>) => {
+  const totalSize = (m: Map<string, unknown>, size = itemSize) => {
     let n = 0;
-    for (const [k, v] of m) n += itemSize(k, v);
+    for (const [k, v] of m) n += size(k, v);
     return n;
   };
 
@@ -141,11 +159,10 @@ export function createStorageApi(b: Browser, state: StorageState) {
       getKeys: def('getKeys', () => [...store.keys()].sort()),
 
       getBytesInUse: def('getBytesInUse', (keys?: string | string[] | null) => {
-        // storage/bytes-in-use: session storage reports 0 in Chrome 153.
-        if (area === 'session') return 0;
         const list = keys === undefined || keys === null ? [...store.keys()] : typeof keys === 'string' ? [keys] : keys;
+        const size = area === 'session' ? sessionItemSize : itemSize;
         let n = 0;
-        for (const k of list) if (store.has(k)) n += itemSize(k, store.get(k));
+        for (const k of list) if (store.has(k)) n += size(k, store.get(k));
         return n;
       }),
 
@@ -170,7 +187,7 @@ export function createStorageApi(b: Browser, state: StorageState) {
           if (totalSize(next) > QUOTAS.sync.QUOTA_BYTES) throw new Error('Resource::kQuotaBytes quota exceeded');
           checkSyncRate();
         }
-        if (area === 'session' && totalSize(next) > QUOTAS.session.QUOTA_BYTES) {
+        if (area === 'session' && totalSize(next, sessionItemSize) > QUOTAS.session.QUOTA_BYTES) {
           throw new Error('Session storage quota bytes exceeded. Values were not stored.');
         }
         if (area === 'local' && !b.hasPermission('unlimitedStorage') && totalSize(next) > QUOTAS.local.QUOTA_BYTES) {

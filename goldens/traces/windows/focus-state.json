@@ -6,59 +6,11 @@
       "args": [
         "$win1",
         {
-          "state": "minimized"
-        }
-      ],
-      "call": "windows.update",
-      "result": {
-        "alwaysOnTop": false,
-        "focused": false,
-        "id": "$win1",
-        "incognito": false,
-        "state": "minimized",
-        "type": "normal"
-      }
-    },
-    {
-      "args": [
-        "$win1"
-      ],
-      "call": "windows.get",
-      "result": {
-        "alwaysOnTop": false,
-        "focused": false,
-        "id": "$win1",
-        "incognito": false,
-        "state": "minimized",
-        "type": "normal"
-      }
-    },
-    {
-      "args": [
-        "$win1",
-        {
-          "state": "normal"
-        }
-      ],
-      "call": "windows.update",
-      "result": {
-        "alwaysOnTop": false,
-        "focused": true,
-        "id": "$win1",
-        "incognito": false,
-        "state": "normal",
-        "type": "normal"
-      }
-    },
-    {
-      "args": [
-        "$win2",
-        {
           "focused": true
         }
       ],
       "call": "windows.update",
-      "error": "No window with id: $win2."
+      "error": "No window with id: $win1."
     },
     {
       "args": [

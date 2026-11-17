@@ -14,11 +14,11 @@ export interface BehaviorInfo {
 }
 
 export function statusOf(behavior: string): BehaviorStatus | undefined {
-  return (behaviors as Record<string, BehaviorInfo>)[behavior]?.status;
+  return (behaviors as unknown as Record<string, BehaviorInfo>)[behavior]?.status;
 }
 
 export function allBehaviors(): Record<string, BehaviorInfo> {
-  return behaviors as Record<string, BehaviorInfo>;
+  return behaviors as unknown as Record<string, BehaviorInfo>;
 }
 
 export { chromeVersion };

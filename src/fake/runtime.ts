@@ -18,7 +18,8 @@ export function senderFor(b: Browser, context: string): chrome.runtime.MessageSe
 }
 
 /** Deliver a one-time message to listeners outside `from`. Resolves with the first response. */
-export function deliver(b: Browser, eventName: string, from: string, message: unknown, sender: chrome.runtime.MessageSender): Promise<unknown> {
+export async function deliver(b: Browser, eventName: string, from: string, message: unknown, sender: chrome.runtime.MessageSender): Promise<unknown> {
+  if (from !== WORKER) await b.worker.readyFor(eventName);
   const ev = b.event(eventName);
   const receivers = ev.listenersIn((c) => c !== from);
   if (!receivers.length) {

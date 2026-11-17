@@ -1,0 +1,415 @@
+{
+  "case": "storage/areas",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "k1": "local",
+          "k2": [
+            1,
+            2
+          ]
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "k1": {
+                "newValue": "local"
+              },
+              "k2": {
+                "newValue": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "k1"
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "k1": "local"
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "k1": "local",
+        "k2": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "args": [],
+      "call": "storage.local.getKeys",
+      "result": [
+        "k1",
+        "k2"
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.getBytesInUse",
+      "result": 16
+    },
+    {
+      "args": [
+        "k1"
+      ],
+      "call": "storage.local.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "k1": {
+                "oldValue": "local"
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "storage.local.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "k2": {
+                "oldValue": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {}
+    },
+    {
+      "args": [
+        {
+          "accessLevel": "TRUSTED_CONTEXTS"
+        }
+      ],
+      "call": "storage.local.setAccessLevel",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "k1": "sync",
+          "k2": [
+            1,
+            2
+          ]
+        }
+      ],
+      "call": "storage.sync.set",
+      "events": [
+        {
+          "args": [
+            {
+              "k1": {
+                "newValue": "sync"
+              },
+              "k2": {
+                "newValue": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "event": "storage.sync.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "k1"
+      ],
+      "call": "storage.sync.get",
+      "result": {
+        "k1": "sync"
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.sync.get",
+      "result": {
+        "k1": "sync",
+        "k2": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "args": [],
+      "call": "storage.sync.getKeys",
+      "result": [
+        "k1",
+        "k2"
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.sync.getBytesInUse",
+      "result": 15
+    },
+    {
+      "args": [
+        "k1"
+      ],
+      "call": "storage.sync.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "k1": {
+                "oldValue": "sync"
+              }
+            }
+          ],
+          "event": "storage.sync.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "storage.sync.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "k2": {
+                "oldValue": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "event": "storage.sync.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.sync.get",
+      "result": {}
+    },
+    {
+      "args": [
+        {
+          "accessLevel": "TRUSTED_CONTEXTS"
+        }
+      ],
+      "call": "storage.sync.setAccessLevel",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "k1": "session",
+          "k2": [
+            1,
+            2
+          ]
+        }
+      ],
+      "call": "storage.session.set",
+      "events": [
+        {
+          "args": [
+            {
+              "k1": {
+                "newValue": "session"
+              },
+              "k2": {
+                "newValue": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "event": "storage.session.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "k1"
+      ],
+      "call": "storage.session.get",
+      "result": {
+        "k1": "session"
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.session.get",
+      "result": {
+        "k1": "session",
+        "k2": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "args": [],
+      "call": "storage.session.getKeys",
+      "result": [
+        "k1",
+        "k2"
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.session.getBytesInUse",
+      "result": 64
+    },
+    {
+      "args": [
+        "k1"
+      ],
+      "call": "storage.session.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "k1": {
+                "oldValue": "session"
+              }
+            }
+          ],
+          "event": "storage.session.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "storage.session.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "k2": {
+                "oldValue": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "event": "storage.session.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.session.get",
+      "result": {}
+    },
+    {
+      "args": [
+        {
+          "accessLevel": "TRUSTED_CONTEXTS"
+        }
+      ],
+      "call": "storage.session.setAccessLevel",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.managed.get",
+      "result": {}
+    },
+    {
+      "args": [],
+      "call": "storage.managed.getKeys",
+      "result": []
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.managed.getBytesInUse",
+      "result": 0
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "call": "storage.managed.remove",
+      "error": "This is a read-only store."
+    },
+    {
+      "args": [],
+      "call": "storage.managed.clear",
+      "error": "This is a read-only store."
+    },
+    {
+      "args": [
+        {
+          "accessLevel": "TRUSTED_CONTEXTS"
+        }
+      ],
+      "call": "storage.managed.setAccessLevel",
+      "result": null
+    }
+  ]
+}

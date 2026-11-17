@@ -9,6 +9,7 @@ import { signature, validate } from './schema.js';
 import { statusOf, type BehaviorStatus } from '../status.js';
 import { UnsupportedError, UnverifiedError } from '../errors.js';
 import { ContextTracker } from './context.js';
+import { WorkerHost } from './worker.js';
 import type { Manifest } from '../manifest.js';
 
 export interface TabState {
@@ -82,12 +83,14 @@ export class Browser {
   readonly listenerErrors: Array<{ event: string; error: unknown }> = [];
 
   chrome!: typeof chrome;
+  readonly worker: WorkerHost;
 
   constructor(options: BrowserOptions = {}) {
     this.options = options;
     this.manifest = options.manifest ?? { manifest_version: 3, name: 'extension', version: '0.0.0' };
     this.extensionId = options.extensionId ?? 'abcdefghijklmnopabcdefghijklmnop';
-    for (const p of this.manifest.permissions ?? []) this.granted.add(p);
+    this.worker = new WorkerHost(this);
+    for (const p of this.manifest.permissions ?? []) (isOrigin(p) ? this.grantedOrigins : this.granted).add(p);
     for (const o of this.manifest.host_permissions ?? []) this.grantedOrigins.add(o);
     if (!options.manifest) {
       // No manifest: behave like an extension that holds every permission the fake knows.
@@ -146,6 +149,18 @@ export class Browser {
         this.listenerError('(browser task)', e);
       }
     }, 0);
+  }
+
+  /** Count an in-flight promise as pending browser work until it settles. */
+  track(p: Promise<unknown>) {
+    this.pendingNetwork++;
+    p.then(
+      () => this.pendingNetwork--,
+      (e) => {
+        this.pendingNetwork--;
+        this.listenerError('(browser task)', e);
+      },
+    );
   }
 
   /** Resolve once no browser work is pending and listener chains have run. */
@@ -302,6 +317,8 @@ export function matchPattern(pattern: string, url: string): boolean {
   const re = new RegExp('^' + path.split('*').map(escapeRe).join('.*') + '$');
   return re.test(u.pathname + u.search);
 }
+
+export const isOrigin = (p: string) => p === '<all_urls>' || p.includes('://');
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
