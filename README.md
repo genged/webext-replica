@@ -66,6 +66,28 @@ Before each test the plugin creates a fresh browser, installs `globalThis.chrome
 starts your background script. After each test it fails the test if a `chrome` event
 listener threw.
 
+### With Jest
+
+```bash
+npm i -D webext-replica jest ts-jest @types/chrome
+```
+
+```js
+// jest.config.js
+const { replica } = require('webext-replica/jest');
+
+module.exports = replica(
+  { manifest: './manifest.json', background: './src/background.ts', chrome: 'stable' },
+  { preset: 'ts-jest', testEnvironment: 'node' }, // the rest of your Jest config
+);
+```
+
+`replica(options, config)` returns your Jest config with the setup file added. It does the
+same as the vitest plugin and takes the same options. Each test gets a fresh instance of
+your background script (`jest.isolateModules`). CommonJS transforms (ts-jest, babel-jest)
+and Jest's native ESM mode (`jest.config.mjs`, `--experimental-vm-modules`) both work.
+`examples/tab-tidy-jest` runs the demo extension's tests this way.
+
 ## Two objects, never mixed
 
 | Object | What it is | Who uses it |
