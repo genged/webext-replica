@@ -415,3 +415,9 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `windows.update` | verified | windows/focus, windows/focus-state |  |
 
 <!-- END BEHAVIORS -->
+
+### Namespaces not implemented
+
+These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
+
+`accessibilityFeatures`, `audio`, `bookmarks`, `browserAction`, `browsingData`, `certificateProvider`, `commands`, `contentSettings`, `contextMenus`, `cookies`, `debugger`, `declarativeContent`, `declarativeNetRequest`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `downloads`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `history`, `i18n`, `identity`, `idle`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `offscreen`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `scripting`, `search`, `sessions`, `sidePanel`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tabGroups`, `topSites`, `tts`, `ttsEngine`, `userScripts`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`, `webNavigation`, `webRequest`

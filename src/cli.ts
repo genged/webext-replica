@@ -8,6 +8,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { allBehaviors, chromeVersion } from './status.js';
+import { namespaceSurface } from './generated/type-data.js';
 
 const SKIP = new Set(['node_modules', 'dist', 'build', '.git', 'coverage', '.output', '.wxt']);
 const EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.mts', '.cts', '.vue', '.svelte']);
@@ -40,8 +41,10 @@ function report(dirs: string[]) {
   const rows = [...uses.keys()].sort().map((name) => {
     const b = behaviors[name];
     const known = b || Object.keys(behaviors).some((k) => k.startsWith(name + '.'));
-    const status = b ? (b.status === 'verified' ? `verified (Chrome ${chromeVersion})` : b.status) : known ? '(namespace)' : 'unknown';
-    const raw: string = b?.status ?? (known ? 'namespace' : 'unknown');
+    // A member of a namespace the replica exposes but doesn't implement (SPEC.md: Namespaces not implemented).
+    const ns = Object.keys(namespaceSurface).find((n) => name.startsWith((n === '_debugger' ? 'debugger' : n) + '.'));
+    const status = b ? (b.status === 'verified' ? `verified (Chrome ${chromeVersion})` : b.status) : known ? '(namespace)' : ns ? 'unsupported' : 'unknown';
+    const raw: string = b?.status ?? (known ? 'namespace' : ns ? 'unsupported' : 'unknown');
     return { name, status, raw, files: [...uses.get(name)!] };
   });
   const width = Math.max(10, ...rows.map((r) => r.name.length)) + 2;
