@@ -1,0 +1,390 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "cookies",
+   "types": [
+    {
+     "id": "SameSiteStatus",
+     "type": "string",
+     "enum": [
+      "no_restriction",
+      "lax",
+      "strict",
+      "unspecified"
+     ]
+    },
+    {
+     "id": "CookiePartitionKey",
+     "type": "object",
+     "properties": {
+      "topLevelSite": {
+       "type": "string",
+       "optional": true
+      },
+      "hasCrossSiteAncestor": {
+       "type": "boolean",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "Cookie",
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "value": {
+       "type": "string"
+      },
+      "domain": {
+       "type": "string"
+      },
+      "hostOnly": {
+       "type": "boolean"
+      },
+      "path": {
+       "type": "string"
+      },
+      "secure": {
+       "type": "boolean"
+      },
+      "httpOnly": {
+       "type": "boolean"
+      },
+      "sameSite": {
+       "$ref": "SameSiteStatus"
+      },
+      "session": {
+       "type": "boolean"
+      },
+      "expirationDate": {
+       "type": "number",
+       "optional": true
+      },
+      "storeId": {
+       "type": "string"
+      },
+      "partitionKey": {
+       "$ref": "CookiePartitionKey",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "CookieStore",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "tabIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       }
+      }
+     }
+    },
+    {
+     "id": "OnChangedCause",
+     "type": "string",
+     "enum": [
+      "evicted",
+      "expired",
+      "explicit",
+      "expired_overwrite",
+      "overwrite"
+     ]
+    },
+    {
+     "id": "CookieDetails",
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "storeId": {
+       "type": "string",
+       "optional": true
+      },
+      "partitionKey": {
+       "$ref": "CookiePartitionKey",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "FrameDetails",
+     "type": "object",
+     "properties": {
+      "tabId": {
+       "type": "integer",
+       "optional": true
+      },
+      "frameId": {
+       "type": "integer",
+       "optional": true
+      },
+      "documentId": {
+       "type": "string",
+       "optional": true
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "get",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "details",
+       "$ref": "CookieDetails"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "cookie",
+        "$ref": "Cookie",
+        "optional": true
+       }
+      ]
+     }
+    },
+    {
+     "name": "getAll",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "url": {
+         "type": "string",
+         "optional": true
+        },
+        "name": {
+         "type": "string",
+         "optional": true
+        },
+        "domain": {
+         "type": "string",
+         "optional": true
+        },
+        "path": {
+         "type": "string",
+         "optional": true
+        },
+        "secure": {
+         "type": "boolean",
+         "optional": true
+        },
+        "session": {
+         "type": "boolean",
+         "optional": true
+        },
+        "storeId": {
+         "type": "string",
+         "optional": true
+        },
+        "partitionKey": {
+         "$ref": "CookiePartitionKey",
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "cookies",
+        "type": "array",
+        "items": {
+         "$ref": "Cookie"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "set",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "url": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string",
+         "optional": true
+        },
+        "value": {
+         "type": "string",
+         "optional": true
+        },
+        "domain": {
+         "type": "string",
+         "optional": true
+        },
+        "path": {
+         "type": "string",
+         "optional": true
+        },
+        "secure": {
+         "type": "boolean",
+         "optional": true
+        },
+        "httpOnly": {
+         "type": "boolean",
+         "optional": true
+        },
+        "sameSite": {
+         "$ref": "SameSiteStatus",
+         "optional": true
+        },
+        "expirationDate": {
+         "type": "number",
+         "optional": true
+        },
+        "storeId": {
+         "type": "string",
+         "optional": true
+        },
+        "partitionKey": {
+         "$ref": "CookiePartitionKey",
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "min_version": "11.0.674.0",
+      "parameters": [
+       {
+        "name": "cookie",
+        "$ref": "Cookie",
+        "optional": true
+       }
+      ]
+     }
+    },
+    {
+     "name": "remove",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "details",
+       "$ref": "CookieDetails"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "min_version": "11.0.674.0",
+      "parameters": [
+       {
+        "name": "details",
+        "type": "object",
+        "optional": true,
+        "properties": {
+         "url": {
+          "type": "string"
+         },
+         "name": {
+          "type": "string"
+         },
+         "storeId": {
+          "type": "string"
+         },
+         "partitionKey": {
+          "$ref": "CookiePartitionKey",
+          "optional": true
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getAllCookieStores",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "cookieStores",
+        "type": "array",
+        "items": {
+         "$ref": "CookieStore"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getPartitionKey",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "details",
+       "$ref": "FrameDetails"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "details",
+        "type": "object",
+        "properties": {
+         "partitionKey": {
+          "$ref": "CookiePartitionKey"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onChanged",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "object",
+       "name": "changeInfo",
+       "properties": {
+        "removed": {
+         "type": "boolean"
+        },
+        "cookie": {
+         "$ref": "Cookie"
+        },
+        "cause": {
+         "min_version": "12.0.707.0",
+         "$ref": "OnChangedCause"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "commands",
+   "types": [
+    {
+     "id": "Command",
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "optional": true
+      },
+      "description": {
+       "type": "string",
+       "optional": true
+      },
+      "shortcut": {
+       "type": "string",
+       "optional": true
+      }
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onCommand",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "command",
+       "type": "string"
+      },
+      {
+       "$ref": "tabs.Tab",
+       "name": "tab",
+       "optional": true
+      }
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "name": "getAll",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "commands",
+        "type": "array",
+        "items": {
+         "$ref": "Command"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

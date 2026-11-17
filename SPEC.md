@@ -29,10 +29,14 @@ Verified against **Chrome for Testing 157.0.8103.78** (see `recordings/chrome-ve
 Normalization is shared by both worlds (`harness/normalize.ts`). Each rule claims that
 the data it changes is not observable behavior:
 
-- Tab and window IDs become `$tab1`, `$win1`, … in order of first appearance. Negative
+- Tab, window and tab group IDs become `$tab1`, `$win1`, `$group1`, … in order of first appearance. Negative
   sentinels (`-1`, `-2`) are kept. IDs inside error messages are mapped the same way.
 - Extension IDs become `$ext`. Random UUIDs (generated notification IDs) become `$uuid1`, …,
-  and document IDs (`documentId`, 32 hex digits per document) become `$doc1`, …
+  and document IDs (`documentId` and `parentDocumentId`, 32 hex digits, new for every
+  document) become `$doc1`, …
+- Event details' `timeStamp` (wall-clock milliseconds) becomes `$time`, and `processId`
+  (the renderer's process ID, assigned by the OS) becomes `$process`
+  (`webNavigation/events`).
 - `lastAccessed` is dropped from tabs (a timestamp). An alarm's `scheduledTime` becomes
   `$time`, and so does the `when` passed to `alarms.create`. Cases that care about
   times record them relative to `t.now()`.
@@ -197,7 +201,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
   closes, and minimize or maximize (Xvfb has no window manager, so `state` changes are
   ignored).
 - **User-triggered events can't be recorded:** `action.onClicked`, `notifications.onClicked`
-  and `notifications.onButtonClicked`, `permissions.onAdded` and `permissions.onRemoved`
+  and `notifications.onButtonClicked`, `contextMenus.onClicked`, `commands.onCommand`, `permissions.onAdded` and `permissions.onRemoved`
   (they need a prompt), `runtime.onMessageExternal` (it needs a second extension), and
   `storage.managed.onChanged` (it needs an administrator's policy change).
   They stay unverified. `replica.user.*` fires them.
@@ -248,6 +252,38 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
+### commands
+
+1 verified · 1 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `commands.getAll` | verified | commands/get-all |  |
+| `commands.onCommand` | unverified | — | Fired by `replica.user.pressCommand`. |
+
+### contextMenus
+
+4 verified · 1 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `contextMenus.create` | verified | contextMenus/items |  |
+| `contextMenus.onClicked` | unverified | — | Fired by `replica.user.clickMenuItem`. |
+| `contextMenus.remove` | verified | contextMenus/items |  |
+| `contextMenus.removeAll` | verified | contextMenus/items |  |
+| `contextMenus.update` | verified | contextMenus/items |  |
+
+### i18n
+
+3 verified · 0 unverified · 1 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `i18n.detectLanguage` | unsupported | — | Runs Chrome's language-detection model on the text. |
+| `i18n.getAcceptLanguages` | verified | i18n/messages |  |
+| `i18n.getMessage` | verified | i18n/messages |  |
+| `i18n.getUILanguage` | verified | i18n/messages |  |
+
 ### notifications
 
 6 verified · 2 unverified · 2 unsupported
@@ -264,6 +300,16 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `notifications.onPermissionLevelChanged` | unsupported | — |  |
 | `notifications.onShowSettings` | unsupported | — |  |
 | `notifications.update` | verified | notifications/lifecycle |  |
+
+### offscreen
+
+3 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `offscreen.closeDocument` | verified | offscreen/document |  |
+| `offscreen.createDocument` | verified | offscreen/document |  |
+| `offscreen.hasDocument` | verified | offscreen/document |  |
 
 ### permissions
 
@@ -303,7 +349,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.onEnabled` | unsupported | — |  |
 | `runtime.onExtensionLoaded` | unsupported | — |  |
 | `runtime.onInstalled` | verified | runtime/on-installed |  |
-| `runtime.onMessage` | verified | content/send-message, runtime/messaging, worker/pending-response |  |
+| `runtime.onMessage` | verified | content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
 | `runtime.onMessageExternal` | unverified | — |  |
 | `runtime.onRestartRequired` | unsupported | — |  |
 | `runtime.onStartup` | unsupported | — |  |
@@ -321,9 +367,39 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.requestUpdateCheck` | verified | runtime/misc |  |
 | `runtime.restart` | verified | runtime/misc |  |
 | `runtime.restartAfterDelay` | verified | runtime/misc |  |
-| `runtime.sendMessage` | verified | ports/page-to-worker, runtime/messaging, runtime/send-message-no-receiver, worker/open-port, worker/pending-response |  |
+| `runtime.sendMessage` | verified | offscreen/document, ports/page-to-worker, runtime/messaging, runtime/send-message-no-receiver, worker/open-port, worker/pending-response |  |
 | `runtime.sendNativeMessage` | verified | runtime/misc |  |
 | `runtime.setUninstallURL` | verified | runtime/misc |  |
+
+### scripting
+
+7 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `scripting.executeScript` | verified | scripting/execute |  |
+| `scripting.getRegisteredContentScripts` | verified | scripting/registered |  |
+| `scripting.insertCSS` | verified | scripting/execute |  |
+| `scripting.registerContentScripts` | verified | scripting/registered |  |
+| `scripting.removeCSS` | verified | scripting/execute |  |
+| `scripting.unregisterContentScripts` | verified | scripting/registered |  |
+| `scripting.updateContentScripts` | verified | scripting/registered |  |
+
+### sidePanel
+
+6 verified · 0 unverified · 3 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `sidePanel.close` | unsupported | — | Not recorded yet. |
+| `sidePanel.getLayout` | verified | sidePanel/options |  |
+| `sidePanel.getOptions` | verified | sidePanel/options |  |
+| `sidePanel.getPanelBehavior` | verified | sidePanel/options |  |
+| `sidePanel.onClosed` | unsupported | — | Fires when the user closes the panel; open() itself needs a user gesture. |
+| `sidePanel.onOpened` | unsupported | — | Fires when the panel opens; open() needs a user gesture. |
+| `sidePanel.open` | verified | sidePanel/options |  |
+| `sidePanel.setOptions` | verified | sidePanel/options |  |
+| `sidePanel.setPanelBehavior` | verified | sidePanel/options |  |
 
 ### storage
 
@@ -365,21 +441,36 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `storage.sync.set` | verified | storage/areas, storage/bytes-in-use, storage/quota |  |
 | `storage.sync.setAccessLevel` | verified | storage/areas |  |
 
+### tabGroups
+
+8 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `tabGroups.get` | verified | tabGroups/basics |  |
+| `tabGroups.move` | verified | tabGroups/basics |  |
+| `tabGroups.onCreated` | verified | tabGroups/basics |  |
+| `tabGroups.onMoved` | verified | tabGroups/basics |  |
+| `tabGroups.onRemoved` | verified | tabGroups/basics |  |
+| `tabGroups.onUpdated` | verified | tabGroups/basics |  |
+| `tabGroups.query` | verified | tabGroups/basics |  |
+| `tabGroups.update` | verified | tabGroups/basics |  |
+
 ### tabs
 
-31 verified · 0 unverified · 13 unsupported
+33 verified · 0 unverified · 11 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
-| `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation |  |
+| `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events |  |
 | `tabs.createSplit` | unsupported | — |  |
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
 | `tabs.executeScript` | unsupported | — |  |
-| `tabs.get` | verified | tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation |  |
+| `tabs.get` | verified | tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events |  |
 | `tabs.getAllInWindow` | unsupported | — |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
 | `tabs.getSelected` | unsupported | — |  |
@@ -387,7 +478,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.getZoomSettings` | verified | tabs/discard-history-zoom |  |
 | `tabs.goBack` | verified | tabs/discard-history-zoom |  |
 | `tabs.goForward` | verified | tabs/discard-history-zoom |  |
-| `tabs.group` | unsupported | — |  |
+| `tabs.group` | verified | tabGroups/basics |  |
 | `tabs.highlight` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-6, tabs/highlight, tabs/highlight-update, tabs/validation |  |
 | `tabs.insertCSS` | unsupported | — |  |
 | `tabs.move` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-errors, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/pin-events, tabs/update-pinned, tabs/validation |  |
@@ -398,23 +489,41 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.onDetached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
 | `tabs.onHighlightChanged` | unsupported | — |  |
 | `tabs.onHighlighted` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active |  |
-| `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
+| `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
 | `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
 | `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
 | `tabs.onSelectionChanged` | unsupported | — |  |
-| `tabs.onUpdated` | verified | tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
+| `tabs.onUpdated` | verified | tabGroups/basics, tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom |  |
-| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
-| `tabs.reload` | verified | tabs/on-updated-load |  |
+| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
+| `tabs.reload` | verified | tabs/on-updated-load, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
 | `tabs.removeCSS` | unsupported | — |  |
-| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script |  |
+| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/registered |  |
 | `tabs.sendRequest` | unsupported | — |  |
 | `tabs.setZoom` | verified | tabs/discard-history-zoom |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom |  |
-| `tabs.ungroup` | unsupported | — |  |
+| `tabs.ungroup` | verified | tabGroups/basics |  |
 | `tabs.unsplit` | unsupported | — |  |
-| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
+| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events |  |
+
+### webNavigation
+
+7 verified · 0 unverified · 4 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `webNavigation.getAllFrames` | verified | webNavigation/events |  |
+| `webNavigation.getFrame` | verified | webNavigation/events |  |
+| `webNavigation.onBeforeNavigate` | verified | webNavigation/events |  |
+| `webNavigation.onCommitted` | verified | webNavigation/events |  |
+| `webNavigation.onCompleted` | verified | webNavigation/events |  |
+| `webNavigation.onCreatedNavigationTarget` | unsupported | — | Needs a page opening a window (window.open, target=_blank); the fake has no page scripts. |
+| `webNavigation.onDOMContentLoaded` | verified | webNavigation/events |  |
+| `webNavigation.onErrorOccurred` | verified | webNavigation/events |  |
+| `webNavigation.onHistoryStateUpdated` | unsupported | — | Needs page script (history.pushState); the fake has no page scripts. |
+| `webNavigation.onReferenceFragmentUpdated` | unsupported | — | Needs in-page fragment navigation; not modeled. |
+| `webNavigation.onTabReplaced` | unsupported | — | Fires on prerender/instant tab swaps; not modeled. |
 
 ### windows
 
@@ -440,4 +549,4 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `bookmarks`, `browserAction`, `browsingData`, `certificateProvider`, `commands`, `contentSettings`, `contextMenus`, `cookies`, `debugger`, `declarativeContent`, `declarativeNetRequest`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `downloads`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `history`, `i18n`, `identity`, `idle`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `offscreen`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `scripting`, `search`, `sessions`, `sidePanel`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tabGroups`, `topSites`, `tts`, `ttsEngine`, `userScripts`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`, `webNavigation`, `webRequest`
+`accessibilityFeatures`, `audio`, `bookmarks`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `cookies`, `debugger`, `declarativeContent`, `declarativeNetRequest`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `downloads`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `history`, `identity`, `idle`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `sessions`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `userScripts`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`, `webRequest`

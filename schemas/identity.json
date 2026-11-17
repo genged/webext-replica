@@ -1,0 +1,276 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "identity",
+   "functions": [
+    {
+     "name": "getAccounts",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "AccountInfo"
+        },
+        "name": "accounts"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getAuthToken",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "TokenDetails",
+       "name": "details",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "$ref": "GetAuthTokenResult",
+        "name": "result"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getProfileUserInfo",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "ProfileDetails",
+       "name": "details",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "$ref": "ProfileUserInfo",
+        "name": "userInfo"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "removeCachedAuthToken",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "InvalidTokenDetails",
+       "name": "details"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "clearAllCachedAuthTokens",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "launchWebAuthFlow",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "WebAuthFlowDetails",
+       "name": "details"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "string",
+        "optional": true,
+        "name": "responseUrl"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getRedirectURL",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "path",
+       "optional": true
+      }
+     ],
+     "returns": {
+      "type": "string",
+      "name": "getRedirectURL"
+     }
+    }
+   ],
+   "types": [
+    {
+     "id": "AccountInfo",
+     "properties": {
+      "id": {
+       "type": "string",
+       "name": "id"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "AccountStatus",
+     "type": "string",
+     "enum": [
+      {
+       "name": "SYNC"
+      },
+      {
+       "name": "ANY"
+      }
+     ]
+    },
+    {
+     "id": "ProfileDetails",
+     "properties": {
+      "accountStatus": {
+       "$ref": "AccountStatus",
+       "name": "accountStatus",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "ProfileUserInfo",
+     "properties": {
+      "email": {
+       "type": "string",
+       "name": "email"
+      },
+      "id": {
+       "type": "string",
+       "name": "id"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "TokenDetails",
+     "properties": {
+      "interactive": {
+       "type": "boolean",
+       "name": "interactive",
+       "optional": true
+      },
+      "account": {
+       "$ref": "AccountInfo",
+       "name": "account",
+       "optional": true
+      },
+      "scopes": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "scopes",
+       "optional": true
+      },
+      "enableGranularPermissions": {
+       "type": "boolean",
+       "name": "enableGranularPermissions",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "InvalidTokenDetails",
+     "properties": {
+      "token": {
+       "type": "string",
+       "name": "token"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "WebAuthFlowDetails",
+     "properties": {
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "interactive": {
+       "type": "boolean",
+       "name": "interactive",
+       "optional": true
+      },
+      "abortOnLoadForNonInteractive": {
+       "type": "boolean",
+       "name": "abortOnLoadForNonInteractive",
+       "optional": true
+      },
+      "timeoutMsForNonInteractive": {
+       "type": "integer",
+       "name": "timeoutMsForNonInteractive",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "GetAuthTokenResult",
+     "properties": {
+      "token": {
+       "type": "string",
+       "name": "token",
+       "optional": true
+      },
+      "grantedScopes": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "grantedScopes",
+       "optional": true
+      }
+     },
+     "type": "object"
+    }
+   ],
+   "events": [
+    {
+     "name": "onSignInChanged",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "AccountInfo",
+       "name": "account"
+      },
+      {
+       "type": "boolean",
+       "name": "signedIn"
+      }
+     ]
+    }
+   ],
+   "properties": {},
+   "platforms": null,
+   "deprecated": null
+  }
+ ]
+}

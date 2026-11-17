@@ -1,0 +1,183 @@
+{
+  "case": "i18n/messages",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "hello"
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello"
+    },
+    {
+      "note": "hello",
+      "value": "Hello"
+    },
+    {
+      "args": [
+        "greet",
+        [
+          "Ada",
+          "3"
+        ]
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello, Ada! You have 3 tabs."
+    },
+    {
+      "note": "greet",
+      "value": "Hello, Ada! You have 3 tabs."
+    },
+    {
+      "args": [
+        "greet",
+        "Ada"
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello, Ada! You have  tabs."
+    },
+    {
+      "note": "greet one arg",
+      "value": "Hello, Ada! You have  tabs."
+    },
+    {
+      "args": [
+        "greet"
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello, ! You have  tabs."
+    },
+    {
+      "note": "greet no args",
+      "value": "Hello, ! You have  tabs."
+    },
+    {
+      "args": [
+        "dollar",
+        [
+          "x"
+        ]
+      ],
+      "call": "i18n.getMessage",
+      "result": "Costs $5 and x"
+    },
+    {
+      "note": "dollar",
+      "value": "Costs $5 and x"
+    },
+    {
+      "args": [
+        "nope"
+      ],
+      "call": "i18n.getMessage",
+      "result": ""
+    },
+    {
+      "note": "missing",
+      "value": ""
+    },
+    {
+      "args": [
+        "HELLO"
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello"
+    },
+    {
+      "note": "case-insensitive",
+      "value": "Hello"
+    },
+    {
+      "args": [
+        "@@extension_id"
+      ],
+      "call": "i18n.getMessage",
+      "result": "$ext"
+    },
+    {
+      "note": "@@extension_id",
+      "value": "$ext"
+    },
+    {
+      "args": [
+        "@@ui_locale"
+      ],
+      "call": "i18n.getMessage",
+      "result": "en_US"
+    },
+    {
+      "note": "@@ui_locale",
+      "value": "en_US"
+    },
+    {
+      "args": [
+        "@@bidi_dir"
+      ],
+      "call": "i18n.getMessage",
+      "result": "ltr"
+    },
+    {
+      "note": "@@bidi_dir",
+      "value": "ltr"
+    },
+    {
+      "args": [
+        "@@bidi_start_edge"
+      ],
+      "call": "i18n.getMessage",
+      "result": "left"
+    },
+    {
+      "note": "@@bidi_start_edge",
+      "value": "left"
+    },
+    {
+      "args": [],
+      "call": "i18n.getUILanguage",
+      "result": "en-US"
+    },
+    {
+      "note": "getUILanguage",
+      "value": "en-US"
+    },
+    {
+      "args": [],
+      "call": "i18n.getAcceptLanguages",
+      "result": [
+        "en-US",
+        "en"
+      ]
+    },
+    {
+      "args": [
+        "hello",
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ]
+      ],
+      "call": "i18n.getMessage",
+      "result": null
+    },
+    {
+      "note": "too many substitutions",
+      "value": null
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "i18n.getMessage",
+      "error": "Error in invocation of i18n.getMessage(string messageName, optional any substitutions, optional object options): No matching signature.",
+      "sync": true
+    }
+  ]
+}

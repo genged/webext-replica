@@ -1,0 +1,110 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "i18n",
+   "types": [
+    {
+     "id": "LanguageCode",
+     "type": "string"
+    }
+   ],
+   "functions": [
+    {
+     "name": "getAcceptLanguages",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "languages",
+        "type": "array",
+        "items": {
+         "$ref": "LanguageCode"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getMessage",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "messageName"
+      },
+      {
+       "type": "any",
+       "name": "substitutions",
+       "optional": true
+      },
+      {
+       "type": "object",
+       "name": "options",
+       "optional": true,
+       "properties": {
+        "escapeLt": {
+         "type": "boolean",
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns": {
+      "type": "string"
+     }
+    },
+    {
+     "name": "getUILanguage",
+     "type": "function",
+     "parameters": [],
+     "returns": {
+      "type": "string"
+     }
+    },
+    {
+     "name": "detectLanguage",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "text",
+       "minimum": 0
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "type": "object",
+        "name": "result",
+        "properties": {
+         "isReliable": {
+          "type": "boolean"
+         },
+         "languages": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "properties": {
+            "language": {
+             "$ref": "LanguageCode"
+            },
+            "percentage": {
+             "type": "integer"
+            }
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "events": []
+  }
+ ]
+}

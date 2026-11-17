@@ -1,0 +1,535 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "bookmarks",
+   "properties": {
+    "MAX_WRITE_OPERATIONS_PER_HOUR": {
+     "value": 1000000,
+     "deprecated": "Bookmark write operations are no longer limited by Chrome.",
+     "type": "integer"
+    },
+    "MAX_SUSTAINED_WRITE_OPERATIONS_PER_MINUTE": {
+     "value": 1000000,
+     "deprecated": "Bookmark write operations are no longer limited by Chrome.",
+     "type": "integer"
+    },
+    "ROOT_NODE_ID": {
+     "value": "0",
+     "type": "string"
+    }
+   },
+   "types": [
+    {
+     "id": "FolderType",
+     "type": "string",
+     "enum": [
+      {
+       "name": "bookmarks-bar"
+      },
+      {
+       "name": "other"
+      },
+      {
+       "name": "mobile"
+      },
+      {
+       "name": "managed"
+      }
+     ]
+    },
+    {
+     "id": "BookmarkTreeNodeUnmodifiable",
+     "type": "string",
+     "enum": [
+      "managed"
+     ]
+    },
+    {
+     "id": "BookmarkTreeNode",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "minimum": 0
+      },
+      "parentId": {
+       "type": "string",
+       "minimum": 0,
+       "optional": true
+      },
+      "index": {
+       "type": "integer",
+       "optional": true
+      },
+      "url": {
+       "type": "string",
+       "optional": true
+      },
+      "title": {
+       "type": "string"
+      },
+      "dateAdded": {
+       "type": "number",
+       "optional": true
+      },
+      "dateLastUsed": {
+       "type": "number",
+       "optional": true
+      },
+      "dateGroupModified": {
+       "type": "number",
+       "optional": true
+      },
+      "folderType": {
+       "$ref": "FolderType",
+       "optional": true
+      },
+      "unmodifiable": {
+       "$ref": "BookmarkTreeNodeUnmodifiable",
+       "optional": true
+      },
+      "syncing": {
+       "type": "boolean"
+      },
+      "children": {
+       "type": "array",
+       "optional": true,
+       "items": {
+        "$ref": "BookmarkTreeNode"
+       }
+      }
+     }
+    },
+    {
+     "id": "CreateDetails",
+     "type": "object",
+     "properties": {
+      "parentId": {
+       "type": "string",
+       "optional": true
+      },
+      "index": {
+       "type": "integer",
+       "minimum": 0,
+       "optional": true
+      },
+      "title": {
+       "type": "string",
+       "optional": true
+      },
+      "url": {
+       "type": "string",
+       "optional": true
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "get",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "idOrIdList",
+       "choices": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 1
+        }
+       ]
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "results",
+        "type": "array",
+        "items": {
+         "$ref": "BookmarkTreeNode"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getChildren",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "results",
+        "type": "array",
+        "items": {
+         "$ref": "BookmarkTreeNode"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getRecent",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "minimum": 1,
+       "name": "numberOfItems"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "results",
+        "type": "array",
+        "items": {
+         "$ref": "BookmarkTreeNode"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getTree",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "results",
+        "type": "array",
+        "items": {
+         "$ref": "BookmarkTreeNode"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getSubTree",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "results",
+        "type": "array",
+        "items": {
+         "$ref": "BookmarkTreeNode"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "search",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "query",
+       "choices": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "query": {
+           "type": "string",
+           "optional": true
+          },
+          "url": {
+           "type": "string",
+           "optional": true
+          },
+          "title": {
+           "type": "string",
+           "optional": true
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "results",
+        "type": "array",
+        "items": {
+         "$ref": "BookmarkTreeNode"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "create",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "CreateDetails",
+       "name": "bookmark"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "$ref": "BookmarkTreeNode"
+       }
+      ]
+     }
+    },
+    {
+     "name": "move",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      },
+      {
+       "type": "object",
+       "name": "destination",
+       "properties": {
+        "parentId": {
+         "type": "string",
+         "optional": true
+        },
+        "index": {
+         "type": "integer",
+         "minimum": 0,
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "$ref": "BookmarkTreeNode"
+       }
+      ]
+     }
+    },
+    {
+     "name": "update",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      },
+      {
+       "type": "object",
+       "name": "changes",
+       "properties": {
+        "title": {
+         "type": "string",
+         "optional": true
+        },
+        "url": {
+         "type": "string",
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "$ref": "BookmarkTreeNode"
+       }
+      ]
+     }
+    },
+    {
+     "name": "remove",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeTree",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onCreated",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      },
+      {
+       "$ref": "BookmarkTreeNode",
+       "name": "bookmark"
+      }
+     ]
+    },
+    {
+     "name": "onRemoved",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      },
+      {
+       "type": "object",
+       "name": "removeInfo",
+       "properties": {
+        "parentId": {
+         "type": "string"
+        },
+        "index": {
+         "type": "integer"
+        },
+        "node": {
+         "$ref": "BookmarkTreeNode"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onChanged",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      },
+      {
+       "type": "object",
+       "name": "changeInfo",
+       "properties": {
+        "title": {
+         "type": "string"
+        },
+        "url": {
+         "type": "string",
+         "optional": true
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onMoved",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      },
+      {
+       "type": "object",
+       "name": "moveInfo",
+       "properties": {
+        "parentId": {
+         "type": "string"
+        },
+        "index": {
+         "type": "integer"
+        },
+        "oldParentId": {
+         "type": "string"
+        },
+        "oldIndex": {
+         "type": "integer"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onChildrenReordered",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "id"
+      },
+      {
+       "type": "object",
+       "name": "reorderInfo",
+       "properties": {
+        "childIds": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onImportBegan",
+     "type": "function",
+     "parameters": []
+    },
+    {
+     "name": "onImportEnded",
+     "type": "function",
+     "parameters": []
+    }
+   ]
+  }
+ ]
+}

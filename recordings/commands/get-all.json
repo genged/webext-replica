@@ -1,0 +1,22 @@
+{
+  "case": "commands/get-all",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "commands.getAll",
+      "result": [
+        {
+          "description": "",
+          "name": "_execute_action",
+          "shortcut": "Ctrl+Shift+U"
+        },
+        {
+          "description": "Tidy",
+          "name": "tidy",
+          "shortcut": "Ctrl+Shift+Y"
+        }
+      ]
+    }
+  ]
+}

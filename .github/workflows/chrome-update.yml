@@ -42,9 +42,6 @@ jobs:
           echo "Stamped: $CURRENT  Latest stable: $LATEST"
       - name: Re-record with the new Chrome
         if: steps.version.outputs.latest != steps.version.outputs.current
-        env:
-          # Authenticated schema downloads aren't rate-limited like anonymous ones.
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           npm ci
           sudo apt-get install -y xvfb
@@ -53,7 +50,8 @@ jobs:
           npx playwright install-deps chromium
           npx --yes @puppeteer/browsers install "chrome@${{ steps.version.outputs.latest }}" --path "$RUNNER_TEMP/cft"
           export CHROME_PATH=$(ls -d $RUNNER_TEMP/cft/chrome/*/chrome-linux64/chrome)
-          npx tsx tools/fetch-schemas.ts "${{ steps.version.outputs.latest }}"
+          # The API schemas compiled into that Chrome (no network, exact version).
+          npx tsx tools/extract-schemas.ts "${{ steps.version.outputs.latest }}"
           npx tsx tools/gen-schemas.ts
           npm run record || echo "unstable cases: see the PR body"
           npx tsx tools/spec-sync.ts

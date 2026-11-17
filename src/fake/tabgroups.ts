@@ -1,0 +1,151 @@
+/**
+ * Tab groups: tabs.group / tabs.ungroup and chrome.tabGroups. Verified by cases/tabGroups/basics.
+ *
+ *  - a new group takes the first color no other group in its window uses (grey first)
+ *  - grouping moves the tabs next to each other, after the first one; the events come
+ *    after the change, in this order: tabs.onUpdated {groupId} for each tab,
+ *    tabGroups.onCreated, tabGroups.onUpdated, then tabs.onMoved for the tabs that moved
+ *  - a group whose last tab leaves is removed (tabGroups.onRemoved)
+ *  - pinning a grouped tab takes it out of its group
+ */
+import type { Browser, TabState } from './browser.js';
+import type { TabStrip } from './tabs.js';
+
+export const COLORS = ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange'];
+
+export interface GroupState {
+  id: number;
+  windowId: number;
+  title?: string;
+  color: string;
+  collapsed: boolean;
+}
+
+export class GroupStore {
+  readonly groups = new Map<number, GroupState>();
+}
+
+export function toGroup(g: GroupState): chrome.tabGroups.TabGroup {
+  // tabGroups/basics: a new group's title is '' (not absent).
+  return { collapsed: g.collapsed, color: g.color, id: g.id, shared: false, title: g.title ?? '', windowId: g.windowId } as chrome.tabGroups.TabGroup;
+}
+
+export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) {
+  const group = (id: number) => {
+    const g = store.groups.get(id);
+    if (!g) throw new Error(`No group with id: ${id}.`);
+    return g;
+  };
+  const members = (g: GroupState) => strip.window(g.windowId).tabs.filter((id) => b.tabs.get(id)!.groupId === g.id);
+
+  /** Remove groups that lost their last tab. */
+  const prune = () => {
+    for (const g of [...store.groups.values()]) {
+      if (!b.windows.has(g.windowId) || !members(g).length) {
+        store.groups.delete(g.id);
+        b.event('tabGroups.onRemoved').dispatch(toGroup(g));
+      }
+    }
+  };
+  b.groupPrune = prune;
+
+  /** Move tabs (in order) to start at `at` in their window; returns the onMoved events to fire. */
+  const place = (tabs: TabState[], at: number) => {
+    const moves: Array<[number, { windowId: number; fromIndex: number; toIndex: number }]> = [];
+    tabs.forEach((t, i) => {
+      const w = strip.window(t.windowId);
+      const from = w.tabs.indexOf(t.id);
+      let to = at + i;
+      if (from < to) to -= 0;
+      to = Math.min(to, w.tabs.length - 1);
+      if (from === to) return;
+      w.tabs.splice(from, 1);
+      w.tabs.splice(to > from ? to : to, 0, t.id);
+      moves.push([t.id, { windowId: w.id, fromIndex: from, toIndex: to }]);
+    });
+    return moves;
+  };
+
+  const tabs = {
+    group: b.apiOr('tabs', 'group', (opts: { tabIds: number | number[]; groupId?: number; createProperties?: { windowId?: number } }) => {
+      const ids = Array.isArray(opts.tabIds) ? opts.tabIds : [opts.tabIds];
+      const list = ids.map((id) => strip.tab(id));
+      let g: GroupState;
+      let created = false;
+      if (opts.groupId !== undefined) g = group(opts.groupId);
+      else {
+        const w = opts.createProperties?.windowId !== undefined ? strip.window(opts.createProperties.windowId) : strip.window(list[0].windowId);
+        const used = new Set([...store.groups.values()].filter((x) => x.windowId === w.id).map((x) => x.color));
+        g = { id: b.id(), windowId: w.id, color: COLORS.find((c) => !used.has(c)) ?? COLORS[0], collapsed: false };
+        store.groups.set(g.id, g);
+        created = true;
+      }
+      const w = strip.window(g.windowId);
+      const changed = list.filter((t) => t.groupId !== g.id);
+      for (const t of list) {
+        if (t.windowId !== w.id) strip.moveAcross(t, w, -1);
+        t.pinned = false;
+        t.groupId = g.id;
+      }
+      // Make the group contiguous: its tabs follow its first tab, in tab order.
+      const order = w.tabs.filter((id) => b.tabs.get(id)!.groupId === g.id).map((id) => b.tabs.get(id)!);
+      const start = w.tabs.indexOf(order[0].id);
+      const moves = place(order, start);
+      for (const t of changed) b.event('tabs.onUpdated').dispatch(t.id, { groupId: g.id }, strip.toTab(t));
+      if (created) {
+        b.event('tabGroups.onCreated').dispatch(toGroup(g));
+        b.event('tabGroups.onUpdated').dispatch(toGroup(g));
+      }
+      for (const [id, info] of moves) b.event('tabs.onMoved').dispatch(id, info);
+      prune();
+      return g.id;
+    }),
+    ungroup: b.apiOr('tabs', 'ungroup', (tabIds: number | number[]) => {
+      for (const id of Array.isArray(tabIds) ? tabIds : [tabIds]) {
+        const t = strip.tab(id);
+        if ((t.groupId ?? -1) === -1) continue;
+        t.groupId = -1;
+        b.event('tabs.onUpdated').dispatch(t.id, { groupId: -1 }, strip.toTab(t));
+      }
+      prune();
+      return undefined;
+    }),
+  };
+
+  const tabGroups = {
+    TAB_GROUP_ID_NONE: -1,
+    get: b.apiOr('tabGroups', 'get', (id: number) => toGroup(group(id))),
+    query: b.apiOr('tabGroups', 'query', (q: { windowId?: number; title?: string; color?: string; collapsed?: boolean } = {}) => {
+      const current = b.lastFocusedWindowId;
+      return [...store.groups.values()]
+        .filter((g) => q.windowId === undefined || g.windowId === (q.windowId === -2 ? current : q.windowId))
+        .filter((g) => q.title === undefined || (g.title ?? '') === q.title)
+        .filter((g) => q.color === undefined || g.color === q.color)
+        .filter((g) => q.collapsed === undefined || g.collapsed === q.collapsed)
+        .map(toGroup);
+    }),
+    update: b.apiOr('tabGroups', 'update', (id: number, u: { title?: string; color?: string; collapsed?: boolean }) => {
+      const g = group(id);
+      if (u.title !== undefined) g.title = u.title;
+      if (u.color !== undefined) g.color = u.color;
+      if (u.collapsed !== undefined) g.collapsed = u.collapsed;
+      b.event('tabGroups.onUpdated').dispatch(toGroup(g));
+      return toGroup(g);
+    }),
+    move: b.apiOr('tabGroups', 'move', (id: number, m: { index: number; windowId?: number }) => {
+      const g = group(id);
+      const w = strip.window(g.windowId);
+      const order = members(g).map((x) => b.tabs.get(x)!);
+      const at = m.index === -1 ? w.tabs.length - order.length : m.index;
+      const moves = place(order, at);
+      for (const [tid, info] of moves) b.event('tabs.onMoved').dispatch(tid, info);
+      b.event('tabGroups.onMoved').dispatch(toGroup(g));
+      return toGroup(g);
+    }),
+    onCreated: b.event('tabGroups.onCreated'),
+    onUpdated: b.event('tabGroups.onUpdated'),
+    onMoved: b.event('tabGroups.onMoved'),
+    onRemoved: b.event('tabGroups.onRemoved'),
+  };
+  return { tabs, tabGroups };
+}

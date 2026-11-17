@@ -34,6 +34,7 @@ export function senderFor(b: Browser, context: string, opts: { toContentScript?:
   if (context === WORKER && opts.toContentScript) return { id: b.extensionId, url: `${origin}/${b.manifest.background?.service_worker ?? 'background.js'}`, origin };
   // runtime/messaging: a service worker sender has no origin.
   if (context === WORKER) return { id: b.extensionId, url: `${origin}/${b.manifest.background?.service_worker ?? 'background.js'}` };
+  if (context === 'page:offscreen' && b.offscreen) return { id: b.extensionId, url: b.offscreen.url, origin };
   const page = context.startsWith('page:') ? context.slice(5) : context;
   // ports/page-to-worker: an extension page open in a tab also reports its tab and document.
   const inTab = b.pageTabs.get(context);
@@ -168,6 +169,11 @@ export function createRuntimeApi(b: Browser) {
         const page = ctx.slice('page:'.length);
         const url = `chrome-extension://${b.extensionId}/${page}.html`;
         all.push({ contextId: info.documentId, contextType: 'TAB', documentId: info.documentId, documentOrigin: `chrome-extension://${b.extensionId}`, documentUrl: url, frameId: 0, incognito: false, tabId: tab.id, windowId: tab.windowId });
+      }
+      // offscreen/document: the offscreen document is a context with no tab or window.
+      if (b.offscreen) {
+        const d = b.offscreen;
+        all.push({ contextId: d.documentId, contextType: 'OFFSCREEN_DOCUMENT', documentId: d.documentId, documentOrigin: `chrome-extension://${b.extensionId}`, documentUrl: d.url, frameId: 0, incognito: false, tabId: -1, windowId: -1 });
       }
       return all.filter(
         (x) =>

@@ -1,0 +1,138 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "sessions",
+   "types": [
+    {
+     "id": "Filter",
+     "type": "object",
+     "properties": {
+      "maxResults": {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 25,
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "Session",
+     "type": "object",
+     "properties": {
+      "lastModified": {
+       "type": "integer"
+      },
+      "tab": {
+       "$ref": "tabs.Tab",
+       "optional": true
+      },
+      "window": {
+       "$ref": "windows.Window",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "Device",
+     "type": "object",
+     "properties": {
+      "info": {
+       "type": "string"
+      },
+      "deviceName": {
+       "type": "string"
+      },
+      "sessions": {
+       "type": "array",
+       "items": {
+        "$ref": "Session"
+       }
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "getRecentlyClosed",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "Filter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "sessions",
+        "type": "array",
+        "items": {
+         "$ref": "Session"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getDevices",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "Filter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "devices",
+        "type": "array",
+        "items": {
+         "$ref": "Device"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "restore",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "sessionId",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "$ref": "Session",
+        "name": "restoredSession"
+       }
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onChanged",
+     "type": "function"
+    }
+   ],
+   "properties": {
+    "MAX_SESSION_RESULTS": {
+     "value": 25,
+     "type": "integer"
+    }
+   }
+  }
+ ]
+}

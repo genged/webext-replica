@@ -1,185 +1,31 @@
 {
- "source": "https://raw.githubusercontent.com/chromium/chromium/157.0.8103.78/chrome/common/extensions/api/notifications.webidl",
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
  "schema": [
   {
    "namespace": "notifications",
-   "types": [
-    {
-     "id": "TemplateType",
-     "type": "string",
-     "enum": [
-      "basic",
-      "image",
-      "list",
-      "progress"
-     ]
-    },
-    {
-     "id": "PermissionLevel",
-     "type": "string",
-     "enum": [
-      "granted",
-      "denied"
-     ]
-    },
-    {
-     "id": "NotificationItem",
-     "type": "object",
-     "properties": {
-      "title": {
-       "type": "string"
-      },
-      "message": {
-       "type": "string"
-      }
-     }
-    },
-    {
-     "id": "NotificationBitmap",
-     "type": "object",
-     "properties": {
-      "width": {
-       "type": "integer"
-      },
-      "height": {
-       "type": "integer"
-      },
-      "data": {
-       "type": "binary",
-       "optional": true
-      }
-     }
-    },
-    {
-     "id": "NotificationButton",
-     "type": "object",
-     "properties": {
-      "title": {
-       "type": "string"
-      },
-      "iconUrl": {
-       "type": "string",
-       "optional": true
-      },
-      "iconBitmap": {
-       "$ref": "NotificationBitmap",
-       "optional": true
-      }
-     }
-    },
-    {
-     "id": "NotificationOptions",
-     "type": "object",
-     "properties": {
-      "type": {
-       "$ref": "TemplateType",
-       "optional": true
-      },
-      "iconUrl": {
-       "type": "string",
-       "optional": true
-      },
-      "iconBitmap": {
-       "$ref": "NotificationBitmap",
-       "optional": true
-      },
-      "appIconMaskUrl": {
-       "type": "string",
-       "optional": true
-      },
-      "appIconMaskBitmap": {
-       "$ref": "NotificationBitmap",
-       "optional": true
-      },
-      "title": {
-       "type": "string",
-       "optional": true
-      },
-      "message": {
-       "type": "string",
-       "optional": true
-      },
-      "contextMessage": {
-       "type": "string",
-       "optional": true
-      },
-      "priority": {
-       "type": "integer",
-       "optional": true
-      },
-      "eventTime": {
-       "type": "number",
-       "optional": true
-      },
-      "buttons": {
-       "type": "array",
-       "items": {
-        "$ref": "NotificationButton"
-       },
-       "optional": true
-      },
-      "expandedMessage": {
-       "type": "string",
-       "optional": true
-      },
-      "imageUrl": {
-       "type": "string",
-       "optional": true
-      },
-      "imageBitmap": {
-       "$ref": "NotificationBitmap",
-       "optional": true
-      },
-      "items": {
-       "type": "array",
-       "items": {
-        "$ref": "NotificationItem"
-       },
-       "optional": true
-      },
-      "progress": {
-       "type": "integer",
-       "optional": true
-      },
-      "isClickable": {
-       "type": "boolean",
-       "optional": true
-      },
-      "requireInteraction": {
-       "type": "boolean",
-       "optional": true
-      },
-      "silent": {
-       "type": "boolean",
-       "optional": true
-      }
-     }
-    }
-   ],
    "functions": [
     {
      "name": "create",
      "type": "function",
      "parameters": [
       {
-       "name": "notificationId",
        "type": "string",
+       "name": "notificationId",
        "optional": true
       },
       {
-       "name": "options",
-       "$ref": "NotificationOptions"
+       "$ref": "NotificationOptions",
+       "name": "options"
       }
      ],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
-        "type": "string"
+        "type": "string",
+        "name": "notificationId"
        }
-      ]
+      ],
+      "name": "callback"
      }
     },
     {
@@ -187,23 +33,22 @@
      "type": "function",
      "parameters": [
       {
-       "name": "notificationId",
-       "type": "string"
+       "type": "string",
+       "name": "notificationId"
       },
       {
-       "name": "options",
-       "$ref": "NotificationOptions"
+       "$ref": "NotificationOptions",
+       "name": "options"
       }
      ],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
-        "type": "boolean"
+        "type": "boolean",
+        "name": "wasUpdated"
        }
-      ]
+      ],
+      "name": "callback"
      }
     },
     {
@@ -211,19 +56,18 @@
      "type": "function",
      "parameters": [
       {
-       "name": "notificationId",
-       "type": "string"
+       "type": "string",
+       "name": "notificationId"
       }
      ],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
-        "type": "boolean"
+        "type": "boolean",
+        "name": "wasCleared"
        }
-      ]
+      ],
+      "name": "callback"
      }
     },
     {
@@ -231,17 +75,16 @@
      "type": "function",
      "parameters": [],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
         "type": "object",
         "additionalProperties": {
          "type": "any"
-        }
+        },
+        "name": "notifications"
        }
-      ]
+      ],
+      "name": "callback"
      }
     },
     {
@@ -249,15 +92,211 @@
      "type": "function",
      "parameters": [],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
-        "$ref": "PermissionLevel"
+        "$ref": "PermissionLevel",
+        "name": "level"
        }
-      ]
+      ],
+      "name": "callback"
      }
+    }
+   ],
+   "types": [
+    {
+     "id": "TemplateType",
+     "type": "string",
+     "enum": [
+      {
+       "name": "basic"
+      },
+      {
+       "name": "image"
+      },
+      {
+       "name": "list"
+      },
+      {
+       "name": "progress"
+      }
+     ]
+    },
+    {
+     "id": "PermissionLevel",
+     "type": "string",
+     "enum": [
+      {
+       "name": "granted"
+      },
+      {
+       "name": "denied"
+      }
+     ]
+    },
+    {
+     "id": "NotificationItem",
+     "properties": {
+      "title": {
+       "type": "string",
+       "name": "title"
+      },
+      "message": {
+       "type": "string",
+       "name": "message"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "NotificationBitmap",
+     "properties": {
+      "width": {
+       "type": "integer",
+       "name": "width"
+      },
+      "height": {
+       "type": "integer",
+       "name": "height"
+      },
+      "data": {
+       "type": "binary",
+       "isInstanceOf": "ArrayBuffer",
+       "name": "data",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "NotificationButton",
+     "properties": {
+      "title": {
+       "type": "string",
+       "name": "title"
+      },
+      "iconUrl": {
+       "type": "string",
+       "name": "iconUrl",
+       "optional": true,
+       "deprecated": "Button icons not visible for Mac OS X users."
+      },
+      "iconBitmap": {
+       "$ref": "NotificationBitmap",
+       "name": "iconBitmap",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "NotificationOptions",
+     "properties": {
+      "type": {
+       "$ref": "TemplateType",
+       "name": "type",
+       "optional": true
+      },
+      "iconUrl": {
+       "type": "string",
+       "name": "iconUrl",
+       "optional": true
+      },
+      "iconBitmap": {
+       "$ref": "NotificationBitmap",
+       "name": "iconBitmap",
+       "optional": true
+      },
+      "appIconMaskUrl": {
+       "type": "string",
+       "name": "appIconMaskUrl",
+       "optional": true,
+       "deprecated": "The app icon mask is not visible for Mac OS X users."
+      },
+      "appIconMaskBitmap": {
+       "$ref": "NotificationBitmap",
+       "name": "appIconMaskBitmap",
+       "optional": true
+      },
+      "title": {
+       "type": "string",
+       "name": "title",
+       "optional": true
+      },
+      "message": {
+       "type": "string",
+       "name": "message",
+       "optional": true
+      },
+      "contextMessage": {
+       "type": "string",
+       "name": "contextMessage",
+       "optional": true
+      },
+      "priority": {
+       "type": "integer",
+       "name": "priority",
+       "optional": true
+      },
+      "eventTime": {
+       "type": "number",
+       "name": "eventTime",
+       "optional": true
+      },
+      "buttons": {
+       "type": "array",
+       "items": {
+        "$ref": "NotificationButton"
+       },
+       "name": "buttons",
+       "optional": true
+      },
+      "expandedMessage": {
+       "type": "string",
+       "name": "expandedMessage",
+       "optional": true
+      },
+      "imageUrl": {
+       "type": "string",
+       "name": "imageUrl",
+       "optional": true,
+       "deprecated": "The image is not visible for Mac OS X users."
+      },
+      "imageBitmap": {
+       "$ref": "NotificationBitmap",
+       "name": "imageBitmap",
+       "optional": true
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "$ref": "NotificationItem"
+       },
+       "name": "items",
+       "optional": true
+      },
+      "progress": {
+       "type": "integer",
+       "name": "progress",
+       "optional": true
+      },
+      "isClickable": {
+       "type": "boolean",
+       "name": "isClickable",
+       "optional": true,
+       "deprecated": "This UI hint is ignored as of Chrome 67"
+      },
+      "requireInteraction": {
+       "type": "boolean",
+       "name": "requireInteraction",
+       "optional": true
+      },
+      "silent": {
+       "type": "boolean",
+       "name": "silent",
+       "optional": true
+      }
+     },
+     "type": "object"
     }
    ],
    "events": [
@@ -266,12 +305,12 @@
      "type": "function",
      "parameters": [
       {
-       "name": "notificationId",
-       "type": "string"
+       "type": "string",
+       "name": "notificationId"
       },
       {
-       "name": "byUser",
-       "type": "boolean"
+       "type": "boolean",
+       "name": "byUser"
       }
      ]
     },
@@ -280,8 +319,8 @@
      "type": "function",
      "parameters": [
       {
-       "name": "notificationId",
-       "type": "string"
+       "type": "string",
+       "name": "notificationId"
       }
      ]
     },
@@ -290,12 +329,12 @@
      "type": "function",
      "parameters": [
       {
-       "name": "notificationId",
-       "type": "string"
+       "type": "string",
+       "name": "notificationId"
       },
       {
-       "name": "buttonIndex",
-       "type": "integer"
+       "type": "integer",
+       "name": "buttonIndex"
       }
      ]
     },
@@ -304,18 +343,21 @@
      "type": "function",
      "parameters": [
       {
-       "name": "level",
-       "$ref": "PermissionLevel"
+       "$ref": "PermissionLevel",
+       "name": "level"
       }
      ]
     },
     {
      "name": "onShowSettings",
      "type": "function",
-     "parameters": []
+     "parameters": [],
+     "deprecated": "Custom notification settings button is no longer supported."
     }
    ],
-   "properties": {}
+   "properties": {},
+   "platforms": null,
+   "deprecated": null
   }
  ]
 }

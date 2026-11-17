@@ -1,0 +1,250 @@
+{
+  "case": "scripting/execute",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "args": [
+            2,
+            3
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": {
+            "list": [
+              1,
+              "two",
+              null
+            ],
+            "nested": {
+              "ok": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": "awaited"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab1"
+          },
+          "world": "MAIN"
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": "main world"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "allFrames": true,
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "content.js"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Exactly one of 'func' and 'files' must be specified"
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Exactly one of 'func' and 'files' must be specified"
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.js"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Exactly one of 'css' and 'files' must be specified."
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab3"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Cannot access a chrome:// URL"
+    }
+  ]
+}

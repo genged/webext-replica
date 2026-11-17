@@ -29,9 +29,13 @@ const KEY_KINDS: Record<string, Kind> = {
   removedTabId: 'tab',
   tabIds: 'tab',
   windowId: 'win',
+  groupId: 'group',
   oldWindowId: 'win',
   newWindowId: 'win',
 };
+
+/** Calls whose result is a bare ID. */
+const RESULT_KINDS: Record<string, Kind> = { 'tabs.group': 'group' };
 
 /** Positional argument kinds for calls and events that take bare IDs. */
 const POSITIONAL: Record<string, Kind[]> = {
@@ -46,6 +50,10 @@ const POSITIONAL: Record<string, Kind[]> = {
   'tabs.ungroup': ['tab'],
   'tabs.sendMessage': ['tab'],
   'tabs.connect': ['tab'],
+  'tabGroups.get': ['group'],
+  'tabGroups.update': ['group'],
+  'tabGroups.move': ['group'],
+  'tabGroups.onRemoved': [],
   'tabs.goBack': ['tab'],
   'tabs.goForward': ['tab'],
   'tabs.getZoomSettings': ['tab'],
@@ -82,6 +90,9 @@ const EXT_ID = /\b[a-p]{32}\b/g;
 const isTabObject = (o: Record<string, Json>) => 'index' in o && 'windowId' in o;
 /** chrome.alarms.Alarm: its scheduledTime is a wall-clock timestamp. */
 const isAlarmObject = (o: Record<string, Json>) => 'scheduledTime' in o && 'name' in o;
+
+/** chrome.tabGroups.TabGroup */
+const isGroupObject = (o: Record<string, Json>) => 'collapsed' in o && 'color' in o && 'id' in o;
 
 const isWindowObject = (o: Record<string, Json>) => 'alwaysOnTop' in o || ('focused' in o && 'type' in o && 'state' in o);
 
@@ -127,10 +138,20 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none'): Json {
   const out: Record<string, Json> = {};
   const tab = isTabObject(v);
   const win = !tab && isWindowObject(v);
+  const group = !tab && !win && isGroupObject(v);
   for (const [rawKey, x] of Object.entries(v)) {
     const k = rawKey.replace(UUID, (u) => ids.uuid(u));
     if (tab && (VOLATILE_TAB_FIELDS as readonly string[]).includes(k)) continue;
     if (win && (VOLATILE_WINDOW_FIELDS as readonly string[]).includes(k)) continue;
+    // webNavigation and webRequest details carry a wall-clock time and a renderer process ID.
+    if ((k === 'timeStamp' || k === 'processId') && typeof x === 'number') {
+      out[k] = k === 'timeStamp' ? '$time' : '$process';
+      continue;
+    }
+    if ((k === 'parentDocumentId' || k === 'documentId') && typeof x === 'string' && /^[0-9A-F]{32}$/.test(x)) {
+      out[k] = ids.doc(x);
+      continue;
+    }
     if (k === 'documentId' && typeof x === 'string' && /^[0-9A-F]{32}$/.test(x)) {
       out[k] = ids.doc(x);
       continue;
@@ -139,8 +160,8 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none'): Json {
       out[k] = '$time';
       continue;
     }
-    if (k === 'id' && (tab || win)) {
-      out[k] = ids.map(tab ? 'tab' : 'win', x);
+    if (k === 'id' && (tab || win || group)) {
+      out[k] = ids.map(tab ? 'tab' : win ? 'win' : 'group', x);
     } else if (KEY_KINDS[k]) {
       out[k] = normValue(x, ids, KEY_KINDS[k]);
     } else {
@@ -162,8 +183,11 @@ function normEntry(e: TraceEntry, ids: IdMap): TraceEntry {
     // alarms.create's `when` is a wall-clock timestamp.
     if (name === 'alarms.create') for (const a of out.args) if (a && typeof a === 'object' && !Array.isArray(a) && typeof a.when === 'number') a.when = '$time';
   }
-  if ('result' in e) out.result = normValue(e.result ?? null, ids);
-  if (e.error !== undefined) out.error = e.error.replace(/(id: )(\d+)/g, (m, p, n) => p + (ids.known(Number(n)) ?? n));
+  if ('result' in e) out.result = normValue(e.result ?? null, ids, RESULT_KINDS[name!] ?? 'none');
+  if (e.error !== undefined) out.error = e.error
+      .replace(/(id: )(\d+)/g, (m, p, n) => p + (ids.known(Number(n)) ?? n))
+      // IDs elsewhere in a message ("No frame with id 7 in tab with id 614079604"): long numbers we know.
+      .replace(/\b\d{6,}\b/g, (n) => ids.known(Number(n)) ?? n);
   if (e.sync) out.sync = true;
   if ('value' in e) out.value = normValue(e.value ?? null, ids);
   if (e.events) out.events = e.events.map((x) => normEntry(x, ids));

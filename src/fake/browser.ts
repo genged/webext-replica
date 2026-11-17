@@ -6,6 +6,7 @@
  */
 import { FakeEvent } from './events.js';
 import { signature, validate } from './schema.js';
+import { schemas } from '../generated/schemas.js';
 import { statusOf, type BehaviorStatus } from '../status.js';
 import { UnsupportedError, UnverifiedError } from '../errors.js';
 import { ContextTracker } from './context.js';
@@ -37,6 +38,12 @@ export interface TabState {
   zoomSettings?: { mode: string; scope: string };
   /** Session history: entries and whether a user gesture made each navigation. */
   history?: { entries: Array<{ url: string; user: boolean }>; index: number };
+  /** Tab group (-1 for none). */
+  groupId?: number;
+  /** The current document's ID (a new one per navigation). */
+  documentId?: string;
+  /** The network error of the last load, if it failed. */
+  navError?: string;
   /** Language tabs.detectLanguage reports ('und' when the page has no text). */
   language?: string;
   /** Load in progress: commits on the next network task. */
@@ -66,6 +73,13 @@ export interface BrowserOptions {
    * Without it, any path is assumed to exist.
    */
   extensionRoot?: string;
+  /**
+   * Hosts whose page loads fail (the replica's stand-in for an unreachable server), with
+   * the network error Chrome would report. The recorder fails fail.test with net::ERR_EMPTY_RESPONSE.
+   */
+  failingHosts?: Record<string, string>;
+  /** The extension's messages per locale (otherwise read from extensionRoot/_locales). */
+  messages?: Record<string, Record<string, { message: string; placeholders?: Record<string, { content: string }> }>>;
   /** The browser's UI language. Default 'en-US'. */
   uiLocale?: string;
   /** userScripts is only available once the user allows it (developer mode). Default false. */
@@ -91,7 +105,8 @@ export class Browser {
   readonly granted = new Set<string>();
   readonly grantedOrigins = new Set<string>();
 
-  nextId = 1;
+  /** Tab, window and group IDs. Chrome's are large; starting high keeps small numbers (frame 7) from looking like IDs. */
+  nextId = 1_000_000;
   readonly windows = new Map<number, WindowState>();
   readonly tabs = new Map<number, TabState>();
   /** Window that most recently had focus, for currentWindow / lastFocusedWindow. */
@@ -109,6 +124,8 @@ export class Browser {
   chrome!: typeof chrome;
   readonly worker: WorkerHost;
   readonly content: ContentScripts;
+  /** Removes tab groups that lost their last tab (set by tabgroups.ts). */
+  groupPrune?: () => void;
   /** Set by buildChrome. */
   strip!: import('./tabs.js').TabStrip;
   /** Open runtime.Port ends (src/fake/ports.ts). */
@@ -124,6 +141,10 @@ export class Browser {
   readonly hostAccessRequests = new Set<number>();
   /** Extension pages shown in a tab: context -> the tab and document (their sender carries them). */
   readonly pageTabs = new Map<string, { tabId: number; documentId: string }>();
+  /** Loaders for extension pages by path (offscreen documents), like content script loaders. */
+  readonly pageLoaders = new Map<string, () => unknown>();
+  /** The open offscreen document, if any. */
+  offscreen?: { url: string; documentId: string; reasons: string[] };
   /** Message channels waiting for a response from these contexts. */
   readonly openChannels = new Set<{ waiting: Set<string>; close: () => void }>();
 
@@ -306,6 +327,24 @@ export class Browser {
     };
     Object.defineProperty(f, 'name', { value: fn });
     return f;
+  }
+
+  /**
+   * api() when Chromium's schema for the function is vendored (argument validation),
+   * plain() until it is.
+   */
+  apiOr(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { sync?: boolean } = {}) {
+    const has = (schemas[ns]?.functions ?? []).some((f: { name: string }) => f.name === fn);
+    if (has) return this.api(ns, fn, impl, opts);
+    if (opts.sync) {
+      const browser = this;
+      const f = (...raw: unknown[]) => {
+        browser.gate(`${ns}.${fn}`);
+        return impl(...raw);
+      };
+      return f;
+    }
+    return this.plain(`${ns}.${fn}`, impl);
   }
 
   /**

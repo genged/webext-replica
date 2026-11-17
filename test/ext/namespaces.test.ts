@@ -4,13 +4,13 @@ import { UnsupportedError, createReplica } from '../../src/index.js';
 const manifest = (permissions: string[], extra: Record<string, unknown> = {}) => ({ manifest_version: 3, name: 'x', version: '1', permissions, ...extra });
 
 test('a namespace the replica does not implement exists and fails loudly', async () => {
-  const r = createReplica({ manifest: manifest(['contextMenus']) });
-  expect(r.chrome.contextMenus).toBeDefined();
-  expect(() => r.chrome.contextMenus.create({ id: 'x', title: 'X' })).toThrow(UnsupportedError);
-  expect(() => r.chrome.contextMenus.create({ id: 'x', title: 'X' })).toThrow(/chrome\.contextMenus\.create is not supported by webext-replica/);
+  const r = createReplica({ manifest: manifest(['fontSettings']) });
+  expect(r.chrome.fontSettings).toBeDefined();
+  expect(() => r.chrome.fontSettings.getFontList()).toThrow(UnsupportedError);
+  expect(() => r.chrome.fontSettings.getFontList()).toThrow(/chrome\.fontSettings\.getFontList is not supported by webext-replica/);
   // Its events exist for feature detection; registering a listener is the loud part.
-  expect(typeof r.chrome.contextMenus.onClicked.addListener).toBe('function');
-  expect(() => r.chrome.contextMenus.onClicked.addListener(() => {})).toThrow(UnsupportedError);
+  expect(typeof r.chrome.fontSettings.onFontChanged.addListener).toBe('function');
+  expect(() => r.chrome.fontSettings.onFontChanged.addListener(() => {})).toThrow(UnsupportedError);
 });
 
 test('without its permission, a namespace is undefined, as in Chrome', () => {
@@ -32,7 +32,8 @@ test('nested namespaces and setting objects fail loudly too', () => {
   expect(() => (r.chrome.privacy.network as any).webRTCIPHandlingPolicy).toThrow(/chrome\.privacy\.network\.webRTCIPHandlingPolicy is not supported/);
 });
 
-test('i18n is always there (no permission needed) but not implemented yet', () => {
+test('i18n is always there (no permission needed); detectLanguage is not implemented', () => {
   const r = createReplica({ manifest: manifest([]) });
-  expect(() => r.chrome.i18n.getMessage('hello')).toThrow(UnsupportedError);
+  expect(r.chrome.i18n.getUILanguage()).toBe('en-US');
+  expect(() => r.chrome.i18n.detectLanguage('hello')).toThrow(UnsupportedError);
 });

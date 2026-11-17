@@ -5,9 +5,16 @@ import { ENV_KEY, type SetupConfig } from './vitest.js';
 
 const config: SetupConfig = JSON.parse(process.env[ENV_KEY] ?? '{"startWorker":false}');
 
+const freshImport = (src: string) => async () => {
+  vi.resetModules();
+  await import(/* @vite-ignore */ src);
+};
+
 const options = () => ({
   manifest: config.manifest,
   allowUnverified: config.allowUnverified,
+  extensionRoot: config.extensionRoot,
+  pages: Object.fromEntries(Object.entries(config.pages ?? {}).map(([p, src]) => [p, freshImport(src)])),
   background: config.background
     ? async () => {
         vi.resetModules();

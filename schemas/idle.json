@@ -1,0 +1,78 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "idle",
+   "types": [
+    {
+     "id": "IdleState",
+     "type": "string",
+     "enum": [
+      "active",
+      "idle",
+      "locked"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "name": "queryState",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "detectionIntervalInSeconds",
+       "type": "integer",
+       "minimum": 15
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "newState",
+        "$ref": "IdleState"
+       }
+      ]
+     }
+    },
+    {
+     "name": "setDetectionInterval",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "intervalInSeconds",
+       "type": "integer",
+       "minimum": 15
+      }
+     ]
+    },
+    {
+     "name": "getAutoLockDelay",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "delay",
+        "type": "integer"
+       }
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onStateChanged",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "newState",
+       "$ref": "IdleState"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

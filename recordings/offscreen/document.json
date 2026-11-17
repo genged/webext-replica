@@ -1,0 +1,113 @@
+{
+  "case": "offscreen/document",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "offscreen.hasDocument",
+      "result": false
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "DOM_PARSER"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.hasDocument",
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "justification": "again",
+          "reasons": [
+            "DOM_PARSER"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "error": "Only a single offscreen document may be created."
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "to offscreen"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "to offscreen",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "note": "offscreen contexts",
+      "value": [
+        {
+          "tabId": -1,
+          "type": "OFFSCREEN_DOCUMENT",
+          "url": "chrome-extension://$ext/page.html"
+        }
+      ]
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "error": "No current offscreen document."
+    },
+    {
+      "args": [],
+      "call": "offscreen.hasDocument",
+      "result": false
+    },
+    {
+      "args": [
+        {
+          "justification": "x",
+          "reasons": [
+            "NOPE"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "error": "Error in invocation of offscreen.createDocument(offscreen.CreateParameters parameters, optional function callback): Error at parameter 'parameters': Error at property 'reasons': Error at index 0: Value must be one of AUDIO_PLAYBACK, BATTERY_STATUS, BLOBS, CLIPBOARD, DISPLAY_MEDIA, DOM_PARSER, DOM_SCRAPING, GEOLOCATION, IFRAME_SCRIPTING, LOCAL_STORAGE, MATCH_MEDIA, TESTING, USER_MEDIA, WEB_RTC, WORKERS.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "justification": "x",
+          "reasons": [
+            "DOM_PARSER"
+          ],
+          "url": "https://example.test/"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "error": "Invalid URL."
+    }
+  ]
+}
