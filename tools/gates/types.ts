@@ -12,6 +12,7 @@ import ts from 'typescript';
 import { Browser } from '../../src/fake/browser.js';
 import { buildChrome } from '../../src/fake/chrome.js';
 import { schemas } from '../../src/generated/schemas.js';
+import { recordedMembers } from '../../src/generated/surface.js';
 
 const require = createRequire(import.meta.url);
 const dts = require.resolve('@types/chrome/index.d.ts');
@@ -47,12 +48,19 @@ const { chrome } = buildChrome(b);
 let missing = 0;
 const drift: string[] = [];
 const ahead: string[] = [];
+const notInWorker: string[] = [];
 for (const ns of NAMESPACES) {
   const typed = membersOf(ns);
   const fake = (chrome as any)[ns];
   const nsSchema = schemas[ns];
+  const recorded = recordedMembers[ns];
   for (const m of typed) {
     if (m in fake) continue;
+    // Chrome itself doesn't expose it to an MV3 service worker (runtime/namespaces records the members).
+    if (recorded && !recorded.includes(m)) {
+      notInWorker.push(`chrome.${ns}.${m}`);
+      continue;
+    }
     // In a schema namespace, a member Chrome's own schema lacks is the types running ahead of this Chrome.
     if (nsSchema && !inSchema(nsSchema, m)) {
       ahead.push(`chrome.${ns}.${m}`);
@@ -66,6 +74,7 @@ for (const ns of NAMESPACES) {
     if (!typed.has(m)) drift.push(`chrome.${ns}.${m}`);
   }
 }
+if (notInWorker.length) console.log(`  · declared by @types/chrome but not exposed to an MV3 service worker in Chrome (runtime/namespaces): ${notInWorker.join(', ')}`);
 if (ahead.length) console.log(`  · declared by @types/chrome ${typesVersion} but absent from Chrome's schema: ${ahead.join(', ')}`);
 if (drift.length) console.log(`  · in Chrome's schema but not in @types/chrome ${typesVersion}: ${drift.join(', ')}`);
 console.log(`types: @types/chrome ${typesVersion}${missing ? `, ${missing} member(s) missing from the fake` : ', every declared member exists'}`);

@@ -2,8 +2,9 @@ import { expect, test } from 'vitest';
 import { UnsupportedError, UnverifiedError, createReplica, replica } from '../../src/index.js';
 
 test('unsupported APIs fail loudly with a pointer to SPEC.md', async () => {
-  await expect(async () => chrome.tabs.captureVisibleTab()).rejects.toThrow(UnsupportedError);
-  await expect(async () => chrome.tabs.captureVisibleTab()).rejects.toThrow(/see SPEC.md#tabs.captureVisibleTab/);
+  // runtime.reload stays unsupported: it would reload the extension under test.
+  await expect(async () => chrome.runtime.reload()).rejects.toThrow(UnsupportedError);
+  await expect(async () => chrome.runtime.reload()).rejects.toThrow(/see SPEC.md#runtime.reload/);
 });
 
 test('unverified behaviors fail unless allowed', async () => {
