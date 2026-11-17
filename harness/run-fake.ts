@@ -59,6 +59,7 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
       const win = (await chrome.windows.create({ url: chrome.runtime.getURL('page.html') }))!;
       const id = win.tabs![0].id!;
       await b.settle();
+      b.pageTabs.set(pageContext('page'), { tabId: id, documentId: crypto.randomUUID().replace(/-/g, '').toUpperCase() });
       b.runIn(pageContext('page'), () => installResponder(chrome));
       return chrome.tabs.get(id);
     },

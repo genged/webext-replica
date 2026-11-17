@@ -7,6 +7,7 @@
 import type { Browser } from './browser.js';
 import { WORKER } from './context.js';
 import { isContentContext } from './content.js';
+import { openPort } from './ports.js';
 
 export const NO_RECEIVER = 'Could not establish connection. Receiving end does not exist.';
 /** worker/pending-response: the receiver promised a response (returned true), then its context went away. */
@@ -34,6 +35,12 @@ export function senderFor(b: Browser, context: string, opts: { toContentScript?:
   // runtime/messaging: a service worker sender has no origin.
   if (context === WORKER) return { id: b.extensionId, url: `${origin}/${b.manifest.background?.service_worker ?? 'background.js'}` };
   const page = context.startsWith('page:') ? context.slice(5) : context;
+  // ports/page-to-worker: an extension page open in a tab also reports its tab and document.
+  const inTab = b.pageTabs.get(context);
+  const tab = inTab && b.tabs.get(inTab.tabId);
+  if (inTab && tab) {
+    return { documentId: inTab.documentId, documentLifecycle: 'active', frameId: 0, id: b.extensionId, origin, tab: b.strip.toTab(tab), url: `${origin}/${page}.html` } as chrome.runtime.MessageSender;
+  }
   return { id: b.extensionId, url: `${origin}/${page}.html`, origin };
 }
 
@@ -122,13 +129,18 @@ export function createRuntimeApi(b: Browser) {
       if (extensionId !== undefined && extensionId !== b.extensionId) return deliver(b, 'runtime.onMessageExternal', from, message, senderFor(b, from));
       return deliver(b, 'runtime.onMessage', from, message, senderFor(b, from));
     }),
+    connect: api('runtime', 'connect', (extensionId: string | undefined, info?: { name?: string }) => {
+      const from = b.currentContext();
+      if (extensionId !== undefined && extensionId !== b.extensionId) throw b.unsupported('runtime.connect (to another extension)');
+      return openPort(b, from, info?.name ?? '', (c) => c !== from && !isContentContext(c), senderFor(b, from));
+    }),
+    onConnect: b.event('runtime.onConnect'),
     onMessage: b.event('runtime.onMessage'),
     onMessageExternal: b.event('runtime.onMessageExternal'),
     onInstalled: b.event('runtime.onInstalled'),
     onStartup: b.event('runtime.onStartup'),
     onSuspend: b.event('runtime.onSuspend'),
     onSuspendCanceled: b.event('runtime.onSuspendCanceled'),
-    onConnect: b.event('runtime.onConnect'),
     onConnectExternal: b.event('runtime.onConnectExternal'),
     onUpdateAvailable: b.event('runtime.onUpdateAvailable'),
     onRestartRequired: b.event('runtime.onRestartRequired'),

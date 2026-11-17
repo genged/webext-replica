@@ -1,3 +1,5 @@
+import { installPortResponder, type PortLog } from './port-responder.js';
+
 /**
  * The recorder extension's top-level service worker code, shared with the fake so both
  * worlds run the same "background script". Lifecycle cases (cases/worker/*) read the
@@ -9,10 +11,13 @@ export interface WorkerInstance {
   boot: Array<Record<string, unknown>>;
   /** Free-form state a case sets on one instance and checks on the next. */
   state: Record<string, unknown>;
+  /** What this instance's top-level onConnect listener saw (harness/port-responder.ts). */
+  ports: PortLog;
 }
 
 export function workerTopLevel(c: typeof chrome): WorkerInstance {
-  const inst: WorkerInstance = { boot: [], state: {} };
+  const inst: WorkerInstance = { boot: [], state: {}, ports: [] };
+  installPortResponder(c, 'worker', inst.ports);
   c.tabs.onCreated.addListener((tab) => {
     inst.boot.push({ event: 'tabs.onCreated', url: tab.pendingUrl || tab.url || '' });
   });

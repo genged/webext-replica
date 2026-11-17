@@ -39,6 +39,7 @@ const world: World = {
   },
   url: (host, path = '/') => `http://${host}${path}`,
   now: () => Date.now(),
+  activity: touch,
   wait: async (ms) => {
     await sleep(ms);
   },

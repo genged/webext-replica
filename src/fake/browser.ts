@@ -11,6 +11,7 @@ import { UnsupportedError, UnverifiedError } from '../errors.js';
 import { ContextTracker } from './context.js';
 import { WorkerHost } from './worker.js';
 import { ContentScripts } from './content.js';
+import { closePortsOf } from './ports.js';
 import type { Manifest } from '../manifest.js';
 
 export interface TabState {
@@ -88,11 +89,16 @@ export class Browser {
   readonly content: ContentScripts;
   /** Set by buildChrome. */
   strip!: import('./tabs.js').TabStrip;
+  /** Open runtime.Port ends (src/fake/ports.ts). */
+  readonly ports = new Set<import('./ports.js').FakePort>();
+  /** Extension pages shown in a tab: context -> the tab and document (their sender carries them). */
+  readonly pageTabs = new Map<string, { tabId: number; documentId: string }>();
   /** Message channels waiting for a response from these contexts. */
   readonly openChannels = new Set<{ waiting: Set<string>; close: () => void }>();
 
   /** A context went away: close channels that only it could still answer. */
   contextGone(context: string) {
+    closePortsOf(this, context);
     for (const ch of [...this.openChannels]) {
       if (!ch.waiting.delete(context)) continue;
       if (!ch.waiting.size) {
@@ -134,7 +140,7 @@ export class Browser {
   }
 
   recordEvent(event: string, args: unknown[]) {
-    this.eventLog.push({ event, args: args.filter((a) => typeof a !== 'function').map((a) => structuredClone(a)) });
+    this.eventLog.push({ event, args: args.filter((a) => typeof a !== 'function').map((a) => JSON.parse(JSON.stringify(a ?? null))) });
   }
 
   listenerError(event: string, error: unknown) {

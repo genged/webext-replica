@@ -1,0 +1,37 @@
+{
+  "case": "worker/open-port",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "messages": [
+            "still here"
+          ],
+          "name": "silent",
+          "op": "connectWorker"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": "connecting"
+    },
+    {
+      "note": "service worker stopped and woken",
+      "value": "tab"
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "their end disconnected",
+          "lastError": null,
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "note": "the new worker saw",
+      "value": []
+    }
+  ]
+}
