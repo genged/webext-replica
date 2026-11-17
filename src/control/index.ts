@@ -205,6 +205,7 @@ export class Replica {
       favIconUrl: spec.favIconUrl ?? (url === NEW_TAB_URL ? '' : undefined),
       openerTabId: spec.openerTabId ?? (spec.openerIndex !== undefined ? siblings[spec.openerIndex] : undefined),
     });
+    t.history = { entries: [{ url, user: true }], index: 0 };
     if (spec.active) {
       w.activeTabId = t.id;
       for (const id of w.tabs) this.browser.tabs.get(id)!.highlighted = id === t.id;
@@ -243,7 +244,7 @@ export class Replica {
       await this.settle();
     },
     navigate: async (tabId: number, url: string) => {
-      this.strip.navigate(this.strip.tab(tabId), this.strip.resolveUrl(url));
+      this.strip.navigate(this.strip.tab(tabId), this.strip.resolveUrl(url), 'navigate', { user: true });
       await this.settle();
     },
     reload: async (tabId: number) => {

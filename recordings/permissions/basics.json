@@ -7,13 +7,31 @@
       "call": "permissions.getAll",
       "result": {
         "origins": [
+          "<all_urls>",
           "http://cs.test/*"
         ],
         "permissions": [
           "alarms",
+          "bookmarks",
+          "contextMenus",
+          "cookies",
+          "downloads",
+          "history",
+          "identity",
+          "idle",
+          "nativeMessaging",
           "notifications",
+          "sessions",
           "storage",
-          "tabs"
+          "tabs",
+          "webNavigation",
+          "webRequest",
+          "declarativeNetRequest",
+          "tabGroups",
+          "scripting",
+          "offscreen",
+          "sidePanel",
+          "userScripts"
         ]
       }
     },
@@ -37,7 +55,7 @@
         }
       ],
       "call": "permissions.contains",
-      "result": false
+      "result": true
     },
     {
       "args": [
@@ -48,7 +66,7 @@
         }
       ],
       "call": "permissions.contains",
-      "result": false
+      "result": true
     },
     {
       "args": [
@@ -92,7 +110,7 @@
         }
       ],
       "call": "permissions.remove",
-      "error": "Only permissions specified in the manifest may be requested."
+      "error": "You cannot remove required permissions."
     },
     {
       "args": [

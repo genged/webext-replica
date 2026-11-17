@@ -30,6 +30,25 @@ export function toPermissions(list: string[] | chrome.permissions.Permissions): 
 
 const known = new Set(knownPermissions);
 
+/**
+ * permissions.getAll() lists permissions in Chromium's internal ID order, not alphabetically:
+ * long-standing ones alphabetically, newer ones after them (permissions/basics). This is the
+ * order measured for the permissions the recorder holds; others sort alphabetically after.
+ */
+const ID_ORDER = [
+  'alarms', 'bookmarks', 'contextMenus', 'cookies', 'downloads', 'history', 'identity', 'idle', 'nativeMessaging',
+  'notifications', 'sessions', 'storage', 'tabs', 'webNavigation', 'webRequest', 'declarativeNetRequest', 'tabGroups',
+  'scripting', 'offscreen', 'sidePanel', 'userScripts',
+];
+const byChromeOrder = (a: string, b: string) => {
+  const ia = ID_ORDER.indexOf(a);
+  const ib = ID_ORDER.indexOf(b);
+  if (ia >= 0 && ib >= 0) return ia - ib;
+  if (ia >= 0) return -1;
+  if (ib >= 0) return 1;
+  return a.localeCompare(b);
+};
+
 export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
   const api = b.api.bind(b);
   const check = (req: chrome.permissions.Permissions) => {
@@ -52,7 +71,7 @@ export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
   };
   return {
     // permissions/basics: names sorted; origins include content_scripts match patterns.
-    getAll: api('permissions', 'getAll', () => ({ origins: [...allOrigins()].sort(), permissions: [...b.granted].sort() })),
+    getAll: api('permissions', 'getAll', () => ({ origins: [...allOrigins()].sort(), permissions: [...b.granted].sort(byChromeOrder) })),
     contains: api('permissions', 'contains', (req: chrome.permissions.Permissions) => {
       check(req);
       const origins = allOrigins();
@@ -77,6 +96,20 @@ export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
       declared(req);
       revoke(b, req);
       return true;
+    }),
+    // permissions/host-access
+    addHostAccessRequest: api('permissions', 'addHostAccessRequest', (req: { tabId?: number; documentId?: string; pattern?: string }) => {
+      if (req.tabId === undefined && req.documentId === undefined) throw new Error("Must specify either 'documentId' or 'tabId'.");
+      const tab = req.tabId !== undefined ? b.strip.tab(req.tabId) : undefined;
+      if (tab && b.hasHostAccess(tab.url)) throw new Error('Extension cannot add a host access request for a host it already has access to.');
+      if (tab) b.hostAccessRequests.add(tab.id);
+      return undefined;
+    }),
+    removeHostAccessRequest: api('permissions', 'removeHostAccessRequest', (req: { tabId?: number; documentId?: string; pattern?: string }) => {
+      if (req.tabId === undefined && req.documentId === undefined) throw new Error("Must specify either 'documentId' or 'tabId'.");
+      const tab = req.tabId !== undefined ? b.strip.tab(req.tabId) : undefined;
+      if (!tab || !b.hostAccessRequests.delete(tab.id)) throw new Error("Extension cannot remove a host access request that doesn't exist.");
+      return undefined;
     }),
     onAdded: b.event('permissions.onAdded'),
     onRemoved: b.event('permissions.onRemoved'),

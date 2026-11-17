@@ -1,0 +1,89 @@
+{
+  "case": "windows/bounds",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "$win1",
+        {
+          "height": 700,
+          "width": 900
+        }
+      ],
+      "call": "windows.update",
+      "events": [
+        {
+          "args": [
+            {
+              "alwaysOnTop": false,
+              "focused": true,
+              "id": "$win1",
+              "incognito": false,
+              "state": "normal",
+              "type": "normal"
+            }
+          ],
+          "event": "windows.onBoundsChanged"
+        }
+      ],
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "left": 10,
+          "top": 20
+        }
+      ],
+      "call": "windows.update",
+      "events": [
+        {
+          "args": [
+            {
+              "alwaysOnTop": false,
+              "focused": true,
+              "id": "$win1",
+              "incognito": false,
+              "state": "normal",
+              "type": "normal"
+            }
+          ],
+          "event": "windows.onBoundsChanged"
+        }
+      ],
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "width": 900
+        }
+      ],
+      "call": "windows.update",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    }
+  ]
+}

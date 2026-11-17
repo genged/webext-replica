@@ -11,7 +11,24 @@
     "tabs",
     "storage",
     "alarms",
-    "notifications"
+    "notifications",
+    "nativeMessaging",
+    "tabGroups",
+    "webNavigation",
+    "contextMenus",
+    "scripting",
+    "sidePanel",
+    "offscreen",
+    "cookies",
+    "bookmarks",
+    "history",
+    "downloads",
+    "sessions",
+    "identity",
+    "idle",
+    "declarativeNetRequest",
+    "webRequest",
+    "userScripts"
   ],
   "action": {
     "default_title": "recorder"
@@ -25,5 +42,26 @@
         "content.js"
       ]
     }
-  ]
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "options_page": "options.html",
+  "default_locale": "en",
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "commands": {
+    "tidy": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "Tidy"
+    },
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U"
+      }
+    }
+  }
 }

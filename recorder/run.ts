@@ -45,6 +45,8 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   });
   cpSync(join(extension, manifest), join(out, 'manifest.json'));
   cpSync(join(extension, 'page.html'), join(out, 'page.html'));
+  for (const f of ['options.html', 'panel.html']) cpSync(join(extension, f), join(out, f));
+  if (name === 'full') cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
 }
 const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
 

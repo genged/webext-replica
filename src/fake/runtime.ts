@@ -7,7 +7,7 @@
 import type { Browser } from './browser.js';
 import { WORKER } from './context.js';
 import { isContentContext } from './content.js';
-import { openPort } from './ports.js';
+import { FakePort, fireDisconnect, openPort } from './ports.js';
 
 export const NO_RECEIVER = 'Could not establish connection. Receiving end does not exist.';
 /** worker/pending-response: the receiver promised a response (returned true), then its context went away. */
@@ -118,16 +118,77 @@ export function createRuntimeApi(b: Browser) {
     get id() {
       return b.extensionId;
     },
-    get lastError() {
-      return b.lastError;
-    },
+
     getURL: api('runtime', 'getURL', (path: string) => `chrome-extension://${b.extensionId}/${path.replace(/^\//, '')}`),
-    getManifest: api('runtime', 'getManifest', () => structuredClone(b.manifest)),
+    getManifest: api('runtime', 'getManifest', () => {
+      const m = structuredClone(b.manifest);
+      // runtime/manifest: Chrome adds the UI locale when the extension is localized.
+      if (m.default_locale) m.current_locale = b.uiLocale.replace('-', '_');
+      return m;
+    }),
     getPlatformInfo: api('runtime', 'getPlatformInfo', () => ({ os: 'linux', arch: 'x86-64', nacl_arch: 'x86-64' })),
     sendMessage: api('runtime', 'sendMessage', (extensionId: string | undefined, message: unknown) => {
       const from = b.currentContext();
       if (extensionId !== undefined && extensionId !== b.extensionId) return deliver(b, 'runtime.onMessageExternal', from, message, senderFor(b, from));
       return deliver(b, 'runtime.onMessage', from, message, senderFor(b, from));
+    }),
+    getVersion: api('runtime', 'getVersion', () => b.manifest.version),
+    setUninstallURL: api('runtime', 'setUninstallURL', (url: string) => {
+      // runtime/misc: empty clears it; anything but http(s) is rejected.
+      if (url !== '' && !/^https?:\/\//.test(url)) throw new Error(`Invalid URL: "${url}".`);
+      b.uninstallUrl = url;
+      return undefined;
+    }),
+    // runtime/misc: an unpacked extension has no update: no_update first, then throttled.
+    requestUpdateCheck: api('runtime', 'requestUpdateCheck', () => ({ status: b.updateChecks++ === 0 ? 'no_update' : 'throttled', version: '' })),
+    restart: api('runtime', 'restart', () => undefined), // no-op outside ChromeOS kiosk mode (runtime/misc)
+    restartAfterDelay: api('runtime', 'restartAfterDelay', () => {
+      throw new Error('API available only for ChromeOS kiosk mode.');
+    }),
+    sendNativeMessage: api('runtime', 'sendNativeMessage', () => {
+      throw new Error('Specified native messaging host not found.');
+    }),
+    connectNative: api('runtime', 'connectNative', (application: string) => {
+      // runtime/misc: the port opens, then disconnects with the native-host error.
+      const port = new FakePort(b, '', b.currentContext());
+      port.connected = false;
+      b.ports.delete(port);
+      b.network(() => fireDisconnect(b, port, `Specified native messaging host not found.`));
+      void application;
+      return port;
+    }),
+    getContexts: api('runtime', 'getContexts', (filter: { contextTypes?: string[]; tabIds?: number[]; windowIds?: number[] } = {}) => {
+      const all: Array<Record<string, unknown>> = [];
+      if (b.worker.state === 'running' || b.worker.state === 'none') {
+        all.push({ contextId: b.workerContextId, contextType: 'BACKGROUND', frameId: -1, incognito: false, tabId: -1, windowId: -1 });
+      }
+      for (const [ctx, info] of b.pageTabs) {
+        const tab = b.tabs.get(info.tabId);
+        if (!tab) continue;
+        const page = ctx.slice('page:'.length);
+        const url = `chrome-extension://${b.extensionId}/${page}.html`;
+        all.push({ contextId: info.documentId, contextType: 'TAB', documentId: info.documentId, documentOrigin: `chrome-extension://${b.extensionId}`, documentUrl: url, frameId: 0, incognito: false, tabId: tab.id, windowId: tab.windowId });
+      }
+      return all.filter(
+        (x) =>
+          (!filter.contextTypes || filter.contextTypes.includes(x.contextType as string)) &&
+          (!filter.tabIds || filter.tabIds.includes(x.tabId as number)) &&
+          (!filter.windowIds || filter.windowIds.includes(x.windowId as number)),
+      );
+    }),
+    openOptionsPage: api('runtime', 'openOptionsPage', async () => {
+      const page = (b.manifest.options_page as string | undefined) ?? (b.manifest.options_ui as { page?: string } | undefined)?.page;
+      if (!page) throw new Error('Could not create an options page.');
+      const url = `chrome-extension://${b.extensionId}/${page.replace(/^\//, '')}`;
+      // runtime/misc: a second call focuses the open options page instead of opening another.
+      const open = [...b.tabs.values()].find((t) => t.url === url || t.pendingUrl === url);
+      if (open) {
+        b.strip.activate(open);
+        return undefined;
+      }
+      const w = b.strip.resolveWindow(undefined);
+      await b.runIn('browser', () => b.chrome.tabs.create({ url, windowId: w.id, active: true, openerTabId: w.activeTabId }));
+      return undefined;
     }),
     connect: api('runtime', 'connect', (extensionId: string | undefined, info?: { name?: string }) => {
       const from = b.currentContext();
@@ -147,5 +208,9 @@ export function createRuntimeApi(b: Browser) {
     onUserScriptMessage: b.event('runtime.onUserScriptMessage'),
     onUserScriptConnect: b.event('runtime.onUserScriptConnect'),
   };
+  // runtime/namespaces: lastError is not an enumerable member (it only has a value inside callbacks).
+  Object.defineProperty(runtime, 'lastError', { enumerable: false, configurable: true, get: () => b.lastError });
+  // A per-session ID for web_accessible_resources with use_dynamic_url.
+  runtime.dynamicId = b.dynamicId;
   return runtime;
 }

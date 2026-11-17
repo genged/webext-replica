@@ -94,7 +94,7 @@ export class FakePort {
   }
 }
 
-function fireDisconnect(b: Browser, port: FakePort, lastError: string | null) {
+export function fireDisconnect(b: Browser, port: FakePort, lastError: string | null) {
   b.lastError = lastError ? { message: lastError } : undefined;
   try {
     port.onDisconnect.dispatchTo(() => true, [port]);

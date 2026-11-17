@@ -15,7 +15,12 @@ const version = process.argv[2] ?? readVersion(root + 'recordings').chrome;
  * known location and uses the first that exists at this version.
  */
 const DIRS = ['chrome/common/extensions/api', 'extensions/common/api'];
-const NAMESPACES = ['tabs', 'windows', 'storage', 'runtime', 'action', 'permissions', 'alarms', 'notifications'];
+const NAMESPACES = [
+  'tabs', 'windows', 'storage', 'runtime', 'action', 'permissions', 'alarms', 'notifications',
+  'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
+  'cookies', 'bookmarks', 'history', 'downloads', 'sessions', 'identity', 'idle', 'declarativeNetRequest',
+  'webRequest', 'userScripts',
+];
 
 /** Where each schema was last time (schemas/<ns>.json records its source): try that first. */
 function previousPath(ns: string): string | undefined {
@@ -26,8 +31,11 @@ function previousPath(ns: string): string | undefined {
     return undefined;
   }
 }
+/** Chromium names schema files in snake_case: tabGroups -> tab_groups.json. */
+const snake = (ns: string) => ns.replace(/[A-Z]/g, (c) => '_' + c.toLowerCase());
 const candidates = (ns: string) => {
-  const all = DIRS.flatMap((d) => [`${d}/${ns}.json`, `${d}/${ns}.webidl`, `${d}/${ns}.idl`]);
+  const names = [...new Set([ns, snake(ns)])];
+  const all = DIRS.flatMap((d) => names.flatMap((n) => [`${d}/${n}.json`, `${d}/${n}.webidl`, `${d}/${n}.idl`]));
   const prev = previousPath(ns);
   return prev && all.includes(prev) ? [prev, ...all.filter((p) => p !== prev)] : all;
 };
@@ -72,9 +80,15 @@ const stripComments = (s: string) => s.replace(/^\s*\/\/.*$/gm, '');
 for (const ns of NAMESPACES) {
   let found = false;
   for (const path of candidates(ns)) {
-    if (path.endsWith('.idl')) continue; // legacy format, not used by these namespaces since Chromium 140
+    if (path.endsWith('.idl') && !process.env.ALLOW_IDL) {
+      // Report legacy .idl files instead of silently skipping them.
+      const got = await fetchSource(version, path);
+      await sleep(250);
+      if (got) throw new Error(`${ns}: Chromium ${version} has it only as legacy .idl (${path}); add a converter`);
+      continue;
+    }
     const got = await fetchSource(version, path);
-    await sleep(250); // pace requests: shared runner IPs are rate-limited
+    await sleep(1500); // pace requests: shared runner IPs are rate-limited
     if (!got) continue;
     const json = path.endsWith('.webidl') ? [convertWebIdl(ns, got.text)] : JSON.parse(stripComments(got.text));
     writeFileSync(`${root}schemas/${ns}.json`, JSON.stringify({ source: got.url, schema: json }, null, 1) + '\n');
