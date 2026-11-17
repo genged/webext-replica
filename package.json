@@ -50,7 +50,8 @@
     "gates": "npm run gate:types && npm run gate:stamp && npm run gate:replay && npm run gate:coverage",
     "gen": "tsx tools/gen-cases.ts && tsx tools/gen-schemas.ts && tsx tools/gen-idl-surface.ts && tsx tools/spec-sync.ts && tsx tools/gen-status.ts",
     "show": "tsx tools/show.ts",
-    "report": "tsx src/cli.ts report"
+    "report": "tsx src/cli.ts report",
+    "test:examples": "cd examples/tab-tidy && vitest run && tsc --noEmit -p ."
   },
   "peerDependencies": {
     "vitest": ">=1"

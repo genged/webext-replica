@@ -46,4 +46,8 @@ if (!behavioral.length) {
   for (const b of [...affected].sort()) console.log(`- \`${b}\``);
 }
 console.log();
-console.log('Agent task: change `src/fake/**` and SPEC.md until replay passes. Do not edit `goldens/`.');
+console.log('## Hand this to an agent');
+console.log();
+console.log('A maintainer starts the work: comment `@codex` on this PR (Codex cloud), or check out the branch and run `codex` locally, with:');
+console.log();
+console.log('> Chrome changed the behaviors listed above. Follow AGENTS.md: change `src/fake/**` and SPEC.md until `npm run gates` and `npx vitest run` pass. Never edit `goldens/`.');
