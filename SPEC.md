@@ -297,10 +297,10 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | unsupported | — |  |
 | `tabs.connect` | unsupported | — |  |
-| `tabs.create` | verified | tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation |  |
+| `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation |  |
 | `tabs.detectLanguage` | unsupported | — |  |
 | `tabs.discard` | unsupported | — |  |
-| `tabs.duplicate` | verified | tabs/duplicate |  |
+| `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
 | `tabs.executeScript` | unsupported | — |  |
 | `tabs.get` | verified | tabs/default-urls, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation |  |
 | `tabs.getAllInWindow` | unsupported | — |  |
@@ -311,32 +311,32 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.goBack` | unsupported | — |  |
 | `tabs.goForward` | unsupported | — |  |
 | `tabs.group` | unsupported | — |  |
-| `tabs.highlight` | verified | tabs/highlight, tabs/highlight-update, tabs/validation |  |
+| `tabs.highlight` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-6, tabs/highlight, tabs/highlight-update, tabs/validation |  |
 | `tabs.insertCSS` | unsupported | — |  |
-| `tabs.move` | verified | tabs/move-errors, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/pin-events, tabs/update-pinned, tabs/validation |  |
-| `tabs.onActivated` | verified | tabs/create, tabs/create-events, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active |  |
+| `tabs.move` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-errors, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/pin-events, tabs/update-pinned, tabs/validation |  |
+| `tabs.onActivated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active |  |
 | `tabs.onActiveChanged` | unsupported | — |  |
-| `tabs.onAttached` | verified | tabs/move-to-window |  |
-| `tabs.onCreated` | verified | tabs/create, tabs/create-events, tabs/duplicate |  |
-| `tabs.onDetached` | verified | tabs/move-to-window |  |
+| `tabs.onAttached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
+| `tabs.onCreated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/duplicate |  |
+| `tabs.onDetached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
 | `tabs.onHighlightChanged` | unsupported | — |  |
-| `tabs.onHighlighted` | verified | tabs/create, tabs/create-events, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active |  |
-| `tabs.onMoved` | verified | tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
-| `tabs.onRemoved` | verified | tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
+| `tabs.onHighlighted` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active |  |
+| `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
+| `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
 | `tabs.onReplaced` | unsupported | — |  |
 | `tabs.onSelectionChanged` | unsupported | — |  |
 | `tabs.onUpdated` | verified | tabs/create-events, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
 | `tabs.onZoomChange` | unsupported | — |  |
-| `tabs.query` | verified | tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
+| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load |  |
-| `tabs.remove` | verified | tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
+| `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
 | `tabs.removeCSS` | unsupported | — |  |
 | `tabs.sendMessage` | unsupported | — |  |
 | `tabs.sendRequest` | unsupported | — |  |
 | `tabs.setZoom` | unsupported | — |  |
 | `tabs.setZoomSettings` | unsupported | — |  |
 | `tabs.ungroup` | unsupported | — |  |
-| `tabs.update` | verified | tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
+| `tabs.update` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
 
 ### windows
 

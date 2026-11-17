@@ -1,0 +1,42 @@
+name: agent
+
+# The agent step of the autorepo loop. It runs only on pull requests the canary opened
+# (branch canary/*, opened by the canary's identity, labeled agent-task), so nobody can
+# queue agent work by filing an issue. The agent changes the fake and SPEC.md until replay
+# matches; the stamp gate rejects any edit to goldens/.
+#
+# Needs: the ANTHROPIC_API_KEY secret, and vars.CANARY_LOGIN set to the canary's login.
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  agent:
+    if: >-
+      github.event.label.name == 'agent-task' &&
+      startsWith(github.head_ref, 'canary/') &&
+      github.event.pull_request.user.login == vars.CANARY_LOGIN
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Chrome changed behavior: this PR's goldens were re-recorded by the mandrel against a new
+            Chrome version (see the PR body for the trace diffs). Change the fake (src/fake/**) and
+            SPEC.md notes until `npm run gates` and `npx vitest run` pass.
+            Rules: never edit goldens/ (the stamp gate rejects it); never weaken a gate or skip a test;
+            cite the case that measured each behavior you change in a code comment. Commit to this branch.

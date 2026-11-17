@@ -1,0 +1,68 @@
+name: canary
+
+# Daily: when Chrome for Testing's stable version changes, re-record every case against it
+# and open a pull request with the trace diffs. That PR is the only way agent work starts.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Chrome for Testing version (default: latest stable)
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Latest stable Chrome for Testing
+        id: version
+        run: |
+          LATEST="${{ inputs.version }}"
+          if [ -z "$LATEST" ]; then
+            LATEST=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).channels.Stable.version))")
+          fi
+          CURRENT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('goldens/STAMP','utf8')).chrome)")
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          echo "Stamped: $CURRENT  Latest stable: $LATEST"
+      - name: Record goldens with the new Chrome
+        if: steps.version.outputs.latest != steps.version.outputs.current
+        run: |
+          npm ci
+          sudo apt-get install -y xvfb
+          npx --yes @puppeteer/browsers install "chrome@${{ steps.version.outputs.latest }}" --path "$RUNNER_TEMP/cft" --install-deps
+          export CHROME_PATH=$(ls -d $RUNNER_TEMP/cft/chrome/*/chrome-linux64/chrome)
+          npx tsx tools/fetch-schemas.ts "${{ steps.version.outputs.latest }}"
+          npx tsx tools/gen-schemas.ts
+          npm run mandrel || echo "unstable cases: see the PR body"
+          npx tsx tools/spec-sync.ts
+          npx tsx tools/gen-status.ts
+          npx tsx tools/canary-summary.ts "${{ steps.version.outputs.current }}" "${{ steps.version.outputs.latest }}" > "$RUNNER_TEMP/summary.md"
+      - name: Open the pull request
+        if: steps.version.outputs.latest != steps.version.outputs.current
+        env:
+          GH_TOKEN: ${{ secrets.CANARY_TOKEN || secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          VERSION="${{ steps.version.outputs.latest }}"
+          BRANCH="canary/chrome-$VERSION"
+          git config user.name "webext-replica-canary[bot]"
+          git config user.email "webext-replica-canary[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A goldens schemas src/generated SPEC.md
+          TITLE=$(head -1 "$RUNNER_TEMP/summary.md" | sed 's/^# //')
+          git commit -m "$TITLE" -m "Recorded by the mandrel." -m "Mandrel-Run: $RUN_URL"
+          git push -u origin "$BRANCH"
+          gh label create agent-task --color 5319e7 --description "Signed task from the canary" 2>/dev/null || true
+          gh pr create --title "$TITLE" --body-file "$RUNNER_TEMP/summary.md" --label agent-task --head "$BRANCH"

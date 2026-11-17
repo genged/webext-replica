@@ -213,11 +213,77 @@ export class TabStrip {
     t.lastAccessed = this.b.now;
     if (opts.silent) return;
     this.ev('tabs.onActivated', { tabId: t.id, windowId: w.id });
-    this.ev('tabs.onHighlighted', { windowId: w.id, tabIds: this.selection(w) });
+    this.highlighted(w);
   }
 
   selection(w: WindowState): number[] {
     return w.tabs.filter((id) => this.b.tabs.get(id)!.highlighted);
+  }
+
+  /**
+   * Chromium's FixOpeners: when a tab moves or leaves the strip, tabs it opened inherit its
+   * own opener (generated/tabs-seq-8).
+   */
+  fixOpeners(t: TabState) {
+    for (const other of this.b.tabs.values()) {
+      if (other.openerTabId !== t.id) continue;
+      if (t.openerTabId === undefined || t.openerTabId === other.id) delete other.openerTabId;
+      else other.openerTabId = t.openerTabId;
+    }
+  }
+
+  /**
+   * Chromium's TabStripModel::DetermineNewSelectedIndex, before the tab leaves the strip:
+   * a tab it opened, else the next tab with the same opener, else the opener itself, else
+   * the tab to the right (left if it was last). Returns a tab ID.
+   */
+  successor(w: WindowState, t: TabState): number | undefined {
+    const at = w.tabs.indexOf(t.id);
+    const openedBy = (opener: number) => {
+      for (let i = at + 1; i < w.tabs.length; i++) if (this.b.tabs.get(w.tabs[i])!.openerTabId === opener) return w.tabs[i];
+      for (let i = at - 1; i >= 0; i--) if (this.b.tabs.get(w.tabs[i])!.openerTabId === opener) return w.tabs[i];
+      return undefined;
+    };
+    const child = openedBy(t.id);
+    if (child !== undefined) return child;
+    if (t.openerTabId !== undefined && w.tabs.includes(t.openerTabId)) {
+      return openedBy(t.openerTabId) ?? t.openerTabId;
+    }
+    if (w.tabs.length < 2) return undefined;
+    return at + 1 < w.tabs.length ? w.tabs[at + 1] : w.tabs[at - 1];
+  }
+
+  forgetAllOpeners(w: WindowState, except: TabState) {
+    for (const id of w.tabs) if (id !== except.id) delete this.b.tabs.get(id)!.openerTabId;
+  }
+
+  /** Index-based snapshot of a window's selection (Chrome's ListSelectionModel). */
+  private selectionKey(w: WindowState): string {
+    const active = w.activeTabId === undefined ? -1 : w.tabs.indexOf(w.activeTabId);
+    return `${active}|${w.tabs.flatMap((id, i) => (this.b.tabs.get(id)?.highlighted ? [i] : [])).join(',')}`;
+  }
+
+  private highlightSeq = new Map<number, number>();
+
+  /**
+   * Chrome's selection model is index-based: a move or removal that shifts the selected
+   * tabs' indexes fires onHighlighted even though the same tabs stay selected
+   * (generated/tabs-seq-*). Insertions don't (tabs/create-events).
+   */
+  withSelectionGuard<T>(w: WindowState, fn: () => T): T {
+    const before = this.selectionKey(w);
+    const seq = this.highlightSeq.get(w.id) ?? 0;
+    const out = fn();
+    if (this.b.windows.has(w.id) && w.tabs.length && (this.highlightSeq.get(w.id) ?? 0) === seq && this.selectionKey(w) !== before) {
+      this.highlighted(w);
+    }
+    return out;
+  }
+
+  /** Fire onHighlighted with the window's current selection. */
+  highlighted(w: WindowState) {
+    this.highlightSeq.set(w.id, (this.highlightSeq.get(w.id) ?? 0) + 1);
+    this.ev('tabs.onHighlighted', { windowId: w.id, tabIds: this.selection(w) });
   }
 
   /**
@@ -226,19 +292,35 @@ export class TabStrip {
    */
   removeTab(t: TabState, isWindowClosing: boolean) {
     const w = this.window(t.windowId);
-    const index = w.tabs.indexOf(t.id);
+    if (!isWindowClosing) return this.withSelectionGuard(w, () => this.removeTabInner(t, w, false));
+    return this.removeTabInner(t, w, true);
+  }
+
+  private removeTabInner(t: TabState, w: WindowState, isWindowClosing: boolean) {
     const wasActive = w.activeTabId === t.id;
-    w.tabs.splice(index, 1);
+    const next = wasActive && !isWindowClosing ? this.successor(w, t) : undefined;
+    w.tabs.splice(w.tabs.indexOf(t.id), 1);
     this.b.tabs.delete(t.id);
     if (wasActive) w.activeTabId = undefined;
-    for (const other of this.b.tabs.values()) if (other.openerTabId === t.id) delete other.openerTabId;
+    this.fixOpeners(t);
     this.ev('tabs.onRemoved', t.id, { windowId: w.id, isWindowClosing });
     if (isWindowClosing) return;
     if (!w.tabs.length) {
       this.closeWindow(w, false);
       return;
     }
-    if (wasActive) this.activate(this.b.tabs.get(w.tabs[Math.min(index, w.tabs.length - 1)])!);
+    if (wasActive) this.activateSuccessor(w, next);
+  }
+
+  /**
+   * After the active tab leaves: inside a multi-selection the lowest-index remaining
+   * selected tab takes over and the selection stays (generated/tabs-seq-1); otherwise the
+   * successor (generated/windows-seq-*).
+   */
+  private activateSuccessor(w: WindowState, next: number | undefined) {
+    const selected = w.tabs.find((id) => this.b.tabs.get(id)!.highlighted);
+    if (selected !== undefined) this.activate(this.b.tabs.get(selected)!, { addToSelection: true });
+    else if (next !== undefined) this.activate(this.b.tabs.get(next)!);
   }
 
   closeWindow(w: WindowState, removeTabs: boolean) {
@@ -266,31 +348,46 @@ export class TabStrip {
   }
 
   /** Move within a window (tabs/move-reindexes, tabs/move-multiple, tabs/update-pinned). */
-  moveWithin(t: TabState, index: number) {
+  moveWithin(t: TabState, index: number): number {
     const w = this.window(t.windowId);
     const from = w.tabs.indexOf(t.id);
     const to = this.clampIndex(w, t, index, false);
-    if (from === to) return;
-    w.tabs.splice(from, 1);
-    w.tabs.splice(to, 0, t.id);
-    this.ev('tabs.onMoved', t.id, { windowId: w.id, fromIndex: from, toIndex: to });
+    if (from === to) return to;
+    this.withSelectionGuard(w, () => {
+      this.fixOpeners(t);
+      w.tabs.splice(from, 1);
+      w.tabs.splice(to, 0, t.id);
+      this.ev('tabs.onMoved', t.id, { windowId: w.id, fromIndex: from, toIndex: to });
+    });
+    return to;
   }
 
   /** Move to another window (tabs/move-to-window): detach, attach, no onMoved. */
-  moveAcross(t: TabState, target: WindowState, index: number) {
+  moveAcross(t: TabState, target: WindowState, index: number): number {
     const src = this.window(t.windowId);
     const oldPosition = src.tabs.indexOf(t.id);
     const wasActive = src.activeTabId === t.id;
-    src.tabs.splice(oldPosition, 1);
-    if (wasActive) src.activeTabId = undefined;
-    this.ev('tabs.onDetached', t.id, { oldWindowId: src.id, oldPosition });
+    const next = wasActive ? this.successor(src, t) : undefined;
+    const detach = () => {
+      this.fixOpeners(t);
+      src.tabs.splice(oldPosition, 1);
+      if (wasActive) src.activeTabId = undefined;
+      t.highlighted = false;
+      this.ev('tabs.onDetached', t.id, { oldWindowId: src.id, oldPosition });
+    };
+    if (wasActive) detach();
+    else this.withSelectionGuard(src, detach);
+    // generated/windows-seq-6: the source window picks its new active tab before onAttached.
+    if (wasActive && src.tabs.length) this.activateSuccessor(src, next);
     t.windowId = target.id;
-    t.highlighted = false;
+    // generated/windows-seq-2: a tab moved to another window loses its pin and its opener.
+    t.pinned = false;
+    delete t.openerTabId;
     const pos = this.clampIndex(target, t, index, true);
     target.tabs.splice(pos, 0, t.id);
     this.ev('tabs.onAttached', t.id, { newWindowId: target.id, newPosition: pos });
     if (!src.tabs.length) this.closeWindow(src, false);
-    else if (wasActive) this.activate(this.b.tabs.get(src.tabs[Math.min(oldPosition, src.tabs.length - 1)])!);
+    return pos;
   }
 
   focusWindow(w: WindowState, opts: { silent?: boolean } = {}) {
@@ -383,8 +480,10 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
         b.event('tabs.onCreated').dispatch(toTab(t));
         if (prev !== t.id) {
           b.event('tabs.onActivated').dispatch({ tabId: t.id, windowId: w.id });
-          b.event('tabs.onHighlighted').dispatch({ windowId: w.id, tabIds: [t.id] });
+          strip.highlighted(w);
         }
+        // generated/windows-seq-3/4: an active tab opens with SHOW_WINDOW, focusing its window.
+        if (active) strip.focusWindow(w);
       } else {
         b.event('tabs.onCreated').dispatch(toTab(t));
       }
@@ -404,6 +503,9 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       });
       t.pendingUrl = src.url;
       t.status = 'loading';
+      // Inserting an active tab that inherits its opener forgets every opener in the window
+      // first (Chromium's ForgetAllOpeners; generated/tabs-seq-3, generated/tabs-seq-5).
+      strip.forgetAllOpeners(w, t);
       const prev = w.activeTabId;
       w.activeTabId = t.id;
       for (const id of w.tabs) b.tabs.get(id)!.highlighted = id === t.id;
@@ -429,12 +531,13 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       if (p.url !== undefined) strip.navigate(t, strip.resolveUrl(p.url));
       if (p.active === true || (p as any).selected === true) strip.activate(t);
       if (p.highlighted !== undefined) {
-        if (p.highlighted && w.activeTabId !== t.id) {
+        // generated/tabs-seq-1: highlighting an already highlighted tab does nothing.
+        if (p.highlighted && !t.highlighted) {
           // tabs/highlight-update: highlighting adds the tab to the selection and activates it.
           strip.activate(t, { addToSelection: true });
         } else if (!p.highlighted && t.highlighted && w.activeTabId !== t.id) {
           t.highlighted = false;
-          b.event('tabs.onHighlighted').dispatch({ windowId: w.id, tabIds: w.tabs.filter((id) => b.tabs.get(id)!.highlighted) });
+          strip.highlighted(w);
         }
       }
       if (p.pinned !== undefined && p.pinned !== t.pinned) {
@@ -443,11 +546,14 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
         // tabs/pin-events: onUpdated reports the tab at its new index, then onMoved fires.
         const target = p.pinned ? strip.pinnedCount(w) : strip.pinnedCount(w) - 1;
         const from = w.tabs.indexOf(t.id);
-        t.pinned = p.pinned;
-        w.tabs.splice(from, 1);
-        w.tabs.splice(target, 0, t.id);
-        b.event('tabs.onUpdated').dispatch(t.id, { pinned: t.pinned }, toTab(t));
-        if (from !== target) b.event('tabs.onMoved').dispatch(t.id, { windowId: w.id, fromIndex: from, toIndex: target });
+        const pinned = p.pinned;
+        strip.withSelectionGuard(w, () => {
+          t.pinned = pinned;
+          w.tabs.splice(from, 1);
+          w.tabs.splice(target, 0, t.id);
+          b.event('tabs.onUpdated').dispatch(t.id, { pinned: t.pinned }, toTab(t));
+          if (from !== target) b.event('tabs.onMoved').dispatch(t.id, { windowId: w.id, fromIndex: from, toIndex: target });
+        });
       }
       if (p.muted !== undefined && p.muted !== t.muted) {
         t.muted = p.muted;
@@ -465,13 +571,16 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       const list = Array.isArray(ids) ? ids : [ids];
       const tabs = list.map((id) => strip.tab(id));
       const target = p.windowId === undefined ? undefined : strip.resolveWindow(p.windowId);
-      tabs.forEach((t, i) => {
-        const index = p.index === -1 ? -1 : p.index + i;
-        if (target && target.id !== t.windowId) strip.moveAcross(t, target, index);
-        else strip.moveWithin(t, index);
+      // Each tab goes right after where the previous one actually landed (generated/tabs-seq-12),
+      // and each result is the tab as it was right after its own move (generated/tabs-seq-3).
+      let index = p.index;
+      const out = tabs.map((t) => {
+        const landed = target && target.id !== t.windowId ? strip.moveAcross(t, target, index) : strip.moveWithin(t, index);
+        if (index !== -1) index = landed + 1;
+        return toTab(t);
       });
-      const out = tabs.map(toTab);
-      return Array.isArray(ids) ? out : out[0];
+      // generated/tabs-seq-6: a one-element array gets a single Tab back.
+      return out.length === 1 ? out[0] : out;
     }),
 
     remove: api('tabs', 'remove', (ids: number | number[]) => {
@@ -502,9 +611,7 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       for (const id of w.tabs) b.tabs.get(id)!.highlighted = ids.includes(id);
       const after = w.tabs.filter((id) => b.tabs.get(id)!.highlighted);
       if (activeChanged) b.event('tabs.onActivated').dispatch({ tabId: ids[0], windowId: w.id });
-      if (activeChanged || before.join() !== after.join()) {
-        b.event('tabs.onHighlighted').dispatch({ windowId: w.id, tabIds: after });
-      }
+      if (activeChanged || before.join() !== after.join()) strip.highlighted(w);
       return strip.toWindow(w, true);
     }),
   };
@@ -567,8 +674,8 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
         list.forEach((url, i) => {
           const t = strip.newTab(w, i, { openerTabId: prev?.id });
           strip.navigate(t, url, 'create');
-          // tabs/create-events: inserting the next tab clears the previous tab's own opener.
-          if (prev) delete prev.openerTabId;
+          // tabs/create-events: each insertion forgets the window's other openers.
+          if (prev) strip.forgetAllOpeners(w, t);
           first ??= t;
           prev = t;
           w.activeTabId = t.id;

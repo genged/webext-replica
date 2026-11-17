@@ -10,7 +10,7 @@
  * Before each test: a fresh replica, `globalThis.chrome` installed, and the background
  * script started (when given). After each test: fail if a chrome event listener threw.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromeVersion } from './status.js';
@@ -59,7 +59,9 @@ export function replica(options: ReplicaPluginOptions = {}) {
         background: options.background ? resolve(root, options.background) : undefined,
         startWorker: options.startWorker ?? !!options.background,
       };
-      const setupFile = fileURLToPath(new URL('./vitest-setup.js', import.meta.url));
+      // dist ships vitest-setup.js; inside this repo the source is .ts.
+      const js = fileURLToPath(new URL('./vitest-setup.js', import.meta.url));
+      const setupFile = existsSync(js) ? js : js.replace(/\.js$/, '.ts');
       const existing = config.test?.setupFiles;
       return {
         test: {

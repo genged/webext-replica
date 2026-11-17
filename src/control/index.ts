@@ -161,7 +161,8 @@ export class Replica {
 
   private seedTabInto(windowId: number, spec: SeedTab, index: number, siblings: number[]): TabState {
     const w = this.strip.window(windowId);
-    const url = spec.url ?? NEW_TAB_URL;
+    // Chrome canonicalizes URLs: 'https://a.com' is reported as 'https://a.com/'.
+    const url = spec.url === undefined ? NEW_TAB_URL : this.strip.resolveUrl(spec.url);
     const pinned = !!spec.pinned;
     const at = Math.min(index, w.tabs.length);
     const t = this.strip.newTab(w, pinned ? Math.min(at, this.strip.pinnedCount(w)) : Math.max(at, this.strip.pinnedCount(w)), {

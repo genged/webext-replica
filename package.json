@@ -39,15 +39,18 @@
     "SPEC.md"
   ],
   "scripts": {
-    "build": "tsx tools/gen-status.ts && tsc -p tsconfig.build.json",
+    "build": "tsx tools/gen-status.ts && tsc -p tsconfig.build.json && node -e \"require('fs').chmodSync('dist/cli.js',0o755)\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "mandrel": "node tools/run-mandrel.mjs",
     "gate:replay": "tsx tools/gates/replay.ts",
     "gate:stamp": "tsx tools/gates/stamp.ts",
     "gate:coverage": "tsx tools/gates/coverage.ts",
-    "gate:types": "tsc --noEmit -p tsconfig.json",
-    "gates": "npm run gate:types && npm run gate:stamp && npm run gate:replay && npm run gate:coverage"
+    "gate:types": "tsc --noEmit && tsx tools/gates/types.ts",
+    "gates": "npm run gate:types && npm run gate:stamp && npm run gate:replay && npm run gate:coverage",
+    "gen": "tsx tools/gen-cases.ts && tsx tools/gen-schemas.ts && tsx tools/gen-idl-surface.ts && tsx tools/spec-sync.ts && tsx tools/gen-status.ts",
+    "show": "tsx tools/show.ts",
+    "report": "tsx src/cli.ts report"
   },
   "peerDependencies": {
     "vitest": ">=1"
@@ -66,5 +69,10 @@
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/genged/webext-replica.git"
+  },
+  "homepage": "https://github.com/genged/webext-replica#readme"
 }
