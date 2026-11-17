@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Chrome for Testing version (default: latest stable)
+        description: 'Chrome for Testing version (default: latest stable)'
         required: false
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
       - name: Open the pull request
         if: steps.version.outputs.latest != steps.version.outputs.current
         env:
-          GH_TOKEN: ${{ secrets.CANARY_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.CHROME_UPDATE_TOKEN || secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           VERSION="${{ steps.version.outputs.latest }}"
