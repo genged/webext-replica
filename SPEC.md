@@ -10,7 +10,7 @@ the status the fake checks at runtime.
 | **unverified** | Implemented from Chrome's docs or by analogy, but no recording covers it yet. | Throws `UnverifiedError` unless allowed with `allowUnverified`. |
 | **unsupported** | Not implemented. The function or event still exists, so feature detection behaves as in Chrome. | Throws `UnsupportedError` unless allowed. Even if allowed, unsupported functions still throw and unsupported events never fire. |
 
-Verified against **Chrome for Testing 153.0.8010.12** (see `recordings/chrome-version.json`).
+Verified against **Chrome for Testing 157.0.8103.78** (see `recordings/chrome-version.json`).
 
 ## How evidence is produced
 
@@ -114,8 +114,9 @@ Chrome behaviors that are easy to get wrong, each backed by a named case:
 - A context never receives its own message. With no other receiver, `sendMessage` rejects
   with `Could not establish connection. Receiving end does not exist.`
   (`runtime/send-message-no-receiver`).
-- A listener that throws, or returns a rejected promise, rejects the sender with
-  `Uncaught Error: …`. Returning `true` keeps the channel open, and promise returns
+- A listener that throws, or returns a rejected promise, rejects the sender with the
+  error's own message (Chrome 153 prefixed it with `Uncaught Error: `). Returning `true`
+  keeps the channel open, and promise returns
   work. With no response, `sendMessage` resolves `undefined`. A message from a service
   worker has a sender with no `origin` (`runtime/messaging`).
 
@@ -145,8 +146,8 @@ same top-level worker script (`harness/worker-script.ts`).
   (`permissions/basics`).
 
 **Alarms, notifications, action, permissions**
-- Alarms default to `persistAcrossSessions: true`. `clearAll()` resolves `true` even with
-  nothing to clear. A due or past alarm fires on a later task, not inside `create()`. An
+- Alarms default to `persistAcrossSessions: true`. `clearAll()` resolves `undefined`
+  (Chrome 153 resolved `true`). A due or past alarm fires on a later task, not inside `create()`. An
   alarm without `when`, `delayInMinutes` or `periodInMinutes` rejects with `Must set at
   least one of when, delayInMinutes, or periodInMinutes.` Unpacked extensions may use
   delays under 30 seconds (`alarms/*`).
@@ -265,7 +266,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### runtime
 
-6 verified · 1 unverified · 24 unsupported
+6 verified · 1 unverified · 27 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -278,10 +279,13 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
 | `runtime.getURL` | verified | runtime/manifest, tabs/validation |  |
 | `runtime.getVersion` | unsupported | — |  |
+| `runtime.markListenerRegistrationComplete` | unsupported | — |  |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — |  |
 | `runtime.onConnect` | unsupported | — |  |
 | `runtime.onConnectExternal` | unsupported | — |  |
 | `runtime.onConnectNative` | unsupported | — |  |
+| `runtime.onEnabled` | unsupported | — |  |
+| `runtime.onExtensionLoaded` | unsupported | — |  |
 | `runtime.onInstalled` | verified | runtime/on-installed |  |
 | `runtime.onMessage` | verified | content/send-message, runtime/messaging, worker/pending-response |  |
 | `runtime.onMessageExternal` | unverified | — |  |
@@ -343,13 +347,14 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### tabs
 
-19 verified · 0 unverified · 23 unsupported
+19 verified · 0 unverified · 25 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | unsupported | — |  |
 | `tabs.connect` | unsupported | — |  |
 | `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation |  |
+| `tabs.createSplit` | unsupported | — |  |
 | `tabs.detectLanguage` | unsupported | — |  |
 | `tabs.discard` | unsupported | — |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
@@ -388,6 +393,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.setZoom` | unsupported | — |  |
 | `tabs.setZoomSettings` | unsupported | — |  |
 | `tabs.ungroup` | unsupported | — |  |
+| `tabs.unsplit` | unsupported | — |  |
 | `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
 
 ### windows

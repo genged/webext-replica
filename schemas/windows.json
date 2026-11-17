@@ -1,11 +1,11 @@
 {
- "source": "https://raw.githubusercontent.com/chromium/chromium/153.0.8010.12/chrome/common/extensions/api/windows.json",
+ "source": "https://raw.githubusercontent.com/chromium/chromium/157.0.8103.78/chrome/common/extensions/api/windows.json",
  "schema": [
   {
    "namespace": "windows",
    "description": "Use the <code>chrome.windows</code> API to interact with browser windows. You can use this API to create, modify, and rearrange windows in the browser.",
    "compiler_options": {
-    "implemented_in": "chrome/browser/extensions/api/tabs/tabs_api.h"
+    "implemented_in": "chrome/browser/extensions/api/tabs/windows_api.h"
    },
    "types": [
     {
