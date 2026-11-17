@@ -1,0 +1,11 @@
+{
+  "name": "tab-tidy",
+  "private": true,
+  "type": "module",
+  "description": "A demo MV3 extension tested with webext-replica.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "report": "tsx ../../src/cli.ts report src"
+  }
+}

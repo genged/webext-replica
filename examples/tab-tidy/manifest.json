@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Tidy",
+  "version": "1.0.0",
+  "description": "Closes duplicate tabs. A demo extension for webext-replica.",
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Tidy tabs" },
+  "permissions": ["tabs", "storage"]
+}

@@ -178,8 +178,11 @@ Four gates run on every push, without a browser:
 | Types | Drift between the replica's surface and `@types/chrome` |
 
 A daily canary re-records every case when Chrome stable changes, and opens a pull request
-such as "Chrome 154 changed 3 behaviors". That PR is the only way agent work on the
-replica starts.
+such as "Chrome 154 changed 3 behaviors", with the trace diffs. A maintainer hands that PR
+to an agent: `@codex` on the PR, or `codex` locally. The agent follows
+[AGENTS.md](AGENTS.md), and the gates stop it from editing expected results.
+
+See [examples/tab-tidy](examples/tab-tidy) for a complete demo extension and its tests.
 
 ## Developing
 
