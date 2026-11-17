@@ -20,8 +20,12 @@ jobs:
   chrome-update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+        with:
+          # Pushing with CHROME_UPDATE_TOKEN (a GitHub App or PAT) lets CI run on the PR;
+          # pushes made with the default GITHUB_TOKEN don't trigger workflows.
+          token: ${{ secrets.CHROME_UPDATE_TOKEN || github.token }}
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -41,7 +45,10 @@ jobs:
         run: |
           npm ci
           sudo apt-get install -y xvfb
-          npx --yes @puppeteer/browsers install "chrome@${{ steps.version.outputs.latest }}" --path "$RUNNER_TEMP/cft" --install-deps
+          # Chrome's shared libraries (apt, via sudo). @puppeteer/browsers --install-deps needs
+          # to run as root, which the runner user isn't.
+          npx playwright install-deps chromium
+          npx --yes @puppeteer/browsers install "chrome@${{ steps.version.outputs.latest }}" --path "$RUNNER_TEMP/cft"
           export CHROME_PATH=$(ls -d $RUNNER_TEMP/cft/chrome/*/chrome-linux64/chrome)
           npx tsx tools/fetch-schemas.ts "${{ steps.version.outputs.latest }}"
           npx tsx tools/gen-schemas.ts
@@ -57,6 +64,10 @@ jobs:
         run: |
           VERSION="${{ steps.version.outputs.latest }}"
           BRANCH="chrome-update/$VERSION"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "$BRANCH already exists: its pull request is already open or was handled."
+            exit 0
+          fi
           git config user.name "webext-replica-recorder[bot]"
           git config user.email "webext-replica-recorder[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"

@@ -12,10 +12,10 @@ jobs:
     name: gates (no browser)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -46,7 +46,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - id: changed
@@ -56,7 +56,7 @@ jobs:
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.changed.outputs.run == 'true'
         with:
           node-version: 22
@@ -67,7 +67,8 @@ jobs:
         if: steps.changed.outputs.run == 'true'
         run: |
           VERSION=$(node -p "JSON.parse(require('fs').readFileSync('recordings/chrome-version.json','utf8')).chrome")
-          npx --yes @puppeteer/browsers install "chrome@$VERSION" --path "$RUNNER_TEMP/cft" --install-deps
+          npx playwright install-deps chromium
+          npx --yes @puppeteer/browsers install "chrome@$VERSION" --path "$RUNNER_TEMP/cft"
           echo "CHROME_PATH=$(ls -d $RUNNER_TEMP/cft/chrome/*/chrome-linux64/chrome)" >> "$GITHUB_ENV"
       - name: Re-record and compare
         if: steps.changed.outputs.run == 'true'
