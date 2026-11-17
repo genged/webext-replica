@@ -7,6 +7,16 @@ import { execFileSync } from 'node:child_process';
 import { evidence } from './behaviors.js';
 
 const [from, to] = process.argv.slice(2);
+// GitHub rejects pull request bodies over 65,536 characters.
+const LIMIT = 60_000;
+const lines: string[] = [];
+const log = console.log;
+console.log = (...a: unknown[]) => void lines.push(a.join(' '));
+process.on('exit', () => {
+  let body = lines.join('\n');
+  if (body.length > LIMIT) body = body.slice(0, LIMIT) + '\n\n… (truncated: see the recordings diff in this PR)';
+  log(body);
+});
 const git = (...a: string[]) => execFileSync('git', a, { encoding: 'utf8' });
 const changed = git('status', '--porcelain', '--untracked-files=all', '--', 'recordings', ':!recordings/chrome-version.json')
   .split('\n')
