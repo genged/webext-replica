@@ -265,7 +265,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### runtime
 
-6 verified · 1 unverified · 24 unsupported
+6 verified · 1 unverified · 27 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -278,10 +278,13 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
 | `runtime.getURL` | verified | runtime/manifest, tabs/validation |  |
 | `runtime.getVersion` | unsupported | — |  |
+| `runtime.markListenerRegistrationComplete` | unsupported | — |  |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — |  |
 | `runtime.onConnect` | unsupported | — |  |
 | `runtime.onConnectExternal` | unsupported | — |  |
 | `runtime.onConnectNative` | unsupported | — |  |
+| `runtime.onEnabled` | unsupported | — |  |
+| `runtime.onExtensionLoaded` | unsupported | — |  |
 | `runtime.onInstalled` | verified | runtime/on-installed |  |
 | `runtime.onMessage` | verified | content/send-message, runtime/messaging, worker/pending-response |  |
 | `runtime.onMessageExternal` | unverified | — |  |
@@ -343,13 +346,14 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### tabs
 
-19 verified · 0 unverified · 23 unsupported
+19 verified · 0 unverified · 25 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | unsupported | — |  |
 | `tabs.connect` | unsupported | — |  |
 | `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation |  |
+| `tabs.createSplit` | unsupported | — |  |
 | `tabs.detectLanguage` | unsupported | — |  |
 | `tabs.discard` | unsupported | — |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
@@ -388,6 +392,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.setZoom` | unsupported | — |  |
 | `tabs.setZoomSettings` | unsupported | — |  |
 | `tabs.ungroup` | unsupported | — |  |
+| `tabs.unsplit` | unsupported | — |  |
 | `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation |  |
 
 ### windows

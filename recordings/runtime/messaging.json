@@ -1,6 +1,6 @@
 {
   "case": "runtime/messaging",
-  "chrome": "153.0.8010.12",
+  "chrome": "157.0.8103.78",
   "trace": [
     {
       "args": [
@@ -53,7 +53,7 @@
         }
       ],
       "call": "runtime.sendMessage",
-      "error": "Uncaught Error: page said no"
+      "error": "page said no"
     },
     {
       "args": [
@@ -63,7 +63,7 @@
         }
       ],
       "call": "runtime.sendMessage",
-      "error": "Uncaught Error: listener threw"
+      "error": "listener threw"
     },
     {
       "args": [
