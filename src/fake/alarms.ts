@@ -43,10 +43,10 @@ export function createAlarmsApi(b: Browser, s: AlarmState) {
     }),
     getAll: api('alarms', 'getAll', () => [...s.alarms.values()].map(out)),
     clear: api('alarms', 'clear', (name?: string) => s.alarms.delete(name ?? '')),
-    // alarms/create-get-clear: clearAll resolves true even when there was nothing to clear.
+    // alarms/create-get-clear: since Chrome 157, clearAll resolves undefined (153 resolved true).
     clearAll: api('alarms', 'clearAll', () => {
       s.alarms.clear();
-      return true;
+      return undefined;
     }),
     onAlarm: b.event('alarms.onAlarm'),
   };
