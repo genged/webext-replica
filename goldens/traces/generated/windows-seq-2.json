@@ -1,0 +1,1525 @@
+{
+  "case": "generated/windows-seq-2",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "note": "op 0",
+      "value": {
+        "op": "remove",
+        "tab": 9
+      }
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.remove",
+      "events": [
+        {
+          "args": [
+            "$tab1",
+            {
+              "isWindowClosing": false,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "op 1",
+      "value": {
+        "op": "pin",
+        "pinned": true,
+        "tab": 4
+      }
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "pinned": true
+        }
+      ],
+      "call": "tabs.update",
+      "events": [
+        {
+          "args": [
+            "$tab2",
+            {
+              "fromIndex": 1,
+              "toIndex": 0,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onMoved"
+        },
+        {
+          "args": [
+            {
+              "tabIds": [
+                "$tab3"
+              ],
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onHighlighted"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "t1.test",
+        "url": "http://t1.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 2",
+      "value": {
+        "index": 7,
+        "op": "moveAcross",
+        "tab": 2
+      }
+    },
+    {
+      "args": [
+        "$tab4",
+        {
+          "index": 7,
+          "windowId": "$win2"
+        }
+      ],
+      "call": "tabs.move",
+      "events": [
+        {
+          "args": [
+            "$tab4",
+            {
+              "oldPosition": 2,
+              "oldWindowId": "$win1"
+            }
+          ],
+          "event": "tabs.onDetached"
+        },
+        {
+          "args": [
+            "$tab4",
+            {
+              "newPosition": 2,
+              "newWindowId": "$win2"
+            }
+          ],
+          "event": "tabs.onAttached"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab4",
+        "incognito": false,
+        "index": 2,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "t2.test",
+        "url": "http://t2.test/",
+        "windowId": "$win2"
+      }
+    },
+    {
+      "note": "op 3",
+      "value": {
+        "op": "pin",
+        "pinned": true,
+        "tab": 3
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "pinned": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 4",
+      "value": {
+        "op": "activate",
+        "tab": 12
+      }
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "events": [
+        {
+          "args": [
+            {
+              "tabId": "$tab2",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onActivated"
+        },
+        {
+          "args": [
+            {
+              "tabIds": [
+                "$tab2"
+              ],
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onHighlighted"
+        }
+      ],
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "t1.test",
+        "url": "http://t1.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 5",
+      "value": {
+        "op": "remove",
+        "tab": 8
+      }
+    },
+    {
+      "args": [
+        "$tab2"
+      ],
+      "call": "tabs.remove",
+      "events": [
+        {
+          "args": [
+            "$tab2",
+            {
+              "isWindowClosing": false,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            {
+              "tabId": "$tab3",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onActivated"
+        },
+        {
+          "args": [
+            {
+              "tabIds": [
+                "$tab3"
+              ],
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onHighlighted"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "op 6",
+      "value": {
+        "index": 1,
+        "op": "moveAcross",
+        "tab": 3
+      }
+    },
+    {
+      "note": "op 7",
+      "value": {
+        "index": 1,
+        "op": "moveAcross",
+        "tab": 8
+      }
+    },
+    {
+      "note": "op 8",
+      "value": {
+        "op": "activate",
+        "tab": 7
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 9",
+      "value": {
+        "active": false,
+        "index": null,
+        "op": "create",
+        "pinned": false
+      }
+    },
+    {
+      "args": [
+        {
+          "active": false,
+          "pinned": false,
+          "url": "http://g10.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "events": [
+        {
+          "args": [
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab5",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pendingUrl": "http://g10.test/",
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "",
+              "url": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onCreated"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab5",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://g10.test/",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 10",
+      "value": {
+        "op": "duplicate",
+        "tab": 2
+      }
+    },
+    {
+      "args": [
+        "$tab3"
+      ],
+      "call": "tabs.duplicate",
+      "events": [
+        {
+          "args": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab6",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "openerTabId": "$tab3",
+              "pendingUrl": "http://w.test/",
+              "pinned": true,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "w.test",
+              "url": "http://w.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onCreated"
+        },
+        {
+          "args": [
+            {
+              "tabId": "$tab6",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onActivated"
+        },
+        {
+          "args": [
+            {
+              "tabIds": [
+                "$tab6"
+              ],
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onHighlighted"
+        }
+      ],
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab6",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "openerTabId": "$tab3",
+        "pendingUrl": "http://w.test/",
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 11",
+      "value": {
+        "index": 2,
+        "op": "move",
+        "tab": 1
+      }
+    },
+    {
+      "args": [
+        "$tab6",
+        {
+          "index": 2
+        }
+      ],
+      "call": "tabs.move",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab6",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "openerTabId": "$tab3",
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 12",
+      "value": {
+        "op": "activate",
+        "tab": 10
+      }
+    },
+    {
+      "args": [
+        "$tab6",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab6",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "openerTabId": "$tab3",
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 13",
+      "value": {
+        "op": "addHighlight",
+        "tab": 7
+      }
+    },
+    {
+      "args": [
+        "$tab6",
+        {
+          "highlighted": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab6",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "openerTabId": "$tab3",
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 14",
+      "value": {
+        "index": 3,
+        "op": "move",
+        "tab": 10
+      }
+    },
+    {
+      "args": [
+        "$tab6",
+        {
+          "index": 3
+        }
+      ],
+      "call": "tabs.move",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab6",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "openerTabId": "$tab3",
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 15",
+      "value": {
+        "index": 3,
+        "op": "moveAcross",
+        "tab": 1
+      }
+    },
+    {
+      "args": [
+        "$tab6",
+        {
+          "index": 3,
+          "windowId": "$win2"
+        }
+      ],
+      "call": "tabs.move",
+      "events": [
+        {
+          "args": [
+            "$tab6",
+            {
+              "oldPosition": 1,
+              "oldWindowId": "$win1"
+            }
+          ],
+          "event": "tabs.onDetached"
+        },
+        {
+          "args": [
+            {
+              "tabId": "$tab3",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onActivated"
+        },
+        {
+          "args": [
+            {
+              "tabIds": [
+                "$tab3"
+              ],
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onHighlighted"
+        },
+        {
+          "args": [
+            "$tab6",
+            {
+              "newPosition": 3,
+              "newWindowId": "$win2"
+            }
+          ],
+          "event": "tabs.onAttached"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab6",
+        "incognito": false,
+        "index": 3,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win2"
+      }
+    },
+    {
+      "note": "op 16",
+      "value": {
+        "op": "duplicate",
+        "tab": 0
+      }
+    },
+    {
+      "args": [
+        "$tab3"
+      ],
+      "call": "tabs.duplicate",
+      "events": [
+        {
+          "args": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab7",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "openerTabId": "$tab3",
+              "pendingUrl": "http://w.test/",
+              "pinned": true,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "w.test",
+              "url": "http://w.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onCreated"
+        },
+        {
+          "args": [
+            {
+              "tabId": "$tab7",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onActivated"
+        },
+        {
+          "args": [
+            {
+              "tabIds": [
+                "$tab7"
+              ],
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onHighlighted"
+        }
+      ],
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab7",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "openerTabId": "$tab3",
+        "pendingUrl": "http://w.test/",
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 17",
+      "value": {
+        "op": "activate",
+        "tab": 9
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "events": [
+        {
+          "args": [
+            {
+              "tabId": "$tab3",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onActivated"
+        },
+        {
+          "args": [
+            {
+              "tabIds": [
+                "$tab3"
+              ],
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onHighlighted"
+        }
+      ],
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 18",
+      "value": {
+        "index": 3,
+        "op": "moveAcross",
+        "tab": 10
+      }
+    },
+    {
+      "args": [
+        "$tab7",
+        {
+          "index": 3,
+          "windowId": "$win2"
+        }
+      ],
+      "call": "tabs.move",
+      "events": [
+        {
+          "args": [
+            "$tab7",
+            {
+              "oldPosition": 1,
+              "oldWindowId": "$win1"
+            }
+          ],
+          "event": "tabs.onDetached"
+        },
+        {
+          "args": [
+            "$tab7",
+            {
+              "newPosition": 3,
+              "newWindowId": "$win2"
+            }
+          ],
+          "event": "tabs.onAttached"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab7",
+        "incognito": false,
+        "index": 3,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win2"
+      }
+    },
+    {
+      "note": "op 19",
+      "value": {
+        "op": "pin",
+        "pinned": false,
+        "tab": 12
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "pinned": false
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 20",
+      "value": {
+        "op": "pin",
+        "pinned": true,
+        "tab": 2
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "pinned": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 21",
+      "value": {
+        "index": 5,
+        "op": "moveAcross",
+        "tab": 1
+      }
+    },
+    {
+      "args": [
+        "$tab5",
+        {
+          "index": 5,
+          "windowId": "$win2"
+        }
+      ],
+      "call": "tabs.move",
+      "events": [
+        {
+          "args": [
+            "$tab5",
+            {
+              "oldPosition": 1,
+              "oldWindowId": "$win1"
+            }
+          ],
+          "event": "tabs.onDetached"
+        },
+        {
+          "args": [
+            "$tab5",
+            {
+              "newPosition": 5,
+              "newWindowId": "$win2"
+            }
+          ],
+          "event": "tabs.onAttached"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab5",
+        "incognito": false,
+        "index": 5,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "g10.test",
+        "url": "http://g10.test/",
+        "windowId": "$win2"
+      }
+    },
+    {
+      "note": "op 22",
+      "value": {
+        "index": 2,
+        "op": "moveAcross",
+        "tab": 10
+      }
+    },
+    {
+      "note": "op 23",
+      "value": {
+        "active": false,
+        "index": 9,
+        "op": "create",
+        "pinned": true
+      }
+    },
+    {
+      "args": [
+        {
+          "active": false,
+          "index": 9,
+          "pinned": true,
+          "url": "http://g24.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "events": [
+        {
+          "args": [
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab8",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pendingUrl": "http://g24.test/",
+              "pinned": true,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "",
+              "url": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onCreated"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab8",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://g24.test/",
+        "pinned": true,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 24",
+      "value": {
+        "op": "remove",
+        "tab": 3
+      }
+    },
+    {
+      "args": [
+        "$tab8"
+      ],
+      "call": "tabs.remove",
+      "events": [
+        {
+          "args": [
+            "$tab8",
+            {
+              "isWindowClosing": false,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "op 25",
+      "value": {
+        "op": "addHighlight",
+        "tab": 7
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "highlighted": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 26",
+      "value": {
+        "index": 7,
+        "op": "moveAcross",
+        "tab": 4
+      }
+    },
+    {
+      "note": "op 27",
+      "value": {
+        "index": 0,
+        "op": "moveMany",
+        "tabs": [
+          12,
+          10
+        ]
+      }
+    },
+    {
+      "args": [
+        [
+          "$tab3"
+        ],
+        {
+          "index": 0
+        }
+      ],
+      "call": "tabs.move",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 28",
+      "value": {
+        "op": "activate",
+        "tab": 1
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": true,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "op 29",
+      "value": {
+        "index": 0,
+        "op": "moveAcross",
+        "tab": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.query",
+      "result": [
+        {
+          "active": true,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": true,
+          "id": "$tab3",
+          "incognito": false,
+          "index": 0,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": true,
+          "selected": true,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "w.test",
+          "url": "http://w.test/",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "tabs.query",
+      "result": [
+        {
+          "active": true,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": true,
+          "id": "$tab9",
+          "incognito": false,
+          "index": 0,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": true,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "other.test",
+          "url": "http://other.test/",
+          "windowId": "$win2"
+        },
+        {
+          "active": false,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": false,
+          "id": "$tab10",
+          "incognito": false,
+          "index": 1,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": false,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "o1.test",
+          "url": "http://o1.test/",
+          "windowId": "$win2"
+        },
+        {
+          "active": false,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": false,
+          "id": "$tab4",
+          "incognito": false,
+          "index": 2,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": false,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "t2.test",
+          "url": "http://t2.test/",
+          "windowId": "$win2"
+        },
+        {
+          "active": false,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": false,
+          "id": "$tab7",
+          "incognito": false,
+          "index": 3,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": false,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "w.test",
+          "url": "http://w.test/",
+          "windowId": "$win2"
+        },
+        {
+          "active": false,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": false,
+          "id": "$tab6",
+          "incognito": false,
+          "index": 4,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": false,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "w.test",
+          "url": "http://w.test/",
+          "windowId": "$win2"
+        },
+        {
+          "active": false,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": false,
+          "id": "$tab5",
+          "incognito": false,
+          "index": 5,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": false,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "g10.test",
+          "url": "http://g10.test/",
+          "windowId": "$win2"
+        }
+      ]
+    }
+  ]
+}
