@@ -50,6 +50,11 @@
     {
       "note": "manifest_version",
       "value": 3
+    },
+    {
+      "args": [],
+      "call": "tabs.getCurrent",
+      "result": null
     }
   ]
 }

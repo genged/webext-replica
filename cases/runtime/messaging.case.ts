@@ -9,4 +9,4 @@ export default defineCase('runtime/messaging', async (chrome, t) => {
   await t.attempt(() => chrome.runtime.sendMessage({ op: 'echo', value: { nested: [1, 'two', null] } }));
   await t.attempt(() => chrome.runtime.sendMessage(undefined as any));
   await t.attempt(() => chrome.runtime.sendMessage(chrome.runtime.id, { op: 'echo', value: 'own id' }));
-});
+}, { covers: ['runtime.onMessage'] });

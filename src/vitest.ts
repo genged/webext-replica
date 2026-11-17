@@ -1,0 +1,74 @@
+/**
+ * The vitest plugin.
+ *
+ *   // vitest.config.ts
+ *   import { replica } from 'webext-replica/vitest';
+ *   export default defineConfig({
+ *     plugins: [replica({ manifest: './manifest.json', background: './src/background.ts' })],
+ *   });
+ *
+ * Before each test: a fresh replica, `globalThis.chrome` installed, and the background
+ * script started (when given). After each test: fail if a chrome event listener threw.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromeVersion } from './status.js';
+import type { Manifest } from './manifest.js';
+
+export interface ReplicaPluginOptions {
+  /** Path to manifest.json (or the manifest itself). Its permissions are enforced. */
+  manifest?: string | Manifest;
+  /**
+   * The Chrome the tests assume. 'stable' accepts the version this release was verified
+   * against; a major version number fails if it differs.
+   */
+  chrome?: 'stable' | number | string;
+  /** Behaviors to allow although SPEC.md doesn't list them as verified ('*' for all). */
+  allowUnverified?: string[] | '*';
+  /** The background service worker's source module. Started before each test. */
+  background?: string;
+  /** Start the background script before each test. Default true when `background` is set. */
+  startWorker?: boolean;
+}
+
+/** Serialized options, passed to the setup file through the environment. */
+export interface SetupConfig {
+  manifest?: Manifest;
+  allowUnverified?: string[] | '*';
+  background?: string;
+  startWorker: boolean;
+}
+
+export const ENV_KEY = 'WEBEXT_REPLICA_CONFIG';
+
+export function replica(options: ReplicaPluginOptions = {}) {
+  return {
+    name: 'webext-replica',
+    config(config: { root?: string; test?: Record<string, any> }) {
+      const root = config.root ?? process.cwd();
+      const manifest = typeof options.manifest === 'string' ? (JSON.parse(readFileSync(resolve(root, options.manifest), 'utf8')) as Manifest) : options.manifest;
+      if (options.chrome !== undefined && options.chrome !== 'stable') {
+        const want = String(options.chrome).split('.')[0];
+        const have = chromeVersion.split('.')[0];
+        if (want !== have) throw new Error(`webext-replica: this release is verified against Chrome ${chromeVersion}, but the config asks for Chrome ${options.chrome}. Install a webext-replica release stamped with Chrome ${want}.`);
+      }
+      const setup: SetupConfig = {
+        manifest,
+        allowUnverified: options.allowUnverified,
+        background: options.background ? resolve(root, options.background) : undefined,
+        startWorker: options.startWorker ?? !!options.background,
+      };
+      const setupFile = fileURLToPath(new URL('./vitest-setup.js', import.meta.url));
+      const existing = config.test?.setupFiles;
+      return {
+        test: {
+          setupFiles: [setupFile, ...(existing ? (Array.isArray(existing) ? existing : [existing]) : [])],
+          env: { [ENV_KEY]: JSON.stringify(setup) },
+        },
+      };
+    },
+  };
+}
+
+export default replica;

@@ -1,0 +1,341 @@
+/**
+ * `replica`: the test controls real Chrome doesn't have. Tests use `chrome` for the
+ * extension API and `replica` to seed state and act as the user and the browser.
+ */
+import { Browser, type BrowserOptions, type TabState } from '../fake/browser.js';
+import { buildChrome, type FakeParts } from '../fake/chrome.js';
+import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
+import { convert } from '../fake/storage.js';
+import { advanceClock } from '../fake/alarms.js';
+import { grant, revoke, toPermissions } from '../fake/permissions.js';
+import { WORKER, pageContext } from '../fake/context.js';
+import type { WorkerLoader, WorkerState } from '../fake/worker.js';
+import type { Manifest } from '../manifest.js';
+
+export interface ReplicaOptions {
+  /** The extension's manifest. Its permissions are enforced as Chrome would. Without one, all permissions are granted. */
+  manifest?: Manifest;
+  /** Behaviors to allow even though SPEC.md does not list them as verified. '*' allows all. */
+  allowUnverified?: string[] | '*';
+  /** Loads the background script. Must return a fresh module instance on each call. */
+  background?: WorkerLoader;
+}
+
+export interface SeedTab {
+  url?: string;
+  title?: string;
+  active?: boolean;
+  pinned?: boolean;
+  highlighted?: boolean;
+  status?: 'loading' | 'complete' | 'unloaded';
+  muted?: boolean;
+  audible?: boolean;
+  discarded?: boolean;
+  favIconUrl?: string;
+  /** Index into the same seed list, or an existing tab ID via `openerTabId`. */
+  openerIndex?: number;
+  openerTabId?: number;
+}
+
+export interface SeedWindowOptions {
+  focused?: boolean;
+  state?: 'normal' | 'minimized' | 'maximized' | 'fullscreen';
+  type?: 'normal' | 'popup' | 'panel' | 'app';
+}
+
+export interface SeededTab {
+  id: number;
+  index: number;
+  windowId: number;
+  url: string;
+  title: string;
+  active: boolean;
+  pinned: boolean;
+}
+
+export interface SeededWindow {
+  id: number;
+  focused: boolean;
+  tabs: SeededTab[];
+}
+
+/** Parse '5m', '30s', '1h', '250ms', '1d' or a number of milliseconds. */
+export function parseDuration(d: string | number): number {
+  if (typeof d === 'number') return d;
+  const m = /^\s*(\d+(?:\.\d+)?)\s*(ms|s|m|h|d)\s*$/.exec(d);
+  if (!m) throw new Error(`replica.clock: cannot parse duration '${d}' (use e.g. '500ms', '30s', '5m', '1h')`);
+  const n = Number(m[1]);
+  return n * { ms: 1, s: 1000, m: 60_000, h: 3_600_000, d: 86_400_000 }[m[2] as 'ms']!;
+}
+
+/** A handle on an extension page context (popup, options page). */
+export interface PageContext {
+  readonly name: string;
+  /** Run code as this page: its chrome calls and the listeners it registers belong to it. */
+  run<T>(fn: () => T | Promise<T>): Promise<T>;
+}
+
+export class Replica {
+  readonly browser: Browser;
+  readonly parts: FakeParts;
+  readonly chrome: typeof chrome;
+
+  constructor(readonly options: ReplicaOptions = {}) {
+    const bopts: BrowserOptions = { manifest: options.manifest, allowUnverified: options.allowUnverified };
+    this.browser = new Browser(bopts);
+    const built = buildChrome(this.browser);
+    this.chrome = built.chrome;
+    this.parts = built.parts;
+    if (options.background) this.browser.worker.register(options.background);
+  }
+
+  private get strip() {
+    return this.parts.strip;
+  }
+
+  private seededTab(t: TabState): SeededTab {
+    const w = this.browser.windows.get(t.windowId)!;
+    return { id: t.id, index: w.tabs.indexOf(t.id), windowId: w.id, url: t.url, title: t.title, active: w.activeTabId === t.id, pinned: t.pinned };
+  }
+
+  private seededWindow(id: number): SeededWindow {
+    const w = this.browser.windows.get(id)!;
+    return { id: w.id, focused: w.focused, tabs: w.tabs.map((t) => this.seededTab(this.browser.tabs.get(t)!)) };
+  }
+
+  /** Wait until pending browser work (page loads, woken workers, listener chains) is done. */
+  settle(): Promise<void> {
+    return this.browser.settle();
+  }
+
+  /** Every event the fake dispatched, in order. */
+  events(filter?: string): Array<{ event: string; args: unknown[] }> {
+    return this.browser.eventLog.filter((e) => !filter || e.event === filter || e.event.startsWith(filter + '.'));
+  }
+
+  /** Errors thrown by chrome event listeners. The vitest plugin fails the test if any remain. */
+  listenerErrors() {
+    return this.browser.listenerErrors;
+  }
+
+  /** Run code as an extension page (e.g. 'popup', 'options'). */
+  page(name: string): PageContext {
+    const ctx = pageContext(name);
+    return { name, run: async (fn) => this.browser.runIn(ctx, async () => await fn()) };
+  }
+
+  // ------------------------------------------------------------------ seed
+
+  readonly seed = {
+    /**
+     * Create a window with tabs, already loaded, without firing events.
+     * Defaults to one New Tab page. The window gets focus unless `focused: false`.
+     */
+    window: async (tabs: SeedTab[] = [{}], opts: SeedWindowOptions = {}): Promise<SeededWindow> => {
+      const w = this.strip.newWindow({ type: opts.type ?? 'normal', state: opts.state ?? 'normal' });
+      const ids: number[] = [];
+      tabs.forEach((spec, i) => ids.push(this.seedTabInto(w.id, spec, i, ids).id));
+      if (w.activeTabId === undefined && ids.length) {
+        w.activeTabId = ids[0];
+        this.browser.tabs.get(ids[0])!.highlighted = true;
+      }
+      if (opts.focused ?? true) this.strip.focusWindow(w, { silent: true });
+      return this.seededWindow(w.id);
+    },
+
+    /** Add a loaded tab to a window without firing events. */
+    tab: async (windowId: number, spec: SeedTab = {}, index?: number): Promise<SeededTab> => {
+      const w = this.strip.window(windowId);
+      const t = this.seedTabInto(windowId, spec, index ?? w.tabs.length, []);
+      return this.seededTab(t);
+    },
+
+    /** Put items into storage without firing onChanged. */
+    storage: async (items: Partial<Record<'local' | 'sync' | 'session' | 'managed', Record<string, unknown>>>) => {
+      for (const [area, values] of Object.entries(items)) {
+        const store = this.parts.storage.areas[area as 'local'];
+        for (const [k, v] of Object.entries(values ?? {})) store.set(k, convert(v));
+      }
+    },
+  };
+
+  private seedTabInto(windowId: number, spec: SeedTab, index: number, siblings: number[]): TabState {
+    const w = this.strip.window(windowId);
+    const url = spec.url ?? NEW_TAB_URL;
+    const pinned = !!spec.pinned;
+    const at = Math.min(index, w.tabs.length);
+    const t = this.strip.newTab(w, pinned ? Math.min(at, this.strip.pinnedCount(w)) : Math.max(at, this.strip.pinnedCount(w)), {
+      url,
+      title: spec.title ?? defaultTitle(url),
+      pinned,
+      status: spec.status ?? 'complete',
+      muted: !!spec.muted,
+      mutedReason: spec.muted ? 'user' : undefined,
+      audible: !!spec.audible,
+      discarded: !!spec.discarded,
+      favIconUrl: spec.favIconUrl ?? (url === NEW_TAB_URL ? '' : undefined),
+      openerTabId: spec.openerTabId ?? (spec.openerIndex !== undefined ? siblings[spec.openerIndex] : undefined),
+    });
+    if (spec.active) {
+      w.activeTabId = t.id;
+      for (const id of w.tabs) this.browser.tabs.get(id)!.highlighted = id === t.id;
+    }
+    if (spec.highlighted) t.highlighted = true;
+    return t;
+  }
+
+  // ------------------------------------------------------------------ user
+
+  readonly user = {
+    /** Open a tab the way the user does (Ctrl+T, or a link when `openerTabId` is set). */
+    openTab: async (opts: { url?: string; windowId?: number; active?: boolean; index?: number; openerTabId?: number } = {}) => {
+      const run = () => this.chrome.tabs.create({ url: opts.url, windowId: opts.windowId, active: opts.active ?? true, index: opts.index, openerTabId: opts.openerTabId });
+      const tab = await this.asBrowser(run);
+      await this.settle();
+      return tab;
+    },
+    closeTab: async (tabId: number) => {
+      this.strip.removeTab(this.strip.tab(tabId), false);
+      await this.settle();
+    },
+    closeWindow: async (windowId: number) => {
+      this.strip.closeWindow(this.strip.window(windowId), true);
+      await this.settle();
+    },
+    activateTab: async (tabId: number) => {
+      this.strip.activate(this.strip.tab(tabId));
+      await this.settle();
+    },
+    /** Drag a tab to an index, optionally into another window. */
+    dragTab: async (tabId: number, to: { index: number; windowId?: number }) => {
+      const t = this.strip.tab(tabId);
+      if (to.windowId !== undefined && to.windowId !== t.windowId) this.strip.moveAcross(t, this.strip.window(to.windowId), to.index);
+      else this.strip.moveWithin(t, to.index);
+      await this.settle();
+    },
+    navigate: async (tabId: number, url: string) => {
+      this.strip.navigate(this.strip.tab(tabId), this.strip.resolveUrl(url));
+      await this.settle();
+    },
+    reload: async (tabId: number) => {
+      const t = this.strip.tab(tabId);
+      this.strip.navigate(t, t.url, 'reload');
+      await this.settle();
+    },
+    focusWindow: async (windowId: number) => {
+      this.strip.focusWindow(this.strip.window(windowId));
+      await this.settle();
+    },
+    /**
+     * Click the toolbar button. With a popup set, opens it and returns its page context;
+     * otherwise fires action.onClicked with the active tab of the focused window.
+     */
+    clickAction: async (): Promise<PageContext | undefined> => {
+      const popup = await this.asBrowser(() => this.parts.ui.popup.get('default') ?? (this.browser.manifest.action as any)?.default_popup);
+      if (popup) return this.page('popup');
+      const w = this.strip.resolveWindow(undefined);
+      const tab = this.strip.toTab(this.browser.tabs.get(w.activeTabId!)!);
+      this.browser.event('action.onClicked').dispatch(tab);
+      await this.settle();
+      return undefined;
+    },
+    clickNotification: async (id: string, buttonIndex?: number) => {
+      if (buttonIndex === undefined) this.browser.event('notifications.onClicked').dispatch(id);
+      else this.browser.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
+      await this.settle();
+    },
+    closeNotification: async (id: string) => {
+      this.parts.ui.notifications.delete(id);
+      this.browser.event('notifications.onClosed').dispatch(id, true);
+      await this.settle();
+    },
+  };
+
+  /** Run an API call as the browser itself (no verification gate, no context). */
+  private async asBrowser<T>(fn: () => T | Promise<T>): Promise<T> {
+    const prev = this.browser.options.allowUnverified;
+    (this.browser.options as BrowserOptions).allowUnverified = '*';
+    try {
+      return await this.browser.runIn('browser', async () => await fn());
+    } finally {
+      (this.browser.options as BrowserOptions).allowUnverified = prev;
+    }
+  }
+
+  // ------------------------------------------------------------------ worker
+
+  readonly worker = {
+    /** Register the background script loader (the vitest plugin does this from `background`). */
+    register: (loader: WorkerLoader) => this.browser.worker.register(loader),
+    /** Start the service worker. The first start fires runtime.onInstalled. */
+    start: async () => {
+      await this.browser.worker.start('replica.worker.start');
+      await this.settle();
+    },
+    /** The worker goes idle and shuts down: its listeners and globals are gone. */
+    idle: async () => {
+      await this.settle();
+      this.browser.worker.stop();
+    },
+    /** The worker is killed without warning, even with work in flight. */
+    crash: async () => {
+      this.browser.worker.stop();
+    },
+    /** Start the worker again, as Chrome does when an event arrives. */
+    wake: async (reason?: string) => {
+      await this.browser.worker.start(reason ?? 'replica.worker.wake');
+      await this.settle();
+    },
+    /** 'none' (never started), 'starting', 'running' or 'stopped'. */
+    state: (): WorkerState => this.browser.worker.state,
+    /** Run code in the worker's context (as background code). */
+    run: async <T>(fn: () => T | Promise<T>): Promise<T> => this.browser.runIn(WORKER, async () => await fn()),
+  };
+
+  // ------------------------------------------------------------------ clock
+
+  readonly clock = {
+    /** Advance virtual time, firing alarms that come due. Waking the worker if needed. */
+    tick: async (d: string | number) => {
+      advanceClock(this.browser, this.parts.alarms, parseDuration(d));
+      await this.settle();
+    },
+    now: () => this.browser.now,
+    set: (time: number | Date) => {
+      this.browser.now = typeof time === 'number' ? time : time.getTime();
+    },
+  };
+
+  // ------------------------------------------------------------------ permissions
+
+  readonly permissions = {
+    grant: (perms: string[] | chrome.permissions.Permissions) => grant(this.browser, toPermissions(perms)),
+    revoke: (perms: string[] | chrome.permissions.Permissions) => revoke(this.browser, toPermissions(perms)),
+    /** How the simulated user answers chrome.permissions.request(). Default: deny. */
+    answerPrompt: (answer: boolean | ((req: chrome.permissions.Permissions) => boolean)) => {
+      this.parts.prompt.answer = answer;
+    },
+    /** Requests the extension made, in order. */
+    requests: () => this.parts.prompt.requests,
+    has: (p: string) => this.browser.hasPermission(p),
+  };
+
+  // ------------------------------------------------------------------ what the user sees
+
+  readonly notifications = {
+    /** Every notification shown so far, in order. */
+    shown: () => this.parts.ui.shown.map((n) => ({ id: n.id, ...n.options })),
+    /** Notifications currently on screen. */
+    active: () => [...this.parts.ui.notifications.entries()].map(([id, o]) => ({ id, ...o })),
+  };
+
+  readonly action = {
+    badgeText: (tabId?: number) => this.parts.ui.badgeText.get(tabId ?? 'default') ?? this.parts.ui.badgeText.get('default') ?? '',
+    title: (tabId?: number) => this.parts.ui.title.get(tabId ?? 'default') ?? this.parts.ui.title.get('default') ?? this.browser.manifest.name,
+  };
+}
+
+/** Create a standalone replica, for use outside the vitest plugin. */
+export function createReplica(options: ReplicaOptions = {}): Replica {
+  return new Replica(options);
+}

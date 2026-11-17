@@ -42,7 +42,7 @@
     "build": "tsx tools/gen-status.ts && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "mandrel": "tsx mandrel/run.ts",
+    "mandrel": "node tools/run-mandrel.mjs",
     "gate:replay": "tsx tools/gates/replay.ts",
     "gate:stamp": "tsx tools/gates/stamp.ts",
     "gate:coverage": "tsx tools/gates/coverage.ts",

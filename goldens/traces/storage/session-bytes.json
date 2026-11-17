@@ -1,0 +1,114 @@
+{
+  "case": "storage/session-bytes",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "note": "int",
+      "value": 0
+    },
+    {
+      "note": "dbl",
+      "value": 0
+    },
+    {
+      "note": "bool",
+      "value": 0
+    },
+    {
+      "note": "nul",
+      "value": 0
+    },
+    {
+      "note": "s22",
+      "value": 0
+    },
+    {
+      "note": "s23",
+      "value": 32
+    },
+    {
+      "note": "s24",
+      "value": 32
+    },
+    {
+      "note": "s40",
+      "value": 48
+    },
+    {
+      "note": "s100",
+      "value": 112
+    },
+    {
+      "note": "a0",
+      "value": 0
+    },
+    {
+      "note": "a1",
+      "value": 32
+    },
+    {
+      "note": "a2",
+      "value": 64
+    },
+    {
+      "note": "a3",
+      "value": 96
+    },
+    {
+      "note": "a4",
+      "value": 128
+    },
+    {
+      "note": "a8",
+      "value": 256
+    },
+    {
+      "note": "aStr",
+      "value": 64
+    },
+    {
+      "note": "o0",
+      "value": 0
+    },
+    {
+      "note": "o1",
+      "value": 64
+    },
+    {
+      "note": "o2",
+      "value": 128
+    },
+    {
+      "note": "o3",
+      "value": 192
+    },
+    {
+      "note": "oLongKey",
+      "value": 96
+    },
+    {
+      "note": "oNested",
+      "value": 128
+    },
+    {
+      "note": "key22",
+      "value": 0
+    },
+    {
+      "note": "key23",
+      "value": 32
+    },
+    {
+      "note": "key40",
+      "value": 48
+    },
+    {
+      "note": "two keys",
+      "value": 80
+    },
+    {
+      "note": "one of two",
+      "value": 48
+    }
+  ]
+}

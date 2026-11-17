@@ -8,4 +8,5 @@ export default defineCase('runtime/manifest', async (chrome, t) => {
   t.record('platformInfo keys', Object.keys(info).sort());
   const m = chrome.runtime.getManifest();
   t.record('manifest_version', m.manifest_version);
-});
+  await chrome.tabs.getCurrent();
+}, { covers: ['runtime.getPlatformInfo'] });

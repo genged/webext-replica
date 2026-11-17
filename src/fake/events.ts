@@ -1,4 +1,5 @@
 import type { Browser } from './browser.js';
+import { WORKER } from './context.js';
 
 type Listener = (...args: any[]) => any;
 
@@ -70,6 +71,8 @@ export class FakeEvent<F extends Listener = Listener> {
   /** @internal Fire to listeners whose context passes `pred`. */
   dispatchTo(pred: (context: string) => boolean, args: unknown[], onThrow?: (e: unknown) => void): unknown[] {
     this.browser.recordEvent(this.name, args);
+    // A stopped service worker is woken for events it listened to; they are queued for it.
+    if (pred(WORKER)) this.browser.worker.intercept(this.name, args);
     const out: unknown[] = [];
     for (const r of [...this.regs]) {
       if (!pred(r.context) || !this.regs.includes(r)) continue;

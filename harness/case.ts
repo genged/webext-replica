@@ -28,7 +28,10 @@ export interface TraceEntry {
 }
 
 export interface CaseOptions {
-  /** Chrome APIs this case exercises, used by the coverage gate. Derived from calls when omitted. */
+  /**
+   * Behaviors this case verifies without calling or listening to them directly, e.g. the
+   * onMessage listener in the responder page. Calls and listened events count automatically.
+   */
   covers?: string[];
   /**
    * Which probe extension runs the case. 'full' holds tabs, storage and alarms.

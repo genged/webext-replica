@@ -4,6 +4,7 @@
  *   npm run mandrel                 # all cases
  *   npm run mandrel -- tabs/move    # cases whose name starts with a prefix
  *   CHROME_PATH=... npm run mandrel # a specific Chrome for Testing binary
+ *   HEADLESS=1 npm run mandrel      # headless (focus cases will not match)
  *
  * Each case runs RUNS times (default 3). A golden is written only when every run
  * normalizes to the same bytes; otherwise the case is reported as unstable.
@@ -63,7 +64,9 @@ console.log(`mandrel: ${versionLine}`);
 const ctx = await chromium.launchPersistentContext('', {
   channel: executablePath ? undefined : 'chromium',
   executablePath,
-  headless: process.env.HEADED ? false : true,
+  // Headed, under Xvfb on Linux (see tools/run-mandrel.mjs): headless Chrome's window focus
+  // model differs from a desktop's, and everything else records identically.
+  headless: process.env.HEADLESS === '1',
   proxy: { server: `http://127.0.0.1:${port}` },
   args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`],
 });
