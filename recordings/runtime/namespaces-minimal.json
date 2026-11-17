@@ -1,0 +1,22 @@
+{
+  "case": "runtime/namespaces-minimal",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "chrome keys",
+      "value": [
+        "csi",
+        "dom",
+        "extension",
+        "i18n",
+        "loadTimes",
+        "management",
+        "permissions",
+        "runtime",
+        "storage",
+        "tabs",
+        "windows"
+      ]
+    }
+  ]
+}

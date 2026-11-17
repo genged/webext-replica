@@ -170,8 +170,10 @@ Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
 - **alarms**, **notifications**, **action**, **permissions**: everything that doesn't need a
   real user click.
 
-Functions the replica doesn't implement (tab groups, zoom, script injection, ports, …)
-exist, so feature detection works, but they throw `UnsupportedError`. See [SPEC.md](SPEC.md)
+Everything else Chrome exposes exists too, under the same permission rules as Chrome, so
+feature detection works: the rest of tabs and runtime (tab groups, zoom, …) and every other
+namespace (`contextMenus`, `scripting`, `bookmarks`, …). Calling any of it throws
+`UnsupportedError` pointing at SPEC.md. See [SPEC.md](SPEC.md)
 for each behavior, the case that measured it, and what surprised us. For example,
 `storage.session.getBytesInUse({k: 'v'})` is `0`.
 

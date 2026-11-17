@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { evidence, inventory } from './behaviors.js';
 import { parseSpec, type Row } from './gen-status.js';
+import { namespaceSurface } from '../src/generated/type-data.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const BEGIN = '<!-- BEGIN BEHAVIORS (tools/spec-sync.ts) -->';
@@ -48,7 +49,20 @@ for (const [ns, list] of groups) {
   lines.push('');
 }
 lines.push(END);
-const out = spec.slice(0, spec.indexOf(BEGIN)) + lines.join('\n') + spec.slice(spec.indexOf(END) + END.length);
+// Namespaces that exist (so feature detection works) but have nothing implemented.
+const implemented = new Set(rows.map((r) => r.behavior.split('.')[0]));
+const others = Object.keys(namespaceSurface)
+  .map((n) => (n === '_debugger' ? 'debugger' : n))
+  .filter((n) => !implemented.has(n.split('.')[0]))
+  .sort();
+lines.push('', '### Namespaces not implemented', '');
+lines.push(
+  'These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.',
+  '',
+);
+lines.push(others.map((n) => `\`${n}\``).join(', '));
+const tail = spec.slice(spec.indexOf(END) + END.length).replace(/^\n+### Namespaces not implemented[\s\S]*$/, '');
+const out = spec.slice(0, spec.indexOf(BEGIN)) + lines.join('\n') + '\n' + tail.replace(/^\n+/, '');
 writeFileSync(`${root}SPEC.md`, out);
 const tally = (s: string) => rows.filter((r) => r.status === s).length;
 console.log(`SPEC.md: ${rows.length} behaviors (${tally('verified')} verified, ${tally('unverified')} unverified, ${tally('unsupported')} unsupported)`);

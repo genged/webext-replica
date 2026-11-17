@@ -68,6 +68,18 @@ const binary = executablePath ?? chromium.executablePath();
 const versionLine = execFileSync(binary, ['--version']).toString().trim();
 const chromeVersion = versionLine.match(/(\d+\.\d+\.\d+\.\d+)/)?.[1] ?? versionLine;
 console.log(`recorder: ${versionLine}`);
+// Recording a few cases with a different Chrome than the rest would mix versions in
+// recordings/. Only a full run (the chrome-update workflow) may change the version.
+const recorded = existsSync(join(recordings, VERSION_FILE)) ? JSON.parse(readFileSync(join(recordings, VERSION_FILE), 'utf8')).chrome : chromeVersion;
+if (filters.length && recorded !== chromeVersion) {
+  console.error(
+    `recorder: recordings/ is recorded with Chrome ${recorded}, but this Chrome is ${chromeVersion}.\n` +
+      `  Install it:  npx @puppeteer/browsers install chrome@${recorded} --path ~/.cache/cft\n` +
+      `  then:        CHROME_PATH=<path to that chrome> npm run record -- ${filters.join(' ')}\n` +
+      `  (A full run without case filters re-records everything with this Chrome.)`,
+  );
+  process.exit(1);
+}
 
 const ctx = await chromium.launchPersistentContext('', {
   channel: executablePath ? undefined : 'chromium',
