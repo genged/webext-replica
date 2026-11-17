@@ -1,0 +1,9 @@
+{
+  "name": "tab-tidy-jest",
+  "private": true,
+  "description": "The tab-tidy demo extension, tested with Jest instead of vitest.",
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc --noEmit"
+  }
+}
