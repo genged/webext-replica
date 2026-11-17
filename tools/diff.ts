@@ -1,4 +1,4 @@
-/** A small line diff (LCS) for golden mismatches. */
+/** A small line diff (LCS) for recording mismatches. */
 export function diffLines(expected: string, actual: string, maxLines = 40): string {
   const a = expected.split('\n');
   const b = actual.split('\n');

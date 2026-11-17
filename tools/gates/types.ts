@@ -4,7 +4,7 @@
  * namespace must exist on the fake `chrome` (so code that type-checks finds it at runtime).
  * Members the fake has that @types/chrome lacks are listed as type drift (Chrome has them,
  * the types don't yet) without failing.
- * The other half of the gate is `tsc --noEmit` over the whole repo (npm run gate:types).
+ * The other half of the gate is `tsc --noEmit` over the whole repo (npm run check:types).
  */
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

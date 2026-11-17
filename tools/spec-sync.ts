@@ -1,11 +1,11 @@
 /**
  * Refreshes the behavior table in SPEC.md between the BEGIN/END markers.
  *
- *  - New behaviors get a row: verified if the fake implements it and a golden exercises
- *    it, prior if implemented without evidence, unsupported otherwise.
- *  - Existing rows keep their notes; the evidence column is refreshed. A prior row with
+ *  - New behaviors get a row: verified if the fake implements it and a recording exercises
+ *    it, unverified if implemented without evidence, unsupported otherwise.
+ *  - Existing rows keep their notes; the evidence column is refreshed. A unverified row with
  *    evidence is promoted to verified, unless its notes say "(pinned)": that is how a
- *    behavior whose evidence is partial stays prior by hand.
+ *    behavior whose evidence is partial stays unverified by hand.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { evidence, inventory } from './behaviors.js';
@@ -23,12 +23,12 @@ const ev = evidence();
 const rows: Row[] = inventory().map((b) => {
   const cases = [...(ev.get(b.name) ?? [])].sort();
   const old = existing.get(b.name);
-  let status: Row['status'] = old?.status ?? (!b.implemented ? 'unsupported' : cases.length ? 'verified' : 'prior');
+  let status: Row['status'] = old?.status ?? (!b.implemented ? 'unsupported' : cases.length ? 'verified' : 'unverified');
   const pinned = /\(pinned\)/.test(old?.notes ?? '');
   if (!b.implemented) status = 'unsupported';
-  else if (status === 'unsupported') status = cases.length ? 'verified' : 'prior';
-  else if (status === 'prior' && cases.length && !pinned) status = 'verified';
-  else if (status === 'verified' && !cases.length) status = 'prior';
+  else if (status === 'unsupported') status = cases.length ? 'verified' : 'unverified';
+  else if (status === 'unverified' && cases.length && !pinned) status = 'verified';
+  else if (status === 'verified' && !cases.length) status = 'unverified';
   return { behavior: b.name, status, cases: status === 'unsupported' ? [] : cases, notes: old?.notes ?? '' };
 });
 
@@ -40,7 +40,7 @@ for (const r of rows) {
 const lines: string[] = [BEGIN, ''];
 for (const [ns, list] of groups) {
   const count = (s: string) => list.filter((r) => r.status === s).length;
-  lines.push(`### ${ns}`, '', `${count('verified')} verified · ${count('prior')} prior · ${count('unsupported')} unsupported`, '');
+  lines.push(`### ${ns}`, '', `${count('verified')} verified · ${count('unverified')} unverified · ${count('unsupported')} unsupported`, '');
   lines.push('| Behavior | Status | Evidence (cases) | Notes |', '| --- | --- | --- | --- |');
   for (const r of list) {
     lines.push(`| \`${r.behavior}\` | ${r.status} | ${r.cases.join(', ') || '—'} | ${r.notes} |`);
@@ -51,4 +51,4 @@ lines.push(END);
 const out = spec.slice(0, spec.indexOf(BEGIN)) + lines.join('\n') + spec.slice(spec.indexOf(END) + END.length);
 writeFileSync(`${root}SPEC.md`, out);
 const tally = (s: string) => rows.filter((r) => r.status === s).length;
-console.log(`SPEC.md: ${rows.length} behaviors (${tally('verified')} verified, ${tally('prior')} prior, ${tally('unsupported')} unsupported)`);
+console.log(`SPEC.md: ${rows.length} behaviors (${tally('verified')} verified, ${tally('unverified')} unverified, ${tally('unsupported')} unsupported)`);

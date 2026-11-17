@@ -1,6 +1,6 @@
 /**
  * The other end of messaging cases: an extension page that answers runtime messages.
- * Installed in mandrel/probe-ext/page.html in Chrome, and in a page context in the fake.
+ * Installed in recorder/extension/page.html in Chrome, and in a page context in the fake.
  * The message's `op` picks the listener's behavior.
  */
 export function installResponder(c: typeof chrome) {

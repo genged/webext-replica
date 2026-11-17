@@ -1,12 +1,12 @@
 /**
- * The mandrel: runs every case in real Chrome and writes golden traces.
+ * The recorder: runs every case in real Chrome and writes recordings.
  *
- *   npm run mandrel                 # all cases
- *   npm run mandrel -- tabs/move    # cases whose name starts with a prefix
- *   CHROME_PATH=... npm run mandrel # a specific Chrome for Testing binary
- *   HEADLESS=1 npm run mandrel      # headless (focus cases will not match)
+ *   npm run record                 # all cases
+ *   npm run record -- tabs/move    # cases whose name starts with a prefix
+ *   CHROME_PATH=... npm run record # a specific Chrome for Testing binary
+ *   HEADLESS=1 npm run record      # headless (focus cases will not match)
  *
- * Each case runs RUNS times (default 3). A golden is written only when every run
+ * Each case runs RUNS times (default 3). A recording is written only when every run
  * normalizes to the same bytes; otherwise the case is reported as unstable.
  */
 import { build } from 'esbuild';
@@ -17,35 +17,35 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
 import { chromium, type Worker } from 'playwright';
-import { goldenFile } from '../harness/normalize.js';
+import { recordingFile } from '../harness/normalize.js';
 import { cases } from '../cases/index.js';
-import { stampFor } from '../tools/stamp-lib.js';
+import { VERSION_FILE, versionFileFor } from '../tools/recordings-lib.js';
 
 const root = new URL('..', import.meta.url).pathname;
-const probe = join(root, 'mandrel/probe-ext');
-const dist = join(probe, 'dist');
-const goldens = join(root, 'goldens/traces');
-const raw = join(root, '.mandrel-raw');
+const extension = join(root, 'recorder/extension');
+const dist = join(extension, 'dist');
+const recordings = join(root, 'recordings');
+const raw = join(root, '.recorder-raw');
 const RUNS = Number(process.env.RUNS ?? 3);
 const filters = process.argv.slice(2);
 
 execFileSync('npx', ['tsx', join(root, 'tools/gen-cases.ts')], { stdio: 'inherit' });
 rmSync(dist, { recursive: true, force: true });
-const PROBES = { full: 'manifest.json', minimal: 'manifest.minimal.json' } as const;
-for (const [name, manifest] of Object.entries(PROBES)) {
+const EXTENSIONS = { full: 'manifest.json', minimal: 'manifest.minimal.json' } as const;
+for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   const out = join(dist, name);
   await build({
-    entryPoints: { sw: join(probe, 'src/sw.ts'), page: join(probe, 'src/page.ts') },
+    entryPoints: { sw: join(extension, 'src/sw.ts'), page: join(extension, 'src/page.ts') },
     bundle: true,
     format: 'esm',
     target: 'chrome120',
     outdir: out,
     logLevel: 'warning',
   });
-  cpSync(join(probe, manifest), join(out, 'manifest.json'));
-  cpSync(join(probe, 'page.html'), join(out, 'page.html'));
+  cpSync(join(extension, manifest), join(out, 'manifest.json'));
+  cpSync(join(extension, 'page.html'), join(out, 'page.html'));
 }
-const extDirs = Object.keys(PROBES).map((n) => join(dist, n)).join(',');
+const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
 
 // Every http:// request goes through this proxy and gets an empty page.
 const server = createServer((_req, res) => {
@@ -59,28 +59,28 @@ const executablePath = process.env.CHROME_PATH || undefined;
 const binary = executablePath ?? chromium.executablePath();
 const versionLine = execFileSync(binary, ['--version']).toString().trim();
 const chromeVersion = versionLine.match(/(\d+\.\d+\.\d+\.\d+)/)?.[1] ?? versionLine;
-console.log(`mandrel: ${versionLine}`);
+console.log(`recorder: ${versionLine}`);
 
 const ctx = await chromium.launchPersistentContext('', {
   channel: executablePath ? undefined : 'chromium',
   executablePath,
-  // Headed, under Xvfb on Linux (see tools/run-mandrel.mjs): headless Chrome's window focus
+  // Headed, under Xvfb on Linux (see tools/run-recorder.mjs): headless Chrome's window focus
   // model differs from a desktop's, and everything else records identically.
   headless: process.env.HEADLESS === '1',
   proxy: { server: `http://127.0.0.1:${port}` },
   args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`],
 });
-while (ctx.serviceWorkers().length < Object.keys(PROBES).length) await ctx.waitForEvent('serviceworker');
+while (ctx.serviceWorkers().length < Object.keys(EXTENSIONS).length) await ctx.waitForEvent('serviceworker');
 const workers = new Map<string, Worker>();
 const owner = new Map<string, Worker>();
 for (const w of ctx.serviceWorkers()) {
-  const probeName: string = await w.evaluate(() => (self as any).__probe);
-  workers.set(probeName, w);
+  const extensionName: string = await w.evaluate(() => (self as any).__extension);
+  workers.set(extensionName, w);
   for (const n of await w.evaluate(() => (self as any).__caseNames() as string[])) owner.set(n, w);
 }
 const names = [...owner.keys()].sort();
 const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
-mkdirSync(goldens, { recursive: true });
+mkdirSync(recordings, { recursive: true });
 mkdirSync(raw, { recursive: true });
 
 let unstable = 0;
@@ -88,14 +88,14 @@ for (const name of selected) {
   const outputs: string[] = [];
   for (let i = 0; i < RUNS; i++) {
     const trace = await owner.get(name)!.evaluate((n) => (self as any).__runCase(n), name);
-    const out = goldenFile(name, chromeVersion, trace, cases.find((c) => c.name === name)!.options);
+    const out = recordingFile(name, chromeVersion, trace, cases.find((c) => c.name === name)!.options);
     outputs.push(out);
     const rawFile = join(raw, `${name}.run${i}.json`);
     mkdirSync(dirname(rawFile), { recursive: true });
     writeFileSync(rawFile, JSON.stringify(trace, null, 2));
   }
   const stable = outputs.every((o) => o === outputs[0]);
-  const file = join(goldens, `${name}.json`);
+  const file = join(recordings, `${name}.json`);
   if (stable) {
     mkdirSync(dirname(file), { recursive: true });
     const changed = !existsSync(file) || readFileSync(file, 'utf8') !== outputs[0];
@@ -103,7 +103,7 @@ for (const name of selected) {
     console.log(`  ${changed ? 'changed ' : 'same    '} ${name}`);
   } else {
     unstable++;
-    console.log(`  UNSTABLE ${name} (runs disagree; see .mandrel-raw/${name}.run*.json)`);
+    console.log(`  UNSTABLE ${name} (runs disagree; see .recorder-raw/${name}.run*.json)`);
     for (let i = 0; i < RUNS; i++) writeFileSync(join(raw, `${name}.norm${i}.json`), outputs[i]);
   }
 }
@@ -111,19 +111,19 @@ for (const name of selected) {
 await ctx.close();
 server.close();
 
-// Drop goldens whose case no longer exists, then restamp.
+// Drop recordings whose case no longer exists, then rewrite chrome-version.json.
 const walk = (d: string, acc: string[] = []) => {
   for (const f of readdirSync(d, { withFileTypes: true })) {
     const p = join(d, f.name);
     if (f.isDirectory()) walk(p, acc);
-    else if (f.name.endsWith('.json')) acc.push(p);
+    else if (f.name.endsWith('.json') && f.name !== VERSION_FILE) acc.push(p);
   }
   return acc;
 };
-for (const f of walk(goldens)) {
-  const n = f.slice(goldens.length + 1, -'.json'.length);
+for (const f of walk(recordings)) {
+  const n = f.slice(recordings.length + 1, -'.json'.length);
   if (!names.includes(n)) { rmSync(f); console.log(`  removed  ${n}`); }
 }
-writeFileSync(join(root, 'goldens/STAMP'), stampFor(join(root, 'goldens'), chromeVersion));
-console.log(`mandrel: ${selected.length - unstable}/${selected.length} stable, stamped Chrome ${chromeVersion}`);
+writeFileSync(join(recordings, VERSION_FILE), versionFileFor(recordings, chromeVersion));
+console.log(`recorder: ${selected.length - unstable}/${selected.length} stable, recorded with Chrome ${chromeVersion}`);
 if (unstable) process.exitCode = 1;

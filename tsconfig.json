@@ -13,6 +13,6 @@
     "outDir": "dist",
     "rootDir": "."
   },
-  "include": ["src", "cases", "mandrel", "tools", "test", "vitest.config.ts"],
-  "exclude": ["node_modules", "dist", "mandrel/probe-ext/dist"]
+  "include": ["src", "cases", "recorder", "tools", "test", "vitest.config.ts"],
+  "exclude": ["node_modules", "dist", "recorder/extension/dist"]
 }

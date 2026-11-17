@@ -16,5 +16,5 @@ export default defineCase(
     t.record('has storage', typeof chrome.storage);
     t.record('has alarms', typeof (chrome as any).alarms);
   },
-  { probe: 'minimal' },
+  { extension: 'minimal' },
 );

@@ -7,7 +7,7 @@ export default defineConfig({
       manifest: './test/fixtures/ext/manifest.json',
       background: './test/fixtures/ext/src/background.ts',
       chrome: 'stable',
-      // The fixture's background registers listeners for prior (unverified) APIs.
+      // The fixture's background registers listeners for unverified (unverified) APIs.
       allowUnverified: ['alarms', 'notifications', 'action'],
     }),
   ],

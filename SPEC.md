@@ -6,23 +6,23 @@ the status the fake checks at runtime.
 
 | Status | Meaning | At test time |
 | --- | --- | --- |
-| **verified** | A golden trace recorded in real Chrome backs it, and the fake replays that trace byte for byte. | Allowed. |
-| **prior** | Implemented from Chrome's docs or by analogy, but no golden trace covers it yet. | Throws `UnverifiedError` unless allowed with `allowUnverified`. |
+| **verified** | A recording from real Chrome backs it, and the fake reproduces it byte for byte. | Allowed. |
+| **unverified** | Implemented from Chrome's docs or by analogy, but no recording covers it yet. | Throws `UnverifiedError` unless allowed with `allowUnverified`. |
 | **unsupported** | Not implemented. The function or event still exists, so feature detection behaves as in Chrome. | Throws `UnsupportedError` unless allowed. Even if allowed, unsupported functions still throw and unsupported events never fire. |
 
-Verified against **Chrome for Testing 153.0.8010.12** (see `goldens/STAMP`).
+Verified against **Chrome for Testing 153.0.8010.12** (see `recordings/chrome-version.json`).
 
 ## How evidence is produced
 
 1. A case (`cases/**/*.case.ts`) is written once. It receives either real `chrome` or
    the fake, calls the API, and listens to events. The harness records every call's
    arguments and result or error, and the events that fire.
-2. The mandrel (`mandrel/run.ts`) loads two probe extensions into Chrome for Testing
+2. The recorder (`recorder/run.ts`) loads two extensions into Chrome for Testing
    (headed, under Xvfb on Linux):
    `full` (tabs, storage, alarms) and `minimal` (storage, plus a host permission for
-   `http://a.test/*`). It runs each case 3 times. A golden is written only if all runs
+   `http://a.test/*`). It runs each case 3 times. A recording is written only if all runs
    normalize to identical bytes. Otherwise the case is reported as unstable.
-3. The replay gate runs every case against the fake and requires byte-identical output.
+3. The match gate runs every case against the fake and requires byte-identical output.
 
 ### Normalization
 
@@ -45,7 +45,7 @@ the data it changes is not observable behavior:
   events keep their order per tab, but are grouped by tab, because parallel page loads
   finish in a random order (`tabs/create-events`).
 
-## What the mandrel measured
+## What the recorder measured
 
 Chrome behaviors that are easy to get wrong, each backed by a named case:
 
@@ -105,7 +105,7 @@ Chrome behaviors that are easy to get wrong, each backed by a named case:
 - `storage.sync` rejects an item over 8192 bytes with `Resource::kQuotaBytesPerItem quota
   exceeded`. `storage.session` rejects over 10 MB with `Session storage quota bytes
   exceeded. Values were not stored.` (`storage/quota`). Sync's write-rate quota
-  (`MAX_WRITE_OPERATIONS_PER_MINUTE`) is real: the mandrel itself hit it.
+  (`MAX_WRITE_OPERATIONS_PER_MINUTE`) is real: the recorder itself hit it.
 
 **Runtime**
 - A context never receives its own message. With no other receiver, `sendMessage` rejects
@@ -124,18 +124,18 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 - **Window focus needs a display.** In headless Chrome, focus flips to `WINDOW_ID_NONE`
   and `windows.getCurrent()` can return a window the extension never touched. So the
-  mandrel runs Chrome headed, under Xvfb on Linux (`npm run mandrel`). Every other golden
+  recorder runs Chrome headed, under Xvfb on Linux (`npm run record`). Every other recording
   is byte-identical headed vs headless. Basic focus is verified (`windows/focus`): the
   created or updated window takes focus and fires `onFocusChanged`, `focused: false`
   doesn't take it, and `currentWindow` and `lastFocusedWindow` follow it. Anything that
   needs a window manager is not verified: which window gets focus after the focused one
   closes, and minimize or maximize (Xvfb has no window manager, so `state` changes are
   ignored).
-- **The service worker lifecycle** (`replica.worker`) is modeled, not verified. The probe
-  runs cases inside its own worker, so it can't stop itself. A mandrel driver that stops the
+- **The service worker lifecycle** (`replica.worker`) is modeled, not verified. The recorder extension
+  runs cases inside its own worker, so it can't stop itself. A recorder driver that stops the
   worker over CDP is on the roadmap.
 - **IDL-defined APIs** (`alarms`, `notifications`, `action`, `permissions`) have no
-  vendored schema, so their arguments aren't validated, and every behavior is prior.
+  vendored schema, so their arguments aren't validated, and every behavior is unverified.
 
 ## Behaviors
 
@@ -143,77 +143,77 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### action
 
-0 verified · 8 prior · 10 unsupported
+0 verified · 8 unverified · 10 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `action.disable` | unsupported | — |  |
 | `action.enable` | unsupported | — |  |
 | `action.getBadgeBackgroundColor` | unsupported | — |  |
-| `action.getBadgeText` | prior | — |  |
+| `action.getBadgeText` | unverified | — |  |
 | `action.getBadgeTextColor` | unsupported | — |  |
-| `action.getPopup` | prior | — |  |
-| `action.getTitle` | prior | — |  |
+| `action.getPopup` | unverified | — |  |
+| `action.getTitle` | unverified | — |  |
 | `action.getUserSettings` | unsupported | — |  |
 | `action.isEnabled` | unsupported | — |  |
-| `action.onClicked` | prior | — |  |
+| `action.onClicked` | unverified | — |  |
 | `action.onUserSettingsChanged` | unsupported | — |  |
 | `action.openPopup` | unsupported | — |  |
-| `action.setBadgeBackgroundColor` | prior | — |  |
-| `action.setBadgeText` | prior | — |  |
+| `action.setBadgeBackgroundColor` | unverified | — |  |
+| `action.setBadgeText` | unverified | — |  |
 | `action.setBadgeTextColor` | unsupported | — |  |
 | `action.setIcon` | unsupported | — |  |
-| `action.setPopup` | prior | — |  |
-| `action.setTitle` | prior | — |  |
+| `action.setPopup` | unverified | — |  |
+| `action.setTitle` | unverified | — |  |
 
 ### alarms
 
-0 verified · 6 prior · 0 unsupported
+0 verified · 6 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `alarms.clear` | prior | — |  |
-| `alarms.clearAll` | prior | — |  |
-| `alarms.create` | prior | — |  |
-| `alarms.get` | prior | — |  |
-| `alarms.getAll` | prior | — |  |
-| `alarms.onAlarm` | prior | — |  |
+| `alarms.clear` | unverified | — |  |
+| `alarms.clearAll` | unverified | — |  |
+| `alarms.create` | unverified | — |  |
+| `alarms.get` | unverified | — |  |
+| `alarms.getAll` | unverified | — |  |
+| `alarms.onAlarm` | unverified | — |  |
 
 ### notifications
 
-0 verified · 7 prior · 3 unsupported
+0 verified · 7 unverified · 3 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `notifications.clear` | prior | — |  |
-| `notifications.create` | prior | — |  |
-| `notifications.getAll` | prior | — |  |
+| `notifications.clear` | unverified | — |  |
+| `notifications.create` | unverified | — |  |
+| `notifications.getAll` | unverified | — |  |
 | `notifications.getPermissionLevel` | unsupported | — |  |
-| `notifications.onButtonClicked` | prior | — |  |
-| `notifications.onClicked` | prior | — |  |
-| `notifications.onClosed` | prior | — |  |
+| `notifications.onButtonClicked` | unverified | — |  |
+| `notifications.onClicked` | unverified | — |  |
+| `notifications.onClosed` | unverified | — |  |
 | `notifications.onPermissionLevelChanged` | unsupported | — |  |
 | `notifications.onShowSettings` | unsupported | — |  |
-| `notifications.update` | prior | — |  |
+| `notifications.update` | unverified | — |  |
 
 ### permissions
 
-0 verified · 6 prior · 2 unsupported
+0 verified · 6 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `permissions.addHostAccessRequest` | unsupported | — |  |
-| `permissions.contains` | prior | — |  |
-| `permissions.getAll` | prior | — |  |
-| `permissions.onAdded` | prior | — |  |
-| `permissions.onRemoved` | prior | — |  |
-| `permissions.remove` | prior | — |  |
+| `permissions.contains` | unverified | — |  |
+| `permissions.getAll` | unverified | — |  |
+| `permissions.onAdded` | unverified | — |  |
+| `permissions.onRemoved` | unverified | — |  |
+| `permissions.remove` | unverified | — |  |
 | `permissions.removeHostAccessRequest` | unsupported | — |  |
-| `permissions.request` | prior | — |  |
+| `permissions.request` | unverified | — |  |
 
 ### runtime
 
-5 verified · 2 prior · 24 unsupported
+5 verified · 2 unverified · 24 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -230,9 +230,9 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.onConnect` | unsupported | — |  |
 | `runtime.onConnectExternal` | unsupported | — |  |
 | `runtime.onConnectNative` | unsupported | — |  |
-| `runtime.onInstalled` | prior | — |  |
+| `runtime.onInstalled` | unverified | — |  |
 | `runtime.onMessage` | verified | runtime/messaging |  |
-| `runtime.onMessageExternal` | prior | — |  |
+| `runtime.onMessageExternal` | unverified | — |  |
 | `runtime.onRestartRequired` | unsupported | — |  |
 | `runtime.onStartup` | unsupported | — |  |
 | `runtime.onSuspend` | unsupported | — |  |
@@ -251,7 +251,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### storage
 
-32 verified · 1 prior · 0 unsupported
+32 verified · 1 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -267,7 +267,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `storage.managed.get` | verified | storage/areas, storage/edge-values |  |
 | `storage.managed.getBytesInUse` | verified | storage/areas |  |
 | `storage.managed.getKeys` | verified | storage/areas |  |
-| `storage.managed.onChanged` | prior | — |  |
+| `storage.managed.onChanged` | unverified | — |  |
 | `storage.managed.remove` | verified | storage/areas |  |
 | `storage.managed.set` | verified | storage/edge-values |  |
 | `storage.managed.setAccessLevel` | verified | storage/areas |  |
@@ -291,7 +291,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### tabs
 
-18 verified · 0 prior · 24 unsupported
+18 verified · 0 unverified · 24 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -340,7 +340,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### windows
 
-10 verified · 0 prior · 1 unsupported
+10 verified · 0 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |

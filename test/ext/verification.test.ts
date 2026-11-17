@@ -6,7 +6,7 @@ test('unsupported APIs fail loudly with a pointer to SPEC.md', async () => {
   await expect(async () => chrome.tabs.captureVisibleTab()).rejects.toThrow(/see SPEC.md#tabs.captureVisibleTab/);
 });
 
-test('prior (unverified) behaviors fail unless allowed', async () => {
+test('unverified (unverified) behaviors fail unless allowed', async () => {
   const strict = createReplica({ manifest: { manifest_version: 3, name: 'x', version: '1', permissions: ['alarms'] } });
   expect(() => strict.chrome.alarms.create('a', { delayInMinutes: 1 })).toThrow(UnverifiedError);
   expect(() => strict.chrome.alarms.create('a', { delayInMinutes: 1 })).toThrow(/Allow with: replica\(\{ allowUnverified: \['alarms.create'\] \}\)/);

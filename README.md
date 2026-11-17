@@ -109,12 +109,12 @@ its own `runtime.sendMessage`.
 
 ```
 ✗ chrome.alarms.create is not verified in webext-replica (Chrome 153.0.8010.12)
-  Status: prior — see SPEC.md#alarms.create
+  Status: unverified — see SPEC.md#alarms.create
   Allow with: replica({ allowUnverified: ['alarms.create'] })
 ```
 
-Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a golden trace from a named
-Chrome version), **prior** (implemented, not yet verified), or **unsupported**. A test that
+Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a recording from a named
+Chrome version), **unverified** (implemented, not yet verified), or **unsupported**. A test that
 touches anything but verified behavior fails with a pointer to its SPEC.md entry, unless
 you opt in. `allowUnverified` takes names (`'alarms.create'`), namespaces (`'alarms'`) or
 `'*'`.
@@ -128,7 +128,7 @@ npx webext-replica report src
 ```
   ✓ chrome.tabs.query            verified (Chrome 153.0.8010.12)  src/background.ts
   ✓ chrome.storage.local.set     verified (Chrome 153.0.8010.12)  src/background.ts
-  ~ chrome.alarms.create         prior                            src/background.ts
+  ~ chrome.alarms.create         unverified                            src/background.ts
 ```
 
 ## What's covered
@@ -143,7 +143,7 @@ Release 0.1 is verified against **Chrome for Testing 153.0.8010.12**:
   `onChanged`, value conversion, quotas, and session storage's heap-byte accounting.
 - **runtime**: messaging between contexts, getURL, getManifest, id, lastError.
 
-`alarms`, `notifications`, `action` and `permissions` are implemented as prior.
+`alarms`, `notifications`, `action` and `permissions` are implemented as unverified.
 Everything else in those namespaces exists, so feature detection works, but throws
 `UnsupportedError`. See [SPEC.md](SPEC.md) for each behavior, the case that measured it,
 and what surprised us. For example, `storage.session.getBytesInUse({k: 'v'})` is `0`.
@@ -152,17 +152,17 @@ and what surprised us. For example, `storage.session.getBytesInUse({k: 'v'})` is
 
 ```
 cases/        one script per behavior, runs in both worlds
-mandrel/      real Chrome: a probe MV3 extension driven by Playwright
-goldens/      normalized traces + STAMP (Chrome version + hash)
+recorder/      real Chrome: an MV3 extension driven by Playwright
+recordings/      normalized traces + chrome-version.json (Chrome version + hash)
 src/fake/     the replica
-tools/gates/  replay · stamp · coverage · types (no browser)
+tools/gates/  match · recordings · coverage · types (no browser)
 ```
 
 1. A **case** calls the API through a recording proxy and listens to events.
-2. The **mandrel** runs every case 3× in Chrome for Testing (headed under Xvfb). A golden
+2. The **recorder** runs every case 3× in Chrome for Testing (headed under Xvfb). A recording
    is written only if all runs agree after normalization: IDs become `$tab1`, timestamps
    and display geometry are dropped.
-3. **Replay** runs every case against the replica and requires the same bytes.
+3. **Match** runs every case against the replica and requires the same bytes.
 4. A fast-check **generator** adds random tab-strip call sequences. Its first run found
    a dozen behaviors no hand-written case covered, such as Chromium's `FixOpeners` and
    `ForgetAllOpeners`, the index-based selection model, and how `tabs.move` places
@@ -172,12 +172,12 @@ Four gates run on every push, without a browser:
 
 | Gate | Blocks |
 | --- | --- |
-| Replay | Any behavior drift in the replica |
-| Golden stamp | Editing expected results to make tests pass |
+| Match | Any behavior drift in the replica |
+| Recordings | Editing expected results to make tests pass |
 | Coverage | Silent gaps between Chromium's API schema, SPEC.md and the evidence |
 | Types | Drift between the replica's surface and `@types/chrome` |
 
-A daily canary re-records every case when Chrome stable changes, and opens a pull request
+A daily workflow (`chrome-update.yml`) re-records every case when Chrome stable changes, and opens a pull request
 such as "Chrome 154 changed 3 behaviors", with the trace diffs. A maintainer hands that PR
 to an agent: `@codex` on the PR, or `codex` locally. The agent follows
 [AGENTS.md](AGENTS.md), and the gates stop it from editing expected results.
@@ -187,15 +187,15 @@ See [examples/tab-tidy](examples/tab-tidy) for a complete demo extension and its
 ## Developing
 
 ```bash
-npm test               # unit tests + replay of every golden
-npm run gates          # the four CI gates
-npm run mandrel        # re-record goldens in real Chrome (needs xvfb on Linux)
-npm run mandrel -- tabs/move   # one prefix
-npm run show -- tabs/move      # compact view of a golden
+npm test               # unit tests + the fake checked against every recording
+npm run check          # the four CI gates
+npm run record        # re-record recordings in real Chrome (needs xvfb on Linux)
+npm run record -- tabs/move   # one prefix
+npm run show -- tabs/move      # compact view of a recording
 npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, status
 ```
 
-To add a behavior: write a case in `cases/`, run the mandrel, make replay pass, then run
+To add a behavior: write a case in `cases/`, run the recorder, make the match gate pass, then run
 `npm run gen`. The SPEC.md row promotes itself to verified.
 
 ## License

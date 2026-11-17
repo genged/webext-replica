@@ -38,7 +38,7 @@
         },
         "description": "Runs webext-replica cases in real Chrome. Never published.",
         "manifest_version": 3,
-        "name": "webext-replica probe",
+        "name": "webext-replica recorder",
         "permissions": [
           "tabs",
           "storage",

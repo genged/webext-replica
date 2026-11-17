@@ -1,12 +1,12 @@
 /**
  * The behavior inventory: every function and event of the in-scope namespaces, whether
- * the fake implements it, and which golden traces exercise it.
+ * the fake implements it, and which recordings exercise it.
  */
 import { readFileSync } from 'node:fs';
 import { Browser } from '../src/fake/browser.js';
 import { buildChrome, FIRED_EVENTS, UNSUPPORTED } from '../src/fake/chrome.js';
 import { schemas } from '../src/generated/schemas.js';
-import { traceFiles } from './stamp-lib.js';
+import { recordingFiles } from './recordings-lib.js';
 import type { TraceEntry } from '../harness/case.js';
 import { cases } from '../cases/index.js';
 
@@ -47,7 +47,7 @@ export function inventory(): Behavior[] {
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-/** behavior name -> cases whose golden trace calls it or records it firing. */
+/** behavior name -> cases whose recording calls it or records it firing. */
 export function evidence(): Map<string, Set<string>> {
   const m = new Map<string, Set<string>>();
   const visit = (e: TraceEntry, c: string) => {
@@ -55,15 +55,15 @@ export function evidence(): Map<string, Set<string>> {
     if (n) (m.get(n) ?? m.set(n, new Set()).get(n)!).add(c);
     e.events?.forEach((x) => visit(x, c));
   };
-  const withGolden = new Set<string>();
-  for (const f of traceFiles(`${root}goldens`)) {
+  const withRecording = new Set<string>();
+  for (const f of recordingFiles(`${root}recordings`)) {
     const g = JSON.parse(readFileSync(f, 'utf8'));
-    withGolden.add(g.case);
+    withRecording.add(g.case);
     g.trace.forEach((e: TraceEntry) => visit(e, g.case));
   }
   // Behaviors a case verifies indirectly, declared with `covers` (e.g. the responder page's onMessage).
   for (const c of cases) {
-    if (!withGolden.has(c.name)) continue;
+    if (!withRecording.has(c.name)) continue;
     for (const n of c.options.covers ?? []) (m.get(n) ?? m.set(n, new Set()).get(n)!).add(c.name);
   }
   return m;

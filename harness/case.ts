@@ -1,8 +1,8 @@
 /**
  * The case harness. A case is written once and runs in two worlds:
  *
- *   - the mandrel: inside the probe extension's service worker in real Chrome
- *   - replay:      in Node, against the fake
+ *   - the recorder: inside the recorder extension's service worker in real Chrome
+ *   - the fake:    in Node, against webext-replica
  *
  * The harness wraps `chrome` in a recording proxy. Every API call made through it
  * becomes a trace entry `{ call, args, result | error }`. Events from `t.listen`-ed
@@ -34,28 +34,28 @@ export interface CaseOptions {
    */
   covers?: string[];
   /**
-   * Which probe extension runs the case. 'full' holds tabs, storage and alarms.
+   * Which recorder extension runs the case. 'full' holds tabs, storage and alarms.
    * 'minimal' holds only storage and a host permission for http://a.test/*.
    */
-  probe?: 'full' | 'minimal';
+  extension?: 'full' | 'minimal';
   /**
    * Orderings the case does NOT guarantee. Events listed in `perTab` keep their order
    * within each tab, but events for different tabs may interleave (parallel page loads),
    * so normalization sorts them by tab.
    */
   ordering?: { perTab?: string[] };
-  /** Number of runs in the mandrel that must agree before a golden is written. */
+  /** Number of runs in the recorder that must agree before a recording is written. */
   runs?: number;
 }
 
 export interface World {
-  /** 'chrome' in the mandrel, 'replica' in replay. Cases must not branch on this. */
+  /** 'chrome' in the recorder, 'replica' in the fake. Cases must not branch on this. */
   readonly name: 'chrome' | 'replica';
   /** Wait until no listened event has arrived for a while (Chrome) or drain the task queue (fake). */
   settle(): Promise<void>;
   /** Open an extension page that runs harness/responder.ts. Returns its tab. */
   openPage(): Promise<chrome.tabs.Tab>;
-  /** URL served by the mandrel's local page server. The fake treats it like any other URL. */
+  /** URL served by the recorder's local page server. The fake treats it like any other URL. */
   url(host: string, path?: string): string;
 }
 
@@ -70,7 +70,7 @@ export interface CaseContext {
   createTabs(windowId: number, n: number, opts?: { hosts?: string[] }): Promise<chrome.tabs.Tab[]>;
   /** Create a window with one loaded page (not recorded). The window's tabs are returned in `tabs`. */
   createWindow(opts?: { host?: string }): Promise<chrome.windows.Window>;
-  /** Open the probe's responder page in a new window (see World.openPage). */
+  /** Open the recorder extension's responder page in a new window (see World.openPage). */
   openPage(): Promise<chrome.tabs.Tab>;
   /** Wait (quietly) until a tab has finished loading. Listened events are recorded. */
   waitForLoad(tabId: number): Promise<void>;

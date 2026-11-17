@@ -1,22 +1,22 @@
-/** Runs a case against the fake. Shared by the replay gate and the test suite. */
+/** Runs a case against the fake. Shared by the match gate and the test suite. */
 import { readFileSync } from 'node:fs';
 import { Browser } from '../src/fake/browser.js';
 import { buildChrome } from '../src/fake/chrome.js';
 import { WORKER, pageContext } from '../src/fake/context.js';
 import { installResponder } from './responder.js';
 import { runCase, type CaseDef, type World } from './case.js';
-import { goldenFile } from './normalize.js';
+import { recordingFile } from './normalize.js';
 
 const root = new URL('..', import.meta.url).pathname;
-export const probeManifests = {
-  full: JSON.parse(readFileSync(`${root}mandrel/probe-ext/manifest.json`, 'utf8')),
-  minimal: JSON.parse(readFileSync(`${root}mandrel/probe-ext/manifest.minimal.json`, 'utf8')),
+export const extensionManifests = {
+  full: JSON.parse(readFileSync(`${root}recorder/extension/manifest.json`, 'utf8')),
+  minimal: JSON.parse(readFileSync(`${root}recorder/extension/manifest.minimal.json`, 'utf8')),
 };
 
-export async function replayCase(def: CaseDef, chromeVersion: string): Promise<string> {
-  const b = new Browser({ manifest: probeManifests[def.options.probe ?? 'full'], allowUnverified: '*' });
+export async function runInFake(def: CaseDef, chromeVersion: string): Promise<string> {
+  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*' });
   const { chrome, parts } = buildChrome(b);
-  // The mandrel's browser starts with Playwright's window holding one about:blank tab.
+  // The recorder's browser starts with Playwright's window holding one about:blank tab.
   const w = parts.strip.newWindow({ focused: true });
   const t = parts.strip.newTab(w, 0, { url: 'about:blank', title: 'about:blank', highlighted: true });
   w.activeTabId = t.id;
@@ -33,7 +33,7 @@ export async function replayCase(def: CaseDef, chromeVersion: string): Promise<s
       return chrome.tabs.get(id);
     },
   };
-  // The probe runs cases in its service worker.
+  // The recorder extension runs cases in its service worker.
   const run = await b.runIn(WORKER, () => runCase(def, chrome, world));
-  return goldenFile(def.name, chromeVersion, run.trace, def.options);
+  return recordingFile(def.name, chromeVersion, run.trace, def.options);
 }

@@ -1,7 +1,7 @@
 /**
  * Coverage gate. Fails on silent gaps between Chrome's API surface, SPEC.md and the evidence:
  *  - every function and event of the in-scope namespaces has a SPEC.md row
- *  - a `verified` row cites ≥ MIN_CASES cases whose goldens exercise that behavior
+ *  - a `verified` row cites ≥ MIN_CASES cases whose recordings exercise that behavior
  *  - an unimplemented behavior is `unsupported`, an implemented one is not
  *  - generated files (cases/index.ts, src/generated/*) are up to date
  */
@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { evidence, inventory } from '../behaviors.js';
 import { parseSpec, renderStatus } from '../gen-status.js';
-import { readStamp } from '../stamp-lib.js';
+import { readVersion } from '../recordings-lib.js';
 
 const MIN_CASES = Number(process.env.MIN_CASES ?? 1);
 const root = new URL('../..', import.meta.url).pathname;
@@ -30,7 +30,7 @@ for (const b of inv) {
   if (row.status === 'verified') {
     const proven = ev.get(b.name) ?? new Set();
     const cited = row.cases.filter((c) => proven.has(c));
-    for (const c of row.cases) if (!proven.has(c)) problems.push(`${b.name}: cites ${c}, whose golden does not exercise it`);
+    for (const c of row.cases) if (!proven.has(c)) problems.push(`${b.name}: cites ${c}, whose recording does not exercise it`);
     if (cited.length < MIN_CASES) problems.push(`${b.name}: verified with ${cited.length} case(s), needs ${MIN_CASES}`);
   }
 }
@@ -39,7 +39,7 @@ for (const name of rows.keys()) if (!inv.some((b) => b.name === name)) problems.
 const check = (file: string, expected: string, fix: string) => {
   if (readFileSync(`${root}${file}`, 'utf8') !== expected) problems.push(`${file} is stale (run: ${fix})`);
 };
-check('src/generated/status.ts', renderStatus(parseSpec(), readStamp(`${root}goldens`).chrome), 'npx tsx tools/gen-status.ts');
+check('src/generated/status.ts', renderStatus(parseSpec(), readVersion(`${root}recordings`).chrome), 'npx tsx tools/gen-status.ts');
 const before = readFileSync(`${root}cases/index.ts`, 'utf8');
 execFileSync('npx', ['tsx', `${root}tools/gen-cases.ts`], { stdio: 'ignore' });
 if (readFileSync(`${root}cases/index.ts`, 'utf8') !== before) problems.push('cases/index.ts was stale (regenerated; commit it)');
@@ -49,5 +49,5 @@ if (readFileSync(`${root}src/generated/schemas.ts`, 'utf8') !== schemasBefore) p
 
 const tally = (s: string) => [...rows.values()].filter((r) => r.status === s).length;
 for (const p of problems) console.log(`  ✗ ${p}`);
-console.log(`coverage: ${rows.size} behaviors — ${tally('verified')} verified, ${tally('prior')} prior, ${tally('unsupported')} unsupported${problems.length ? `; ${problems.length} problem(s)` : ''}`);
+console.log(`coverage: ${rows.size} behaviors — ${tally('verified')} verified, ${tally('unverified')} unverified, ${tally('unsupported')} unsupported${problems.length ? `; ${problems.length} problem(s)` : ''}`);
 if (problems.length) process.exitCode = 1;

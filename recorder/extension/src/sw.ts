@@ -1,7 +1,7 @@
 /// <reference types="chrome" />
 /**
- * Probe service worker: executes cases against the real `chrome`.
- * The mandrel drives it over CDP with `self.__runCase(name)`.
+ * The recorder extension's service worker: executes cases against the real `chrome`.
+ * The recorder drives it over CDP with `self.__runCase(name)`.
  */
 import { cases } from '../../../cases/index.js';
 import { runCase, type World } from '../../../harness/case.js';
@@ -45,9 +45,9 @@ async function reset() {
   }
 }
 
-const PROBE = chrome.runtime.getManifest().name.includes('minimal') ? 'minimal' : 'full';
-(self as any).__probe = PROBE;
-(self as any).__caseNames = () => cases.filter((c) => (c.options.probe ?? 'full') === PROBE).map((c) => c.name);
+const EXTENSION = chrome.runtime.getManifest().name.includes('minimal') ? 'minimal' : 'full';
+(self as any).__extension = EXTENSION;
+(self as any).__caseNames = () => cases.filter((c) => (c.options.extension ?? 'full') === EXTENSION).map((c) => c.name);
 (self as any).__runCase = async (name: string) => {
   const def = cases.find((c) => c.name === name);
   if (!def) throw new Error(`unknown case ${name}`);

@@ -1,5 +1,5 @@
 /**
- * Trace normalization: shared by the mandrel and replay, so both worlds go through
+ * Trace normalization: shared by the recorder and the fake, so both worlds go through
  * exactly the same function before comparison.
  *
  *  - Tab and window IDs become placeholders ($tab1, $win1, ...) in order of first appearance.
@@ -194,12 +194,12 @@ export function canonicalJson(value: unknown): string {
   return JSON.stringify(sort(value), null, 2) + '\n';
 }
 
-export interface Golden {
+export interface Recording {
   case: string;
   chrome: string;
   trace: TraceEntry[];
 }
 
-export function goldenFile(name: string, chromeVersion: string, trace: TraceEntry[], opts: NormalizeOptions = {}): string {
+export function recordingFile(name: string, chromeVersion: string, trace: TraceEntry[], opts: NormalizeOptions = {}): string {
   return canonicalJson({ case: name, chrome: chromeVersion, trace: normalizeTrace(trace, opts) });
 }
