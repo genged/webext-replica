@@ -1,0 +1,67 @@
+{
+  "case": "storage/quota",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "note": "sync constants",
+      "value": {
+        "MAX_ITEMS": 512,
+        "QUOTA_BYTES": 102400,
+        "QUOTA_BYTES_PER_ITEM": 8192,
+        "local": 10485760,
+        "session": 10485760
+      }
+    },
+    {
+      "args": [
+        {
+          "big": "$string(length=8192,fnv=8f1b1dc5)"
+        }
+      ],
+      "call": "storage.sync.set",
+      "error": "Resource::kQuotaBytesPerItem quota exceeded"
+    },
+    {
+      "args": [
+        {
+          "ok": "$string(length=8000,fnv=c3bda6c5)"
+        }
+      ],
+      "call": "storage.sync.set",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.sync.getBytesInUse",
+      "result": 8004
+    },
+    {
+      "args": [
+        "ok"
+      ],
+      "call": "storage.sync.getBytesInUse",
+      "result": 8004
+    },
+    {
+      "note": "sync keys",
+      "value": [
+        "ok"
+      ]
+    },
+    {
+      "args": [
+        {
+          "huge": "$string(length=10485760,fnv=799c9dc5)"
+        }
+      ],
+      "call": "storage.session.set",
+      "error": "Session storage quota bytes exceeded. Values were not stored."
+    },
+    {
+      "note": "session keys",
+      "value": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+/// <reference types="chrome" />
+/**
+ * Probe service worker: executes cases against the real `chrome`.
+ * The mandrel drives it over CDP with `self.__runCase(name)`.
+ */
+import { cases } from '../../../cases/index.js';
+import { runCase, type World } from '../../../harness/case.js';
+
+let lastActivity = Date.now();
+const touch = () => { lastActivity = Date.now(); };
+for (const ns of [chrome.tabs, chrome.windows] as any[]) {
+  for (const k of Object.keys(ns)) if (k.startsWith('on') && ns[k]?.addListener) ns[k].addListener(touch);
+}
+chrome.storage.onChanged.addListener(touch);
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const world: World = {
+  name: 'chrome',
+  async settle() {
+    await sleep(25);
+    const deadline = Date.now() + 3000;
+    while (Date.now() - lastActivity < 75 && Date.now() < deadline) await sleep(15);
+  },
+  url: (host, path = '/') => `http://${host}${path}`,
+};
+
+async function reset() {
+  // storage.sync has a write-rate quota (MAX_WRITE_OPERATIONS_PER_MINUTE), so skip clearing empty areas.
+  for (const area of [chrome.storage.local, chrome.storage.sync, chrome.storage.session]) {
+    if (Object.keys(await area.get(null)).length) await area.clear();
+  }
+}
+
+(self as any).__caseNames = () => cases.map((c) => c.name);
+(self as any).__runCase = async (name: string) => {
+  const def = cases.find((c) => c.name === name);
+  if (!def) throw new Error(`unknown case ${name}`);
+  await reset();
+  await world.settle();
+  const run = await runCase(def, chrome, world);
+  for (const id of run.windows) await chrome.windows.remove(id).catch(() => {});
+  await reset();
+  await world.settle();
+  return run.trace;
+};

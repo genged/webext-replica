@@ -1,0 +1,214 @@
+{
+  "case": "storage/on-changed",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "a": 1,
+          "b": 2
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "a": {
+                "newValue": 1
+              },
+              "b": {
+                "newValue": 2
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        },
+        {
+          "args": [
+            {
+              "a": {
+                "newValue": 1
+              },
+              "b": {
+                "newValue": 2
+              }
+            },
+            "local"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "a": 1
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "a": {
+            "deep": 1
+          }
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "a": {
+                "newValue": {
+                  "deep": 1
+                },
+                "oldValue": 1
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        },
+        {
+          "args": [
+            {
+              "a": {
+                "newValue": {
+                  "deep": 1
+                },
+                "oldValue": 1
+              }
+            },
+            "local"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "a": {
+            "deep": 1
+          }
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          "b",
+          "missing"
+        ]
+      ],
+      "call": "storage.local.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "b": {
+                "oldValue": 2
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        },
+        {
+          "args": [
+            {
+              "b": {
+                "oldValue": 2
+              }
+            },
+            "local"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "missing"
+      ],
+      "call": "storage.local.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "s": "x"
+        }
+      ],
+      "call": "storage.session.set",
+      "events": [
+        {
+          "args": [
+            {
+              "s": {
+                "newValue": "x"
+              }
+            }
+          ],
+          "event": "storage.session.onChanged"
+        },
+        {
+          "args": [
+            {
+              "s": {
+                "newValue": "x"
+              }
+            },
+            "session"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "storage.local.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "a": {
+                "oldValue": {
+                  "deep": 1
+                }
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        },
+        {
+          "args": [
+            {
+              "a": {
+                "oldValue": {
+                  "deep": 1
+                }
+              }
+            },
+            "local"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "storage.local.clear",
+      "result": null
+    }
+  ]
+}

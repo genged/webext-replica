@@ -1,0 +1,70 @@
+{
+  "name": "webext-replica",
+  "version": "0.1.0",
+  "description": "An in-memory replica of the Chrome extension APIs for unit tests, verified against real Chrome.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "chrome",
+    "extension",
+    "webextension",
+    "testing",
+    "mock",
+    "fake",
+    "vitest",
+    "mv3"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vitest": {
+      "types": "./dist/vitest.d.ts",
+      "import": "./dist/vitest.js"
+    },
+    "./vitest-setup": {
+      "types": "./dist/vitest-setup.d.ts",
+      "import": "./dist/vitest-setup.js"
+    }
+  },
+  "bin": {
+    "webext-replica": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "SPEC.md"
+  ],
+  "scripts": {
+    "build": "tsx tools/gen-status.ts && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "mandrel": "tsx mandrel/run.ts",
+    "gate:replay": "tsx tools/gates/replay.ts",
+    "gate:stamp": "tsx tools/gates/stamp.ts",
+    "gate:coverage": "tsx tools/gates/coverage.ts",
+    "gate:types": "tsc --noEmit -p tsconfig.json",
+    "gates": "npm run gate:types && npm run gate:stamp && npm run gate:replay && npm run gate:coverage"
+  },
+  "peerDependencies": {
+    "vitest": ">=1"
+  },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.7",
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "fast-check": "^4.10.2",
+    "playwright": "^1.63.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}

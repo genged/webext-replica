@@ -1,0 +1,15 @@
+{
+  "case": "tabs/query-order",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "note": "indexes in result order",
+      "value": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

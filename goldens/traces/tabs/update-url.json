@@ -1,0 +1,66 @@
+{
+  "case": "tabs/update-url",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        "$tab1",
+        {
+          "url": "http://next.test/page"
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://next.test/page",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "t0.test",
+        "url": "http://t0.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.get",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "next.test/page",
+        "url": "http://next.test/page",
+        "windowId": "$win1"
+      }
+    }
+  ]
+}

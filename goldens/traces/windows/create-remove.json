@@ -1,0 +1,202 @@
+{
+  "case": "windows/create-remove",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "url": [
+            "http://one.test/",
+            "http://two.test/"
+          ]
+        }
+      ],
+      "call": "windows.create",
+      "events": [
+        {
+          "args": [
+            {
+              "alwaysOnTop": false,
+              "focused": false,
+              "id": "$win1",
+              "incognito": false,
+              "state": "normal",
+              "type": "normal"
+            }
+          ],
+          "event": "windows.onCreated"
+        }
+      ],
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab1",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://one.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win1"
+          },
+          {
+            "active": false,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": false,
+            "id": "$tab2",
+            "incognito": false,
+            "index": 1,
+            "mutedInfo": {
+              "muted": false
+            },
+            "openerTabId": "$tab1",
+            "pendingUrl": "http://two.test/",
+            "pinned": false,
+            "selected": false,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win1"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "populate": true
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab1",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "one.test",
+            "url": "http://one.test/",
+            "windowId": "$win1"
+          },
+          {
+            "active": false,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": false,
+            "id": "$tab2",
+            "incognito": false,
+            "index": 1,
+            "mutedInfo": {
+              "muted": false
+            },
+            "openerTabId": "$tab1",
+            "pinned": false,
+            "selected": false,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "two.test",
+            "url": "http://two.test/",
+            "windowId": "$win1"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win1"
+      ],
+      "call": "windows.remove",
+      "events": [
+        {
+          "args": [
+            "$tab2",
+            {
+              "isWindowClosing": true,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$tab1",
+            {
+              "isWindowClosing": true,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$win1"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$win1"
+      ],
+      "call": "windows.get",
+      "error": "No window with id: $win1."
+    },
+    {
+      "args": [
+        "$win1"
+      ],
+      "call": "windows.remove",
+      "error": "No window with id: $win1."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "case": "runtime/manifest",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        "/a/b.html"
+      ],
+      "call": "runtime.getURL",
+      "result": "chrome-extension://$ext/a/b.html"
+    },
+    {
+      "args": [
+        "c.html"
+      ],
+      "call": "runtime.getURL",
+      "result": "chrome-extension://$ext/c.html"
+    },
+    {
+      "note": "id",
+      "value": "$ext"
+    },
+    {
+      "note": "platformInfo keys",
+      "value": [
+        "arch",
+        "nacl_arch",
+        "os"
+      ]
+    },
+    {
+      "args": [],
+      "call": "runtime.getManifest",
+      "result": {
+        "background": {
+          "service_worker": "sw.js",
+          "type": "module"
+        },
+        "description": "Runs webext-replica cases in real Chrome. Never published.",
+        "manifest_version": 3,
+        "name": "webext-replica probe",
+        "permissions": [
+          "tabs",
+          "storage",
+          "alarms"
+        ],
+        "version": "0.1.0"
+      }
+    },
+    {
+      "note": "manifest_version",
+      "value": 3
+    }
+  ]
+}

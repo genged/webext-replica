@@ -1,0 +1,95 @@
+{
+  "case": "storage/bytes-in-use",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.getBytesInUse",
+      "result": 0
+    },
+    {
+      "args": [
+        {
+          "a": 1,
+          "bb": "hello",
+          "ccc": {
+            "x": [
+              1,
+              2,
+              3
+            ]
+          },
+          "d": null,
+          "e": true
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.getBytesInUse",
+      "result": 37
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "call": "storage.local.getBytesInUse",
+      "result": 2
+    },
+    {
+      "args": [
+        [
+          "bb",
+          "ccc"
+        ]
+      ],
+      "call": "storage.local.getBytesInUse",
+      "result": 25
+    },
+    {
+      "args": [
+        "missing"
+      ],
+      "call": "storage.local.getBytesInUse",
+      "result": 0
+    },
+    {
+      "args": [
+        {
+          "k": "v"
+        }
+      ],
+      "call": "storage.session.set",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.session.getBytesInUse",
+      "result": 0
+    },
+    {
+      "args": [
+        {
+          "k": "v"
+        }
+      ],
+      "call": "storage.sync.set",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.sync.getBytesInUse",
+      "result": 4
+    }
+  ]
+}

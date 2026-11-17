@@ -1,0 +1,310 @@
+/**
+ * The in-memory browser: all state behind the fake `chrome` object.
+ *
+ * One Browser is created per test (the vitest plugin does this in beforeEach).
+ * `browser.chrome` is what extension code sees; `createControls(browser)` is `replica`.
+ */
+import { FakeEvent } from './events.js';
+import { signature, validate } from './schema.js';
+import { statusOf, type BehaviorStatus } from '../status.js';
+import { UnsupportedError, UnverifiedError } from '../errors.js';
+import { ContextTracker } from './context.js';
+import type { Manifest } from '../manifest.js';
+
+export interface TabState {
+  id: number;
+  windowId: number;
+  url: string;
+  pendingUrl?: string;
+  title: string;
+  status: 'loading' | 'complete' | 'unloaded';
+  pinned: boolean;
+  highlighted: boolean;
+  openerTabId?: number;
+  muted: boolean;
+  mutedReason?: 'user' | 'capture' | 'extension';
+  audible: boolean;
+  discarded: boolean;
+  autoDiscardable: boolean;
+  frozen: boolean;
+  favIconUrl?: string;
+  lastAccessed: number;
+  /** Load in progress: commits on the next network task. */
+  loading?: { url: string; reload: boolean };
+}
+
+export interface WindowState {
+  id: number;
+  tabs: number[];
+  activeTabId?: number;
+  focused: boolean;
+  type: string;
+  state: string;
+  alwaysOnTop: boolean;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface BrowserOptions {
+  manifest?: Manifest;
+  /** Behaviors allowed even though their SPEC.md status is not verified. '*' allows all. */
+  allowUnverified?: string[] | '*';
+  /** Extension ID. Default: a fixed 32-character ID. */
+  extensionId?: string;
+}
+
+/** Timers captured at load, so vi.useFakeTimers() in a test cannot freeze the fake. */
+const realSetTimeout = globalThis.setTimeout.bind(globalThis);
+const macrotask = () => new Promise<void>((r) => realSetTimeout(r, 0));
+
+export class Browser {
+  readonly options: BrowserOptions;
+  readonly extensionId: string;
+  manifest: Manifest;
+  readonly granted = new Set<string>();
+  readonly grantedOrigins = new Set<string>();
+
+  nextId = 1;
+  readonly windows = new Map<number, WindowState>();
+  readonly tabs = new Map<number, TabState>();
+  /** Window that most recently had focus, for currentWindow / lastFocusedWindow. */
+  lastFocusedWindowId = -1;
+
+  /** Virtual time for alarms and timestamps (ms since epoch). */
+  now = Date.UTC(2026, 0, 1);
+
+  private pendingNetwork = 0;
+  private events = new Map<string, FakeEvent>();
+  readonly contexts = new ContextTracker();
+  readonly eventLog: Array<{ event: string; args: unknown[] }> = [];
+  readonly listenerErrors: Array<{ event: string; error: unknown }> = [];
+
+  chrome!: typeof chrome;
+
+  constructor(options: BrowserOptions = {}) {
+    this.options = options;
+    this.manifest = options.manifest ?? { manifest_version: 3, name: 'extension', version: '0.0.0' };
+    this.extensionId = options.extensionId ?? 'abcdefghijklmnopabcdefghijklmnop';
+    for (const p of this.manifest.permissions ?? []) this.granted.add(p);
+    for (const o of this.manifest.host_permissions ?? []) this.grantedOrigins.add(o);
+    if (!options.manifest) {
+      // No manifest: behave like an extension that holds every permission the fake knows.
+      for (const p of ['tabs', 'storage', 'unlimitedStorage', 'alarms', 'notifications']) this.granted.add(p);
+      this.grantedOrigins.add('<all_urls>');
+    }
+  }
+
+  // ---------------------------------------------------------------- ids, events
+
+  id(): number {
+    return this.nextId++;
+  }
+
+  event<F extends (...a: any[]) => any>(name: string): FakeEvent<F> {
+    let ev = this.events.get(name);
+    if (!ev) this.events.set(name, (ev = new FakeEvent(this, name)));
+    return ev as FakeEvent<F>;
+  }
+
+  allEvents(): FakeEvent[] {
+    return [...this.events.values()];
+  }
+
+  recordEvent(event: string, args: unknown[]) {
+    this.eventLog.push({ event, args: args.filter((a) => typeof a !== 'function').map((a) => structuredClone(a)) });
+  }
+
+  listenerError(event: string, error: unknown) {
+    this.listenerErrors.push({ event, error });
+  }
+
+  // ---------------------------------------------------------------- contexts
+
+  currentContext(): string {
+    return this.contexts.current();
+  }
+
+  runIn<T>(context: string, fn: () => T): T {
+    return this.contexts.run(context, fn);
+  }
+
+  // ---------------------------------------------------------------- scheduling
+
+  /**
+   * Work that happens "later" in the browser, like a page finishing loading.
+   * It runs on a real macrotask; `settle()` waits for all of it.
+   */
+  network(fn: () => void) {
+    this.pendingNetwork++;
+    realSetTimeout(() => {
+      this.pendingNetwork--;
+      try {
+        fn();
+      } catch (e) {
+        this.listenerError('(browser task)', e);
+      }
+    }, 0);
+  }
+
+  /** Resolve once no browser work is pending and listener chains have run. */
+  async settle(): Promise<void> {
+    for (let quiet = 0; quiet < 3; ) {
+      await macrotask();
+      if (this.pendingNetwork > 0) quiet = 0;
+      else quiet++;
+    }
+  }
+
+  // ---------------------------------------------------------------- permissions
+
+  hasPermission(p: string): boolean {
+    return this.granted.has(p);
+  }
+
+  /** Whether host permissions cover a URL (match patterns, '<all_urls>'). */
+  hasHostAccess(url: string): boolean {
+    for (const pattern of this.grantedOrigins) if (matchPattern(pattern, url)) return true;
+    return false;
+  }
+
+  // ---------------------------------------------------------------- verification
+
+  /** Throw unless `behavior` is verified or explicitly allowed. */
+  gate(behavior: string) {
+    const status = statusOf(behavior);
+    if (status === 'verified') return;
+    if (this.allowed(behavior)) return;
+    if (status === 'unsupported' || status === undefined) throw this.unsupported(behavior);
+    throw new UnverifiedError(behavior, status);
+  }
+
+  allowed(behavior: string): boolean {
+    const a = this.options.allowUnverified;
+    if (a === '*') return true;
+    if (!a) return false;
+    const ns = behavior.split('.')[0];
+    return a.includes(behavior) || a.includes(ns) || a.includes(`${ns}.*`);
+  }
+
+  unsupported(behavior: string): UnsupportedError {
+    return new UnsupportedError(behavior);
+  }
+
+  status(behavior: string): BehaviorStatus | undefined {
+    return statusOf(behavior);
+  }
+
+  // ---------------------------------------------------------------- API plumbing
+
+  lastError: { message: string } | undefined;
+
+  /**
+   * Define a schema-validated, promise-or-callback API function.
+   * `impl` receives the validated arguments (one per schema parameter).
+   */
+  api(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { owner?: string; behavior?: string; sync?: boolean } = {}) {
+    const sig = signature(ns, fn, opts.owner);
+    const behavior = opts.behavior ?? sig.qualified;
+    const browser = this;
+    const f = function (this: unknown, ...raw: unknown[]) {
+      browser.gate(behavior);
+      const { args, callback } = validate(sig, raw);
+      if (opts.sync || !sig.async) return impl(...args);
+      const context = browser.currentContext();
+      const p = (async () => {
+        await null;
+        return impl(...args);
+      })();
+      if (callback) {
+        p.then(
+          (r) => browser.runIn(context, () => callback(r)),
+          (e: Error) =>
+            browser.runIn(context, () => {
+              browser.lastError = { message: e.message };
+              try {
+                callback();
+              } finally {
+                browser.lastError = undefined;
+              }
+            }),
+        );
+        return undefined;
+      }
+      return p;
+    };
+    Object.defineProperty(f, 'name', { value: fn });
+    return f;
+  }
+
+  /**
+   * An API function for a namespace whose schema is not vendored (IDL-defined APIs
+   * such as alarms). No argument validation; promise or trailing-callback style.
+   */
+  plain(behavior: string, impl: (...args: any[]) => unknown) {
+    const browser = this;
+    const f = function (...raw: unknown[]) {
+      browser.gate(behavior);
+      const callback = typeof raw[raw.length - 1] === 'function' ? (raw.pop() as (...a: unknown[]) => void) : undefined;
+      const context = browser.currentContext();
+      const p = (async () => {
+        await null;
+        return impl(...raw);
+      })();
+      if (callback) {
+        p.then(
+          (r) => browser.runIn(context, () => callback(r)),
+          (e: Error) =>
+            browser.runIn(context, () => {
+              browser.lastError = { message: e.message };
+              try {
+                callback();
+              } finally {
+                browser.lastError = undefined;
+              }
+            }),
+        );
+        return undefined;
+      }
+      return p;
+    };
+    Object.defineProperty(f, 'name', { value: behavior.split('.').pop() });
+    return f;
+  }
+}
+
+/** @internal */
+export interface PlainOpts {
+  behavior: string;
+}
+
+/** Chrome extension match patterns: <all_urls>, scheme://host/path with * wildcards. */
+export function matchPattern(pattern: string, url: string): boolean {
+  if (pattern === '<all_urls>') return /^(https?|wss?|ftp|file|data|urn):/.test(url);
+  const m = /^(\*|https?|wss?|file|ftp|urn):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.exec(pattern);
+  if (!m) return false;
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return false;
+  }
+  const [, scheme, host, path] = m;
+  const uScheme = u.protocol.slice(0, -1);
+  if (scheme === '*' ? !['http', 'https', 'ws', 'wss'].includes(uScheme) : scheme !== uScheme) return false;
+  if (host !== '*') {
+    if (host.startsWith('*.')) {
+      const base = host.slice(2);
+      if (u.hostname !== base && !u.hostname.endsWith('.' + base)) return false;
+    } else if (u.hostname !== host) return false;
+  }
+  const re = new RegExp('^' + path.split('*').map(escapeRe).join('.*') + '$');
+  return re.test(u.pathname + u.search);
+}
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export function isValidPattern(pattern: string): boolean {
+  return pattern === '<all_urls>' || /^(\*|https?|wss?|file|ftp|urn):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.test(pattern);
+}

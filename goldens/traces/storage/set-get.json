@@ -1,0 +1,120 @@
+{
+  "case": "storage/set-get",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "a": 1,
+          "b": "two",
+          "c": [
+            1,
+            {
+              "d": true
+            }
+          ],
+          "e": null,
+          "n": {
+            "x": {
+              "y": 1
+            }
+          }
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "a": 1
+      }
+    },
+    {
+      "args": [
+        [
+          "a",
+          "b",
+          "missing"
+        ]
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "a": 1,
+        "b": "two"
+      }
+    },
+    {
+      "args": [
+        {
+          "a": "default",
+          "z": "default-z"
+        }
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "a": 1,
+        "z": "default-z"
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "a": 1,
+        "b": "two",
+        "c": [
+          1,
+          {
+            "d": true
+          }
+        ],
+        "e": null,
+        "n": {
+          "x": {
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "args": [],
+      "call": "storage.local.get",
+      "result": {
+        "a": 1,
+        "b": "two",
+        "c": [
+          1,
+          {
+            "d": true
+          }
+        ],
+        "e": null,
+        "n": {
+          "x": {
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "storage.local.get",
+      "result": {}
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "storage.local.get",
+      "result": {}
+    }
+  ]
+}
