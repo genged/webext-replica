@@ -28,6 +28,11 @@ export interface ReplicaPluginOptions {
   allowUnverified?: string[] | '*';
   /** The background service worker's source module. Started before each test. */
   background?: string;
+  /**
+   * Content script source modules, keyed by the js path in manifest.json's content_scripts:
+   * { 'content.js': './src/content.ts' }. Each matching page load runs a fresh instance.
+   */
+  contentScripts?: Record<string, string>;
   /** Start the background script before each test. Default true when `background` is set. */
   startWorker?: boolean;
 }
@@ -37,6 +42,7 @@ export interface SetupConfig {
   manifest?: Manifest;
   allowUnverified?: string[] | '*';
   background?: string;
+  contentScripts?: Record<string, string>;
   startWorker: boolean;
 }
 
@@ -57,6 +63,9 @@ export function replica(options: ReplicaPluginOptions = {}) {
         manifest,
         allowUnverified: options.allowUnverified,
         background: options.background ? resolve(root, options.background) : undefined,
+        contentScripts: options.contentScripts
+          ? Object.fromEntries(Object.entries(options.contentScripts).map(([js, src]) => [js, resolve(root, src)]))
+          : undefined,
         startWorker: options.startWorker ?? !!options.background,
       };
       // dist ships vitest-setup.js; inside this repo the source is .ts.

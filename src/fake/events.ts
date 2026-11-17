@@ -72,10 +72,12 @@ export class FakeEvent<F extends Listener = Listener> {
   dispatchTo(pred: (context: string) => boolean, args: unknown[], onThrow?: (e: unknown) => void): unknown[] {
     this.browser.recordEvent(this.name, args);
     // A stopped service worker is woken for events it listened to; they are queued for it.
-    if (pred(WORKER)) this.browser.worker.intercept(this.name, args);
+    // When queued, the woken instance gets it from the queue, not from this dispatch.
+    const queued = pred(WORKER) && this.browser.worker.intercept(this.name, args);
     const out: unknown[] = [];
     for (const r of [...this.regs]) {
       if (!pred(r.context) || !this.regs.includes(r)) continue;
+      if (queued && r.context === WORKER) continue;
       out.push(
         this.browser.runIn(r.context, () => {
           try {

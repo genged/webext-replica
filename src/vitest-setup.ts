@@ -8,12 +8,21 @@ const config: SetupConfig = JSON.parse(process.env[ENV_KEY] ?? '{"startWorker":f
 const options = () => ({
   manifest: config.manifest,
   allowUnverified: config.allowUnverified,
-    background: config.background
-      ? async () => {
-          vi.resetModules();
-          await import(/* @vite-ignore */ config.background!);
-        }
-      : undefined,
+  background: config.background
+    ? async () => {
+        vi.resetModules();
+        await import(/* @vite-ignore */ config.background!);
+      }
+    : undefined,
+  contentScripts: Object.fromEntries(
+    Object.entries(config.contentScripts ?? {}).map(([js, src]) => [
+      js,
+      async () => {
+        vi.resetModules();
+        await import(/* @vite-ignore */ src);
+      },
+    ]),
+  ),
 });
 
 // Test files may import extension code before the first beforeEach: give it a replica

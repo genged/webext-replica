@@ -84,6 +84,7 @@ function merge(...parts: Record<string, unknown>[]): Record<string, unknown> {
 
 export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakeParts } {
   const strip = new TabStrip(b);
+  b.strip = strip;
   const storage = new StorageState();
   const alarms = new AlarmState();
   const ui = new UiState();

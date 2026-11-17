@@ -5,6 +5,11 @@
  */
 import { cases } from '../../../cases/index.js';
 import { runCase, type World } from '../../../harness/case.js';
+import { workerTopLevel } from '../../../harness/worker-script.js';
+
+// Top-level code first, as in a real extension: these listeners wake the worker.
+const instance = workerTopLevel(chrome);
+(self as any).__instanceId = crypto.randomUUID();
 
 let lastActivity = Date.now();
 const touch = () => { lastActivity = Date.now(); };
@@ -37,6 +42,7 @@ const world: World = {
   wait: async (ms) => {
     await sleep(ms);
   },
+  worker: () => instance,
   async installed() {
     await installedReady;
     return installed;
@@ -66,14 +72,21 @@ async function reset() {
 const EXTENSION = chrome.runtime.getManifest().name.includes('minimal') ? 'minimal' : 'full';
 (self as any).__extension = EXTENSION;
 (self as any).__caseNames = () => cases.filter((c) => (c.options.extension ?? 'full') === EXTENSION).map((c) => c.name);
-(self as any).__runCase = async (name: string) => {
+/**
+ * Run one phase of a case. Phase 0 resets storage first; the last phase closes the
+ * windows every phase opened (passed back in by the recorder) and resets again.
+ */
+(self as any).__runCase = async (name: string, phase = 0, last = true, openWindows: number[] = []) => {
   const def = cases.find((c) => c.name === name);
   if (!def) throw new Error(`unknown case ${name}`);
-  await reset();
+  if (phase === 0) await reset();
   await world.settle();
-  const run = await runCase(def, chrome, world);
-  for (const id of run.windows) await chrome.windows.remove(id).catch(() => {});
-  await reset();
-  await world.settle();
-  return run.trace;
+  const run = await runCase(def, chrome, world, phase);
+  const windows = [...openWindows, ...run.windows];
+  if (last) {
+    for (const id of windows) await chrome.windows.remove(id).catch(() => {});
+    await reset();
+    await world.settle();
+  }
+  return { trace: run.trace, windows };
 };

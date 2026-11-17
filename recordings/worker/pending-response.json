@@ -1,0 +1,50 @@
+{
+  "case": "worker/pending-response",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "op": "askBack"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": "asked"
+    },
+    {
+      "note": "events this instance received",
+      "value": [
+        {
+          "event": "tabs.onCreated",
+          "url": "chrome-extension://$ext/page.html"
+        },
+        {
+          "event": "runtime.onMessage",
+          "op": "hang"
+        }
+      ]
+    },
+    {
+      "args": [
+        "askBack"
+      ],
+      "call": "storage.local.get",
+      "result": {}
+    },
+    {
+      "note": "service worker stopped and woken",
+      "value": "tab"
+    },
+    {
+      "args": [
+        "askBack"
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "askBack": {
+          "rejected": "A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received"
+        }
+      }
+    }
+  ]
+}

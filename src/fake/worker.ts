@@ -74,6 +74,7 @@ export class WorkerHost {
       ev.dropContext(WORKER);
     }
     this.state = 'stopped';
+    this.b.contextGone(WORKER);
   }
 
   /** @internal Called by FakeEvent when it fires while the worker is stopped. */

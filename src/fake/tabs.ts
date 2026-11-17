@@ -2,6 +2,7 @@
  * chrome.tabs and chrome.windows. Behavior notes cite the cases that measured them.
  */
 import { Browser, isValidPattern, matchPattern, type TabState, type WindowState } from './browser.js';
+import { deliver, senderFor } from './runtime.js';
 
 export const TAB_WIDTH = 1280;
 export const TAB_HEIGHT = 633;
@@ -192,12 +193,16 @@ export class TabStrip {
       t.status = 'loading';
       // tabs/no-tabs-permission: without access to the new URL, changeInfo has no url.
       const change = kind === 'reload' || !this.canSeeUrl(t) ? { status: 'loading' } : { status: 'loading', url };
+      // The old document (and its content scripts) is gone; document_start/end scripts run now.
+      this.b.content.destroy(t.id);
       this.ev('tabs.onUpdated', t.id, change, this.toTab(t));
+      this.b.content.inject(t, 'commit');
       this.b.network(() => {
         if (t.loading !== token || !this.b.tabs.has(t.id)) return;
         delete t.loading;
         t.status = 'complete';
         this.ev('tabs.onUpdated', t.id, { status: 'complete' }, this.toTab(t));
+        this.b.content.inject(t, 'complete');
       });
     });
   }
@@ -303,6 +308,7 @@ export class TabStrip {
     this.b.tabs.delete(t.id);
     if (wasActive) w.activeTabId = undefined;
     this.fixOpeners(t);
+    this.b.content.destroy(t.id);
     this.ev('tabs.onRemoved', t.id, { windowId: w.id, isWindowClosing });
     if (isWindowClosing) return;
     if (!w.tabs.length) {
@@ -593,6 +599,18 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       const t = tabId === undefined ? b.tabs.get(strip.resolveWindow(undefined).activeTabId!)! : strip.tab(tabId);
       strip.navigate(t, t.url, 'reload');
       return undefined;
+    }),
+
+    sendMessage: api('tabs', 'sendMessage', (tabId: number, message: unknown, options?: { frameId?: number; documentId?: string }) => {
+      // content/send-message: only that tab's content scripts receive it; a tab without one,
+      // a frame without one, or a missing tab all fail with "Receiving end does not exist".
+      const from = b.currentContext();
+      const targets = new Set(
+        b.content
+          .contextsOf(tabId, options?.frameId)
+          .filter((c) => options?.documentId === undefined || b.content.doc(c)?.documentId === options.documentId),
+      );
+      return deliver(b, 'runtime.onMessage', from, message, senderFor(b, from, { toContentScript: true }), (c) => targets.has(c));
     }),
 
     highlight: api('tabs', 'highlight', (info: chrome.tabs.HighlightInfo) => {

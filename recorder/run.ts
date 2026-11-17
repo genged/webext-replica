@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path';
 import { chromium, type Worker } from 'playwright';
 import { recordingFile } from '../harness/normalize.js';
 import { cases } from '../cases/index.js';
+import { phaseCount } from '../harness/case.js';
 import { VERSION_FILE, versionFileFor } from '../tools/recordings-lib.js';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -35,7 +36,7 @@ const EXTENSIONS = { full: 'manifest.json', minimal: 'manifest.minimal.json' } a
 for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   const out = join(dist, name);
   await build({
-    entryPoints: { sw: join(extension, 'src/sw.ts'), page: join(extension, 'src/page.ts') },
+    entryPoints: { sw: join(extension, 'src/sw.ts'), page: join(extension, 'src/page.ts'), content: join(extension, 'src/content.ts') },
     bundle: true,
     format: 'esm',
     target: 'chrome120',
@@ -55,6 +56,13 @@ const server = createServer((_req, res) => {
 await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
 const port = (server.address() as AddressInfo).port;
 
+const debugPort = await new Promise<number>((resolve) => {
+  const probe = createServer().listen(0, '127.0.0.1', () => {
+    const p = (probe.address() as AddressInfo).port;
+    probe.close(() => resolve(p));
+  });
+});
+
 const executablePath = process.env.CHROME_PATH || undefined;
 const binary = executablePath ?? chromium.executablePath();
 const versionLine = execFileSync(binary, ['--version']).toString().trim();
@@ -68,16 +76,66 @@ const ctx = await chromium.launchPersistentContext('', {
   // model differs from a desktop's, and everything else records identically.
   headless: process.env.HEADLESS === '1',
   proxy: { server: `http://127.0.0.1:${port}` },
-  args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`],
+  args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`, `--remote-debugging-port=${debugPort}`],
 });
 while (ctx.serviceWorkers().length < Object.keys(EXTENSIONS).length) await ctx.waitForEvent('serviceworker');
-const workers = new Map<string, Worker>();
-const owner = new Map<string, Worker>();
+
+// A browser-level CDP connection: it can stop a service worker (Target.closeTarget) and
+// sees the new worker instance when an event wakes it, which the launch handle does not.
+const cdpBrowser = await chromium.connectOverCDP(`http://127.0.0.1:${debugPort}`);
+const cdp = await cdpBrowser.newBrowserCDPSession();
+const swTargets = async (origin: string) =>
+  (await cdp.send('Target.getTargets')).targetInfos.filter((t) => t.type === 'service_worker' && t.url.startsWith(origin));
+
+/** extension name -> its chrome-extension:// origin */
+const origins = new Map<string, string>();
+/** case name -> extension name */
+const owner = new Map<string, string>();
 for (const w of ctx.serviceWorkers()) {
   const extensionName: string = await w.evaluate(() => (self as any).__extension);
-  workers.set(extensionName, w);
-  for (const n of await w.evaluate(() => (self as any).__caseNames() as string[])) owner.set(n, w);
+  // (URL.origin is "null" for chrome-extension: URLs in Node.)
+  origins.set(extensionName, `chrome-extension://${new URL(w.url()).host}`);
+  for (const n of await w.evaluate(() => (self as any).__caseNames() as string[])) owner.set(n, extensionName);
 }
+
+/** Each extension's current service worker handle: the launch handle until a restart. */
+const current = new Map<string, Worker>();
+for (const w of ctx.serviceWorkers()) {
+  const match = [...origins].find(([, o]) => w.url().startsWith(o));
+  if (match) current.set(match[0], w);
+}
+
+async function workerOf(extensionName: string): Promise<Worker> {
+  return current.get(extensionName)!;
+}
+
+/** Stop the extension's service worker, then wake it with an event and return the new instance. */
+async function restartWorker(extensionName: string, wake: 'tab'): Promise<Worker> {
+  const origin = origins.get(extensionName)!;
+  const instanceId = await current.get(extensionName)!.evaluate(() => (self as any).__instanceId as string);
+  for (const t of await swTargets(origin)) await cdp.send('Target.closeTarget', { targetId: t.targetId });
+  for (let i = 0; i < 40 && (await swTargets(origin)).length; i++) await new Promise((r) => setTimeout(r, 25));
+  const page = await ctx.newPage(); // wake: tabs.onCreated reaches the worker's top-level listener
+  await new Promise((r) => setTimeout(r, 300));
+  await page.close();
+  // Playwright keeps a stale handle for the stopped instance, so look the new one up
+  // through a fresh connection, and make sure it really is a new instance.
+  for (let i = 0; i < 100; i++) {
+    const fresh = await chromium.connectOverCDP(`http://127.0.0.1:${debugPort}`);
+    for (const w of fresh.contexts()[0]?.serviceWorkers() ?? []) {
+      if (!w.url().startsWith(origin)) continue;
+      const id = await w.evaluate(() => (self as any).__instanceId as string).catch(() => instanceId);
+      if (id !== instanceId) {
+        await new Promise((r) => setTimeout(r, 200));
+        current.set(extensionName, w);
+        return w;
+      }
+    }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  throw new Error(`${extensionName}: no new service worker instance after the restart`);
+}
+
 const names = [...owner.keys()].sort();
 const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
 mkdirSync(recordings, { recursive: true });
@@ -87,8 +145,22 @@ let unstable = 0;
 for (const name of selected) {
   const outputs: string[] = [];
   for (let i = 0; i < RUNS; i++) {
-    const trace = await owner.get(name)!.evaluate((n) => (self as any).__runCase(n), name);
-    const out = recordingFile(name, chromeVersion, trace, cases.find((c) => c.name === name)!.options);
+    const def = cases.find((c) => c.name === name)!;
+    const ext = owner.get(name)!;
+    const phases = phaseCount(def);
+    let windows: number[] = [];
+    const trace: unknown[] = [];
+    let worker = await workerOf(ext);
+    for (let phase = 0; phase < phases; phase++) {
+      if (phase > 0) {
+        worker = await restartWorker(ext, def.options.lifecycle!.wake);
+        trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
+      }
+      const r = await worker.evaluate(([n, p, last, open]) => (self as any).__runCase(n, p, last, open), [name, phase, phase === phases - 1, windows] as const);
+      trace.push(...r.trace);
+      windows = r.windows;
+    }
+    const out = recordingFile(name, chromeVersion, trace as any, def.options);
     outputs.push(out);
     const rawFile = join(raw, `${name}.run${i}.json`);
     mkdirSync(dirname(rawFile), { recursive: true });
@@ -108,6 +180,7 @@ for (const name of selected) {
   }
 }
 
+await cdpBrowser.close().catch(() => {});
 await ctx.close();
 server.close();
 

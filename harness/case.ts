@@ -39,6 +39,12 @@ export interface CaseOptions {
    */
   extension?: 'full' | 'minimal';
   /**
+   * A lifecycle case: `fn` is phase 0, then for each later phase the service worker is
+   * stopped, `wake` wakes it (a new tab: its top-level tabs.onCreated listener), and the
+   * phase runs in the new worker instance.
+   */
+  lifecycle?: { wake: 'tab'; phases: CaseFn[] };
+  /**
    * Orderings the case does NOT guarantee. Events listed in `perTab` keep their order
    * within each tab, but events for different tabs may interleave (parallel page loads),
    * so normalization sorts them by tab.
@@ -63,6 +69,8 @@ export interface World {
   wait(ms: number): Promise<void>;
   /** The details runtime.onInstalled delivered when the extension was installed. */
   installed(): Promise<unknown>;
+  /** The current service worker instance (harness/worker-script.ts). */
+  worker(): import('./worker-script.js').WorkerInstance;
 }
 
 export interface CaseContext {
@@ -82,6 +90,8 @@ export interface CaseContext {
   waitForLoad(tabId: number): Promise<void>;
   /** Run a call that is expected to fail. Its error is recorded by the proxy; the case continues. */
   attempt(fn: () => unknown): Promise<void>;
+  /** The current service worker instance: see harness/worker-script.ts. */
+  worker(): import('./worker-script.js').WorkerInstance;
   /** See World.now / World.wait / World.installed. */
   now(): number;
   installed(): Promise<unknown>;
@@ -145,7 +155,11 @@ export interface CaseRun {
   windows: number[];
 }
 
-export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome, world: World): Promise<CaseRun> {
+/** Number of phases: 1, or 1 + lifecycle phases. */
+export const phaseCount = (def: CaseDef) => 1 + (def.options.lifecycle?.phases.length ?? 0);
+
+export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome, world: World, phase = 0): Promise<CaseRun> {
+  const body = phase === 0 ? def.fn : def.options.lifecycle!.phases[phase - 1];
   const trace: TraceEntry[] = [];
   const windows: number[] = [];
   let quietDepth = 0;
@@ -274,6 +288,7 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
     settle: () => world.settle(),
     now: () => world.now(),
     installed: () => world.installed(),
+    worker: () => world.worker(),
     async wait(ms) {
       await world.wait(ms);
       await world.settle();
@@ -282,7 +297,7 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
   };
 
   try {
-    await def.fn(wrapped, t);
+    await body(wrapped, t);
     await world.settle();
   } catch (e) {
     trace.push({ note: 'case threw', value: errorMessage(e) });

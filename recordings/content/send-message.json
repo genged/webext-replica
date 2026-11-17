@@ -1,0 +1,130 @@
+{
+  "case": "content/send-message",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "echo"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "echo",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "async",
+          "value": "async"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "late": "async"
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "none",
+          "value": "none"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "throw",
+          "value": "throw"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Uncaught Error: content script threw"
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "frame 0"
+        },
+        {
+          "frameId": 0
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "frame 0",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "frame 7"
+        },
+        {
+          "frameId": 7
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "op": "echo",
+          "value": "no content script"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "op": "echo"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "x",
+        {}
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Error in invocation of tabs.sendMessage(integer tabId, any message, optional object options, optional function callback): No matching signature.",
+      "sync": true
+    }
+  ]
+}

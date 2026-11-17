@@ -26,6 +26,14 @@ export function installResponder(c: typeof chrome) {
       case 'undefined':
         sendResponse(undefined);
         return;
+      case 'askBack':
+        // Message the service worker, which never answers; store how the promise settles.
+        c.runtime.sendMessage({ op: 'hang' }).then(
+          (r) => c.storage.local.set({ askBack: { resolved: r ?? null } }),
+          (e: Error) => c.storage.local.set({ askBack: { rejected: e.message } }),
+        );
+        sendResponse('asked');
+        return;
       case 'none':
       default:
         return;

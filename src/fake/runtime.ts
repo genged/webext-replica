@@ -6,11 +6,31 @@
  */
 import type { Browser } from './browser.js';
 import { WORKER } from './context.js';
+import { isContentContext } from './content.js';
 
 export const NO_RECEIVER = 'Could not establish connection. Receiving end does not exist.';
+/** worker/pending-response: the receiver promised a response (returned true), then its context went away. */
+export const CHANNEL_CLOSED =
+  'A listener indicated an asynchronous response by returning true, but the message channel closed before a response was received';
 
-export function senderFor(b: Browser, context: string): chrome.runtime.MessageSender {
+export function senderFor(b: Browser, context: string, opts: { toContentScript?: boolean } = {}): chrome.runtime.MessageSender {
   const origin = `chrome-extension://${b.extensionId}`;
+  const doc = b.content.doc(context);
+  if (doc) {
+    // content/sender-and-navigation: what a content script's message arrives with.
+    const tab = b.tabs.get(doc.tabId);
+    return {
+      documentId: doc.documentId,
+      documentLifecycle: 'active',
+      frameId: doc.frameId,
+      id: b.extensionId,
+      origin: new URL(doc.url).origin,
+      ...(tab ? { tab: b.strip.toTab(tab) } : {}),
+      url: doc.url,
+    } as chrome.runtime.MessageSender;
+  }
+  // content/send-message: messages to a content script carry the origin, even from the worker.
+  if (context === WORKER && opts.toContentScript) return { id: b.extensionId, url: `${origin}/${b.manifest.background?.service_worker ?? 'background.js'}`, origin };
   // runtime/messaging: a service worker sender has no origin.
   if (context === WORKER) return { id: b.extensionId, url: `${origin}/${b.manifest.background?.service_worker ?? 'background.js'}` };
   const page = context.startsWith('page:') ? context.slice(5) : context;
@@ -18,10 +38,17 @@ export function senderFor(b: Browser, context: string): chrome.runtime.MessageSe
 }
 
 /** Deliver a one-time message to listeners outside `from`. Resolves with the first response. */
-export async function deliver(b: Browser, eventName: string, from: string, message: unknown, sender: chrome.runtime.MessageSender): Promise<unknown> {
-  if (from !== WORKER) await b.worker.readyFor(eventName);
+export async function deliver(
+  b: Browser,
+  eventName: string,
+  from: string,
+  message: unknown,
+  sender: chrome.runtime.MessageSender,
+  to: (context: string) => boolean = (c) => c !== from && !isContentContext(c),
+): Promise<unknown> {
+  if (from !== WORKER && to(WORKER)) await b.worker.readyFor(eventName);
   const ev = b.event(eventName);
-  const receivers = ev.listenersIn((c) => c !== from);
+  const receivers = ev.listenersIn(to);
   if (!receivers.length) {
     if (ev.listenersIn((c) => c === from).length && from !== WORKER) {
       // A common surprise: the receiver was registered in the same context as the sender.
@@ -47,7 +74,25 @@ export async function deliver(b: Browser, eventName: string, from: string, messa
       // runtime/messaging: a throwing or rejecting listener rejects the sender with "Uncaught <error>".
       reject(new Error(`Uncaught ${String(e)}`));
     };
-    const results = ev.dispatchTo((c) => c !== from, [payload, sender, respond], fail);
+    const contexts = ev.listenersIn(to).map((r) => r.context);
+    const results = ev.dispatchTo(to, [payload, sender, respond], fail);
+    const waiting = new Set<string>();
+    results.forEach((r, i) => {
+      if (r === true || (r && typeof (r as Promise<unknown>).then === 'function')) waiting.add(contexts[i]);
+    });
+    if (waiting.size) {
+      // If every context still owing a response goes away (the worker stops), the channel closes.
+      const channel = {
+        waiting,
+        close: () => {
+          if (!settled) {
+            settled = true;
+            reject(new Error(CHANNEL_CLOSED));
+          }
+        },
+      };
+      b.openChannels.add(channel);
+    }
     for (const r of results) {
       if (r === true) pending++;
       else if (r && typeof (r as Promise<unknown>).then === 'function') {

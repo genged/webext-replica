@@ -1,0 +1,85 @@
+{
+  "case": "worker/restart-state",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "session": 1
+        }
+      ],
+      "call": "storage.session.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "local": 1
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        "keep",
+        {
+          "delayInMinutes": 10
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "note": "service worker stopped and woken",
+      "value": "tab"
+    },
+    {
+      "note": "state on the new instance",
+      "value": {}
+    },
+    {
+      "note": "boot events of the new instance",
+      "value": [
+        {
+          "event": "tabs.onCreated",
+          "url": "about:blank"
+        }
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.session.get",
+      "result": {
+        "session": 1
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "local": 1
+      }
+    },
+    {
+      "args": [
+        "keep"
+      ],
+      "call": "alarms.get",
+      "result": {
+        "name": "keep",
+        "persistAcrossSessions": true,
+        "scheduledTime": "$time"
+      }
+    },
+    {
+      "args": [],
+      "call": "alarms.clearAll",
+      "result": true
+    }
+  ]
+}
