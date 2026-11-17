@@ -1,0 +1,200 @@
+{
+  "case": "sessions/recently-closed",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "active": false,
+          "url": "http://closed.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://closed.test/",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.remove",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "maxResults": 1
+        }
+      ],
+      "call": "sessions.getRecentlyClosed",
+      "result": [
+        {
+          "lastModified": "$time",
+          "tab": {
+            "active": false,
+            "autoDiscardable": false,
+            "discarded": false,
+            "favIconUrl": "",
+            "frozen": false,
+            "groupId": 0,
+            "highlighted": false,
+            "incognito": false,
+            "index": 1,
+            "pinned": false,
+            "selected": false,
+            "sessionId": "$session1",
+            "title": "closed.test",
+            "url": "http://closed.test/",
+            "windowId": 0
+          }
+        }
+      ]
+    },
+    {
+      "args": [
+        "$session1"
+      ],
+      "call": "sessions.restore",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        },
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        }
+      ],
+      "result": {
+        "lastModified": "$time",
+        "tab": {
+          "active": true,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": true,
+          "id": "$tab2",
+          "incognito": false,
+          "index": 1,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pendingUrl": "http://closed.test/",
+          "pinned": false,
+          "selected": true,
+          "splitViewId": -1,
+          "status": "loading",
+          "title": "closed.test",
+          "url": "http://closed.test/",
+          "windowId": "$win1"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.query",
+      "result": [
+        {
+          "active": false,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": false,
+          "id": "$tab3",
+          "incognito": false,
+          "index": 0,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": false,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "keep.test",
+          "url": "http://keep.test/",
+          "windowId": "$win1"
+        },
+        {
+          "active": true,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": true,
+          "id": "$tab2",
+          "incognito": false,
+          "index": 1,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": true,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "closed.test",
+          "url": "http://closed.test/",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        "nope"
+      ],
+      "call": "sessions.restore",
+      "error": "Invalid session id: \"nope\"."
+    },
+    {
+      "args": [],
+      "call": "sessions.getDevices",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        }
+      ],
+      "result": []
+    },
+    {
+      "note": "MAX_SESSION_RESULTS",
+      "value": 25
+    }
+  ]
+}

@@ -34,6 +34,13 @@ the data it changes is not observable behavior:
 - Extension IDs become `$ext`. Random UUIDs (generated notification IDs) become `$uuid1`, …,
   and document IDs (`documentId` and `parentDocumentId`, 32 hex digits, new for every
   document) become `$doc1`, …
+- Bookmark IDs and session IDs (numeric strings that keep counting up across runs in one
+  profile) become `$bm1`, `$session1`, … (`bookmarks/tree`, `sessions/recently-closed`).
+  An ID of `0` is kept: it is never a real ID, and Chrome reports closed tabs with
+  `windowId: 0` and `groupId: 0`.
+- Wall-clock times become `$time`: bookmark `dateAdded`/`dateGroupModified`/`dateLastUsed`,
+  history `lastVisitTime`/`visitTime`, a session's `lastModified`, and a cookie's
+  `expirationDate` (Chrome caps it at 400 days from now; `cookies/basics` records the cap).
 - Event details' `timeStamp` (wall-clock milliseconds) becomes `$time`, and `processId`
   (the renderer's process ID, assigned by the OS) becomes `$process`
   (`webNavigation/events`).
@@ -252,6 +259,31 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
+### bookmarks
+
+15 verified · 0 unverified · 3 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `bookmarks.create` | verified | bookmarks/tree |  |
+| `bookmarks.get` | verified | bookmarks/tree |  |
+| `bookmarks.getChildren` | verified | bookmarks/tree |  |
+| `bookmarks.getRecent` | verified | bookmarks/tree |  |
+| `bookmarks.getSubTree` | verified | bookmarks/tree |  |
+| `bookmarks.getTree` | verified | bookmarks/tree |  |
+| `bookmarks.move` | verified | bookmarks/tree |  |
+| `bookmarks.onChanged` | verified | bookmarks/tree |  |
+| `bookmarks.onChildrenReordered` | unsupported | — | Fires when the user sorts a folder in the bookmark manager. |
+| `bookmarks.onCreated` | verified | bookmarks/tree |  |
+| `bookmarks.onImportBegan` | unsupported | — | Fires during a user-started bookmark import. |
+| `bookmarks.onImportEnded` | unsupported | — | Fires during a user-started bookmark import. |
+| `bookmarks.onMoved` | verified | bookmarks/tree |  |
+| `bookmarks.onRemoved` | verified | bookmarks/tree |  |
+| `bookmarks.remove` | verified | bookmarks/tree |  |
+| `bookmarks.removeTree` | verified | bookmarks/tree |  |
+| `bookmarks.search` | verified | bookmarks/tree |  |
+| `bookmarks.update` | verified | bookmarks/tree |  |
+
 ### commands
 
 1 verified · 1 unverified · 0 unsupported
@@ -273,6 +305,35 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `contextMenus.removeAll` | verified | contextMenus/items |  |
 | `contextMenus.update` | verified | contextMenus/items |  |
 
+### cookies
+
+6 verified · 0 unverified · 1 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `cookies.get` | verified | cookies/basics |  |
+| `cookies.getAll` | verified | cookies/basics |  |
+| `cookies.getAllCookieStores` | verified | cookies/basics |  |
+| `cookies.getPartitionKey` | unsupported | — | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
+| `cookies.onChanged` | verified | cookies/basics |  |
+| `cookies.remove` | verified | cookies/basics |  |
+| `cookies.set` | verified | cookies/basics |  |
+
+### history
+
+8 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `history.addUrl` | verified | history/basics |  |
+| `history.deleteAll` | verified | history/basics |  |
+| `history.deleteRange` | verified | history/basics |  |
+| `history.deleteUrl` | verified | history/basics |  |
+| `history.getVisits` | verified | history/basics |  |
+| `history.onVisited` | verified | history/basics |  |
+| `history.onVisitRemoved` | verified | history/basics |  |
+| `history.search` | verified | history/basics |  |
+
 ### i18n
 
 3 verified · 0 unverified · 1 unsupported
@@ -283,6 +344,32 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `i18n.getAcceptLanguages` | verified | i18n/messages |  |
 | `i18n.getMessage` | verified | i18n/messages |  |
 | `i18n.getUILanguage` | verified | i18n/messages |  |
+
+### identity
+
+6 verified · 0 unverified · 2 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `identity.clearAllCachedAuthTokens` | verified | identity/basics |  |
+| `identity.getAccounts` | unsupported | — | Needs signed-in accounts (and is behind a flag). |
+| `identity.getAuthToken` | verified | identity/basics |  |
+| `identity.getProfileUserInfo` | verified | identity/basics |  |
+| `identity.getRedirectURL` | verified | identity/basics |  |
+| `identity.launchWebAuthFlow` | verified | identity/basics |  |
+| `identity.onSignInChanged` | unsupported | — | Needs a user signing in to Chrome. |
+| `identity.removeCachedAuthToken` | verified | identity/basics |  |
+
+### idle
+
+2 verified · 1 unverified · 1 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `idle.getAutoLockDelay` | unsupported | — | ChromeOS only. |
+| `idle.onStateChanged` | unverified | — | Fired by `replica.user.setIdleState`; Chrome needs a real idle user. |
+| `idle.queryState` | verified | idle/basics |  |
+| `idle.setDetectionInterval` | verified | idle/basics |  |
 
 ### notifications
 
@@ -385,6 +472,17 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `scripting.unregisterContentScripts` | verified | scripting/registered |  |
 | `scripting.updateContentScripts` | verified | scripting/registered |  |
 
+### sessions
+
+4 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `sessions.getDevices` | verified | sessions/recently-closed |  |
+| `sessions.getRecentlyClosed` | verified | sessions/recently-closed |  |
+| `sessions.onChanged` | verified | sessions/recently-closed |  |
+| `sessions.restore` | verified | sessions/recently-closed |  |
+
 ### sidePanel
 
 6 verified · 0 unverified · 3 unsupported
@@ -464,7 +562,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
-| `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events |  |
+| `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events |  |
 | `tabs.createSplit` | unsupported | — |  |
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
@@ -495,9 +593,9 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.onSelectionChanged` | unsupported | — |  |
 | `tabs.onUpdated` | verified | tabGroups/basics, tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom |  |
-| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
+| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, webNavigation/events |  |
-| `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
+| `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
 | `tabs.removeCSS` | unsupported | — |  |
 | `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/registered |  |
 | `tabs.sendRequest` | unsupported | — |  |
@@ -549,4 +647,4 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `bookmarks`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `cookies`, `debugger`, `declarativeContent`, `declarativeNetRequest`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `downloads`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `history`, `identity`, `idle`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `sessions`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `userScripts`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`, `webRequest`
+`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeNetRequest`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `downloads`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `userScripts`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`, `webRequest`

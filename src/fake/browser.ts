@@ -143,6 +143,12 @@ export class Browser {
   readonly pageTabs = new Map<string, { tabId: number; documentId: string }>();
   /** Loaders for extension pages by path (offscreen documents), like content script loaders. */
   readonly pageLoaders = new Map<string, () => unknown>();
+  /** Called when a tab's navigation commits (history visits). */
+  /** What chrome.idle.queryState reports (replica.user.setIdleState changes it). */
+  idleState: 'active' | 'idle' | 'locked' = 'active';
+  readonly commitHooks: Array<(t: TabState) => void> = [];
+  /** Called when a tab is closed on its own, not with its window (sessions). */
+  readonly closeHooks: Array<(t: TabState, windowId: number, index: number) => void> = [];
   /** The open offscreen document, if any. */
   offscreen?: { url: string; documentId: string; reasons: string[] };
   /** Message channels waiting for a response from these contexts. */

@@ -330,6 +330,13 @@ export class Replica {
       this.browser.contexts.withGesture(() => this.browser.event('commands.onCommand').dispatch(name, t && this.strip.toTab(t)));
       await this.settle();
     },
+    /** The user goes idle, locks the screen, or comes back (idle.onStateChanged). Unverified. */
+    setIdleState: async (state: 'active' | 'idle' | 'locked') => {
+      if (this.browser.idleState === state) return;
+      this.browser.idleState = state;
+      this.browser.event('idle.onStateChanged').dispatch(state);
+      await this.settle();
+    },
     /** Run code as if the user just clicked something (permissions.request needs this). */
     gesture: async <T>(fn: () => T | Promise<T>): Promise<T> => this.browser.contexts.withGesture(async () => await fn()),
     closeNotification: async (id: string) => {

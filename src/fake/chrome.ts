@@ -21,6 +21,7 @@ import { createI18nApi } from './i18n.js';
 import { createOffscreenApi } from './offscreen.js';
 import { createWebNavigationApi } from './webnavigation.js';
 import { createScriptingApi } from './scripting.js';
+import { createBookmarksApi, createCookiesApi, createHistoryApi, createIdentityApi, createIdleApi, createSessionsApi } from './profile.js';
 import { MenuState, createCommandsApi, createContextMenusApi, createSidePanelApi } from './menus.js';
 
 export interface FakeParts {
@@ -126,6 +127,7 @@ function unsupportedNamespace(b: Browser, ns: string, surface: { functions: stri
 export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
+  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -143,6 +145,8 @@ export const FIRED_EVENTS = new Set([
   'action.onClicked', 'permissions.onAdded', 'permissions.onRemoved',
   'webNavigation.onBeforeNavigate', 'webNavigation.onCommitted', 'webNavigation.onDOMContentLoaded', 'webNavigation.onCompleted', 'webNavigation.onErrorOccurred',
   'contextMenus.onClicked', 'commands.onCommand',
+  'cookies.onChanged', 'bookmarks.onCreated', 'bookmarks.onChanged', 'bookmarks.onMoved', 'bookmarks.onRemoved',
+  'history.onVisited', 'history.onVisitRemoved', 'sessions.onChanged', 'idle.onStateChanged',
   'tabGroups.onCreated', 'tabGroups.onUpdated', 'tabGroups.onMoved', 'tabGroups.onRemoved',
 ]);
 
@@ -206,6 +210,12 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.i18n = fillFromSchema(b, 'i18n', createI18nApi(b));
   c.contextMenus = fillFromSchema(b, 'contextMenus', merge(enums('contextMenus'), createContextMenusApi(b, menus)));
   c.commands = fillFromSchema(b, 'commands', createCommandsApi(b));
+  c.cookies = fillFromSchema(b, 'cookies', merge(enums('cookies'), createCookiesApi(b)));
+  c.bookmarks = fillFromSchema(b, 'bookmarks', merge(enums('bookmarks'), createBookmarksApi(b)));
+  c.history = fillFromSchema(b, 'history', merge(enums('history'), createHistoryApi(b)));
+  c.sessions = fillFromSchema(b, 'sessions', createSessionsApi(b, strip));
+  c.identity = fillFromSchema(b, 'identity', merge(enums('identity'), createIdentityApi(b)));
+  c.idle = fillFromSchema(b, 'idle', merge(enums('idle'), createIdleApi(b)));
   c.scripting = fillFromSchema(b, 'scripting', merge(enums('scripting'), createScriptingApi(b)));
   c.webNavigation = fillFromSchema(b, 'webNavigation', merge(enums('webNavigation'), createWebNavigationApi(b)));
   c.offscreen = fillFromSchema(b, 'offscreen', merge(enums('offscreen'), createOffscreenApi(b)));
