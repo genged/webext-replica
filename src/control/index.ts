@@ -39,6 +39,8 @@ export interface ReplicaOptions {
   uiLocale?: string;
   /** Hosts whose pages fail to load, with the network error (e.g. { 'down.test': 'net::ERR_CONNECTION_REFUSED' }). */
   failingHosts?: Record<string, string>;
+  /** The user turned on "Allow User Scripts" for the extension (chrome.userScripts exists only then). */
+  userScriptsEnabled?: boolean;
   /** Where chrome.downloads saves files. */
   downloadsDir?: string;
   /** Bodies for downloaded URLs: { 'https://a.test/x.json': { body: '{}', mime: 'application/json' } }. */
@@ -113,6 +115,7 @@ export class Replica {
       uiLocale: options.uiLocale,
       failingHosts: options.failingHosts,
       downloadsDir: options.downloadsDir,
+      userScriptsEnabled: options.userScriptsEnabled,
       downloads: options.downloads,
     };
     this.browser = new Browser(bopts);

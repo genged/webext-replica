@@ -14,6 +14,9 @@ const options = () => ({
   manifest: config.manifest,
   allowUnverified: config.allowUnverified,
   extensionRoot: config.extensionRoot,
+  uiLocale: config.uiLocale,
+  failingHosts: config.failingHosts,
+  userScriptsEnabled: config.userScriptsEnabled,
   pages: Object.fromEntries(Object.entries(config.pages ?? {}).map(([p, src]) => [p, freshImport(src)])),
   background: config.background
     ? async () => {

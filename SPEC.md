@@ -219,6 +219,8 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
   They stay unverified. `replica.user.*` fires them.
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
+- **User scripts** given as `code` are stored but never run (no page); `file` sources run
+  the content script loader registered for that path.
 - **Content scripts** run in frame 0 only, and the replica has no DOM: the script's logic
   runs, but `document` is whatever your test environment provides (e.g. jsdom).
 
@@ -656,6 +658,21 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.unsplit` | unsupported | — |  |
 | `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events |  |
 
+### userScripts
+
+7 verified · 0 unverified · 1 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `userScripts.configureWorld` | verified | userScripts/register |  |
+| `userScripts.execute` | unsupported | — | Runs code strings in a page; the replica has no page to run them in. |
+| `userScripts.getScripts` | verified | userScripts/register |  |
+| `userScripts.getWorldConfigurations` | verified | userScripts/register |  |
+| `userScripts.register` | verified | userScripts/register |  |
+| `userScripts.resetWorldConfiguration` | verified | userScripts/register |  |
+| `userScripts.unregister` | verified | userScripts/register |  |
+| `userScripts.update` | verified | userScripts/register |  |
+
 ### webNavigation
 
 7 verified · 0 unverified · 4 unsupported
@@ -716,4 +733,4 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `userScripts`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`
+`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

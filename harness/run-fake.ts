@@ -17,7 +17,7 @@ export const extensionManifests = {
 };
 
 export async function runInFake(def: CaseDef, chromeVersion: string): Promise<string> {
-  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*', extensionRoot: `${root}recorder/extension`, failingHosts: { 'fail.test': 'net::ERR_EMPTY_RESPONSE' } });
+  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*', extensionRoot: `${root}recorder/extension`, failingHosts: { 'fail.test': 'net::ERR_EMPTY_RESPONSE' }, userScriptsEnabled: !!def.options.userScripts });
   const { chrome, parts } = buildChrome(b);
   // The recorder's browser starts with Playwright's window holding one about:blank tab.
   const w = parts.strip.newWindow({ focused: true });

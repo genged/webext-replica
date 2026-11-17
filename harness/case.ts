@@ -39,6 +39,11 @@ export interface CaseOptions {
    */
   extension?: 'full' | 'minimal';
   /**
+   * Turn on "Allow User Scripts" for the extension during the case (chrome.userScripts is
+   * hidden until the user does). The recorder flips the toggle through chrome://extensions.
+   */
+  userScripts?: boolean;
+  /**
    * A lifecycle case: `fn` is phase 0, then for each later phase the service worker is
    * stopped, `wake` wakes it (a new tab: its top-level tabs.onCreated listener), and the
    * phase runs in the new worker instance.

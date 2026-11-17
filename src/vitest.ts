@@ -37,6 +37,12 @@ export interface ReplicaPluginOptions {
   pages?: Record<string, string>;
   /** The extension's directory (for _locales and files). Default: the manifest's directory. */
   extensionRoot?: string;
+  /** The browser UI language (chrome.i18n). Default 'en-US'. */
+  uiLocale?: string;
+  /** Hosts whose page loads fail, with the error: { 'down.test': 'net::ERR_CONNECTION_REFUSED' }. */
+  failingHosts?: Record<string, string>;
+  /** The user turned on "Allow User Scripts" (chrome.userScripts exists only then). */
+  userScriptsEnabled?: boolean;
   /** Start the background script before each test. Default true when `background` is set. */
   startWorker?: boolean;
 }
@@ -49,6 +55,9 @@ export interface SetupConfig {
   contentScripts?: Record<string, string>;
   pages?: Record<string, string>;
   extensionRoot?: string;
+  uiLocale?: string;
+  failingHosts?: Record<string, string>;
+  userScriptsEnabled?: boolean;
   startWorker: boolean;
 }
 
@@ -78,6 +87,9 @@ export function replica(options: ReplicaPluginOptions = {}) {
           : typeof options.manifest === 'string'
             ? dirname(resolve(root, options.manifest))
             : undefined,
+        uiLocale: options.uiLocale,
+        failingHosts: options.failingHosts,
+        userScriptsEnabled: options.userScriptsEnabled,
         startWorker: options.startWorker ?? !!options.background,
       };
       // dist ships vitest-setup.js; inside this repo the source is .ts.

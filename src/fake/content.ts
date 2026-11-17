@@ -39,6 +39,20 @@ export interface RegisteredScript {
   world?: 'ISOLATED' | 'MAIN';
 }
 
+/** A script registered with chrome.userScripts.register (cases/userScripts/register). */
+export interface UserScript {
+  id: string;
+  matches?: string[];
+  excludeMatches?: string[];
+  includeGlobs?: string[];
+  excludeGlobs?: string[];
+  js: Array<{ code?: string; file?: string }>;
+  allFrames?: boolean;
+  runAt?: 'document_start' | 'document_end' | 'document_idle';
+  world?: 'USER_SCRIPT' | 'MAIN';
+  worldId?: string;
+}
+
 export const isContentContext = (c: string) => c.startsWith('content:');
 
 export class ContentScripts {
@@ -46,6 +60,8 @@ export class ContentScripts {
   readonly docs = new Map<string, ContentDoc>();
   /** Dynamically registered scripts, in registration order. */
   readonly registered = new Map<string, RegisteredScript>();
+  /** chrome.userScripts registrations; their `file` sources inject like content scripts. */
+  readonly userScripts = new Map<string, UserScript>();
 
   constructor(private b: Browser) {}
 
@@ -56,7 +72,13 @@ export class ContentScripts {
   private scripts(): ManifestContentScript[] {
     const fromManifest = (this.b.manifest.content_scripts as ManifestContentScript[] | undefined) ?? [];
     const dynamic = [...this.registered.values()].map((r) => ({ matches: r.matches, exclude_matches: r.excludeMatches, js: r.js, run_at: r.runAt }));
-    return [...fromManifest, ...dynamic];
+    const user = [...this.userScripts.values()].map((u) => ({
+      matches: u.matches,
+      exclude_matches: u.excludeMatches,
+      js: u.js.filter((s) => s.file).map((s) => s.file!),
+      run_at: u.runAt,
+    }));
+    return [...fromManifest, ...dynamic, ...user];
   }
 
   /** The content-script context of the tab's current document (created on first use). */
