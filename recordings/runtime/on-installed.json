@@ -1,0 +1,12 @@
+{
+  "case": "runtime/on-installed",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "note": "onInstalled details",
+      "value": {
+        "reason": "install"
+      }
+    }
+  ]
+}

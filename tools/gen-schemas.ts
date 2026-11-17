@@ -13,7 +13,7 @@ const strip = (v: any): any => {
 };
 const out: any = {};
 let source = '';
-for (const ns of ['tabs', 'windows', 'storage', 'runtime']) {
+for (const ns of ['tabs', 'windows', 'storage', 'runtime', 'action', 'permissions', 'alarms', 'notifications']) {
   const f = JSON.parse(readFileSync(`${root}schemas/${ns}.json`, 'utf8'));
   source ||= f.source.replace(/\/[^/]+\/[^/]+\/[^/]+\/[^/]+\.json$/, '');
   for (const n of f.schema) out[n.namespace] = strip(n);

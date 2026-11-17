@@ -1,0 +1,103 @@
+{
+  "case": "alarms/fire",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        "once",
+        {
+          "delayInMinutes": 0.02
+        }
+      ],
+      "call": "alarms.create",
+      "events": [
+        {
+          "args": [
+            {
+              "name": "once",
+              "persistAcrossSessions": true,
+              "scheduledTime": "$time"
+            }
+          ],
+          "event": "alarms.onAlarm"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "once"
+      ],
+      "call": "alarms.get",
+      "result": null
+    },
+    {
+      "args": [
+        "past",
+        {
+          "when": "$time"
+        }
+      ],
+      "call": "alarms.create",
+      "events": [
+        {
+          "args": [
+            {
+              "name": "past",
+              "persistAcrossSessions": true,
+              "scheduledTime": "$time"
+            }
+          ],
+          "event": "alarms.onAlarm"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "alarms.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        "every",
+        {
+          "periodInMinutes": 0.03
+        }
+      ],
+      "call": "alarms.create",
+      "events": [
+        {
+          "args": [
+            {
+              "name": "every",
+              "periodInMinutes": 0.03,
+              "persistAcrossSessions": true,
+              "scheduledTime": "$time"
+            }
+          ],
+          "event": "alarms.onAlarm"
+        },
+        {
+          "args": [
+            {
+              "name": "every",
+              "periodInMinutes": 0.03,
+              "persistAcrossSessions": true,
+              "scheduledTime": "$time"
+            }
+          ],
+          "event": "alarms.onAlarm"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "every"
+      ],
+      "call": "alarms.clear",
+      "result": true
+    }
+  ]
+}

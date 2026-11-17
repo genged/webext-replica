@@ -1,4 +1,4 @@
-/** chrome.alarms, driven by the virtual clock (replica.clock). */
+/** chrome.alarms, driven by the virtual clock (replica.clock). Verified by cases/alarms/*. */
 import type { Browser } from './browser.js';
 
 interface Alarm {
@@ -20,40 +20,57 @@ export class AlarmState {
 }
 
 export function createAlarmsApi(b: Browser, s: AlarmState) {
+  const api = b.api.bind(b);
   const out = (a: Alarm): chrome.alarms.Alarm => ({ ...a });
   return {
-    create: b.plain('alarms.create', (nameOrInfo?: string | CreateInfo, maybeInfo?: CreateInfo) => {
-      const name = typeof nameOrInfo === 'string' ? nameOrInfo : '';
-      const info = (typeof nameOrInfo === 'string' ? maybeInfo : nameOrInfo) ?? {};
+    create: api('alarms', 'create', (name: string | undefined, info: CreateInfo) => {
+      if (info.when === undefined && info.delayInMinutes === undefined && info.periodInMinutes === undefined) {
+        throw new Error('Must set at least one of when, delayInMinutes, or periodInMinutes.');
+      }
+      const key = name ?? '';
       const when = info.when ?? b.now + (info.delayInMinutes ?? info.periodInMinutes ?? 0) * 60_000;
-      s.alarms.set(name, { name, scheduledTime: when, persistAcrossSessions: info.persistAcrossSessions ?? false, ...(info.periodInMinutes !== undefined ? { periodInMinutes: info.periodInMinutes } : {}) });
+      // alarms/create-get-clear: persistAcrossSessions defaults to true.
+      const alarm: Alarm = { name: key, scheduledTime: when, persistAcrossSessions: info.persistAcrossSessions ?? true };
+      if (info.periodInMinutes !== undefined) alarm.periodInMinutes = info.periodInMinutes;
+      s.alarms.set(key, alarm);
+      // alarms/fire, alarms/validation: an alarm already due fires on a later task, not inside create().
+      if (when <= b.now) b.network(() => fireDue(b, s));
       return undefined;
     }),
-    get: b.plain('alarms.get', (name = '') => {
-      const a = s.alarms.get(name);
+    get: api('alarms', 'get', (name?: string) => {
+      const a = s.alarms.get(name ?? '');
       return a ? out(a) : undefined;
     }),
-    getAll: b.plain('alarms.getAll', () => [...s.alarms.values()].map(out)),
-    clear: b.plain('alarms.clear', (name = '') => s.alarms.delete(name)),
-    clearAll: b.plain('alarms.clearAll', () => {
-      const had = s.alarms.size > 0;
+    getAll: api('alarms', 'getAll', () => [...s.alarms.values()].map(out)),
+    clear: api('alarms', 'clear', (name?: string) => s.alarms.delete(name ?? '')),
+    // alarms/create-get-clear: clearAll resolves true even when there was nothing to clear.
+    clearAll: api('alarms', 'clearAll', () => {
       s.alarms.clear();
-      return had;
+      return true;
     }),
     onAlarm: b.event('alarms.onAlarm'),
   };
+}
+
+function fireDue(b: Browser, s: AlarmState) {
+  for (;;) {
+    const due = [...s.alarms.values()].filter((a) => a.scheduledTime <= b.now).sort((x, y) => x.scheduledTime - y.scheduledTime)[0];
+    if (!due) return;
+    const fired = { ...due };
+    if (due.periodInMinutes) due.scheduledTime = Math.max(due.scheduledTime + due.periodInMinutes * 60_000, b.now + 1);
+    else s.alarms.delete(due.name);
+    b.event('alarms.onAlarm').dispatch(fired);
+  }
 }
 
 /** Advance virtual time, firing alarms in scheduled order. */
 export function advanceClock(b: Browser, s: AlarmState, ms: number) {
   const end = b.now + ms;
   for (;;) {
-    const due = [...s.alarms.values()].filter((a) => a.scheduledTime <= end).sort((x, y) => x.scheduledTime - y.scheduledTime)[0];
-    if (!due) break;
-    b.now = Math.max(b.now, due.scheduledTime);
-    if (due.periodInMinutes) due.scheduledTime += due.periodInMinutes * 60_000;
-    else s.alarms.delete(due.name);
-    b.event('alarms.onAlarm').dispatch({ ...due, scheduledTime: b.now });
+    const next = [...s.alarms.values()].filter((a) => a.scheduledTime <= end).sort((x, y) => x.scheduledTime - y.scheduledTime)[0];
+    if (!next) break;
+    b.now = Math.max(b.now, next.scheduledTime);
+    fireDue(b, s);
   }
   b.now = end;
 }

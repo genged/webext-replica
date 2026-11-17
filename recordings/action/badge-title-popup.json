@@ -1,0 +1,376 @@
+{
+  "case": "action/badge-title-popup",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getBadgeText",
+      "result": ""
+    },
+    {
+      "args": [
+        {
+          "text": "3"
+        }
+      ],
+      "call": "action.setBadgeText",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "text": "T"
+        }
+      ],
+      "call": "action.setBadgeText",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getBadgeText",
+      "result": "3"
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeText",
+      "result": "T"
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "action.getBadgeText",
+      "result": "3"
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.setBadgeText",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeText",
+      "result": "3"
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getTitle",
+      "result": "recorder"
+    },
+    {
+      "args": [
+        {
+          "title": "Busy"
+        }
+      ],
+      "call": "action.setTitle",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getTitle",
+      "result": "Busy"
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "title": "Tab title"
+        }
+      ],
+      "call": "action.setTitle",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getTitle",
+      "result": "Tab title"
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getPopup",
+      "result": ""
+    },
+    {
+      "args": [
+        {
+          "popup": "popup.html"
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getPopup",
+      "result": "chrome-extension://$ext/popup.html"
+    },
+    {
+      "args": [
+        {
+          "popup": ""
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getPopup",
+      "result": ""
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getBadgeBackgroundColor",
+      "result": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        {
+          "color": "#ff0000"
+        }
+      ],
+      "call": "action.setBadgeBackgroundColor",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getBadgeBackgroundColor",
+      "result": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "args": [
+        {
+          "color": [
+            0,
+            128,
+            255,
+            255
+          ]
+        }
+      ],
+      "call": "action.setBadgeBackgroundColor",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getBadgeBackgroundColor",
+      "result": [
+        0,
+        128,
+        255,
+        255
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getBadgeTextColor",
+      "result": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        {
+          "color": "#00ff00",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.setBadgeTextColor",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeTextColor",
+      "result": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getBadgeTextColor",
+      "result": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [],
+      "call": "action.isEnabled",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "action.disable",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "action.isEnabled",
+      "result": false
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "action.isEnabled",
+      "result": false
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "action.enable",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "action.isEnabled",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "action.enable",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "action.isEnabled",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "action.getUserSettings",
+      "result": {
+        "isOnToolbar": false
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab3",
+          "text": "x"
+        }
+      ],
+      "call": "action.setBadgeText",
+      "error": "No tab with id: $tab3."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab3"
+        }
+      ],
+      "call": "action.getBadgeText",
+      "error": "No tab with id: $tab3."
+    },
+    {
+      "args": [
+        {
+          "color": "not a color"
+        }
+      ],
+      "call": "action.setBadgeBackgroundColor",
+      "error": "The color specification could not be parsed."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.setTitle",
+      "error": "Error in invocation of action.setTitle(object details, optional function callback): Error at parameter 'details': Missing required property 'title'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "call": "action.setBadgeText",
+      "error": "Error in invocation of action.setBadgeText(object details, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "title": ""
+        }
+      ],
+      "call": "action.setTitle",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getTitle",
+      "result": ""
+    }
+  ]
+}

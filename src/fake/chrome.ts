@@ -8,7 +8,6 @@
  */
 import { Browser } from './browser.js';
 import { schemas } from '../generated/schemas.js';
-import { idlSurface } from '../generated/idl-surface.js';
 import { TabStrip, createTabsApi, createWindowsApi } from './tabs.js';
 import { StorageState, createStorageApi } from './storage.js';
 import { createRuntimeApi } from './runtime.js';
@@ -61,21 +60,6 @@ function fillFromSchema(b: Browser, ns: string, impl: Record<string, unknown>) {
   return impl;
 }
 
-/** IDL namespaces: complete the surface from @types/chrome with unsupported stubs. */
-function fillFromIdl(b: Browser, ns: string, impl: Record<string, unknown>) {
-  const surface = idlSurface[ns];
-  for (const f of surface?.functions ?? []) {
-    if (f in impl) continue;
-    const stub = b.plain(`${ns}.${f}`, () => {
-      throw b.unsupported(`${ns}.${f}`);
-    });
-    (stub as any)[UNSUPPORTED] = true;
-    impl[f] = stub;
-  }
-  for (const e of surface?.events ?? []) if (!(e in impl)) impl[e] = b.event(`${ns}.${e}`);
-  return impl;
-}
-
 /** Enum objects Chrome exposes (chrome.tabs.TabStatus etc.), from the schema's types. */
 function enums(ns: string): Record<string, Record<string, string>> {
   const out: Record<string, Record<string, string>> = {};
@@ -110,10 +94,10 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.windows = fillFromSchema(b, 'windows', merge(enums('windows'), createWindowsApi(b, strip)));
   c.runtime = fillFromSchema(b, 'runtime', merge(enums('runtime'), createRuntimeApi(b)));
   c.storage = fillFromSchema(b, 'storage', createStorageApi(b, storage));
-  c.alarms = fillFromIdl(b, 'alarms', createAlarmsApi(b, alarms));
-  c.notifications = fillFromIdl(b, 'notifications', createNotificationsApi(b, ui));
-  c.action = fillFromIdl(b, 'action', createActionApi(b, ui));
-  c.permissions = fillFromIdl(b, 'permissions', createPermissionsApi(b, prompt));
+  c.alarms = fillFromSchema(b, 'alarms', createAlarmsApi(b, alarms));
+  c.notifications = fillFromSchema(b, 'notifications', merge(enums('notifications'), createNotificationsApi(b, ui)));
+  c.action = fillFromSchema(b, 'action', createActionApi(b, ui, strip));
+  c.permissions = fillFromSchema(b, 'permissions', createPermissionsApi(b, prompt));
 
   // Namespaces appear and disappear with permissions, as in Chrome
   // (tabs/no-tabs-permission: chrome.alarms is undefined without "alarms").

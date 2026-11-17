@@ -1,0 +1,321 @@
+{
+ "source": "https://raw.githubusercontent.com/chromium/chromium/153.0.8010.12/chrome/common/extensions/api/notifications.webidl",
+ "schema": [
+  {
+   "namespace": "notifications",
+   "types": [
+    {
+     "id": "TemplateType",
+     "type": "string",
+     "enum": [
+      "basic",
+      "image",
+      "list",
+      "progress"
+     ]
+    },
+    {
+     "id": "PermissionLevel",
+     "type": "string",
+     "enum": [
+      "granted",
+      "denied"
+     ]
+    },
+    {
+     "id": "NotificationItem",
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "message": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "id": "NotificationBitmap",
+     "type": "object",
+     "properties": {
+      "width": {
+       "type": "integer"
+      },
+      "height": {
+       "type": "integer"
+      },
+      "data": {
+       "type": "binary",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "NotificationButton",
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "iconUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "iconBitmap": {
+       "$ref": "NotificationBitmap",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "NotificationOptions",
+     "type": "object",
+     "properties": {
+      "type": {
+       "$ref": "TemplateType",
+       "optional": true
+      },
+      "iconUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "iconBitmap": {
+       "$ref": "NotificationBitmap",
+       "optional": true
+      },
+      "appIconMaskUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "appIconMaskBitmap": {
+       "$ref": "NotificationBitmap",
+       "optional": true
+      },
+      "title": {
+       "type": "string",
+       "optional": true
+      },
+      "message": {
+       "type": "string",
+       "optional": true
+      },
+      "contextMessage": {
+       "type": "string",
+       "optional": true
+      },
+      "priority": {
+       "type": "integer",
+       "optional": true
+      },
+      "eventTime": {
+       "type": "number",
+       "optional": true
+      },
+      "buttons": {
+       "type": "array",
+       "items": {
+        "$ref": "NotificationButton"
+       },
+       "optional": true
+      },
+      "expandedMessage": {
+       "type": "string",
+       "optional": true
+      },
+      "imageUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "imageBitmap": {
+       "$ref": "NotificationBitmap",
+       "optional": true
+      },
+      "items": {
+       "type": "array",
+       "items": {
+        "$ref": "NotificationItem"
+       },
+       "optional": true
+      },
+      "progress": {
+       "type": "integer",
+       "optional": true
+      },
+      "isClickable": {
+       "type": "boolean",
+       "optional": true
+      },
+      "requireInteraction": {
+       "type": "boolean",
+       "optional": true
+      },
+      "silent": {
+       "type": "boolean",
+       "optional": true
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "create",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "notificationId",
+       "type": "string",
+       "optional": true
+      },
+      {
+       "name": "options",
+       "$ref": "NotificationOptions"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "type": "string"
+       }
+      ]
+     }
+    },
+    {
+     "name": "update",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "notificationId",
+       "type": "string"
+      },
+      {
+       "name": "options",
+       "$ref": "NotificationOptions"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    {
+     "name": "clear",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "notificationId",
+       "type": "string"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    {
+     "name": "getAll",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "type": "object",
+        "additionalProperties": {
+         "type": "any"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getPermissionLevel",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "$ref": "PermissionLevel"
+       }
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onClosed",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "notificationId",
+       "type": "string"
+      },
+      {
+       "name": "byUser",
+       "type": "boolean"
+      }
+     ]
+    },
+    {
+     "name": "onClicked",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "notificationId",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "name": "onButtonClicked",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "notificationId",
+       "type": "string"
+      },
+      {
+       "name": "buttonIndex",
+       "type": "integer"
+      }
+     ]
+    },
+    {
+     "name": "onPermissionLevelChanged",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "level",
+       "$ref": "PermissionLevel"
+      }
+     ]
+    },
+    {
+     "name": "onShowSettings",
+     "type": "function",
+     "parameters": []
+    }
+   ],
+   "properties": {}
+  }
+ ]
+}

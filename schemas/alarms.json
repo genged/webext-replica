@@ -1,0 +1,166 @@
+{
+ "source": "https://raw.githubusercontent.com/chromium/chromium/153.0.8010.12/extensions/common/api/alarms.webidl",
+ "schema": [
+  {
+   "namespace": "alarms",
+   "types": [
+    {
+     "id": "Alarm",
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "scheduledTime": {
+       "type": "number"
+      },
+      "periodInMinutes": {
+       "type": "number",
+       "optional": true
+      },
+      "persistAcrossSessions": {
+       "type": "boolean"
+      }
+     }
+    },
+    {
+     "id": "AlarmCreateInfo",
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "optional": true
+      },
+      "when": {
+       "type": "number",
+       "optional": true
+      },
+      "delayInMinutes": {
+       "type": "number",
+       "optional": true
+      },
+      "periodInMinutes": {
+       "type": "number",
+       "optional": true
+      },
+      "persistAcrossSessions": {
+       "type": "boolean",
+       "optional": true
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "create",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "name",
+       "type": "string",
+       "optional": true
+      },
+      {
+       "name": "alarmInfo",
+       "$ref": "AlarmCreateInfo"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "get",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "name",
+       "type": "string",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "$ref": "Alarm",
+        "nullable": true
+       }
+      ]
+     }
+    },
+    {
+     "name": "getAll",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "type": "array",
+        "items": {
+         "$ref": "Alarm"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "clear",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "name",
+       "type": "string",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    {
+     "name": "clearAll",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "type": "boolean"
+       }
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onAlarm",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "alarm",
+       "$ref": "Alarm"
+      }
+     ]
+    }
+   ],
+   "properties": {}
+  }
+ ]
+}

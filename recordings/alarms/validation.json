@@ -1,0 +1,98 @@
+{
+  "case": "alarms/validation",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x",
+        {
+          "delayInMinutes": "soon"
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): Error at parameter 'alarmInfo': Error at property 'delayInMinutes': Invalid type: expected number, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x",
+        {
+          "bogus": 1
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): Error at parameter 'alarmInfo': Unexpected property: 'bogus'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x",
+        {}
+      ],
+      "call": "alarms.create",
+      "error": "Must set at least one of when, delayInMinutes, or periodInMinutes."
+    },
+    {
+      "args": [
+        5,
+        {
+          "delayInMinutes": 1
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "alarms.get",
+      "error": "Error in invocation of alarms.get(optional string name, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "alarms.clear",
+      "result": false
+    },
+    {
+      "args": [
+        "neg",
+        {
+          "delayInMinutes": -1
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "args": [
+        "neg"
+      ],
+      "call": "alarms.get",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "alarms.clearAll",
+      "result": true
+    }
+  ]
+}

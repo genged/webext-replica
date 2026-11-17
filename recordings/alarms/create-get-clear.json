@@ -1,0 +1,160 @@
+{
+  "case": "alarms/create-get-clear",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        "a",
+        {
+          "delayInMinutes": 5
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "note": "a in seconds",
+      "value": 300
+    },
+    {
+      "args": [
+        "p",
+        {
+          "periodInMinutes": 2
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "note": "p in seconds",
+      "value": 120
+    },
+    {
+      "args": [
+        "w",
+        {
+          "periodInMinutes": 1,
+          "when": "$time"
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "note": "w in seconds",
+      "value": 90
+    },
+    {
+      "note": "alarm p",
+      "value": {
+        "name": "p",
+        "periodInMinutes": 2,
+        "persistAcrossSessions": true,
+        "scheduledTime": "$time"
+      }
+    },
+    {
+      "args": [
+        {
+          "delayInMinutes": 1
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "note": "unnamed",
+      "value": {
+        "name": "",
+        "persistAcrossSessions": true,
+        "scheduledTime": "$time"
+      }
+    },
+    {
+      "args": [
+        "missing"
+      ],
+      "call": "alarms.get",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "alarms.getAll",
+      "result": [
+        {
+          "name": "a",
+          "persistAcrossSessions": true,
+          "scheduledTime": "$time"
+        },
+        {
+          "name": "p",
+          "periodInMinutes": 2,
+          "persistAcrossSessions": true,
+          "scheduledTime": "$time"
+        },
+        {
+          "name": "w",
+          "periodInMinutes": 1,
+          "persistAcrossSessions": true,
+          "scheduledTime": "$time"
+        },
+        {
+          "name": "",
+          "persistAcrossSessions": true,
+          "scheduledTime": "$time"
+        }
+      ]
+    },
+    {
+      "args": [
+        "a",
+        {
+          "delayInMinutes": 10
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "note": "a replaced in seconds",
+      "value": 600
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "call": "alarms.clear",
+      "result": true
+    },
+    {
+      "args": [
+        "a"
+      ],
+      "call": "alarms.clear",
+      "result": false
+    },
+    {
+      "args": [
+        "never"
+      ],
+      "call": "alarms.clear",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "alarms.clearAll",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "alarms.clearAll",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "alarms.getAll",
+      "result": []
+    }
+  ]
+}

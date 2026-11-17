@@ -1,5 +1,6 @@
-/** chrome.permissions and the user's answer to a permission prompt (replica.permissions). */
-import { isOrigin, type Browser } from './browser.js';
+/** chrome.permissions and the user's answer to a permission prompt. Verified by cases/permissions/basics. */
+import { isOrigin, isValidPattern, type Browser } from './browser.js';
+import { knownPermissions } from '../generated/type-data.js';
 
 export class PermissionPrompt {
   /** How the simulated user answers chrome.permissions.request. */
@@ -27,33 +28,47 @@ export function toPermissions(list: string[] | chrome.permissions.Permissions): 
   return { permissions: list.filter((p) => !isOrigin(p)) as chrome.permissions.Permissions['permissions'], origins: list.filter(isOrigin) };
 }
 
+const known = new Set(knownPermissions);
+
 export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
-  const declared = () => new Set([...(b.manifest.permissions ?? []), ...(b.manifest.optional_permissions ?? [])]);
-  const declaredOrigins = () => [...(b.manifest.host_permissions ?? []), ...(b.manifest.optional_host_permissions ?? [])];
+  const api = b.api.bind(b);
   const check = (req: chrome.permissions.Permissions) => {
-    if (!b.options.manifest) return;
-    for (const p of req.permissions ?? []) {
-      if (!declared().has(p)) throw new Error('Only permissions specified in the manifest may be requested.');
-    }
+    for (const p of req.permissions ?? []) if (!known.has(p)) throw new Error(`'${p}' is not a recognized permission.`);
     for (const o of req.origins ?? []) {
-      if (!declaredOrigins().length) throw new Error('Only permissions specified in the manifest may be requested.');
+      if (!isValidPattern(o)) throw new Error(`Invalid value for origin pattern ${o}: ${o.includes('://') ? 'Invalid host wildcard.' : 'Missing scheme separator.'}`);
     }
   };
+  const declared = (req: chrome.permissions.Permissions) => {
+    if (!b.options.manifest) return;
+    const perms = new Set([...(b.manifest.permissions ?? []), ...(b.manifest.optional_permissions ?? [])]);
+    const origins = [...(b.manifest.host_permissions ?? []), ...(b.manifest.optional_host_permissions ?? [])];
+    for (const p of req.permissions ?? []) if (!perms.has(p)) throw new Error('Only permissions specified in the manifest may be requested.');
+    for (const o of req.origins ?? []) if (!origins.some((d) => d === '<all_urls>' || d === o)) throw new Error('Only permissions specified in the manifest may be requested.');
+  };
   return {
-    getAll: b.plain('permissions.getAll', () => ({ permissions: [...b.granted], origins: [...b.grantedOrigins] })),
-    contains: b.plain('permissions.contains', (req: chrome.permissions.Permissions) => {
-      return (req.permissions ?? []).every((p) => b.granted.has(p)) && (req.origins ?? []).every((o) => b.grantedOrigins.has(o) || b.hasHostAccess(o.replace(/\*/g, 'x')));
-    }),
-    request: b.plain('permissions.request', (req: chrome.permissions.Permissions) => {
+    // permissions/basics: names sorted, origins listed separately.
+    getAll: api('permissions', 'getAll', () => ({ origins: [...b.grantedOrigins].sort(), permissions: [...b.granted].sort() })),
+    contains: api('permissions', 'contains', (req: chrome.permissions.Permissions) => {
       check(req);
+      return (req.permissions ?? []).every((p) => b.granted.has(p)) && (req.origins ?? []).every((o) => b.grantedOrigins.has(o) || b.grantedOrigins.has('<all_urls>'));
+    }),
+    request: api('permissions', 'request', (req: chrome.permissions.Permissions) => {
+      check(req);
+      // permissions/basics: outside a user gesture (e.g. from the service worker), Chrome refuses.
+      if (!b.contexts.inGesture()) throw new Error('This function must be called during a user gesture');
+      declared(req);
+      const missing = { permissions: (req.permissions ?? []).filter((p) => !b.granted.has(p)), origins: (req.origins ?? []).filter((o) => !b.grantedOrigins.has(o)) };
+      if (!missing.permissions.length && !missing.origins.length) return true;
       prompt.requests.push(structuredClone(req));
       const yes = typeof prompt.answer === 'function' ? prompt.answer(req) : prompt.answer;
       if (yes) grant(b, req);
       return yes;
     }),
-    remove: b.plain('permissions.remove', (req: chrome.permissions.Permissions) => {
+    remove: api('permissions', 'remove', (req: chrome.permissions.Permissions) => {
+      check(req);
       const required = new Set(b.manifest.permissions ?? []);
       if ((req.permissions ?? []).some((p) => required.has(p))) throw new Error('You cannot remove required permissions.');
+      declared(req);
       revoke(b, req);
       return true;
     }),

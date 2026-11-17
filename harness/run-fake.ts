@@ -4,6 +4,7 @@ import { Browser } from '../src/fake/browser.js';
 import { buildChrome } from '../src/fake/chrome.js';
 import { WORKER, pageContext } from '../src/fake/context.js';
 import { installResponder } from './responder.js';
+import { advanceClock } from '../src/fake/alarms.js';
 import { runCase, type CaseDef, type World } from './case.js';
 import { recordingFile } from './normalize.js';
 
@@ -25,6 +26,23 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
     name: 'replica',
     settle: () => b.settle(),
     url: (host, path = '/') => `http://${host}${path}`,
+    now: () => b.now,
+    async wait(ms) {
+      advanceClock(b, parts.alarms, ms);
+      await b.settle();
+    },
+    async installed() {
+      // Like the recorder extension: a worker that captures onInstalled at install.
+      let details: unknown = null;
+      b.worker.register(() => {
+        chrome.runtime.onInstalled.addListener((d) => {
+          details = d;
+        });
+      });
+      await b.worker.start();
+      await b.settle();
+      return details;
+    },
     async openPage() {
       const win = (await chrome.windows.create({ url: chrome.runtime.getURL('page.html') }))!;
       const id = win.tabs![0].id!;
