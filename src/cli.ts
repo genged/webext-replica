@@ -3,7 +3,7 @@
  *   npx webext-replica report [dir...]
  *
  * Lists every chrome.* API the extension's source uses and its status in this release:
- * verified (with the Chrome version), prior, unsupported, or unknown.
+ * verified (with the Chrome version), unverified, unsupported, or unknown.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
@@ -47,14 +47,14 @@ function report(dirs: string[]) {
   const width = Math.max(10, ...rows.map((r) => r.name.length)) + 2;
   console.log(`webext-replica report — verified against Chrome ${chromeVersion}\n`);
   for (const r of rows.filter((r) => r.raw !== 'namespace')) {
-    const mark = r.raw === 'verified' ? '✓' : r.raw === 'prior' ? '~' : '✗';
+    const mark = r.raw === 'verified' ? '✓' : r.raw === 'unverified' ? '~' : '✗';
     console.log(`  ${mark} ${('chrome.' + r.name).padEnd(width + 7)} ${r.status.padEnd(32)} ${r.files.slice(0, 2).join(', ')}${r.files.length > 2 ? ` +${r.files.length - 2}` : ''}`);
   }
   const count = (s: string) => rows.filter((r) => r.raw === s).length;
-  console.log(`\n  ${count('verified')} verified · ${count('prior')} prior (fail unless allowUnverified) · ${count('unsupported') + count('unknown')} unsupported or unknown`);
-  if (count('prior')) {
-    const prior = rows.filter((r) => r.raw === 'prior').map((r) => `'${r.name}'`);
-    console.log(`\n  To allow the prior ones: replica({ allowUnverified: [${prior.join(', ')}] })`);
+  console.log(`\n  ${count('verified')} verified · ${count('unverified')} unverified (fail unless allowUnverified) · ${count('unsupported') + count('unknown')} unsupported or unknown`);
+  if (count('unverified')) {
+    const unverified = rows.filter((r) => r.raw === 'unverified').map((r) => `'${r.name}'`);
+    console.log(`\n  To allow the unverified ones: replica({ allowUnverified: [${unverified.join(', ')}] })`);
   }
 }
 

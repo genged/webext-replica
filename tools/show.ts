@@ -1,7 +1,7 @@
-/** Compact view of golden traces: `npx tsx tools/show.ts tabs/move` */
+/** Compact view of recordings: `npx tsx tools/show.ts tabs/move` */
 import { readFileSync } from 'node:fs';
-import { traceFiles } from './stamp-lib.js';
-const root = new URL(process.env.ACTUAL ? '../.replay-out' : '../goldens', import.meta.url).pathname;
+import { recordingFiles } from './recordings-lib.js';
+const root = new URL(process.env.ACTUAL ? '../.fake-out' : '../recordings', import.meta.url).pathname;
 const TAB_KEEP = ['id', 'index', 'windowId', 'active', 'highlighted', 'pinned', 'openerTabId', 'url', 'title', 'status', 'pendingUrl'];
 const slim = (v: any): any => {
   if (Array.isArray(v)) return v.map(slim);
@@ -14,7 +14,7 @@ const slim = (v: any): any => {
   return v;
 };
 const full = process.env.FULL;
-for (const f of traceFiles(root)) {
+for (const f of recordingFiles(root)) {
   const g = JSON.parse(readFileSync(f, 'utf8'));
   if (process.argv[2] && !g.case.startsWith(process.argv[2])) continue;
   console.log(`== ${g.case}`);

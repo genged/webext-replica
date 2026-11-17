@@ -1,6 +1,6 @@
 node_modules
 dist
-mandrel/probe-ext/dist
-.mandrel-raw
+recorder/extension/dist
+.recorder-raw
 *.log
-.replay-out
+.fake-out

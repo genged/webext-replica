@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "webext-replica probe",
+  "name": "webext-replica recorder",
   "version": "0.1.0",
   "description": "Runs webext-replica cases in real Chrome. Never published.",
   "background": { "service_worker": "sw.js", "type": "module" },

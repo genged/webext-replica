@@ -1,13 +1,13 @@
 /**
- * Vendors Chromium's extension API schemas for the stamped Chrome version.
+ * Vendors Chromium's extension API schemas for the recorded Chrome version.
  *   npx tsx tools/fetch-schemas.ts [version]
  * Used by the fake's argument validation and by the coverage gate.
  */
 import { writeFileSync } from 'node:fs';
-import { readStamp } from './stamp-lib.js';
+import { readVersion } from './recordings-lib.js';
 
 const root = new URL('..', import.meta.url).pathname;
-const version = process.argv[2] ?? readStamp(root + 'goldens').chrome;
+const version = process.argv[2] ?? readVersion(root + 'recordings').chrome;
 const FILES: Record<string, string> = {
   tabs: 'chrome/common/extensions/api/tabs.json',
   windows: 'chrome/common/extensions/api/windows.json',

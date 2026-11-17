@@ -51,7 +51,7 @@ export function replica(options: ReplicaPluginOptions = {}) {
       if (options.chrome !== undefined && options.chrome !== 'stable') {
         const want = String(options.chrome).split('.')[0];
         const have = chromeVersion.split('.')[0];
-        if (want !== have) throw new Error(`webext-replica: this release is verified against Chrome ${chromeVersion}, but the config asks for Chrome ${options.chrome}. Install a webext-replica release stamped with Chrome ${want}.`);
+        if (want !== have) throw new Error(`webext-replica: this release is verified against Chrome ${chromeVersion}, but the config asks for Chrome ${options.chrome}. Install a webext-replica release recorded with Chrome ${want}.`);
       }
       const setup: SetupConfig = {
         manifest,

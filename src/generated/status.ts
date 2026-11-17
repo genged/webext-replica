@@ -14,7 +14,7 @@ export const behaviors = {
     "cases": []
   },
   "action.getBadgeText": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "action.getBadgeTextColor": {
@@ -22,11 +22,11 @@ export const behaviors = {
     "cases": []
   },
   "action.getPopup": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "action.getTitle": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "action.getUserSettings": {
@@ -38,7 +38,7 @@ export const behaviors = {
     "cases": []
   },
   "action.onClicked": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "action.onUserSettingsChanged": {
@@ -50,11 +50,11 @@ export const behaviors = {
     "cases": []
   },
   "action.setBadgeBackgroundColor": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "action.setBadgeText": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "action.setBadgeTextColor": {
@@ -66,47 +66,47 @@ export const behaviors = {
     "cases": []
   },
   "action.setPopup": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "action.setTitle": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "alarms.clear": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "alarms.clearAll": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "alarms.create": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "alarms.get": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "alarms.getAll": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "alarms.onAlarm": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "notifications.clear": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "notifications.create": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "notifications.getAll": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "notifications.getPermissionLevel": {
@@ -114,15 +114,15 @@ export const behaviors = {
     "cases": []
   },
   "notifications.onButtonClicked": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "notifications.onClicked": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "notifications.onClosed": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "notifications.onPermissionLevelChanged": {
@@ -134,7 +134,7 @@ export const behaviors = {
     "cases": []
   },
   "notifications.update": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "permissions.addHostAccessRequest": {
@@ -142,23 +142,23 @@ export const behaviors = {
     "cases": []
   },
   "permissions.contains": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "permissions.getAll": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "permissions.onAdded": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "permissions.onRemoved": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "permissions.remove": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "permissions.removeHostAccessRequest": {
@@ -166,7 +166,7 @@ export const behaviors = {
     "cases": []
   },
   "permissions.request": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "runtime.connect": {
@@ -229,7 +229,7 @@ export const behaviors = {
     "cases": []
   },
   "runtime.onInstalled": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "runtime.onMessage": {
@@ -239,7 +239,7 @@ export const behaviors = {
     ]
   },
   "runtime.onMessageExternal": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "runtime.onRestartRequired": {
@@ -404,7 +404,7 @@ export const behaviors = {
     ]
   },
   "storage.managed.onChanged": {
-    "status": "prior",
+    "status": "unverified",
     "cases": []
   },
   "storage.managed.remove": {

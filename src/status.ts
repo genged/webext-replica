@@ -1,12 +1,12 @@
 /**
  * Behavior status, generated from SPEC.md by tools/gen-status.ts.
- *   verified    — a golden trace from a named Chrome version backs it
- *   prior       — implemented from docs or assumption, not yet verified
+ *   verified    — a recording from a named Chrome version backs it
+ *   unverified       — implemented from docs or assumption, not yet verified
  *   unsupported — not implemented
  */
 import { behaviors, chromeVersion } from './generated/status.js';
 
-export type BehaviorStatus = 'verified' | 'prior' | 'unsupported';
+export type BehaviorStatus = 'verified' | 'unverified' | 'unsupported';
 
 export interface BehaviorInfo {
   status: BehaviorStatus;

@@ -1,4 +1,4 @@
-name: canary
+name: chrome-update
 
 # Daily: when Chrome for Testing's stable version changes, re-record every case against it
 # and open a pull request with the trace diffs. That PR is the only way agent work starts.
@@ -17,7 +17,7 @@ permissions:
   pull-requests: write
 
 jobs:
-  canary:
+  chrome-update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,11 +32,11 @@ jobs:
           if [ -z "$LATEST" ]; then
             LATEST=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).channels.Stable.version))")
           fi
-          CURRENT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('goldens/STAMP','utf8')).chrome)")
+          CURRENT=$(node -e "console.log(JSON.parse(require('fs').readFileSync('recordings/chrome-version.json','utf8')).chrome)")
           echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
           echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "Stamped: $CURRENT  Latest stable: $LATEST"
-      - name: Record goldens with the new Chrome
+      - name: Re-record with the new Chrome
         if: steps.version.outputs.latest != steps.version.outputs.current
         run: |
           npm ci
@@ -45,10 +45,10 @@ jobs:
           export CHROME_PATH=$(ls -d $RUNNER_TEMP/cft/chrome/*/chrome-linux64/chrome)
           npx tsx tools/fetch-schemas.ts "${{ steps.version.outputs.latest }}"
           npx tsx tools/gen-schemas.ts
-          npm run mandrel || echo "unstable cases: see the PR body"
+          npm run record || echo "unstable cases: see the PR body"
           npx tsx tools/spec-sync.ts
           npx tsx tools/gen-status.ts
-          npx tsx tools/canary-summary.ts "${{ steps.version.outputs.current }}" "${{ steps.version.outputs.latest }}" > "$RUNNER_TEMP/summary.md"
+          npx tsx tools/chrome-update-summary.ts "${{ steps.version.outputs.current }}" "${{ steps.version.outputs.latest }}" > "$RUNNER_TEMP/summary.md"
       - name: Open the pull request
         if: steps.version.outputs.latest != steps.version.outputs.current
         env:
@@ -56,13 +56,13 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           VERSION="${{ steps.version.outputs.latest }}"
-          BRANCH="canary/chrome-$VERSION"
-          git config user.name "webext-replica-canary[bot]"
-          git config user.email "webext-replica-canary[bot]@users.noreply.github.com"
+          BRANCH="chrome-update/$VERSION"
+          git config user.name "webext-replica-recorder[bot]"
+          git config user.email "webext-replica-recorder[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add -A goldens schemas src/generated SPEC.md
+          git add -A recordings schemas src/generated SPEC.md
           TITLE=$(head -1 "$RUNNER_TEMP/summary.md" | sed 's/^# //')
-          git commit -m "$TITLE" -m "Recorded by the mandrel." -m "Mandrel-Run: $RUN_URL"
+          git commit -m "$TITLE" -m "Recorded by the recorder." -m "Recorded-By: $RUN_URL"
           git push -u origin "$BRANCH"
-          gh label create agent-task --color 5319e7 --description "Signed task from the canary" 2>/dev/null || true
+          gh label create agent-task --color 5319e7 --description "Task opened by the Chrome update workflow" 2>/dev/null || true
           gh pr create --title "$TITLE" --body-file "$RUNNER_TEMP/summary.md" --label agent-task --head "$BRANCH"

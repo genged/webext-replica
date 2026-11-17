@@ -1,4 +1,4 @@
-/** First divergence between a golden and the last replay output, with context. */
+/** First divergence between a recording and the fake's output from the last match run, with context. */
 import { readFileSync } from 'node:fs';
 const root = new URL('..', import.meta.url).pathname;
 const flat = (file: string) => {
@@ -13,8 +13,8 @@ const flat = (file: string) => {
   return out;
 };
 for (const c of process.argv.slice(2)) {
-  const a = flat(`${root}goldens/traces/${c}.json`);
-  const b = flat(`${root}.replay-out/traces/${c}.json`);
+  const a = flat(`${root}recordings/${c}.json`);
+  const b = flat(`${root}.fake-out/${c}.json`);
   let i = 0;
   while (i < a.length && a[i] === b[i]) i++;
   console.log(`#### ${c} @${i}`);
