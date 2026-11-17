@@ -42,6 +42,9 @@ jobs:
           echo "Stamped: $CURRENT  Latest stable: $LATEST"
       - name: Re-record with the new Chrome
         if: steps.version.outputs.latest != steps.version.outputs.current
+        env:
+          # Authenticated schema downloads aren't rate-limited like anonymous ones.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           npm ci
           sudo apt-get install -y xvfb
