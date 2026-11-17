@@ -68,7 +68,7 @@ export class FakeEvent<F extends Listener = Listener> {
   }
 
   /** @internal Fire to listeners whose context passes `pred`. */
-  dispatchTo(pred: (context: string) => boolean, args: unknown[]): unknown[] {
+  dispatchTo(pred: (context: string) => boolean, args: unknown[], onThrow?: (e: unknown) => void): unknown[] {
     this.browser.recordEvent(this.name, args);
     const out: unknown[] = [];
     for (const r of [...this.regs]) {
@@ -78,7 +78,8 @@ export class FakeEvent<F extends Listener = Listener> {
           try {
             return r.fn(...args.map((a) => (typeof a === 'function' ? a : structuredClone(a))));
           } catch (e) {
-            this.browser.listenerError(this.name, e);
+            if (onThrow) onThrow(e);
+            else this.browser.listenerError(this.name, e);
             return undefined;
           }
         }),

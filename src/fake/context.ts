@@ -24,3 +24,6 @@ export class ContextTracker {
     return this.als.run(context, fn);
   }
 }
+
+/** The context name for an extension page (popup.html → 'page:popup'). */
+export const pageContext = (name: string) => `page:${name}`;

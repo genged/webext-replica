@@ -1,0 +1,31 @@
+import { defineCase } from '../../harness/case.js';
+
+export default defineCase('storage/edge-values', async (chrome, t) => {
+  const s = chrome.storage.local;
+  t.listen(chrome.storage.local.onChanged);
+  const fn = () => 1;
+  await t.attempt(() => s.set({ f: fn as any }));
+  await t.attempt(() => s.set({ sym: Symbol('x') as any }));
+  await t.attempt(() => s.set({ nested: { f: fn } as any }));
+  await t.attempt(() => s.set({ arr: [fn] as any }));
+  await t.attempt(() => s.set({ nan: [NaN, Infinity] as any }));
+  await t.attempt(() => s.set({ typed: new Uint8Array([1, 2]) as any }));
+  await t.attempt(() => s.set({ buf: new ArrayBuffer(2) as any }));
+  await t.attempt(() => s.set({ big: 1n as any }));
+  await t.attempt(() => s.set({ cls: new (class { x = 1 })() as any }));
+  await t.attempt(() => s.set({ '': 'empty key', 'ü': 'ünïcode' }));
+  await s.get(null);
+  await s.getBytesInUse(['ü', '']);
+  await s.set({ x: null });
+  await s.set({ x: undefined as any });
+  await s.get('x');
+  await s.set({});
+  await s.get({ missing: undefined as any, alsoMissing: null });
+  await t.attempt(() => s.set({ a: 1 }, 'notfn' as any));
+  await chrome.storage.session.set({ s: 1 });
+  await chrome.storage.session.getKeys();
+  await t.attempt(() => chrome.storage.local.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' as any }));
+  await chrome.storage.session.setAccessLevel({ accessLevel: 'TRUSTED_AND_UNTRUSTED_CONTEXTS' as any });
+  await chrome.storage.managed.get(null);
+  await t.attempt(() => (chrome.storage.managed as any).set({ a: 1 }));
+});

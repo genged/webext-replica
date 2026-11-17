@@ -30,8 +30,17 @@ export interface TraceEntry {
 export interface CaseOptions {
   /** Chrome APIs this case exercises, used by the coverage gate. Derived from calls when omitted. */
   covers?: string[];
-  /** Permissions the probe needs for this case. Informational for now: the probe holds all of them. */
-  permissions?: string[];
+  /**
+   * Which probe extension runs the case. 'full' holds tabs, storage and alarms.
+   * 'minimal' holds only storage and a host permission for http://a.test/*.
+   */
+  probe?: 'full' | 'minimal';
+  /**
+   * Orderings the case does NOT guarantee. Events listed in `perTab` keep their order
+   * within each tab, but events for different tabs may interleave (parallel page loads),
+   * so normalization sorts them by tab.
+   */
+  ordering?: { perTab?: string[] };
   /** Number of runs in the mandrel that must agree before a golden is written. */
   runs?: number;
 }
@@ -41,6 +50,8 @@ export interface World {
   readonly name: 'chrome' | 'replica';
   /** Wait until no listened event has arrived for a while (Chrome) or drain the task queue (fake). */
   settle(): Promise<void>;
+  /** Open an extension page that runs harness/responder.ts. Returns its tab. */
+  openPage(): Promise<chrome.tabs.Tab>;
   /** URL served by the mandrel's local page server. The fake treats it like any other URL. */
   url(host: string, path?: string): string;
 }
@@ -56,6 +67,8 @@ export interface CaseContext {
   createTabs(windowId: number, n: number, opts?: { hosts?: string[] }): Promise<chrome.tabs.Tab[]>;
   /** Create a window with one loaded page (not recorded). The window's tabs are returned in `tabs`. */
   createWindow(opts?: { host?: string }): Promise<chrome.windows.Window>;
+  /** Open the probe's responder page in a new window (see World.openPage). */
+  openPage(): Promise<chrome.tabs.Tab>;
   /** Wait (quietly) until a tab has finished loading. Listened events are recorded. */
   waitForLoad(tabId: number): Promise<void>;
   /** Run a call that is expected to fail. Its error is recorded by the proxy; the case continues. */
@@ -226,6 +239,13 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
           out.push(await realChrome.tabs.get(tab.id!));
         }
         return out;
+      });
+    },
+    async openPage() {
+      return t.quiet(async () => {
+        const tab = await world.openPage();
+        windows.push(tab.windowId);
+        return tab;
       });
     },
     async waitForLoad(tabId) {

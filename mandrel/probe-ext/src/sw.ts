@@ -8,10 +8,10 @@ import { runCase, type World } from '../../../harness/case.js';
 
 let lastActivity = Date.now();
 const touch = () => { lastActivity = Date.now(); };
-for (const ns of [chrome.tabs, chrome.windows] as any[]) {
+for (const ns of [chrome.tabs, chrome.windows, chrome.runtime] as any[]) {
   for (const k of Object.keys(ns)) if (k.startsWith('on') && ns[k]?.addListener) ns[k].addListener(touch);
 }
-chrome.storage.onChanged.addListener(touch);
+chrome.storage?.onChanged.addListener(touch);
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -23,16 +23,31 @@ const world: World = {
     while (Date.now() - lastActivity < 75 && Date.now() < deadline) await sleep(15);
   },
   url: (host, path = '/') => `http://${host}${path}`,
+  async openPage() {
+    const w = (await chrome.windows.create({ url: chrome.runtime.getURL('page.html') }))!;
+    const id = w.tabs![0].id!;
+    for (let i = 0; i < 200; i++) {
+      const tab = await chrome.tabs.get(id);
+      if (tab.status === 'complete') break;
+      await world.settle();
+    }
+    // Give the page's module script time to register its listener.
+    await new Promise((r) => setTimeout(r, 100));
+    return chrome.tabs.get(id);
+  },
 };
 
 async function reset() {
+  if (!chrome.storage) return;
   // storage.sync has a write-rate quota (MAX_WRITE_OPERATIONS_PER_MINUTE), so skip clearing empty areas.
   for (const area of [chrome.storage.local, chrome.storage.sync, chrome.storage.session]) {
     if (Object.keys(await area.get(null)).length) await area.clear();
   }
 }
 
-(self as any).__caseNames = () => cases.map((c) => c.name);
+const PROBE = chrome.runtime.getManifest().name.includes('minimal') ? 'minimal' : 'full';
+(self as any).__probe = PROBE;
+(self as any).__caseNames = () => cases.filter((c) => (c.options.probe ?? 'full') === PROBE).map((c) => c.name);
 (self as any).__runCase = async (name: string) => {
   const def = cases.find((c) => c.name === name);
   if (!def) throw new Error(`unknown case ${name}`);

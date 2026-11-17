@@ -15,8 +15,9 @@ import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, ex
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, type Worker } from 'playwright';
 import { goldenFile } from '../harness/normalize.js';
+import { cases } from '../cases/index.js';
 import { stampFor } from '../tools/stamp-lib.js';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -29,15 +30,21 @@ const filters = process.argv.slice(2);
 
 execFileSync('npx', ['tsx', join(root, 'tools/gen-cases.ts')], { stdio: 'inherit' });
 rmSync(dist, { recursive: true, force: true });
-await build({
-  entryPoints: [join(probe, 'src/sw.ts')],
-  bundle: true,
-  format: 'esm',
-  target: 'chrome120',
-  outfile: join(dist, 'sw.js'),
-  logLevel: 'warning',
-});
-cpSync(join(probe, 'manifest.json'), join(dist, 'manifest.json'));
+const PROBES = { full: 'manifest.json', minimal: 'manifest.minimal.json' } as const;
+for (const [name, manifest] of Object.entries(PROBES)) {
+  const out = join(dist, name);
+  await build({
+    entryPoints: { sw: join(probe, 'src/sw.ts'), page: join(probe, 'src/page.ts') },
+    bundle: true,
+    format: 'esm',
+    target: 'chrome120',
+    outdir: out,
+    logLevel: 'warning',
+  });
+  cpSync(join(probe, manifest), join(out, 'manifest.json'));
+  cpSync(join(probe, 'page.html'), join(out, 'page.html'));
+}
+const extDirs = Object.keys(PROBES).map((n) => join(dist, n)).join(',');
 
 // Every http:// request goes through this proxy and gets an empty page.
 const server = createServer((_req, res) => {
@@ -58,11 +65,17 @@ const ctx = await chromium.launchPersistentContext('', {
   executablePath,
   headless: process.env.HEADED ? false : true,
   proxy: { server: `http://127.0.0.1:${port}` },
-  args: [`--disable-extensions-except=${dist}`, `--load-extension=${dist}`],
+  args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`],
 });
-let sw = ctx.serviceWorkers()[0] ?? (await ctx.waitForEvent('serviceworker'));
-
-const names: string[] = await sw.evaluate(() => (self as any).__caseNames());
+while (ctx.serviceWorkers().length < Object.keys(PROBES).length) await ctx.waitForEvent('serviceworker');
+const workers = new Map<string, Worker>();
+const owner = new Map<string, Worker>();
+for (const w of ctx.serviceWorkers()) {
+  const probeName: string = await w.evaluate(() => (self as any).__probe);
+  workers.set(probeName, w);
+  for (const n of await w.evaluate(() => (self as any).__caseNames() as string[])) owner.set(n, w);
+}
+const names = [...owner.keys()].sort();
 const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
 mkdirSync(goldens, { recursive: true });
 mkdirSync(raw, { recursive: true });
@@ -71,8 +84,8 @@ let unstable = 0;
 for (const name of selected) {
   const outputs: string[] = [];
   for (let i = 0; i < RUNS; i++) {
-    const trace = await sw.evaluate((n) => (self as any).__runCase(n), name);
-    const out = goldenFile(name, chromeVersion, trace);
+    const trace = await owner.get(name)!.evaluate((n) => (self as any).__runCase(n), name);
+    const out = goldenFile(name, chromeVersion, trace, cases.find((c) => c.name === name)!.options);
     outputs.push(out);
     const rawFile = join(raw, `${name}.run${i}.json`);
     mkdirSync(dirname(rawFile), { recursive: true });

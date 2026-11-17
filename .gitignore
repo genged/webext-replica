@@ -3,3 +3,4 @@ dist
 mandrel/probe-ext/dist
 .mandrel-raw
 *.log
+.replay-out

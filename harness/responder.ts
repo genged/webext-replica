@@ -1,0 +1,34 @@
+/**
+ * The other end of messaging cases: an extension page that answers runtime messages.
+ * Installed in mandrel/probe-ext/page.html in Chrome, and in a page context in the fake.
+ * The message's `op` picks the listener's behavior.
+ */
+export function installResponder(c: typeof chrome) {
+  c.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
+    const seen = { id: sender.id === c.runtime.id ? '$self' : sender.id, url: sender.url?.replace(c.runtime.id, '$ext'), origin: sender.origin?.replace(c.runtime.id, '$ext'), hasTab: 'tab' in sender, frameId: sender.frameId ?? null, documentId: typeof sender.documentId };
+    switch (msg?.op) {
+      case 'echo':
+        sendResponse({ echo: msg.value, sender: seen });
+        return;
+      case 'async':
+        setTimeout(() => sendResponse({ late: msg.value }), 10);
+        return true;
+      case 'promise':
+        return Promise.resolve({ fromPromise: msg.value }) as any;
+      case 'reject':
+        return Promise.reject(new Error('page said no')) as any;
+      case 'throw':
+        throw new Error('listener threw');
+      case 'twice':
+        sendResponse(1);
+        sendResponse(2);
+        return;
+      case 'undefined':
+        sendResponse(undefined);
+        return;
+      case 'none':
+      default:
+        return;
+    }
+  });
+}

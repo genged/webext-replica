@@ -1,7 +1,7 @@
 /** Compact view of golden traces: `npx tsx tools/show.ts tabs/move` */
 import { readFileSync } from 'node:fs';
 import { traceFiles } from './stamp-lib.js';
-const root = new URL('../goldens', import.meta.url).pathname;
+const root = new URL(process.env.ACTUAL ? '../.replay-out' : '../goldens', import.meta.url).pathname;
 const TAB_KEEP = ['id', 'index', 'windowId', 'active', 'highlighted', 'pinned', 'openerTabId', 'url', 'title', 'status', 'pendingUrl'];
 const slim = (v: any): any => {
   if (Array.isArray(v)) return v.map(slim);

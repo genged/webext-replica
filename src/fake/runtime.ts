@@ -11,7 +11,8 @@ export const NO_RECEIVER = 'Could not establish connection. Receiving end does n
 
 export function senderFor(b: Browser, context: string): chrome.runtime.MessageSender {
   const origin = `chrome-extension://${b.extensionId}`;
-  if (context === WORKER) return { id: b.extensionId, url: `${origin}/${b.manifest.background?.service_worker ?? 'background.js'}`, origin };
+  // runtime/messaging: a service worker sender has no origin.
+  if (context === WORKER) return { id: b.extensionId, url: `${origin}/${b.manifest.background?.service_worker ?? 'background.js'}` };
   const page = context.startsWith('page:') ? context.slice(5) : context;
   return { id: b.extensionId, url: `${origin}/${page}.html`, origin };
 }
@@ -39,20 +40,21 @@ export function deliver(b: Browser, eventName: string, from: string, message: un
       settled = true;
       resolve(r === undefined ? undefined : JSON.parse(JSON.stringify(r)));
     };
-    const results = ev.dispatchTo((c) => c !== from, [payload, sender, respond]);
+    const fail = (e: unknown) => {
+      if (settled) return;
+      settled = true;
+      // runtime/messaging: a throwing or rejecting listener rejects the sender with "Uncaught <error>".
+      reject(new Error(`Uncaught ${String(e)}`));
+    };
+    const results = ev.dispatchTo((c) => c !== from, [payload, sender, respond], fail);
     for (const r of results) {
       if (r === true) pending++;
       else if (r && typeof (r as Promise<unknown>).then === 'function') {
         pending++;
-        (r as Promise<unknown>).then(respond, (e: Error) => {
-          if (!settled) {
-            settled = true;
-            reject(new Error(e?.message ?? String(e)));
-          }
-        });
+        (r as Promise<unknown>).then(respond, fail);
       }
     }
-    if (!pending) respond(undefined);
+    if (!pending && !settled) respond(undefined);
   });
 }
 

@@ -106,7 +106,7 @@ function shallow(ns: string, spec: Spec, v: unknown): boolean {
     case 'binary':
       return v instanceof ArrayBuffer || ArrayBuffer.isView(v);
     default:
-      return v !== undefined;
+      return true;
   }
 }
 
@@ -205,10 +205,9 @@ export interface Parsed {
 /** Validate a call the way Chrome does, or throw Chrome's TypeError. */
 export function validate(sig: Signature, raw: unknown[]): Parsed {
   const params = sig.async ? [...sig.params, { name: 'callback', optional: true, spec: { type: 'function' } }] : sig.params;
-  // Trailing undefineds are not arguments as far as V8 bindings are concerned.
-  let n = raw.length;
-  while (n > 0 && raw[n - 1] === undefined) n--;
-  const args = raw.slice(0, n);
+  // An explicit trailing undefined is still an argument (runtime/messaging sends `undefined`);
+  // signature matching lets optional parameters absorb it.
+  const args = raw;
   const matched = match(sig, params, args, 0, 0);
   if (!matched) fail(sig, 'No matching signature.');
   const out: unknown[] = [];

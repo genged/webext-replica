@@ -2,8 +2,10 @@
  * chrome.storage: local, sync, session, managed.
  *
  * Values are converted the way Chrome's V8ValueConverter does before storing
- * (storage/serialization): undefined, NaN and ±Infinity are dropped from objects and
- * become null in arrays; Dates, RegExps, Maps and Sets become {}; -0 becomes 0.
+ * (storage/serialization, storage/edge-values): undefined, functions, symbols, NaN and
+ * ±Infinity are dropped from objects and become null in arrays; Dates, RegExps, Maps, Sets
+ * and class instances keep only own enumerable properties; -0 becomes 0; typed arrays
+ * and ArrayBuffers make set() reject.
  */
 import type { Browser } from './browser.js';
 
@@ -21,6 +23,8 @@ export function convert(v: unknown, seen = new Set<object>()): unknown {
   }
   if (typeof v === 'bigint') return DROP;
   if (v === null || typeof v !== 'object') return v;
+  // storage/edge-values: binary values make the whole set() reject.
+  if (v instanceof ArrayBuffer || ArrayBuffer.isView(v)) throw new Error('Cannot serialize value to JSON');
   if (seen.has(v)) return DROP;
   seen.add(v);
   try {
@@ -202,8 +206,8 @@ export function createStorageApi(b: Browser, state: StorageState) {
       }),
 
       setAccessLevel: def('setAccessLevel', (opts: { accessLevel: chrome.storage.AccessLevel }) => {
-        if (area !== 'session') throw new Error('This StorageArea does not support setAccessLevel.');
-        state.sessionAccessLevel = opts.accessLevel;
+        // storage/edge-values: Chrome accepts this on every area.
+        if (area === 'session') state.sessionAccessLevel = opts.accessLevel;
         return undefined;
       }),
 
