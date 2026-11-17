@@ -21,6 +21,8 @@ import { createI18nApi } from './i18n.js';
 import { createOffscreenApi } from './offscreen.js';
 import { createWebNavigationApi } from './webnavigation.js';
 import { createScriptingApi } from './scripting.js';
+import { RuleState, createDnrApi, createWebRequestApi } from './network.js';
+import { createDownloadsApi } from './downloads.js';
 import { createBookmarksApi, createCookiesApi, createHistoryApi, createIdentityApi, createIdleApi, createSessionsApi } from './profile.js';
 import { MenuState, createCommandsApi, createContextMenusApi, createSidePanelApi } from './menus.js';
 
@@ -127,7 +129,7 @@ function unsupportedNamespace(b: Browser, ns: string, surface: { functions: stri
 export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
-  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle',
+  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -146,6 +148,9 @@ export const FIRED_EVENTS = new Set([
   'webNavigation.onBeforeNavigate', 'webNavigation.onCommitted', 'webNavigation.onDOMContentLoaded', 'webNavigation.onCompleted', 'webNavigation.onErrorOccurred',
   'contextMenus.onClicked', 'commands.onCommand',
   'cookies.onChanged', 'bookmarks.onCreated', 'bookmarks.onChanged', 'bookmarks.onMoved', 'bookmarks.onRemoved',
+  'webRequest.onBeforeRequest', 'webRequest.onBeforeSendHeaders', 'webRequest.onSendHeaders', 'webRequest.onHeadersReceived',
+  'webRequest.onResponseStarted', 'webRequest.onBeforeRedirect', 'webRequest.onCompleted', 'webRequest.onErrorOccurred',
+  'downloads.onCreated', 'downloads.onChanged', 'downloads.onErased',
   'history.onVisited', 'history.onVisitRemoved', 'sessions.onChanged', 'idle.onStateChanged',
   'tabGroups.onCreated', 'tabGroups.onUpdated', 'tabGroups.onMoved', 'tabGroups.onRemoved',
 ]);
@@ -210,6 +215,10 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.i18n = fillFromSchema(b, 'i18n', createI18nApi(b));
   c.contextMenus = fillFromSchema(b, 'contextMenus', merge(enums('contextMenus'), createContextMenusApi(b, menus)));
   c.commands = fillFromSchema(b, 'commands', createCommandsApi(b));
+  b.rules = new RuleState();
+  c.declarativeNetRequest = fillFromSchema(b, 'declarativeNetRequest', merge(enums('declarativeNetRequest'), createDnrApi(b, b.rules)));
+  c.webRequest = fillFromSchema(b, 'webRequest', merge(enums('webRequest'), createWebRequestApi(b)));
+  c.downloads = fillFromSchema(b, 'downloads', merge(enums('downloads'), createDownloadsApi(b)));
   c.cookies = fillFromSchema(b, 'cookies', merge(enums('cookies'), createCookiesApi(b)));
   c.bookmarks = fillFromSchema(b, 'bookmarks', merge(enums('bookmarks'), createBookmarksApi(b)));
   c.history = fillFromSchema(b, 'history', merge(enums('history'), createHistoryApi(b)));

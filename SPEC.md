@@ -38,6 +38,11 @@ the data it changes is not observable behavior:
   profile) become `$bm1`, `$session1`, … (`bookmarks/tree`, `sessions/recently-closed`).
   An ID of `0` is kept: it is never a real ID, and Chrome reports closed tabs with
   `windowId: 0` and `groupId: 0`.
+- webRequest `requestId`s and download IDs (browser-wide counters) become `$req1`, `$dl1`, ….
+  A download's `startTime`/`endTime` (ISO times) become `$time`, and its absolute `filename`
+  becomes `$downloads/<name>`: the downloads folder is a user setting (`downloads/basics`).
+  The recorder undoes Playwright's download interception before each case, so Chrome
+  picks the file names itself.
 - Wall-clock times become `$time`: bookmark `dateAdded`/`dateGroupModified`/`dateLastUsed`,
   history `lastVisitTime`/`visitTime`, a session's `lastModified`, and a cookie's
   `expirationDate` (Chrome caps it at 400 days from now; `cookies/basics` records the cap).
@@ -319,6 +324,52 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `cookies.remove` | verified | cookies/basics |  |
 | `cookies.set` | verified | cookies/basics |  |
 
+### declarativeNetRequest
+
+8 verified · 0 unverified · 6 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `declarativeNetRequest.getAvailableStaticRuleCount` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.getDisabledRuleIds` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.getMatchedRules` | unsupported | — | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
+| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.onRuleMatchedDebug` | unsupported | — | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
+| `declarativeNetRequest.setExtensionActionOptions` | unsupported | — | Changes the toolbar badge; not recorded yet. |
+| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.updateEnabledRulesets` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.updateStaticRules` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+
+### downloads
+
+10 verified · 0 unverified · 8 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `downloads.acceptDanger` | unsupported | — | Needs a dangerous download and a user prompt. |
+| `downloads.cancel` | verified | downloads/basics |  |
+| `downloads.download` | verified | downloads/basics |  |
+| `downloads.erase` | verified | downloads/basics |  |
+| `downloads.getFileIcon` | unsupported | — | Returns an OS icon image. |
+| `downloads.onChanged` | verified | downloads/basics |  |
+| `downloads.onCreated` | verified | downloads/basics |  |
+| `downloads.onDeterminingFilename` | unsupported | — | Not recorded yet. |
+| `downloads.onErased` | verified | downloads/basics |  |
+| `downloads.open` | unsupported | — | Opens the file in the OS (needs a user gesture). |
+| `downloads.pause` | verified | downloads/basics |  |
+| `downloads.removeFile` | verified | downloads/basics |  |
+| `downloads.resume` | verified | downloads/basics |  |
+| `downloads.search` | verified | downloads/basics |  |
+| `downloads.setShelfEnabled` | unsupported | — | Deprecated; the download shelf is gone. |
+| `downloads.setUiOptions` | unsupported | — | Changes browser UI; not recorded yet. |
+| `downloads.show` | unsupported | — | Opens the OS file manager. |
+| `downloads.showDefaultFolder` | unsupported | — | Opens the OS file manager. |
+
 ### history
 
 8 verified · 0 unverified · 0 unsupported
@@ -562,13 +613,13 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
-| `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events |  |
+| `tabs.create` | verified | declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events, webRequest/events |  |
 | `tabs.createSplit` | unsupported | — |  |
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
 | `tabs.executeScript` | unsupported | — |  |
-| `tabs.get` | verified | tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events |  |
+| `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events |  |
 | `tabs.getAllInWindow` | unsupported | — |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
 | `tabs.getSelected` | unsupported | — |  |
@@ -591,7 +642,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
 | `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
 | `tabs.onSelectionChanged` | unsupported | — |  |
-| `tabs.onUpdated` | verified | tabGroups/basics, tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
+| `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom |  |
 | `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, webNavigation/events |  |
@@ -603,7 +654,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom |  |
 | `tabs.ungroup` | verified | tabGroups/basics |  |
 | `tabs.unsplit` | unsupported | — |  |
-| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events |  |
+| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events |  |
 
 ### webNavigation
 
@@ -622,6 +673,24 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `webNavigation.onHistoryStateUpdated` | unsupported | — | Needs page script (history.pushState); the fake has no page scripts. |
 | `webNavigation.onReferenceFragmentUpdated` | unsupported | — | Needs in-page fragment navigation; not modeled. |
 | `webNavigation.onTabReplaced` | unsupported | — | Fires on prerender/instant tab swaps; not modeled. |
+
+### webRequest
+
+9 verified · 0 unverified · 2 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `webRequest.handlerBehaviorChanged` | verified | webRequest/events |  |
+| `webRequest.onActionIgnored` | unsupported | — | Fires when another extension's change wins; needs a second extension. |
+| `webRequest.onAuthRequired` | unsupported | — | Needs a server asking for HTTP authentication; not recorded yet. |
+| `webRequest.onBeforeRedirect` | verified | declarativeNetRequest/rules |  |
+| `webRequest.onBeforeRequest` | verified | declarativeNetRequest/rules, webRequest/events |  |
+| `webRequest.onBeforeSendHeaders` | verified | webRequest/events |  |
+| `webRequest.onCompleted` | verified | webRequest/events |  |
+| `webRequest.onErrorOccurred` | verified | webRequest/events |  |
+| `webRequest.onHeadersReceived` | verified | webRequest/events |  |
+| `webRequest.onResponseStarted` | verified | webRequest/events |  |
+| `webRequest.onSendHeaders` | verified | webRequest/events |  |
 
 ### windows
 
@@ -647,4 +716,4 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeNetRequest`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `downloads`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `userScripts`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`, `webRequest`
+`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `userScripts`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

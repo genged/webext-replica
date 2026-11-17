@@ -1,0 +1,237 @@
+{
+  "case": "downloads/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "conflictAction": "overwrite",
+          "filename": "replica-test.txt",
+          "url": "http://dl.test/file.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "events": [
+        {
+          "args": [
+            {
+              "bytesReceived": 0,
+              "canResume": false,
+              "danger": "safe",
+              "exists": true,
+              "fileSize": 0,
+              "filename": "",
+              "finalUrl": "http://dl.test/file.txt",
+              "id": "$dl1",
+              "incognito": false,
+              "mime": "text/html",
+              "paused": false,
+              "referrer": "",
+              "startTime": "$time",
+              "state": "in_progress",
+              "totalBytes": 0,
+              "url": "http://dl.test/file.txt"
+            }
+          ],
+          "event": "downloads.onCreated"
+        }
+      ],
+      "result": "$dl1"
+    },
+    {
+      "note": "onChanged, merged",
+      "value": {
+        "endTime": {
+          "current": "string"
+        },
+        "fileSize": {
+          "current": 15,
+          "previous": 0
+        },
+        "filename": {
+          "current": "replica-test.html",
+          "previous": ""
+        },
+        "id": "the download",
+        "state": {
+          "current": "complete",
+          "previous": "in_progress"
+        },
+        "totalBytes": {
+          "current": 15,
+          "previous": 0
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "id": "$dl1"
+        }
+      ],
+      "call": "downloads.search",
+      "result": [
+        {
+          "byExtensionId": "$ext",
+          "byExtensionName": "webext-replica recorder",
+          "bytesReceived": 15,
+          "canResume": false,
+          "danger": "safe",
+          "endTime": "$time",
+          "exists": true,
+          "fileSize": 15,
+          "filename": "$downloads/replica-test.html",
+          "finalUrl": "http://dl.test/file.txt",
+          "id": "$dl1",
+          "incognito": false,
+          "mime": "text/html",
+          "paused": false,
+          "referrer": "",
+          "startTime": "$time",
+          "state": "complete",
+          "totalBytes": 15,
+          "url": "http://dl.test/file.txt"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": [
+            "replica-test"
+          ]
+        }
+      ],
+      "call": "downloads.search",
+      "result": [
+        {
+          "byExtensionId": "$ext",
+          "byExtensionName": "webext-replica recorder",
+          "bytesReceived": 15,
+          "canResume": false,
+          "danger": "safe",
+          "endTime": "$time",
+          "exists": true,
+          "fileSize": 15,
+          "filename": "$downloads/replica-test.html",
+          "finalUrl": "http://dl.test/file.txt",
+          "id": "$dl1",
+          "incognito": false,
+          "mime": "text/html",
+          "paused": false,
+          "referrer": "",
+          "startTime": "$time",
+          "state": "complete",
+          "totalBytes": 15,
+          "url": "http://dl.test/file.txt"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "not a url"
+        }
+      ],
+      "call": "downloads.download",
+      "error": "Invalid URL"
+    },
+    {
+      "args": [
+        {
+          "filename": "../escape.txt",
+          "url": "http://dl.test/"
+        }
+      ],
+      "call": "downloads.download",
+      "error": "Invalid filename"
+    },
+    {
+      "args": [
+        "$dl1"
+      ],
+      "call": "downloads.pause",
+      "error": "Download must be in progress"
+    },
+    {
+      "args": [
+        "$dl2"
+      ],
+      "call": "downloads.cancel",
+      "result": null
+    },
+    {
+      "args": [
+        "$dl1"
+      ],
+      "call": "downloads.resume",
+      "result": null
+    },
+    {
+      "args": [
+        "$dl1"
+      ],
+      "call": "downloads.removeFile",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "id": "$dl1"
+        }
+      ],
+      "call": "downloads.search",
+      "result": [
+        {
+          "byExtensionId": "$ext",
+          "byExtensionName": "webext-replica recorder",
+          "bytesReceived": 15,
+          "canResume": false,
+          "danger": "safe",
+          "endTime": "$time",
+          "exists": false,
+          "fileSize": 15,
+          "filename": "$downloads/replica-test.html",
+          "finalUrl": "http://dl.test/file.txt",
+          "id": "$dl1",
+          "incognito": false,
+          "mime": "text/html",
+          "paused": false,
+          "referrer": "",
+          "startTime": "$time",
+          "state": "complete",
+          "totalBytes": 15,
+          "url": "http://dl.test/file.txt"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "$dl1"
+        }
+      ],
+      "call": "downloads.erase",
+      "events": [
+        {
+          "args": [
+            "$dl1"
+          ],
+          "event": "downloads.onErased"
+        }
+      ],
+      "result": [
+        "$dl1"
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "$dl1"
+        }
+      ],
+      "call": "downloads.search",
+      "result": []
+    }
+  ]
+}

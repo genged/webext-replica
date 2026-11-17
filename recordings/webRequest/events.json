@@ -1,0 +1,303 @@
+{
+  "case": "webRequest/events",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "active": false,
+          "url": "http://wr.test/page",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req1",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://wr.test/page"
+            }
+          ],
+          "event": "webRequest.onBeforeRequest"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req1",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://wr.test/page"
+            }
+          ],
+          "event": "webRequest.onBeforeSendHeaders"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req1",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://wr.test/page"
+            }
+          ],
+          "event": "webRequest.onSendHeaders"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req1",
+              "statusCode": 200,
+              "statusLine": "HTTP/1.1 200 OK",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://wr.test/page"
+            }
+          ],
+          "event": "webRequest.onHeadersReceived"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "ip": "127.0.0.1",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req1",
+              "statusCode": 200,
+              "statusLine": "HTTP/1.1 200 OK",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://wr.test/page"
+            }
+          ],
+          "event": "webRequest.onResponseStarted"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "ip": "127.0.0.1",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req1",
+              "statusCode": 200,
+              "statusLine": "HTTP/1.1 200 OK",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://wr.test/page"
+            }
+          ],
+          "event": "webRequest.onCompleted"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://wr.test/page",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "url": "http://fail.test/"
+        }
+      ],
+      "call": "tabs.update",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "initiator": "chrome-extension://$ext",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req2",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://fail.test/"
+            }
+          ],
+          "event": "webRequest.onBeforeRequest"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "initiator": "chrome-extension://$ext",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req2",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://fail.test/"
+            }
+          ],
+          "event": "webRequest.onBeforeSendHeaders"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "initiator": "chrome-extension://$ext",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req2",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://fail.test/"
+            }
+          ],
+          "event": "webRequest.onSendHeaders"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "error": "net::ERR_EMPTY_RESPONSE",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "initiator": "chrome-extension://$ext",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req2",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://fail.test/"
+            }
+          ],
+          "event": "webRequest.onErrorOccurred"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://fail.test/",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "wr.test/page",
+        "url": "http://wr.test/page",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        {
+          "active": false,
+          "url": "http://unfiltered.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 2,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://unfiltered.test/",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "MAX_HANDLER_BEHAVIOR_CHANGED_CALLS_PER_10_MINUTES",
+      "value": 20
+    },
+    {
+      "args": [],
+      "call": "webRequest.handlerBehaviorChanged",
+      "result": null
+    }
+  ]
+}

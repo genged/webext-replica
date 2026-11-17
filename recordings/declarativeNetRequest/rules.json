@@ -1,0 +1,702 @@
+{
+  "case": "declarativeNetRequest/rules",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||blocked.test"
+              },
+              "id": 1,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "resourceTypes": [
+              "main_frame"
+            ],
+            "urlFilter": "||blocked.test"
+          },
+          "id": 1,
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            2
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||blocked.test"
+              },
+              "id": 1,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "error": "Rule with id 1 does not have a unique ID."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {},
+              "id": 0
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "error": "Rule with id 0 has an invalid value for id key. This should be greater than or equal to 1."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "error": "Rule with id 5 specifies an incorrect value for the \"action.redirect\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "regexFilter": "y",
+                "urlFilter": "x"
+              },
+              "id": 6
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "error": "Rule with id 6 can only specify one of \"urlFilter\" or \"regexFilter\" keys."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "nope"
+              },
+              "condition": {},
+              "id": 7
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "error": "Error in invocation of declarativeNetRequest.updateDynamicRules(declarativeNetRequest.UpdateRuleOptions options, optional function callback): Error at parameter 'options': Error at property 'addRules': Error at index 0: Error at property 'action': Error at property 'type': Value must be one of allow, allowAllRequests, block, modifyHeaders, redirect, upgradeScheme.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "urlFilter": "||allowed.blocked.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "allow"
+          },
+          "condition": {
+            "urlFilter": "||allowed.blocked.test"
+          },
+          "id": 2,
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://blocked.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_dynamic"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://allowed.blocked.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_dynamic"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://other.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "^https?://a\\.test/(.*)$"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "("
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getAvailableStaticRuleCount",
+      "result": 330000
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getEnabledRulesets",
+      "result": []
+    },
+    {
+      "note": "constants",
+      "value": {
+        "GUARANTEED_MINIMUM_STATIC_RULES": 30000,
+        "dynamic": 30000,
+        "regex": 1000,
+        "session": 5000
+      }
+    },
+    {
+      "args": [
+        {
+          "active": false,
+          "url": "http://blocked.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "events": [
+        {
+          "args": [
+            "$tab1",
+            {
+              "status": "loading",
+              "url": "http://blocked.test/"
+            },
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "blocked.test",
+              "url": "http://blocked.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        },
+        {
+          "args": [
+            "$tab1",
+            {
+              "title": "blocked.test"
+            },
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "blocked.test",
+              "url": "http://blocked.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        },
+        {
+          "args": [
+            "$tab1",
+            {
+              "status": "complete"
+            },
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "blocked.test",
+              "url": "http://blocked.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://blocked.test/",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.get",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "blocked.test",
+        "url": "http://blocked.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "http://target.test/landing"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||redirect.test"
+              },
+              "id": 3,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "active": false,
+          "url": "http://redirect.test/from",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req1",
+              "tabId": "$tab2",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://redirect.test/from"
+            }
+          ],
+          "event": "webRequest.onBeforeRequest"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://target.test/landing",
+              "requestId": "$req1",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab2",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://redirect.test/from"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req1",
+              "tabId": "$tab2",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://target.test/landing"
+            }
+          ],
+          "event": "webRequest.onBeforeRequest"
+        },
+        {
+          "args": [
+            "$tab2",
+            {
+              "status": "loading",
+              "url": "http://target.test/landing"
+            },
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 2,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "target.test/landing",
+              "url": "http://target.test/landing",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        },
+        {
+          "args": [
+            "$tab2",
+            {
+              "status": "complete"
+            },
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 2,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "target.test/landing",
+              "url": "http://target.test/landing",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        },
+        {
+          "args": [
+            {
+              "documentId": "$doc1",
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "initiator": "http://target.test",
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req2",
+              "tabId": "$tab2",
+              "timeStamp": "$time",
+              "type": "image",
+              "url": "http://target.test/favicon.ico"
+            }
+          ],
+          "event": "webRequest.onBeforeRequest"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 2,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://redirect.test/from",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab2"
+      ],
+      "call": "tabs.get",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 2,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "target.test/landing",
+        "url": "http://target.test/landing",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        {
+          "removeRuleIds": [
+            3
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "removeRuleIds": [
+            1,
+            99
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "removeRuleIds": [
+            2
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": []
+    }
+  ]
+}

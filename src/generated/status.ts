@@ -333,6 +333,170 @@ export const behaviors = {
       "cookies/basics"
     ]
   },
+  "declarativeNetRequest.getAvailableStaticRuleCount": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "declarativeNetRequest.getDisabledRuleIds": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "declarativeNetRequest.getDynamicRules": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "declarativeNetRequest.getEnabledRulesets": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "declarativeNetRequest.getMatchedRules": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "declarativeNetRequest.getSessionRules": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "declarativeNetRequest.isRegexSupported": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "declarativeNetRequest.onRuleMatchedDebug": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "declarativeNetRequest.setExtensionActionOptions": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "declarativeNetRequest.testMatchOutcome": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "declarativeNetRequest.updateDynamicRules": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "declarativeNetRequest.updateEnabledRulesets": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "declarativeNetRequest.updateSessionRules": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "declarativeNetRequest.updateStaticRules": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "downloads.acceptDanger": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "downloads.cancel": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.download": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.erase": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.getFileIcon": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "downloads.onChanged": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.onCreated": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.onDeterminingFilename": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "downloads.onErased": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.open": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "downloads.pause": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.removeFile": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.resume": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.search": {
+    "status": "verified",
+    "cases": [
+      "downloads/basics"
+    ]
+  },
+  "downloads.setShelfEnabled": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "downloads.setUiOptions": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "downloads.show": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "downloads.showDefaultFolder": {
+    "status": "unsupported",
+    "cases": []
+  },
   "history.addUrl": {
     "status": "verified",
     "cases": [
@@ -1220,6 +1384,7 @@ export const behaviors = {
   "tabs.create": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/rules",
       "generated/tabs-seq-1",
       "generated/tabs-seq-10",
       "generated/tabs-seq-11",
@@ -1246,7 +1411,8 @@ export const behaviors = {
       "tabs/on-updated-load",
       "tabs/pin-events",
       "tabs/validation",
-      "webNavigation/events"
+      "webNavigation/events",
+      "webRequest/events"
     ]
   },
   "tabs.createSplit": {
@@ -1295,6 +1461,7 @@ export const behaviors = {
   "tabs.get": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/rules",
       "tabs/default-urls",
       "tabs/discard-history-zoom",
       "tabs/get-errors",
@@ -1595,6 +1762,7 @@ export const behaviors = {
   "tabs.onUpdated": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/rules",
       "tabGroups/basics",
       "tabs/create-events",
       "tabs/discard-history-zoom",
@@ -1762,7 +1930,8 @@ export const behaviors = {
       "tabs/update-pinned",
       "tabs/update-url",
       "tabs/validation",
-      "webNavigation/events"
+      "webNavigation/events",
+      "webRequest/events"
     ]
   },
   "webNavigation.getAllFrames": {
@@ -1822,6 +1991,69 @@ export const behaviors = {
   "webNavigation.onTabReplaced": {
     "status": "unsupported",
     "cases": []
+  },
+  "webRequest.handlerBehaviorChanged": {
+    "status": "verified",
+    "cases": [
+      "webRequest/events"
+    ]
+  },
+  "webRequest.onActionIgnored": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "webRequest.onAuthRequired": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "webRequest.onBeforeRedirect": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules"
+    ]
+  },
+  "webRequest.onBeforeRequest": {
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/rules",
+      "webRequest/events"
+    ]
+  },
+  "webRequest.onBeforeSendHeaders": {
+    "status": "verified",
+    "cases": [
+      "webRequest/events"
+    ]
+  },
+  "webRequest.onCompleted": {
+    "status": "verified",
+    "cases": [
+      "webRequest/events"
+    ]
+  },
+  "webRequest.onErrorOccurred": {
+    "status": "verified",
+    "cases": [
+      "webRequest/events"
+    ]
+  },
+  "webRequest.onHeadersReceived": {
+    "status": "verified",
+    "cases": [
+      "webRequest/events"
+    ]
+  },
+  "webRequest.onResponseStarted": {
+    "status": "verified",
+    "cases": [
+      "webRequest/events"
+    ]
+  },
+  "webRequest.onSendHeaders": {
+    "status": "verified",
+    "cases": [
+      "webRequest/events"
+    ]
   },
   "windows.create": {
     "status": "verified",
