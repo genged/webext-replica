@@ -3,6 +3,17 @@
   "name": "webext-replica recorder",
   "version": "0.1.0",
   "description": "Runs webext-replica cases in real Chrome. Never published.",
-  "background": { "service_worker": "sw.js", "type": "module" },
-  "permissions": ["tabs", "storage", "alarms"]
+  "background": {
+    "service_worker": "sw.js",
+    "type": "module"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "action": {
+    "default_title": "recorder"
+  }
 }

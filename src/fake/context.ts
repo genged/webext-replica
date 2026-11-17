@@ -23,6 +23,17 @@ export class ContextTracker {
   run<T>(context: string, fn: () => T): T {
     return this.als.run(context, fn);
   }
+
+  private gesture = new AsyncLocalStorage<boolean>();
+
+  /** Whether code is running in response to a user action (permissions.request needs one). */
+  inGesture(): boolean {
+    return this.gesture.getStore() === true;
+  }
+
+  withGesture<T>(fn: () => T): T {
+    return this.gesture.run(true, fn);
+  }
 }
 
 /** The context name for an extension page (popup.html → 'page:popup'). */

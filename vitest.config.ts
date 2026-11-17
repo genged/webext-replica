@@ -7,8 +7,8 @@ export default defineConfig({
       manifest: './test/fixtures/ext/manifest.json',
       background: './test/fixtures/ext/src/background.ts',
       chrome: 'stable',
-      // The fixture's background registers listeners for unverified (unverified) APIs.
-      allowUnverified: ['alarms', 'notifications', 'action'],
+      // action.onClicked can't be recorded in Chrome (only a user clicks the toolbar button).
+      allowUnverified: ['action.onClicked'],
     }),
   ],
   test: { include: ['test/**/*.test.ts'] },

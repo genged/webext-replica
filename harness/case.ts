@@ -57,6 +57,12 @@ export interface World {
   openPage(): Promise<chrome.tabs.Tab>;
   /** URL served by the recorder's local page server. The fake treats it like any other URL. */
   url(host: string, path?: string): string;
+  /** Current time: the wall clock in Chrome, the virtual clock in the fake. */
+  now(): number;
+  /** Let time pass: a real sleep in Chrome, advancing the virtual clock (firing alarms) in the fake. */
+  wait(ms: number): Promise<void>;
+  /** The details runtime.onInstalled delivered when the extension was installed. */
+  installed(): Promise<unknown>;
 }
 
 export interface CaseContext {
@@ -76,6 +82,10 @@ export interface CaseContext {
   waitForLoad(tabId: number): Promise<void>;
   /** Run a call that is expected to fail. Its error is recorded by the proxy; the case continues. */
   attempt(fn: () => unknown): Promise<void>;
+  /** See World.now / World.wait / World.installed. */
+  now(): number;
+  installed(): Promise<unknown>;
+  wait(ms: number): Promise<void>;
   /** Wait for in-flight events. */
   settle(): Promise<void>;
   /** A page URL; see `World.url`. */
@@ -262,6 +272,12 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
       }
     },
     settle: () => world.settle(),
+    now: () => world.now(),
+    installed: () => world.installed(),
+    async wait(ms) {
+      await world.wait(ms);
+      await world.settle();
+    },
     url: (h, p) => world.url(h, p),
   };
 

@@ -13,6 +13,16 @@ for (const ns of [chrome.tabs, chrome.windows, chrome.runtime] as any[]) {
 }
 chrome.storage?.onChanged.addListener(touch);
 
+// Captured at install, before any case runs (cases/runtime/on-installed).
+let installed: unknown = null;
+const installedReady = new Promise<void>((resolve) => {
+  chrome.runtime.onInstalled.addListener((details) => {
+    installed = details;
+    resolve();
+  });
+  setTimeout(resolve, 5000);
+});
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const world: World = {
@@ -23,6 +33,14 @@ const world: World = {
     while (Date.now() - lastActivity < 75 && Date.now() < deadline) await sleep(15);
   },
   url: (host, path = '/') => `http://${host}${path}`,
+  now: () => Date.now(),
+  wait: async (ms) => {
+    await sleep(ms);
+  },
+  async installed() {
+    await installedReady;
+    return installed;
+  },
   async openPage() {
     const w = (await chrome.windows.create({ url: chrome.runtime.getURL('page.html') }))!;
     const id = w.tabs![0].id!;

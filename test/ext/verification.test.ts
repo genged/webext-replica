@@ -6,12 +6,21 @@ test('unsupported APIs fail loudly with a pointer to SPEC.md', async () => {
   await expect(async () => chrome.tabs.captureVisibleTab()).rejects.toThrow(/see SPEC.md#tabs.captureVisibleTab/);
 });
 
-test('unverified (unverified) behaviors fail unless allowed', async () => {
+test('unverified behaviors fail unless allowed', async () => {
+  const manifest = { manifest_version: 3, name: 'x', version: '1', action: {} };
+  const strict = createReplica({ manifest });
+  // action.onClicked can't be recorded in Chrome (nothing but a user clicks the toolbar button).
+  expect(() => strict.chrome.action.onClicked.addListener(() => {})).toThrow(UnverifiedError);
+  expect(() => strict.chrome.action.onClicked.addListener(() => {})).toThrow(/Allow with: replica\(\{ allowUnverified: \['action.onClicked'\] \}\)/);
+  const lenient = createReplica({ manifest, allowUnverified: ['action.onClicked'] });
+  expect(() => lenient.chrome.action.onClicked.addListener(() => {})).not.toThrow();
+});
+
+test('alarms are verified: no opt-in needed', async () => {
   const strict = createReplica({ manifest: { manifest_version: 3, name: 'x', version: '1', permissions: ['alarms'] } });
-  expect(() => strict.chrome.alarms.create('a', { delayInMinutes: 1 })).toThrow(UnverifiedError);
-  expect(() => strict.chrome.alarms.create('a', { delayInMinutes: 1 })).toThrow(/Allow with: replica\(\{ allowUnverified: \['alarms.create'\] \}\)/);
-  const lenient = createReplica({ manifest: { manifest_version: 3, name: 'x', version: '1', permissions: ['alarms'] }, allowUnverified: ['alarms.create'] });
-  await expect(lenient.chrome.alarms.create('a', { delayInMinutes: 1 })).resolves.toBeUndefined();
+  await expect(strict.chrome.alarms.create('a', { delayInMinutes: 1 })).resolves.toBeUndefined();
+  await strict.clock.tick('1m');
+  await expect(strict.chrome.alarms.get('a')).resolves.toBeUndefined();
 });
 
 test('verified behaviors work without opting in', async () => {

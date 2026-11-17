@@ -32,6 +32,9 @@
       "args": [],
       "call": "runtime.getManifest",
       "result": {
+        "action": {
+          "default_title": "recorder"
+        },
         "background": {
           "service_worker": "sw.js",
           "type": "module"
@@ -42,7 +45,8 @@
         "permissions": [
           "tabs",
           "storage",
-          "alarms"
+          "alarms",
+          "notifications"
         ],
         "version": "0.1.0"
       }

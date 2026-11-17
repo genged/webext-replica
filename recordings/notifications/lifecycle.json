@@ -1,0 +1,197 @@
+{
+  "case": "notifications/lifecycle",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        "n1",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "World",
+          "title": "Hello",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "n1"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n1": true
+      }
+    },
+    {
+      "args": [
+        "n1",
+        {
+          "title": "Updated"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [
+        "missing",
+        {
+          "title": "x"
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "note": "generated id",
+      "value": {
+        "length": 36,
+        "sameAsN1": false,
+        "type": "string"
+      }
+    },
+    {
+      "args": [
+        "n1",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "replaces n1",
+          "title": "Again",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "n1"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "$uuid1": true,
+        "n1": true
+      }
+    },
+    {
+      "args": [
+        "n1"
+      ],
+      "call": "notifications.clear",
+      "events": [
+        {
+          "args": [
+            "n1",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": true
+    },
+    {
+      "args": [
+        "n1"
+      ],
+      "call": "notifications.clear",
+      "result": false
+    },
+    {
+      "args": [
+        "$uuid1"
+      ],
+      "call": "notifications.clear",
+      "events": [
+        {
+          "args": [
+            "$uuid1",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [],
+      "call": "notifications.getPermissionLevel",
+      "result": "granted"
+    },
+    {
+      "args": [
+        "bad",
+        {
+          "title": "no icon or message",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "bad"
+    },
+    {
+      "args": [
+        "bad2",
+        {
+          "title": "no type"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "bad2"
+    },
+    {
+      "args": [
+        "bad3",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "y",
+          "title": "x",
+          "type": "nope"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'type': Value must be one of basic, image, list, progress.",
+      "sync": true
+    },
+    {
+      "args": [
+        "bad4",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "y",
+          "title": "x",
+          "type": "list"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "bad4"
+    },
+    {
+      "args": [
+        "bad5",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "y",
+          "progress": 150,
+          "title": "x",
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "bad5"
+    },
+    {
+      "args": [],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    }
+  ]
+}

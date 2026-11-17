@@ -47,6 +47,9 @@ const POSITIONAL: Record<string, Kind[]> = {
   'tabs.sendMessage': ['tab'],
   'tabs.getZoom': ['tab'],
   'tabs.setZoom': ['tab'],
+  'action.enable': ['tab'],
+  'action.disable': ['tab'],
+  'action.isEnabled': ['tab'],
   'windows.get': ['win'],
   'windows.remove': ['win'],
   'windows.update': ['win'],
@@ -63,10 +66,16 @@ const POSITIONAL: Record<string, Kind[]> = {
   'windows.onFocusChanged': ['win'],
 };
 
+/** Random UUIDs (e.g. generated notification IDs) become $uuid1, $uuid2, ... */
+const UUID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/g;
+
 /** Extension IDs: 32 chars a-p. Different per install, so never compared. */
 const EXT_ID = /\b[a-p]{32}\b/g;
 
 const isTabObject = (o: Record<string, Json>) => 'index' in o && 'windowId' in o;
+/** chrome.alarms.Alarm: its scheduledTime is a wall-clock timestamp. */
+const isAlarmObject = (o: Record<string, Json>) => 'scheduledTime' in o && 'name' in o;
+
 const isWindowObject = (o: Record<string, Json>) => 'alwaysOnTop' in o || ('focused' in o && 'type' in o && 'state' in o);
 
 export class IdMap {
@@ -83,6 +92,13 @@ export class IdMap {
     if (!p) m.set(v, (p = `$${kind}${m.size + 1}`));
     return p;
   }
+  private uuids = new Map<string, string>();
+  uuid(u: string): string {
+    let p = this.uuids.get(u);
+    if (!p) this.uuids.set(u, (p = `$uuid${this.uuids.size + 1}`));
+    return p;
+  }
+
   /** Placeholder for an ID already seen under any kind, or undefined. */
   known(v: number): string | undefined {
     for (const m of this.maps.values()) if (m.has(v)) return m.get(v);
@@ -92,14 +108,19 @@ export class IdMap {
 
 function normValue(v: Json, ids: IdMap, kind: Kind = 'none'): Json {
   if (Array.isArray(v)) return v.map((x) => normValue(x, ids, kind));
-  if (typeof v === 'string') return v.replace(EXT_ID, '$ext');
+  if (typeof v === 'string') return v.replace(EXT_ID, '$ext').replace(UUID, (u) => ids.uuid(u));
   if (v === null || typeof v !== 'object') return ids.map(kind, v);
   const out: Record<string, Json> = {};
   const tab = isTabObject(v);
   const win = !tab && isWindowObject(v);
-  for (const [k, x] of Object.entries(v)) {
+  for (const [rawKey, x] of Object.entries(v)) {
+    const k = rawKey.replace(UUID, (u) => ids.uuid(u));
     if (tab && (VOLATILE_TAB_FIELDS as readonly string[]).includes(k)) continue;
     if (win && (VOLATILE_WINDOW_FIELDS as readonly string[]).includes(k)) continue;
+    if (k === 'scheduledTime' && isAlarmObject(v)) {
+      out[k] = '$time';
+      continue;
+    }
     if (k === 'id' && (tab || win)) {
       out[k] = ids.map(tab ? 'tab' : 'win', x);
     } else if (KEY_KINDS[k]) {
@@ -120,6 +141,8 @@ function normEntry(e: TraceEntry, ids: IdMap): TraceEntry {
   if (e.args) {
     const kinds = POSITIONAL[name!] ?? [];
     out.args = e.args.map((a, i) => normValue(a, ids, kinds[i] ?? 'none'));
+    // alarms.create's `when` is a wall-clock timestamp.
+    if (name === 'alarms.create') for (const a of out.args) if (a && typeof a === 'object' && !Array.isArray(a) && typeof a.when === 'number') a.when = '$time';
   }
   if ('result' in e) out.result = normValue(e.result ?? null, ids);
   if (e.error !== undefined) out.error = e.error.replace(/(id: )(\d+)/g, (m, p, n) => p + (ids.known(Number(n)) ?? n));

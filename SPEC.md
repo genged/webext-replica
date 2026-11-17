@@ -31,8 +31,10 @@ the data it changes is not observable behavior:
 
 - Tab and window IDs become `$tab1`, `$win1`, … in order of first appearance. Negative
   sentinels (`-1`, `-2`) are kept. IDs inside error messages are mapped the same way.
-- Extension IDs become `$ext`.
-- `lastAccessed` is dropped from tabs (a timestamp).
+- Extension IDs become `$ext`. Random UUIDs (generated notification IDs) become `$uuid1`, …
+- `lastAccessed` is dropped from tabs (a timestamp). An alarm's `scheduledTime` becomes
+  `$time`, and so does the `when` passed to `alarms.create`. Cases that care about
+  times record them relative to `t.now()`.
 - Window `left/top/width/height` and tab `width/height` are dropped. They depend on the
   host display: headless Chrome reports 800×600 for a new window, then resizes it.
 - Strings over 200 characters are recorded as length plus FNV-1a hash.
@@ -143,77 +145,77 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### action
 
-0 verified · 8 unverified · 10 unsupported
+14 verified · 1 unverified · 3 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `action.disable` | unsupported | — |  |
-| `action.enable` | unsupported | — |  |
-| `action.getBadgeBackgroundColor` | unsupported | — |  |
-| `action.getBadgeText` | unverified | — |  |
-| `action.getBadgeTextColor` | unsupported | — |  |
-| `action.getPopup` | unverified | — |  |
-| `action.getTitle` | unverified | — |  |
-| `action.getUserSettings` | unsupported | — |  |
-| `action.isEnabled` | unsupported | — |  |
+| `action.disable` | verified | action/badge-title-popup |  |
+| `action.enable` | verified | action/badge-title-popup |  |
+| `action.getBadgeBackgroundColor` | verified | action/badge-title-popup |  |
+| `action.getBadgeText` | verified | action/badge-title-popup |  |
+| `action.getBadgeTextColor` | verified | action/badge-title-popup |  |
+| `action.getPopup` | verified | action/badge-title-popup |  |
+| `action.getTitle` | verified | action/badge-title-popup |  |
+| `action.getUserSettings` | verified | action/badge-title-popup |  |
+| `action.isEnabled` | verified | action/badge-title-popup |  |
 | `action.onClicked` | unverified | — |  |
 | `action.onUserSettingsChanged` | unsupported | — |  |
 | `action.openPopup` | unsupported | — |  |
-| `action.setBadgeBackgroundColor` | unverified | — |  |
-| `action.setBadgeText` | unverified | — |  |
-| `action.setBadgeTextColor` | unsupported | — |  |
+| `action.setBadgeBackgroundColor` | verified | action/badge-title-popup |  |
+| `action.setBadgeText` | verified | action/badge-title-popup |  |
+| `action.setBadgeTextColor` | verified | action/badge-title-popup |  |
 | `action.setIcon` | unsupported | — |  |
-| `action.setPopup` | unverified | — |  |
-| `action.setTitle` | unverified | — |  |
+| `action.setPopup` | verified | action/badge-title-popup |  |
+| `action.setTitle` | verified | action/badge-title-popup |  |
 
 ### alarms
 
-0 verified · 6 unverified · 0 unsupported
+6 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `alarms.clear` | unverified | — |  |
-| `alarms.clearAll` | unverified | — |  |
-| `alarms.create` | unverified | — |  |
-| `alarms.get` | unverified | — |  |
-| `alarms.getAll` | unverified | — |  |
-| `alarms.onAlarm` | unverified | — |  |
+| `alarms.clear` | verified | alarms/create-get-clear, alarms/fire, alarms/validation |  |
+| `alarms.clearAll` | verified | alarms/create-get-clear, alarms/validation |  |
+| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/validation |  |
+| `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/validation |  |
+| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire |  |
+| `alarms.onAlarm` | verified | alarms/fire |  |
 
 ### notifications
 
-0 verified · 7 unverified · 3 unsupported
+6 verified · 2 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `notifications.clear` | unverified | — |  |
-| `notifications.create` | unverified | — |  |
-| `notifications.getAll` | unverified | — |  |
-| `notifications.getPermissionLevel` | unsupported | — |  |
+| `notifications.clear` | verified | notifications/lifecycle |  |
+| `notifications.create` | verified | notifications/lifecycle |  |
+| `notifications.getAll` | verified | notifications/lifecycle |  |
+| `notifications.getPermissionLevel` | verified | notifications/lifecycle |  |
 | `notifications.onButtonClicked` | unverified | — |  |
 | `notifications.onClicked` | unverified | — |  |
-| `notifications.onClosed` | unverified | — |  |
+| `notifications.onClosed` | verified | notifications/lifecycle |  |
 | `notifications.onPermissionLevelChanged` | unsupported | — |  |
 | `notifications.onShowSettings` | unsupported | — |  |
-| `notifications.update` | unverified | — |  |
+| `notifications.update` | verified | notifications/lifecycle |  |
 
 ### permissions
 
-0 verified · 6 unverified · 2 unsupported
+4 verified · 2 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `permissions.addHostAccessRequest` | unsupported | — |  |
-| `permissions.contains` | unverified | — |  |
-| `permissions.getAll` | unverified | — |  |
+| `permissions.contains` | verified | permissions/basics |  |
+| `permissions.getAll` | verified | permissions/basics |  |
 | `permissions.onAdded` | unverified | — |  |
 | `permissions.onRemoved` | unverified | — |  |
-| `permissions.remove` | unverified | — |  |
+| `permissions.remove` | verified | permissions/basics |  |
 | `permissions.removeHostAccessRequest` | unsupported | — |  |
-| `permissions.request` | unverified | — |  |
+| `permissions.request` | verified | permissions/basics |  |
 
 ### runtime
 
-5 verified · 2 unverified · 24 unsupported
+6 verified · 1 unverified · 24 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -230,7 +232,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.onConnect` | unsupported | — |  |
 | `runtime.onConnectExternal` | unsupported | — |  |
 | `runtime.onConnectNative` | unsupported | — |  |
-| `runtime.onInstalled` | unverified | — |  |
+| `runtime.onInstalled` | verified | runtime/on-installed |  |
 | `runtime.onMessage` | verified | runtime/messaging |  |
 | `runtime.onMessageExternal` | unverified | — |  |
 | `runtime.onRestartRequired` | unsupported | — |  |

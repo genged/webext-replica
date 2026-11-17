@@ -1,0 +1,126 @@
+{
+  "case": "permissions/basics",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [],
+      "call": "permissions.getAll",
+      "result": {
+        "origins": [],
+        "permissions": [
+          "alarms",
+          "notifications",
+          "storage",
+          "tabs"
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "tabs"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "bookmarks"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": false
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://a.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": false
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "bookmarks"
+          ]
+        }
+      ],
+      "call": "permissions.request",
+      "error": "This function must be called during a user gesture"
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "tabs"
+          ]
+        }
+      ],
+      "call": "permissions.request",
+      "error": "This function must be called during a user gesture"
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "tabs"
+          ]
+        }
+      ],
+      "call": "permissions.remove",
+      "error": "You cannot remove required permissions."
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "bookmarks"
+          ]
+        }
+      ],
+      "call": "permissions.remove",
+      "error": "Only permissions specified in the manifest may be requested."
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "notapermission"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "error": "'notapermission' is not a recognized permission."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "not a pattern"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "error": "Invalid value for origin pattern not a pattern: Missing scheme separator."
+    },
+    {
+      "args": [
+        "tabs"
+      ],
+      "call": "permissions.contains",
+      "error": "Error in invocation of permissions.contains(permissions.Permissions permissions, optional function callback): No matching signature.",
+      "sync": true
+    }
+  ]
+}

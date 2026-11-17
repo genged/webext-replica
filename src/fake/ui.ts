@@ -1,51 +1,120 @@
 /** chrome.notifications and chrome.action: what the user sees and clicks. */
 import type { Browser } from './browser.js';
+import type { TabStrip } from './tabs.js';
+
+type RGBA = [number, number, number, number];
+type Scope = number | 'default';
 
 export class UiState {
   notifications = new Map<string, chrome.notifications.NotificationOptions>();
-  /** Every notification ever shown, in order. */
+  /** Every notification shown so far, in order. */
   shown: Array<{ id: string; options: chrome.notifications.NotificationOptions }> = [];
-  badgeText = new Map<number | 'default', string>();
-  badgeColor = new Map<number | 'default', string>();
-  title = new Map<number | 'default', string>();
-  popup = new Map<number | 'default', string>();
-  nextNotification = 1;
+  badgeText = new Map<Scope, string>();
+  badgeColor = new Map<Scope, RGBA>();
+  badgeTextColor = new Map<Scope, RGBA>();
+  title = new Map<Scope, string>();
+  popup = new Map<Scope, string>();
+  enabled = new Map<Scope, boolean>();
+}
+
+/**
+ * Whether Chrome would display a notification. notifications/lifecycle: an incomplete one
+ * (no icon or message, a list without items, progress out of range) still resolves with
+ * its ID but is never shown or listed.
+ */
+function displayable(o: chrome.notifications.NotificationOptions): boolean {
+  if (!o.type || o.title === undefined || o.message === undefined || !(o.iconUrl || (o as any).iconBitmap)) return false;
+  if (o.type === 'list' && !o.items?.length) return false;
+  if (o.type === 'image' && !(o.imageUrl || (o as any).imageBitmap)) return false;
+  if (o.type === 'progress' && (o.progress === undefined || o.progress < 0 || o.progress > 100)) return false;
+  return true;
 }
 
 export function createNotificationsApi(b: Browser, s: UiState) {
+  const api = b.api.bind(b);
   return {
-    create: b.plain('notifications.create', (idOrOptions: string | chrome.notifications.NotificationOptions, maybe?: chrome.notifications.NotificationOptions) => {
-      const id = typeof idOrOptions === 'string' && idOrOptions ? idOrOptions : `notification-${s.nextNotification++}`;
-      const options = (typeof idOrOptions === 'string' ? maybe : idOrOptions)!;
-      s.notifications.set(id, structuredClone(options));
-      s.shown.push({ id, options: structuredClone(options) });
-      return id;
+    create: api('notifications', 'create', (id: string | undefined, options: chrome.notifications.NotificationOptions) => {
+      // notifications/lifecycle: a generated ID is a random UUID; reusing an ID replaces the notification.
+      const nid = id || crypto.randomUUID();
+      const o = structuredClone(options);
+      if (displayable(o)) {
+        s.notifications.set(nid, o);
+        s.shown.push({ id: nid, options: structuredClone(o) });
+      }
+      return nid;
     }),
-    update: b.plain('notifications.update', (id: string, options: chrome.notifications.NotificationOptions) => {
+    update: api('notifications', 'update', (id: string, options: chrome.notifications.NotificationOptions) => {
       const cur = s.notifications.get(id);
       if (!cur) return false;
       s.notifications.set(id, { ...cur, ...structuredClone(options) });
       return true;
     }),
-    clear: b.plain('notifications.clear', (id: string) => s.notifications.delete(id)),
-    getAll: b.plain('notifications.getAll', () => Object.fromEntries([...s.notifications.keys()].map((k) => [k, true]))),
+    clear: api('notifications', 'clear', (id: string) => {
+      if (!s.notifications.delete(id)) return false;
+      // notifications/lifecycle: clearing fires onClosed with byUser false.
+      b.event('notifications.onClosed').dispatch(id, false);
+      return true;
+    }),
+    getAll: api('notifications', 'getAll', () => Object.fromEntries([...s.notifications.keys()].map((k) => [k, true]))),
+    getPermissionLevel: api('notifications', 'getPermissionLevel', () => 'granted'),
     onClicked: b.event('notifications.onClicked'),
     onClosed: b.event('notifications.onClosed'),
     onButtonClicked: b.event('notifications.onButtonClicked'),
   };
 }
 
-export function createActionApi(b: Browser, s: UiState) {
-  const key = (d?: { tabId?: number }) => (d?.tabId ?? 'default') as number | 'default';
-  const getter = (m: Map<number | 'default', string>, dflt: () => string) => (d?: { tabId?: number }) => m.get(key(d)) ?? m.get('default') ?? dflt();
+/** Badge colors: '#rgb', '#rrggbb', 'rgb()/rgba()' strings, or [r, g, b, a]. */
+export function parseColor(c: string | number[]): RGBA {
+  if (Array.isArray(c)) return [c[0], c[1], c[2], c[3] ?? 255] as RGBA;
+  const s = c.trim().toLowerCase();
+  let m = /^#([0-9a-f]{3})$/.exec(s);
+  if (m) return [...m[1]].map((h) => parseInt(h + h, 16)).concat(255) as RGBA;
+  m = /^#([0-9a-f]{6})$/.exec(s);
+  if (m) return [0, 2, 4].map((i) => parseInt(m![1].slice(i, i + 2), 16)).concat(255) as RGBA;
+  m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/.exec(s);
+  if (m) return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] === undefined ? 255 : Math.round(Number(m[4]) * 255)];
+  throw new Error('The color specification could not be parsed.');
+}
+
+/** chrome.action, verified by cases/action/badge-title-popup. Per-tab values override the global one. */
+export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
+  const api = b.api.bind(b);
+  const scope = (tabId?: number): Scope => {
+    if (tabId === undefined) return 'default';
+    strip.tab(tabId); // "No tab with id: N."
+    return tabId;
+  };
+  const read = <T>(m: Map<Scope, T>, d: { tabId?: number } | undefined, dflt: () => T): T => {
+    const k = scope(d?.tabId);
+    return (m.has(k) ? m.get(k) : m.has('default') ? m.get('default') : dflt()) as T;
+  };
+  const write = <T>(m: Map<Scope, T>, tabId: number | undefined, v: T | undefined) => {
+    const k = scope(tabId);
+    if (v === undefined || (k !== 'default' && v === ('' as unknown))) m.delete(k);
+    else m.set(k, v);
+  };
+  const manifestAction = () => (b.manifest.action ?? {}) as { default_title?: string; default_popup?: string };
+  const popupUrl = (p: string) => (p ? `chrome-extension://${b.extensionId}/${p.replace(/^\//, '')}` : '');
   return {
-    setBadgeText: b.plain('action.setBadgeText', (d: { text?: string; tabId?: number }) => void s.badgeText.set(key(d), d.text ?? '')),
-    getBadgeText: b.plain('action.getBadgeText', getter(s.badgeText, () => '')),
-    setBadgeBackgroundColor: b.plain('action.setBadgeBackgroundColor', (d: { color: string; tabId?: number }) => void s.badgeColor.set(key(d), String(d.color))),
-    setTitle: b.plain('action.setTitle', (d: { title: string; tabId?: number }) => void s.title.set(key(d), d.title)),
-    getTitle: b.plain('action.getTitle', getter(s.title, () => b.manifest.name)),
-    setPopup: b.plain('action.setPopup', (d: { popup: string; tabId?: number }) => void s.popup.set(key(d), d.popup)),
-    getPopup: b.plain('action.getPopup', getter(s.popup, () => ((b.manifest.action as any)?.default_popup ? `chrome-extension://${b.extensionId}/${(b.manifest.action as any).default_popup}` : ''))),
+    setBadgeText: api('action', 'setBadgeText', (d: { text?: string; tabId?: number }) => write(s.badgeText, d.tabId, d.text)),
+    getBadgeText: api('action', 'getBadgeText', (d: { tabId?: number }) => read(s.badgeText, d, () => '')),
+    setBadgeBackgroundColor: api('action', 'setBadgeBackgroundColor', (d: { color: string | number[]; tabId?: number }) => write(s.badgeColor, d.tabId, parseColor(d.color))),
+    getBadgeBackgroundColor: api('action', 'getBadgeBackgroundColor', (d: { tabId?: number }) => [...read(s.badgeColor, d, () => [0, 0, 0, 0] as RGBA)]),
+    setBadgeTextColor: api('action', 'setBadgeTextColor', (d: { color: string | number[]; tabId?: number }) => write(s.badgeTextColor, d.tabId, parseColor(d.color))),
+    getBadgeTextColor: api('action', 'getBadgeTextColor', (d: { tabId?: number }) => [...read(s.badgeTextColor, d, () => [0, 0, 0, 0] as RGBA)]),
+    setTitle: api('action', 'setTitle', (d: { title: string; tabId?: number }) => {
+      const k = scope(d.tabId);
+      s.title.set(k, d.title);
+    }),
+    getTitle: api('action', 'getTitle', (d: { tabId?: number }) => read(s.title, d, () => manifestAction().default_title ?? b.manifest.name)),
+    setPopup: api('action', 'setPopup', (d: { popup: string; tabId?: number }) => {
+      s.popup.set(scope(d.tabId), popupUrl(d.popup));
+    }),
+    getPopup: api('action', 'getPopup', (d: { tabId?: number }) => read(s.popup, d, () => popupUrl(manifestAction().default_popup ?? ''))),
+    enable: api('action', 'enable', (tabId?: number) => void s.enabled.set(scope(tabId), true)),
+    disable: api('action', 'disable', (tabId?: number) => void s.enabled.set(scope(tabId), false)),
+    isEnabled: api('action', 'isEnabled', (tabId?: number) => read(s.enabled, { tabId }, () => true)),
+    getUserSettings: api('action', 'getUserSettings', () => ({ isOnToolbar: false })),
     onClicked: b.event('action.onClicked'),
   };
 }

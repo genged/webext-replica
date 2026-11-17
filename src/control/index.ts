@@ -119,9 +119,10 @@ export class Replica {
   }
 
   /** Run code as an extension page (e.g. 'popup', 'options'). */
-  page(name: string): PageContext {
+  page(name: string, opts: { gesture?: boolean } = {}): PageContext {
     const ctx = pageContext(name);
-    return { name, run: async (fn) => this.browser.runIn(ctx, async () => await fn()) };
+    const run = <T>(fn: () => T | Promise<T>) => this.browser.runIn(ctx, async () => await fn());
+    return { name, run: opts.gesture ? (fn) => this.browser.contexts.withGesture(() => run(fn)) : run };
   }
 
   // ------------------------------------------------------------------ seed
@@ -232,19 +233,26 @@ export class Replica {
      * otherwise fires action.onClicked with the active tab of the focused window.
      */
     clickAction: async (): Promise<PageContext | undefined> => {
-      const popup = await this.asBrowser(() => this.parts.ui.popup.get('default') ?? (this.browser.manifest.action as any)?.default_popup);
-      if (popup) return this.page('popup');
       const w = this.strip.resolveWindow(undefined);
-      const tab = this.strip.toTab(this.browser.tabs.get(w.activeTabId!)!);
-      this.browser.event('action.onClicked').dispatch(tab);
+      const tabId = w.activeTabId!;
+      const popup = await this.asBrowser(() => this.chrome.action.getPopup({ tabId }));
+      if (popup) return this.page('popup', { gesture: true });
+      const enabled = await this.asBrowser(() => this.chrome.action.isEnabled(tabId));
+      if (!enabled) return undefined;
+      const tab = this.strip.toTab(this.browser.tabs.get(tabId)!);
+      this.browser.contexts.withGesture(() => this.browser.event('action.onClicked').dispatch(tab));
       await this.settle();
       return undefined;
     },
     clickNotification: async (id: string, buttonIndex?: number) => {
-      if (buttonIndex === undefined) this.browser.event('notifications.onClicked').dispatch(id);
-      else this.browser.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
+      this.browser.contexts.withGesture(() => {
+        if (buttonIndex === undefined) this.browser.event('notifications.onClicked').dispatch(id);
+        else this.browser.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
+      });
       await this.settle();
     },
+    /** Run code as if the user just clicked something (permissions.request needs this). */
+    gesture: async <T>(fn: () => T | Promise<T>): Promise<T> => this.browser.contexts.withGesture(async () => await fn()),
     closeNotification: async (id: string) => {
       this.parts.ui.notifications.delete(id);
       this.browser.event('notifications.onClosed').dispatch(id, true);
@@ -330,9 +338,10 @@ export class Replica {
     active: () => [...this.parts.ui.notifications.entries()].map(([id, o]) => ({ id, ...o })),
   };
 
+  /** What the toolbar button shows (reads through chrome.action, without the verification gate). */
   readonly action = {
-    badgeText: (tabId?: number) => this.parts.ui.badgeText.get(tabId ?? 'default') ?? this.parts.ui.badgeText.get('default') ?? '',
-    title: (tabId?: number) => this.parts.ui.title.get(tabId ?? 'default') ?? this.parts.ui.title.get('default') ?? this.browser.manifest.name,
+    badgeText: (tabId?: number) => this.asBrowser(() => this.chrome.action.getBadgeText({ tabId })),
+    title: (tabId?: number) => this.asBrowser(() => this.chrome.action.getTitle({ tabId })),
   };
 }
 

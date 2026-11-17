@@ -2,40 +2,58 @@
 export const chromeVersion = "153.0.8010.12";
 export const behaviors = {
   "action.disable": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.enable": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.getBadgeBackgroundColor": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.getBadgeText": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.getBadgeTextColor": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.getPopup": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.getTitle": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.getUserSettings": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.isEnabled": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.onClicked": {
     "status": "unverified",
@@ -50,68 +68,106 @@ export const behaviors = {
     "cases": []
   },
   "action.setBadgeBackgroundColor": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.setBadgeText": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.setBadgeTextColor": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.setIcon": {
     "status": "unsupported",
     "cases": []
   },
   "action.setPopup": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "action.setTitle": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/badge-title-popup"
+    ]
   },
   "alarms.clear": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "alarms/create-get-clear",
+      "alarms/fire",
+      "alarms/validation"
+    ]
   },
   "alarms.clearAll": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "alarms/create-get-clear",
+      "alarms/validation"
+    ]
   },
   "alarms.create": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "alarms/create-get-clear",
+      "alarms/fire",
+      "alarms/validation"
+    ]
   },
   "alarms.get": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "alarms/create-get-clear",
+      "alarms/fire",
+      "alarms/validation"
+    ]
   },
   "alarms.getAll": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "alarms/create-get-clear",
+      "alarms/fire"
+    ]
   },
   "alarms.onAlarm": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "alarms/fire"
+    ]
   },
   "notifications.clear": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/lifecycle"
+    ]
   },
   "notifications.create": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/lifecycle"
+    ]
   },
   "notifications.getAll": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/lifecycle"
+    ]
   },
   "notifications.getPermissionLevel": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/lifecycle"
+    ]
   },
   "notifications.onButtonClicked": {
     "status": "unverified",
@@ -122,8 +178,10 @@ export const behaviors = {
     "cases": []
   },
   "notifications.onClosed": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/lifecycle"
+    ]
   },
   "notifications.onPermissionLevelChanged": {
     "status": "unsupported",
@@ -134,20 +192,26 @@ export const behaviors = {
     "cases": []
   },
   "notifications.update": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/lifecycle"
+    ]
   },
   "permissions.addHostAccessRequest": {
     "status": "unsupported",
     "cases": []
   },
   "permissions.contains": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "permissions/basics"
+    ]
   },
   "permissions.getAll": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "permissions/basics"
+    ]
   },
   "permissions.onAdded": {
     "status": "unverified",
@@ -158,16 +222,20 @@ export const behaviors = {
     "cases": []
   },
   "permissions.remove": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "permissions/basics"
+    ]
   },
   "permissions.removeHostAccessRequest": {
     "status": "unsupported",
     "cases": []
   },
   "permissions.request": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "permissions/basics"
+    ]
   },
   "runtime.connect": {
     "status": "unsupported",
@@ -229,8 +297,10 @@ export const behaviors = {
     "cases": []
   },
   "runtime.onInstalled": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/on-installed"
+    ]
   },
   "runtime.onMessage": {
     "status": "verified",
