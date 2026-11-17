@@ -1,0 +1,573 @@
+{
+  "case": "bookmarks/tree",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "tree",
+      "value": [
+        {
+          "children": [
+            {
+              "children": [],
+              "folderType": "bookmarks-bar",
+              "id": "1",
+              "title": "Bookmarks bar"
+            },
+            {
+              "children": [],
+              "folderType": "other",
+              "id": "2",
+              "title": "Other bookmarks"
+            }
+          ],
+          "folderType": null,
+          "id": "0",
+          "title": ""
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "parentId": "$bm1",
+          "title": "Folder"
+        }
+      ],
+      "call": "bookmarks.create",
+      "events": [
+        {
+          "args": [
+            "$bm2",
+            {
+              "dateAdded": "$time",
+              "dateGroupModified": "$time",
+              "id": "$bm2",
+              "index": 0,
+              "parentId": "$bm1",
+              "syncing": false,
+              "title": "Folder"
+            }
+          ],
+          "event": "bookmarks.onCreated"
+        }
+      ],
+      "result": {
+        "dateAdded": "$time",
+        "dateGroupModified": "$time",
+        "id": "$bm2",
+        "index": 0,
+        "parentId": "$bm1",
+        "syncing": false,
+        "title": "Folder"
+      }
+    },
+    {
+      "args": [
+        {
+          "parentId": "$bm2",
+          "title": "A",
+          "url": "http://a.test/"
+        }
+      ],
+      "call": "bookmarks.create",
+      "events": [
+        {
+          "args": [
+            "$bm3",
+            {
+              "dateAdded": "$time",
+              "id": "$bm3",
+              "index": 0,
+              "parentId": "$bm2",
+              "syncing": false,
+              "title": "A",
+              "url": "http://a.test/"
+            }
+          ],
+          "event": "bookmarks.onCreated"
+        }
+      ],
+      "result": {
+        "dateAdded": "$time",
+        "id": "$bm3",
+        "index": 0,
+        "parentId": "$bm2",
+        "syncing": false,
+        "title": "A",
+        "url": "http://a.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "index": 0,
+          "parentId": "$bm2",
+          "title": "B",
+          "url": "http://b.test/"
+        }
+      ],
+      "call": "bookmarks.create",
+      "events": [
+        {
+          "args": [
+            "$bm4",
+            {
+              "dateAdded": "$time",
+              "id": "$bm4",
+              "index": 0,
+              "parentId": "$bm2",
+              "syncing": false,
+              "title": "B",
+              "url": "http://b.test/"
+            }
+          ],
+          "event": "bookmarks.onCreated"
+        }
+      ],
+      "result": {
+        "dateAdded": "$time",
+        "id": "$bm4",
+        "index": 0,
+        "parentId": "$bm2",
+        "syncing": false,
+        "title": "B",
+        "url": "http://b.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "title": "Loose",
+          "url": "http://loose.test/"
+        }
+      ],
+      "call": "bookmarks.create",
+      "events": [
+        {
+          "args": [
+            "$bm5",
+            {
+              "dateAdded": "$time",
+              "id": "$bm5",
+              "index": 0,
+              "parentId": "$bm6",
+              "syncing": false,
+              "title": "Loose",
+              "url": "http://loose.test/"
+            }
+          ],
+          "event": "bookmarks.onCreated"
+        }
+      ],
+      "result": {
+        "dateAdded": "$time",
+        "id": "$bm5",
+        "index": 0,
+        "parentId": "$bm6",
+        "syncing": false,
+        "title": "Loose",
+        "url": "http://loose.test/"
+      }
+    },
+    {
+      "args": [
+        "$bm2"
+      ],
+      "call": "bookmarks.getChildren",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "B",
+          "url": "http://b.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "A",
+          "url": "http://a.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          "$bm3",
+          "$bm2"
+        ]
+      ],
+      "call": "bookmarks.get",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "A",
+          "url": "http://a.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "dateGroupModified": "$time",
+          "id": "$bm2",
+          "index": 0,
+          "parentId": "$bm1",
+          "syncing": false,
+          "title": "Folder"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$bm3",
+        {
+          "title": "A2"
+        }
+      ],
+      "call": "bookmarks.update",
+      "events": [
+        {
+          "args": [
+            "$bm3",
+            {
+              "title": "A2",
+              "url": "http://a.test/"
+            }
+          ],
+          "event": "bookmarks.onChanged"
+        }
+      ],
+      "result": {
+        "dateAdded": "$time",
+        "id": "$bm3",
+        "index": 1,
+        "parentId": "$bm2",
+        "syncing": false,
+        "title": "A2",
+        "url": "http://a.test/"
+      }
+    },
+    {
+      "args": [
+        "$bm3",
+        {
+          "url": "http://a2.test/"
+        }
+      ],
+      "call": "bookmarks.update",
+      "events": [
+        {
+          "args": [
+            "$bm3",
+            {
+              "title": "A2",
+              "url": "http://a2.test/"
+            }
+          ],
+          "event": "bookmarks.onChanged"
+        }
+      ],
+      "result": {
+        "dateAdded": "$time",
+        "id": "$bm3",
+        "index": 1,
+        "parentId": "$bm2",
+        "syncing": false,
+        "title": "A2",
+        "url": "http://a2.test/"
+      }
+    },
+    {
+      "args": [
+        "$bm3",
+        {
+          "index": 0
+        }
+      ],
+      "call": "bookmarks.move",
+      "events": [
+        {
+          "args": [
+            "$bm3",
+            {
+              "index": 0,
+              "oldIndex": 1,
+              "oldParentId": "$bm2",
+              "parentId": "$bm2"
+            }
+          ],
+          "event": "bookmarks.onMoved"
+        }
+      ],
+      "result": {
+        "dateAdded": "$time",
+        "id": "$bm3",
+        "index": 0,
+        "parentId": "$bm2",
+        "syncing": false,
+        "title": "A2",
+        "url": "http://a2.test/"
+      }
+    },
+    {
+      "args": [
+        "$bm3",
+        {
+          "parentId": "$bm1"
+        }
+      ],
+      "call": "bookmarks.move",
+      "events": [
+        {
+          "args": [
+            "$bm3",
+            {
+              "index": 1,
+              "oldIndex": 0,
+              "oldParentId": "$bm2",
+              "parentId": "$bm1"
+            }
+          ],
+          "event": "bookmarks.onMoved"
+        }
+      ],
+      "result": {
+        "dateAdded": "$time",
+        "id": "$bm3",
+        "index": 1,
+        "parentId": "$bm1",
+        "syncing": false,
+        "title": "A2",
+        "url": "http://a2.test/"
+      }
+    },
+    {
+      "args": [
+        "a2"
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm1",
+          "syncing": false,
+          "title": "A2",
+          "url": "http://a2.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "http://b.test/"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "B",
+          "url": "http://b.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        2
+      ],
+      "call": "bookmarks.getRecent",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 0,
+          "parentId": "$bm6",
+          "syncing": false,
+          "title": "Loose",
+          "url": "http://loose.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "B",
+          "url": "http://b.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$bm2"
+      ],
+      "call": "bookmarks.getSubTree",
+      "result": [
+        {
+          "children": [
+            {
+              "dateAdded": "$time",
+              "id": "$bm4",
+              "index": 0,
+              "parentId": "$bm2",
+              "syncing": false,
+              "title": "B",
+              "url": "http://b.test/"
+            }
+          ],
+          "dateAdded": "$time",
+          "dateGroupModified": "$time",
+          "id": "$bm2",
+          "index": 0,
+          "parentId": "$bm1",
+          "syncing": false,
+          "title": "Folder"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$bm2"
+      ],
+      "call": "bookmarks.remove",
+      "error": "Can't remove non-empty folder (use recursive to force)."
+    },
+    {
+      "args": [
+        "$bm7"
+      ],
+      "call": "bookmarks.get",
+      "error": "Can't find bookmark for id."
+    },
+    {
+      "args": [
+        {
+          "parentId": "$bm7",
+          "title": "x"
+        }
+      ],
+      "call": "bookmarks.create",
+      "error": "Can't find parent bookmark for id."
+    },
+    {
+      "args": [
+        "$bm8",
+        {
+          "title": "root"
+        }
+      ],
+      "call": "bookmarks.update",
+      "error": "Can't modify the root bookmark folders."
+    },
+    {
+      "args": [
+        "$bm1"
+      ],
+      "call": "bookmarks.remove",
+      "error": "Can't modify the root bookmark folders."
+    },
+    {
+      "args": [
+        "$bm3",
+        {
+          "url": "not a url"
+        }
+      ],
+      "call": "bookmarks.update",
+      "error": "Invalid URL."
+    },
+    {
+      "args": [
+        "$bm2"
+      ],
+      "call": "bookmarks.removeTree",
+      "events": [
+        {
+          "args": [
+            "$bm2",
+            {
+              "index": 0,
+              "node": {
+                "children": [
+                  {
+                    "dateAdded": "$time",
+                    "id": "$bm4",
+                    "index": 0,
+                    "parentId": "$bm2",
+                    "syncing": false,
+                    "title": "B",
+                    "url": "http://b.test/"
+                  }
+                ],
+                "dateAdded": "$time",
+                "dateGroupModified": "$time",
+                "id": "$bm2",
+                "syncing": false,
+                "title": "Folder"
+              },
+              "parentId": "$bm1"
+            }
+          ],
+          "event": "bookmarks.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$bm3"
+      ],
+      "call": "bookmarks.remove",
+      "events": [
+        {
+          "args": [
+            "$bm3",
+            {
+              "index": 0,
+              "node": {
+                "dateAdded": "$time",
+                "id": "$bm3",
+                "syncing": false,
+                "title": "A2",
+                "url": "http://a2.test/"
+              },
+              "parentId": "$bm1"
+            }
+          ],
+          "event": "bookmarks.onRemoved"
+        },
+        {
+          "args": [
+            "$bm5",
+            {
+              "index": 0,
+              "node": {
+                "dateAdded": "$time",
+                "id": "$bm5",
+                "syncing": false,
+                "title": "Loose",
+                "url": "http://loose.test/"
+              },
+              "parentId": "$bm6"
+            }
+          ],
+          "event": "bookmarks.onRemoved"
+        }
+      ],
+      "result": null
+    }
+  ]
+}

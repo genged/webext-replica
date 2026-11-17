@@ -233,6 +233,7 @@ export class TabStrip {
       if (failure) nav('onErrorOccurred', { documentId: t.documentId, error: failure });
       else nav('onCommitted', { documentId: t.documentId, transitionQualifiers: [], transitionType: transition });
       t.url = url;
+      if (!failure) for (const hook of this.b.commitHooks) hook(t);
       delete t.pendingUrl;
       t.title = defaultTitle(url);
       // tabs/default-urls: the New Tab page reports an empty favIconUrl once committed.
@@ -393,7 +394,9 @@ export class TabStrip {
   private removeTabInner(t: TabState, w: WindowState, isWindowClosing: boolean) {
     const wasActive = w.activeTabId === t.id;
     const next = wasActive && !isWindowClosing ? this.successor(w, t) : undefined;
-    w.tabs.splice(w.tabs.indexOf(t.id), 1);
+    const index = w.tabs.indexOf(t.id);
+    if (!isWindowClosing) for (const hook of this.b.closeHooks) hook(t, w.id, index);
+    w.tabs.splice(index, 1);
     this.b.tabs.delete(t.id);
     if (wasActive) w.activeTabId = undefined;
     this.fixOpeners(t);

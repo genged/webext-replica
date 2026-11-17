@@ -153,6 +153,108 @@ export const behaviors = {
       "alarms/fire"
     ]
   },
+  "bookmarks.create": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.get": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.getChildren": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.getRecent": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.getSubTree": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.getTree": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.move": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.onChanged": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.onChildrenReordered": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "bookmarks.onCreated": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.onImportBegan": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "bookmarks.onImportEnded": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "bookmarks.onMoved": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.onRemoved": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.remove": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.removeTree": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.search": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
+  "bookmarks.update": {
+    "status": "verified",
+    "cases": [
+      "bookmarks/tree"
+    ]
+  },
   "commands.getAll": {
     "status": "verified",
     "cases": [
@@ -191,6 +293,94 @@ export const behaviors = {
       "contextMenus/items"
     ]
   },
+  "cookies.get": {
+    "status": "verified",
+    "cases": [
+      "cookies/basics"
+    ]
+  },
+  "cookies.getAll": {
+    "status": "verified",
+    "cases": [
+      "cookies/basics"
+    ]
+  },
+  "cookies.getAllCookieStores": {
+    "status": "verified",
+    "cases": [
+      "cookies/basics"
+    ]
+  },
+  "cookies.getPartitionKey": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "cookies.onChanged": {
+    "status": "verified",
+    "cases": [
+      "cookies/basics"
+    ]
+  },
+  "cookies.remove": {
+    "status": "verified",
+    "cases": [
+      "cookies/basics"
+    ]
+  },
+  "cookies.set": {
+    "status": "verified",
+    "cases": [
+      "cookies/basics"
+    ]
+  },
+  "history.addUrl": {
+    "status": "verified",
+    "cases": [
+      "history/basics"
+    ]
+  },
+  "history.deleteAll": {
+    "status": "verified",
+    "cases": [
+      "history/basics"
+    ]
+  },
+  "history.deleteRange": {
+    "status": "verified",
+    "cases": [
+      "history/basics"
+    ]
+  },
+  "history.deleteUrl": {
+    "status": "verified",
+    "cases": [
+      "history/basics"
+    ]
+  },
+  "history.getVisits": {
+    "status": "verified",
+    "cases": [
+      "history/basics"
+    ]
+  },
+  "history.onVisited": {
+    "status": "verified",
+    "cases": [
+      "history/basics"
+    ]
+  },
+  "history.onVisitRemoved": {
+    "status": "verified",
+    "cases": [
+      "history/basics"
+    ]
+  },
+  "history.search": {
+    "status": "verified",
+    "cases": [
+      "history/basics"
+    ]
+  },
   "i18n.detectLanguage": {
     "status": "unsupported",
     "cases": []
@@ -211,6 +401,70 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "i18n/messages"
+    ]
+  },
+  "identity.clearAllCachedAuthTokens": {
+    "status": "verified",
+    "cases": [
+      "identity/basics"
+    ]
+  },
+  "identity.getAccounts": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "identity.getAuthToken": {
+    "status": "verified",
+    "cases": [
+      "identity/basics"
+    ]
+  },
+  "identity.getProfileUserInfo": {
+    "status": "verified",
+    "cases": [
+      "identity/basics"
+    ]
+  },
+  "identity.getRedirectURL": {
+    "status": "verified",
+    "cases": [
+      "identity/basics"
+    ]
+  },
+  "identity.launchWebAuthFlow": {
+    "status": "verified",
+    "cases": [
+      "identity/basics"
+    ]
+  },
+  "identity.onSignInChanged": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "identity.removeCachedAuthToken": {
+    "status": "verified",
+    "cases": [
+      "identity/basics"
+    ]
+  },
+  "idle.getAutoLockDelay": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "idle.onStateChanged": {
+    "status": "unverified",
+    "cases": []
+  },
+  "idle.queryState": {
+    "status": "verified",
+    "cases": [
+      "idle/basics"
+    ]
+  },
+  "idle.setDetectionInterval": {
+    "status": "verified",
+    "cases": [
+      "idle/basics"
     ]
   },
   "notifications.clear": {
@@ -590,6 +844,30 @@ export const behaviors = {
       "scripting/registered"
     ]
   },
+  "sessions.getDevices": {
+    "status": "verified",
+    "cases": [
+      "sessions/recently-closed"
+    ]
+  },
+  "sessions.getRecentlyClosed": {
+    "status": "verified",
+    "cases": [
+      "sessions/recently-closed"
+    ]
+  },
+  "sessions.onChanged": {
+    "status": "verified",
+    "cases": [
+      "sessions/recently-closed"
+    ]
+  },
+  "sessions.restore": {
+    "status": "verified",
+    "cases": [
+      "sessions/recently-closed"
+    ]
+  },
   "sidePanel.close": {
     "status": "unsupported",
     "cases": []
@@ -960,6 +1238,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "sessions/recently-closed",
       "tabs/create",
       "tabs/create-events",
       "tabs/create-opener",
@@ -1351,6 +1630,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "sessions/recently-closed",
       "tabGroups/basics",
       "tabs/create",
       "tabs/create-opener",
@@ -1400,6 +1680,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "sessions/recently-closed",
       "tabs/get-errors",
       "tabs/remove-active",
       "tabs/remove-last-closes-window",

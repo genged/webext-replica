@@ -1,0 +1,283 @@
+{
+  "case": "history/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "id": "1",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://hist.test/",
+          "visitCount": 1
+        }
+      ],
+      "event": "history.onVisited"
+    },
+    {
+      "args": [
+        {
+          "url": "http://added.test/"
+        }
+      ],
+      "call": "history.addUrl",
+      "events": [
+        {
+          "args": [
+            {
+              "id": "2",
+              "lastVisitTime": "$time",
+              "title": "",
+              "typedCount": 1,
+              "url": "http://added.test/",
+              "visitCount": 1
+            }
+          ],
+          "event": "history.onVisited"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "url": "http://added.test/"
+        }
+      ],
+      "call": "history.addUrl",
+      "events": [
+        {
+          "args": [
+            {
+              "id": "2",
+              "lastVisitTime": "$time",
+              "title": "",
+              "typedCount": 1,
+              "url": "http://added.test/",
+              "visitCount": 2
+            }
+          ],
+          "event": "history.onVisited"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": [
+        {
+          "id": "2",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://added.test/",
+          "visitCount": 2
+        },
+        {
+          "id": "1",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://hist.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "maxResults": 1,
+          "startTime": 0,
+          "text": "added"
+        }
+      ],
+      "call": "history.search",
+      "result": [
+        {
+          "id": "2",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://added.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "http://added.test/"
+        }
+      ],
+      "call": "history.getVisits",
+      "result": [
+        {
+          "id": "2",
+          "isLocal": true,
+          "referringVisitId": "0",
+          "transition": "typed",
+          "visitId": "2",
+          "visitTime": "$time"
+        },
+        {
+          "id": "2",
+          "isLocal": true,
+          "referringVisitId": "0",
+          "transition": "link",
+          "visitId": "3",
+          "visitTime": "$time"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "http://never.test/"
+        }
+      ],
+      "call": "history.getVisits",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "url": "http://added.test/"
+        }
+      ],
+      "call": "history.deleteUrl",
+      "events": [
+        {
+          "args": [
+            {
+              "allHistory": false,
+              "urls": [
+                "http://added.test/"
+              ]
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": [
+        {
+          "id": "1",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://hist.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "not a url"
+        }
+      ],
+      "call": "history.addUrl",
+      "error": "Url is invalid."
+    },
+    {
+      "args": [
+        {
+          "url": "http://range.test/"
+        }
+      ],
+      "call": "history.addUrl",
+      "events": [
+        {
+          "args": [
+            {
+              "id": "3",
+              "lastVisitTime": "$time",
+              "title": "",
+              "typedCount": 1,
+              "url": "http://range.test/",
+              "visitCount": 1
+            }
+          ],
+          "event": "history.onVisited"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "endTime": 4102444800000,
+          "startTime": 0
+        }
+      ],
+      "call": "history.deleteRange",
+      "events": [
+        {
+          "args": [
+            {
+              "allHistory": false,
+              "urls": [
+                "http://hist.test/",
+                "http://range.test/"
+              ]
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": []
+    },
+    {
+      "args": [],
+      "call": "history.deleteAll",
+      "events": [
+        {
+          "args": [
+            {
+              "allHistory": true,
+              "urls": []
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": []
+    }
+  ]
+}

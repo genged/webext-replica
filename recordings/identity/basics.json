@@ -1,0 +1,69 @@
+{
+  "case": "identity/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "identity.getRedirectURL",
+      "result": "https://$ext.chromiumapp.org/"
+    },
+    {
+      "note": "redirect",
+      "value": "https://$ext.chromiumapp.org/"
+    },
+    {
+      "args": [
+        "cb"
+      ],
+      "call": "identity.getRedirectURL",
+      "result": "https://$ext.chromiumapp.org/cb"
+    },
+    {
+      "note": "redirect path",
+      "value": "https://$ext.chromiumapp.org/cb"
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "identity.getProfileUserInfo",
+      "result": {
+        "email": "",
+        "id": ""
+      }
+    },
+    {
+      "args": [
+        {
+          "interactive": false
+        }
+      ],
+      "call": "identity.getAuthToken",
+      "error": "Invalid OAuth2 Client ID."
+    },
+    {
+      "args": [
+        {
+          "interactive": false,
+          "url": "http://auth.test/"
+        }
+      ],
+      "call": "identity.launchWebAuthFlow",
+      "error": "User interaction required. Try setting `abortOnLoadForNonInteractive` and `timeoutMsForNonInteractive` if multiple navigations are required, or if code is used for redirects in the authorization page after it's loaded."
+    },
+    {
+      "args": [],
+      "call": "identity.clearAllCachedAuthTokens",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "token": "not-a-token"
+        }
+      ],
+      "call": "identity.removeCachedAuthToken",
+      "result": null
+    }
+  ]
+}

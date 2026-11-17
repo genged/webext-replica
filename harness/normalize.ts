@@ -11,7 +11,10 @@
  */
 import type { Json, TraceEntry } from './case.js';
 
-type Kind = 'tab' | 'win' | 'group' | 'ext' | 'none';
+type Kind = 'tab' | 'win' | 'group' | 'ext' | 'bm' | 'session' | 'none';
+
+/** Kinds whose IDs Chrome gives as numeric strings (bookmark '5', session '572367447'). */
+const STRING_KINDS = new Set<Kind>(['bm', 'session']);
 
 /**
  * Fields dropped from Tab objects: a timestamp, and geometry that depends on the
@@ -54,6 +57,18 @@ const POSITIONAL: Record<string, Kind[]> = {
   'tabGroups.update': ['group'],
   'tabGroups.move': ['group'],
   'tabGroups.onRemoved': [],
+  'bookmarks.get': ['bm'],
+  'bookmarks.getChildren': ['bm'],
+  'bookmarks.getSubTree': ['bm'],
+  'bookmarks.update': ['bm'],
+  'bookmarks.move': ['bm'],
+  'bookmarks.remove': ['bm'],
+  'bookmarks.removeTree': ['bm'],
+  'bookmarks.onCreated': ['bm'],
+  'bookmarks.onChanged': ['bm'],
+  'bookmarks.onMoved': ['bm'],
+  'bookmarks.onRemoved': ['bm'],
+  'sessions.restore': ['session'],
   'tabs.goBack': ['tab'],
   'tabs.goForward': ['tab'],
   'tabs.getZoomSettings': ['tab'],
@@ -94,16 +109,31 @@ const isAlarmObject = (o: Record<string, Json>) => 'scheduledTime' in o && 'name
 /** chrome.tabGroups.TabGroup */
 const isGroupObject = (o: Record<string, Json>) => 'collapsed' in o && 'color' in o && 'id' in o;
 
+/** chrome.bookmarks.BookmarkTreeNode */
+const isBookmarkNode = (o: Record<string, Json>) => 'syncing' in o && 'dateAdded' in o && 'id' in o;
+
+/** chrome.cookies.Cookie */
+const isCookieObject = (o: Record<string, Json>) => 'hostOnly' in o && 'storeId' in o && 'name' in o;
+
+/**
+ * Wall-clock times: bookmark dates, history visit times, a session's lastModified, and a
+ * cookie's expirationDate, which Chrome caps at 400 days from now (cookies/basics).
+ */
+const TIME_KEYS = new Set(['dateAdded', 'dateGroupModified', 'dateLastUsed', 'lastVisitTime', 'visitTime', 'lastModified']);
+
 const isWindowObject = (o: Record<string, Json>) => 'alwaysOnTop' in o || ('focused' in o && 'type' in o && 'state' in o);
 
 export class IdMap {
-  private maps = new Map<Kind, Map<number, string>>();
+  private maps = new Map<Kind, Map<number | string, string>>();
   map(kind: Kind, v: Json): Json {
-    if (kind === 'none' || typeof v !== 'number') {
+    const stringId = STRING_KINDS.has(kind) && typeof v === 'string' && /^\d+$/.test(v);
+    if (kind === 'none' || (typeof v !== 'number' && !stringId)) {
       if (Array.isArray(v)) return v.map((x) => this.map(kind, x));
       return v;
     }
-    if (v < 0) return v; // TAB_ID_NONE, WINDOW_ID_NONE, WINDOW_ID_CURRENT
+    // TAB_ID_NONE, WINDOW_ID_NONE, WINDOW_ID_CURRENT; 0 is never a real ID (sessions/recently-closed
+    // reports a closed tab with windowId 0 and groupId 0).
+    if (typeof v === 'number' && v <= 0) return v;
     let m = this.maps.get(kind);
     if (!m) this.maps.set(kind, (m = new Map()));
     let p = m.get(v);
@@ -127,18 +157,29 @@ export class IdMap {
   /** Placeholder for an ID already seen under any kind, or undefined. */
   known(v: number): string | undefined {
     for (const m of this.maps.values()) if (m.has(v)) return m.get(v);
+    for (const m of this.maps.values()) if (m.has(String(v))) return m.get(String(v));
     return undefined;
   }
 }
 
-function normValue(v: Json, ids: IdMap, kind: Kind = 'none'): Json {
-  if (Array.isArray(v)) return v.map((x) => normValue(x, ids, kind));
+/** Keys that hold an ID of a kind only inside one namespace's calls and events. */
+const NAMESPACE_KEY_KINDS: Record<string, Record<string, Kind>> = {
+  bookmarks: { id: 'bm', parentId: 'bm', oldParentId: 'bm' },
+  sessions: { sessionId: 'session' },
+};
+
+function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
+  if (Array.isArray(v)) return v.map((x) => normValue(x, ids, kind, ns));
+  if (typeof v === 'string' && STRING_KINDS.has(kind) && /^\d+$/.test(v)) return ids.map(kind, v);
   if (typeof v === 'string') return v.replace(EXT_ID, '$ext').replace(UUID, (u) => ids.uuid(u));
   if (v === null || typeof v !== 'object') return ids.map(kind, v);
   const out: Record<string, Json> = {};
   const tab = isTabObject(v);
   const win = !tab && isWindowObject(v);
   const group = !tab && !win && isGroupObject(v);
+  const bookmark = isBookmarkNode(v);
+  const cookie = isCookieObject(v);
+  const nsKinds = NAMESPACE_KEY_KINDS[ns] ?? {};
   for (const [rawKey, x] of Object.entries(v)) {
     const k = rawKey.replace(UUID, (u) => ids.uuid(u));
     if (tab && (VOLATILE_TAB_FIELDS as readonly string[]).includes(k)) continue;
@@ -152,8 +193,12 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none'): Json {
       out[k] = ids.doc(x);
       continue;
     }
-    if (k === 'documentId' && typeof x === 'string' && /^[0-9A-F]{32}$/.test(x)) {
-      out[k] = ids.doc(x);
+    if (typeof x === 'number' && (TIME_KEYS.has(k) || (cookie && k === 'expirationDate'))) {
+      out[k] = '$time';
+      continue;
+    }
+    if ((bookmark && (k === 'id' || k === 'parentId')) || nsKinds[k]) {
+      out[k] = normValue(x, ids, bookmark && (k === 'id' || k === 'parentId') ? 'bm' : nsKinds[k], ns);
       continue;
     }
     if (k === 'scheduledTime' && isAlarmObject(v)) {
@@ -163,9 +208,9 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none'): Json {
     if (k === 'id' && (tab || win || group)) {
       out[k] = ids.map(tab ? 'tab' : win ? 'win' : 'group', x);
     } else if (KEY_KINDS[k]) {
-      out[k] = normValue(x, ids, KEY_KINDS[k]);
+      out[k] = normValue(x, ids, KEY_KINDS[k], ns);
     } else {
-      out[k] = normValue(x, ids);
+      out[k] = normValue(x, ids, 'none', ns);
     }
   }
   return out;
@@ -179,11 +224,12 @@ function normEntry(e: TraceEntry, ids: IdMap): TraceEntry {
   if (e.note !== undefined) out.note = e.note;
   if (e.args) {
     const kinds = POSITIONAL[name!] ?? [];
-    out.args = e.args.map((a, i) => normValue(a, ids, kinds[i] ?? 'none'));
+    const ns = name!.split('.')[0];
+    out.args = e.args.map((a, i) => normValue(a, ids, kinds[i] ?? 'none', ns));
     // alarms.create's `when` is a wall-clock timestamp.
     if (name === 'alarms.create') for (const a of out.args) if (a && typeof a === 'object' && !Array.isArray(a) && typeof a.when === 'number') a.when = '$time';
   }
-  if ('result' in e) out.result = normValue(e.result ?? null, ids, RESULT_KINDS[name!] ?? 'none');
+  if ('result' in e) out.result = normValue(e.result ?? null, ids, RESULT_KINDS[name!] ?? 'none', name?.split('.')[0]);
   if (e.error !== undefined) out.error = e.error
       .replace(/(id: )(\d+)/g, (m, p, n) => p + (ids.known(Number(n)) ?? n))
       // IDs elsewhere in a message ("No frame with id 7 in tab with id 614079604"): long numbers we know.

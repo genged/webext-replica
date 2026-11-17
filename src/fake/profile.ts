@@ -1,0 +1,490 @@
+/**
+ * Profile data: chrome.cookies, chrome.bookmarks, chrome.history and chrome.sessions, plus
+ * chrome.identity and chrome.idle for a profile with no signed-in account. Measured by
+ * cases/cookies/basics, bookmarks/tree, history/basics, sessions/recently-closed,
+ * identity/basics and idle/basics.
+ */
+import type { Browser, TabState } from './browser.js';
+import type { TabStrip } from './tabs.js';
+
+const parseUrl = (s: string): URL | undefined => {
+  try {
+    return new URL(s);
+  } catch {
+    return undefined;
+  }
+};
+
+// ------------------------------------------------------------------ cookies
+
+interface Cookie {
+  name: string;
+  value: string;
+  domain: string;
+  hostOnly: boolean;
+  path: string;
+  secure: boolean;
+  httpOnly: boolean;
+  sameSite: string;
+  session: boolean;
+  expirationDate?: number;
+  storeId: string;
+  /** Creation order, for Chrome's getAll ordering. */
+  seq: number;
+}
+
+/** cookies/basics: an expiry is capped at 400 days from now (RFC 6265bis). */
+const MAX_AGE_S = 400 * 86400;
+
+export function createCookiesApi(b: Browser) {
+  let cookies: Cookie[] = [];
+  let seq = 0;
+  const pub = (c: Cookie) => {
+    const { seq: _s, ...rest } = c;
+    return { ...rest, ...(c.session ? {} : { expirationDate: c.expirationDate }) } as chrome.cookies.Cookie;
+  };
+  const changed = (cookie: Cookie, removed: boolean, cause: string) => b.event('cookies.onChanged').dispatch({ cause, cookie: pub(cookie), removed });
+  const domainMatch = (c: Cookie, host: string) => (c.hostOnly ? host === c.domain : host === c.domain.slice(1) || host.endsWith(c.domain));
+  const pathMatch = (cookiePath: string, path: string) => path === cookiePath || path.startsWith(cookiePath.endsWith('/') ? cookiePath : cookiePath + '/');
+  const forUrl = (u: URL) => cookies.filter((c) => domainMatch(c, u.hostname) && pathMatch(c.path, u.pathname) && (!c.secure || u.protocol === 'https:'));
+  /** RFC 6265 order: longer paths first, then earlier creation. */
+  const sorted = (list: Cookie[]) => [...list].sort((x, y) => y.path.length - x.path.length || x.seq - y.seq);
+  const alive = () => {
+    const now = b.now / 1000;
+    cookies = cookies.filter((c) => c.session || c.expirationDate! > now);
+  };
+  const urlOf = (s: string) => {
+    const u = parseUrl(s);
+    if (!u) throw new Error(`Invalid url: "${s}".`);
+    return u;
+  };
+  return {
+    get: b.api('cookies', 'get', (d: { url: string; name: string }) => {
+      alive();
+      return sorted(forUrl(urlOf(d.url)).filter((c) => c.name === d.name)).map(pub)[0] ?? null;
+    }),
+    getAll: b.api('cookies', 'getAll', (d: { url?: string; name?: string; domain?: string; path?: string; secure?: boolean; session?: boolean }) => {
+      alive();
+      let list = d.url ? forUrl(urlOf(d.url)) : cookies;
+      if (d.name !== undefined) list = list.filter((c) => c.name === d.name);
+      if (d.domain !== undefined) {
+        const dom = d.domain.replace(/^\./, '');
+        list = list.filter((c) => {
+          const cd = c.domain.replace(/^\./, '');
+          return cd === dom || cd.endsWith('.' + dom);
+        });
+      }
+      if (d.path !== undefined) list = list.filter((c) => c.path === d.path);
+      if (d.secure !== undefined) list = list.filter((c) => c.secure === d.secure);
+      if (d.session !== undefined) list = list.filter((c) => c.session === d.session);
+      return sorted(list).map(pub);
+    }),
+    set: b.api('cookies', 'set', (d: { url: string; name?: string; value?: string; domain?: string; path?: string; secure?: boolean; httpOnly?: boolean; sameSite?: string; expirationDate?: number }) => {
+      alive();
+      const u = urlOf(d.url);
+      const name = d.name ?? '';
+      let domain = u.hostname;
+      let hostOnly = true;
+      if (d.domain !== undefined) {
+        const dom = d.domain.replace(/^\./, '');
+        if (u.hostname !== dom && !u.hostname.endsWith('.' + dom)) throw new Error(`Failed to parse or set cookie named "${name}".`);
+        domain = '.' + dom;
+        hostOnly = false;
+      }
+      // The default path is the URL's directory (RFC 6265 default-path).
+      const path = d.path ?? (u.pathname.lastIndexOf('/') > 0 ? u.pathname.slice(0, u.pathname.lastIndexOf('/')) : '/');
+      const now = b.now / 1000;
+      const session = d.expirationDate === undefined;
+      const expirationDate = session ? undefined : Math.min(d.expirationDate!, now + MAX_AGE_S);
+      const old = cookies.find((c) => c.name === name && c.domain === domain && c.path === path);
+      if (!session && expirationDate! <= now) {
+        // cookies/basics: an already-expired cookie is not set (result null).
+        if (old) {
+          cookies = cookies.filter((c) => c !== old);
+          changed(old, true, 'expired_overwrite');
+        }
+        return null;
+      }
+      const cookie: Cookie = {
+        domain,
+        ...(session ? {} : { expirationDate }),
+        hostOnly,
+        httpOnly: !!d.httpOnly,
+        name,
+        path,
+        sameSite: d.sameSite ?? 'unspecified',
+        secure: !!d.secure,
+        session,
+        storeId: '0',
+        value: d.value ?? '',
+        seq: ++seq,
+      };
+      if (old) {
+        cookies = cookies.filter((c) => c !== old);
+        changed(old, true, 'overwrite');
+      }
+      cookies.push(cookie);
+      changed(cookie, false, 'explicit');
+      return pub(cookie);
+    }),
+    remove: b.api('cookies', 'remove', (d: { url: string; name: string; storeId?: string }) => {
+      alive();
+      const u = urlOf(d.url);
+      const victim = sorted(forUrl(u).filter((c) => c.name === d.name))[0];
+      if (victim) {
+        cookies = cookies.filter((c) => c !== victim);
+        changed(victim, true, 'explicit');
+      }
+      // cookies/basics: removing a missing cookie still answers with the details.
+      return { name: d.name, storeId: '0', url: d.url };
+    }),
+    getAllCookieStores: b.api('cookies', 'getAllCookieStores', () => [{ id: '0', tabIds: [...b.windows.values()].flatMap((w) => w.tabs) }]),
+    onChanged: b.event('cookies.onChanged'),
+  };
+}
+
+// ------------------------------------------------------------------ bookmarks
+
+interface BookmarkNode {
+  id: string;
+  parentId?: string;
+  title: string;
+  url?: string;
+  dateAdded: number;
+  dateGroupModified?: number;
+  folderType?: string;
+  children?: string[];
+}
+
+const ROOTS = ['0', '1', '2'];
+
+export function createBookmarksApi(b: Browser) {
+  const nodes = new Map<string, BookmarkNode>();
+  const t0 = b.now;
+  nodes.set('0', { id: '0', title: '', dateAdded: t0, children: ['1', '2'] });
+  nodes.set('1', { id: '1', parentId: '0', title: 'Bookmarks bar', dateAdded: t0, folderType: 'bookmarks-bar', children: [] });
+  nodes.set('2', { id: '2', parentId: '0', title: 'Other bookmarks', dateAdded: t0, folderType: 'other', children: [] });
+  let next = 5; // a fresh profile's first bookmark (3 and 4 are Chrome's hidden folders)
+  const created: string[] = [];
+
+  const find = (id: string, msg = "Can't find bookmark for id.") => {
+    const n = nodes.get(String(id));
+    if (!n) throw new Error(msg);
+    return n;
+  };
+  const indexOf = (n: BookmarkNode) => (n.parentId === undefined ? undefined : nodes.get(n.parentId)!.children!.indexOf(n.id));
+  const view = (n: BookmarkNode, opts: { children?: boolean; position?: boolean } = {}): Record<string, unknown> => {
+    const position = opts.position ?? true;
+    const out: Record<string, unknown> = {};
+    if (opts.children && n.children) out.children = n.children.map((c) => view(nodes.get(c)!, { children: true }));
+    out.dateAdded = n.dateAdded;
+    if (n.dateGroupModified !== undefined) out.dateGroupModified = n.dateGroupModified;
+    if (n.folderType) out.folderType = n.folderType;
+    out.id = n.id;
+    if (position && n.parentId !== undefined) {
+      out.index = indexOf(n);
+      out.parentId = n.parentId;
+    }
+    out.syncing = false;
+    out.title = n.title;
+    if (n.url !== undefined) out.url = n.url;
+    return out;
+  };
+  const touch = (folderId: string) => (nodes.get(folderId)!.dateGroupModified = b.now);
+  const noRoots = (id: string) => {
+    if (ROOTS.includes(String(id))) throw new Error("Can't modify the root bookmark folders.");
+  };
+  const checkUrl = (url: string | undefined) => {
+    if (url !== undefined && !parseUrl(url)) throw new Error('Invalid URL.');
+  };
+  const dropTree = (n: BookmarkNode) => {
+    for (const c of n.children ?? []) dropTree(nodes.get(c)!);
+    nodes.delete(n.id);
+  };
+  const removeNode = (id: string, recursive: boolean) => {
+    noRoots(id);
+    const n = find(id);
+    if (!recursive && n.children?.length) throw new Error("Can't remove non-empty folder (use recursive to force).");
+    const parent = nodes.get(n.parentId!)!;
+    const index = parent.children!.indexOf(n.id);
+    const node = view(n, { children: true, position: false });
+    if (!n.children) delete node.children;
+    parent.children!.splice(index, 1);
+    touch(parent.id);
+    dropTree(n);
+    b.event('bookmarks.onRemoved').dispatch(n.id, { index, node, parentId: parent.id });
+    return undefined;
+  };
+  return {
+    getTree: b.api('bookmarks', 'getTree', () => [view(nodes.get('0')!, { children: true })]),
+    getSubTree: b.api('bookmarks', 'getSubTree', (id: string) => [view(find(id), { children: true })]),
+    get: b.api('bookmarks', 'get', (ids: string | string[]) => (Array.isArray(ids) ? ids : [ids]).map((id) => view(find(id)))),
+    getChildren: b.api('bookmarks', 'getChildren', (id: string) => (find(id).children ?? []).map((c) => view(nodes.get(c)!))),
+    getRecent: b.api('bookmarks', 'getRecent', (n: number) =>
+      created
+        .map((id) => nodes.get(id))
+        .filter((x): x is BookmarkNode => !!x && x.url !== undefined)
+        .reverse()
+        .sort((x, y) => y.dateAdded - x.dateAdded)
+        .slice(0, n)
+        .map((x) => view(x)),
+    ),
+    search: b.api('bookmarks', 'search', (q: string | { query?: string; url?: string; title?: string }) => {
+      const all = [...nodes.values()].filter((n) => n.url !== undefined);
+      const words = (typeof q === 'string' ? q : (q.query ?? '')).toLowerCase().split(/\s+/).filter(Boolean);
+      return all
+        .filter((n) => words.every((w) => n.title.toLowerCase().includes(w) || n.url!.toLowerCase().includes(w)))
+        .filter((n) => typeof q === 'string' || ((q.url === undefined || n.url === q.url) && (q.title === undefined || n.title === q.title)))
+        .map((n) => view(n));
+    }),
+    create: b.api('bookmarks', 'create', (d: { parentId?: string; index?: number; title?: string; url?: string }) => {
+      // bookmarks/tree: without a parent, a bookmark goes to "Other bookmarks".
+      const parent = find(d.parentId ?? '2', "Can't find parent bookmark for id.");
+      if (!parent.children) throw new Error("Can't find parent bookmark for id.");
+      checkUrl(d.url);
+      const n: BookmarkNode = { id: String(next++), parentId: parent.id, title: d.title ?? '', dateAdded: b.now };
+      if (d.url !== undefined) n.url = new URL(d.url).href;
+      else {
+        n.children = [];
+        n.dateGroupModified = b.now;
+      }
+      nodes.set(n.id, n);
+      created.push(n.id);
+      const index = d.index === undefined || d.index > parent.children.length ? parent.children.length : d.index;
+      parent.children.splice(index, 0, n.id);
+      touch(parent.id);
+      b.event('bookmarks.onCreated').dispatch(n.id, view(n));
+      return view(n);
+    }),
+    update: b.api('bookmarks', 'update', (id: string, changes: { title?: string; url?: string }) => {
+      noRoots(id);
+      const n = find(id);
+      checkUrl(changes.url);
+      if (changes.title !== undefined) n.title = changes.title;
+      if (changes.url !== undefined && n.url !== undefined) n.url = new URL(changes.url).href;
+      b.event('bookmarks.onChanged').dispatch(n.id, { title: n.title, ...(n.url !== undefined ? { url: n.url } : {}) });
+      return view(n);
+    }),
+    move: b.api('bookmarks', 'move', (id: string, dest: { parentId?: string; index?: number }) => {
+      noRoots(id);
+      const n = find(id);
+      const oldParent = nodes.get(n.parentId!)!;
+      const oldIndex = oldParent.children!.indexOf(n.id);
+      const parent = dest.parentId === undefined ? oldParent : find(dest.parentId, "Can't find parent bookmark for id.");
+      let index = dest.index ?? parent.children!.length;
+      // The index counts positions before the move (BookmarkModel::Move).
+      if (parent === oldParent && index > oldIndex) index--;
+      oldParent.children!.splice(oldIndex, 1);
+      index = Math.min(index, parent.children!.length);
+      parent.children!.splice(index, 0, n.id);
+      n.parentId = parent.id;
+      touch(oldParent.id);
+      touch(parent.id);
+      b.event('bookmarks.onMoved').dispatch(n.id, { index, oldIndex, oldParentId: oldParent.id, parentId: parent.id });
+      return view(n);
+    }),
+    remove: b.api('bookmarks', 'remove', (id: string) => removeNode(id, false)),
+    removeTree: b.api('bookmarks', 'removeTree', (id: string) => removeNode(id, true)),
+    onCreated: b.event('bookmarks.onCreated'),
+    onChanged: b.event('bookmarks.onChanged'),
+    onMoved: b.event('bookmarks.onMoved'),
+    onRemoved: b.event('bookmarks.onRemoved'),
+  };
+}
+
+// ------------------------------------------------------------------ history
+
+interface Visit {
+  visitId: number;
+  visitTime: number;
+  transition: string;
+}
+interface HistoryEntry {
+  id: number;
+  url: string;
+  title: string;
+  typedCount: number;
+  visits: Visit[];
+}
+
+export function createHistoryApi(b: Browser) {
+  let entries: HistoryEntry[] = [];
+  // history/basics: IDs keep counting after deleteUrl (a new URL gets 3 after 2 was
+  // deleted), and start over at 1 after deleteAll.
+  let lastId = 0;
+  let lastVisit = 0;
+  const nextId = () => ++lastId;
+  const nextVisit = () => ++lastVisit;
+  const item = (e: HistoryEntry) => ({
+    id: String(e.id),
+    lastVisitTime: e.visits[e.visits.length - 1]?.visitTime,
+    title: e.title,
+    typedCount: e.typedCount,
+    url: e.url,
+    visitCount: e.visits.length,
+  });
+  const visit = (url: string) => {
+    let e = entries.find((x) => x.url === url);
+    // history/basics: a URL's first visit counts as typed; later ones as links.
+    const first = !e;
+    if (!e) entries.push((e = { id: nextId(), url, title: '', typedCount: 1, visits: [] }));
+    e.visits.push({ visitId: nextVisit(), visitTime: b.now, transition: first ? 'typed' : 'link' });
+    b.event('history.onVisited').dispatch(item(e));
+  };
+  b.commitHooks.push((t: TabState) => {
+    if (/^https?:/.test(t.url)) visit(t.url);
+  });
+  const removed = (allHistory: boolean, urls: string[]) => b.event('history.onVisitRemoved').dispatch({ allHistory, urls });
+  return {
+    addUrl: b.api('history', 'addUrl', (d: { url: string }) => {
+      if (!parseUrl(d.url)) throw new Error('Url is invalid.');
+      visit(new URL(d.url).href);
+      return undefined;
+    }),
+    search: b.api('history', 'search', (q: { text: string; startTime?: number; endTime?: number; maxResults?: number }) => {
+      const start = q.startTime ?? b.now - 86400_000;
+      const end = q.endTime ?? b.now;
+      const text = q.text.toLowerCase();
+      return entries
+        .map(item)
+        .filter((i) => i.lastVisitTime! >= start && i.lastVisitTime! <= end)
+        .filter((i) => !text || i.url.toLowerCase().includes(text) || i.title.toLowerCase().includes(text))
+        .sort((x, y) => y.lastVisitTime! - x.lastVisitTime! || Number(y.id) - Number(x.id))
+        .slice(0, q.maxResults ?? 100);
+    }),
+    getVisits: b.api('history', 'getVisits', (d: { url: string }) => {
+      const e = entries.find((x) => x.url === d.url);
+      return (e?.visits ?? []).map((v) => ({ id: String(e!.id), isLocal: true, referringVisitId: '0', transition: v.transition, visitId: String(v.visitId), visitTime: v.visitTime }));
+    }),
+    deleteUrl: b.api('history', 'deleteUrl', (d: { url: string }) => {
+      entries = entries.filter((e) => e.url !== d.url);
+      removed(false, [d.url]);
+      return undefined;
+    }),
+    deleteRange: b.api('history', 'deleteRange', (r: { startTime: number; endTime: number }) => {
+      const urls: string[] = [];
+      for (const e of entries) {
+        const before = e.visits.length;
+        e.visits = e.visits.filter((v) => v.visitTime < r.startTime || v.visitTime > r.endTime);
+        if (e.visits.length < before && !e.visits.length) urls.push(e.url);
+      }
+      entries = entries.filter((e) => e.visits.length);
+      removed(false, urls);
+      return undefined;
+    }),
+    deleteAll: b.api('history', 'deleteAll', () => {
+      entries = [];
+      lastId = 0;
+      lastVisit = 0;
+      removed(true, []);
+      return undefined;
+    }),
+    onVisited: b.event('history.onVisited'),
+    onVisitRemoved: b.event('history.onVisitRemoved'),
+  };
+}
+
+// ------------------------------------------------------------------ sessions
+
+interface ClosedTab {
+  sessionId: string;
+  lastModified: number;
+  windowId: number;
+  index: number;
+  url: string;
+  title: string;
+  pinned: boolean;
+}
+
+export function createSessionsApi(b: Browser, strip: TabStrip) {
+  const closed: ClosedTab[] = [];
+  let nextSession = 1;
+  const changed = () => b.event('sessions.onChanged').dispatch();
+  b.closeHooks.push((t, windowId, index) => {
+    if (!t.url || /^(chrome|about):/.test(t.url)) return;
+    closed.unshift({ sessionId: String(nextSession++), lastModified: Math.floor(b.now / 1000), windowId, index, url: t.url, title: t.title, pinned: t.pinned });
+    changed();
+  });
+  // sessions/recently-closed: a closed tab is reported with windowId and groupId 0.
+  const closedTab = (c: ClosedTab) => ({
+    active: false,
+    autoDiscardable: false,
+    discarded: false,
+    favIconUrl: '',
+    frozen: false,
+    groupId: 0,
+    highlighted: false,
+    incognito: false,
+    index: c.index,
+    lastAccessed: 0,
+    pinned: c.pinned,
+    selected: false,
+    sessionId: c.sessionId,
+    title: c.title,
+    url: c.url,
+    windowId: 0,
+  });
+  return {
+    MAX_SESSION_RESULTS: 25,
+    getRecentlyClosed: b.api('sessions', 'getRecentlyClosed', (f: { maxResults?: number } = {}) =>
+      closed.slice(0, f?.maxResults ?? 25).map((c) => ({ lastModified: c.lastModified, tab: closedTab(c) })),
+    ),
+    restore: b.api('sessions', 'restore', async (sessionId?: string) => {
+      const i = sessionId === undefined ? 0 : closed.findIndex((c) => c.sessionId === sessionId);
+      if (i < 0 || !closed[i]) throw new Error(`Invalid session id: "${sessionId}".`);
+      const [c] = closed.splice(i, 1);
+      const windowId = b.windows.has(c.windowId) ? c.windowId : undefined;
+      const tab = await (b.chrome as typeof chrome).tabs.create({ windowId, index: c.index, url: c.url, active: true, pinned: c.pinned });
+      const t = b.tabs.get(tab.id!)!;
+      t.url = c.url;
+      t.title = c.title;
+      changed();
+      changed();
+      return { lastModified: Math.floor(b.now / 1000), tab: strip.toTab(t) };
+    }),
+    // sessions/recently-closed: there are no synced devices; the call refreshes them (onChanged).
+    getDevices: b.api('sessions', 'getDevices', () => {
+      changed();
+      return [];
+    }),
+    onChanged: b.event('sessions.onChanged'),
+  };
+}
+
+// ------------------------------------------------------------------ identity, idle
+
+export function createIdentityApi(b: Browser) {
+  return {
+    getRedirectURL: b.api('identity', 'getRedirectURL', (path?: string) => `https://${b.extensionId}.chromiumapp.org/${path ?? ''}`, { sync: true }),
+    getProfileUserInfo: b.api('identity', 'getProfileUserInfo', () => ({ email: '', id: '' })),
+    getAuthToken: b.api('identity', 'getAuthToken', () => {
+      // identity/basics: no oauth2 key (and no signed-in account).
+      if (!b.manifest.oauth2) throw new Error('Invalid OAuth2 Client ID.');
+      throw b.unsupported('identity.getAuthToken');
+    }),
+    launchWebAuthFlow: b.api('identity', 'launchWebAuthFlow', (d: { url: string; interactive?: boolean }) => {
+      if (!d.interactive) {
+        throw new Error(
+          'User interaction required. Try setting `abortOnLoadForNonInteractive` and `timeoutMsForNonInteractive` if multiple navigations are required, or if code is used for redirects in the authorization page after it\'s loaded.',
+        );
+      }
+      throw b.unsupported('identity.launchWebAuthFlow');
+    }),
+    clearAllCachedAuthTokens: b.api('identity', 'clearAllCachedAuthTokens', () => undefined),
+    removeCachedAuthToken: b.api('identity', 'removeCachedAuthToken', () => undefined),
+    onSignInChanged: b.event('identity.onSignInChanged'),
+  };
+}
+
+export function createIdleApi(b: Browser) {
+  let interval = 60;
+  return {
+    queryState: b.api('idle', 'queryState', () => b.idleState),
+    setDetectionInterval: b.api('idle', 'setDetectionInterval', (s: number) => {
+      interval = s;
+      void interval;
+      return undefined;
+    }),
+    onStateChanged: b.event('idle.onStateChanged'),
+  };
+}
