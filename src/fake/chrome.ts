@@ -16,6 +16,12 @@ import { createRuntimeApi } from './runtime.js';
 import { AlarmState, createAlarmsApi } from './alarms.js';
 import { UiState, createActionApi, createNotificationsApi } from './ui.js';
 import { PermissionPrompt, createPermissionsApi } from './permissions.js';
+import { GroupStore, createGroupApis } from './tabgroups.js';
+import { createI18nApi } from './i18n.js';
+import { createOffscreenApi } from './offscreen.js';
+import { createWebNavigationApi } from './webnavigation.js';
+import { createScriptingApi } from './scripting.js';
+import { MenuState, createCommandsApi, createContextMenusApi, createSidePanelApi } from './menus.js';
 
 export interface FakeParts {
   strip: TabStrip;
@@ -23,6 +29,7 @@ export interface FakeParts {
   alarms: AlarmState;
   ui: UiState;
   prompt: PermissionPrompt;
+  menus: MenuState;
 }
 
 /**
@@ -115,6 +122,12 @@ function unsupportedNamespace(b: Browser, ns: string, surface: { functions: stri
 }
 
 
+/** The namespaces the fake implements (the rest exist, and throw UnsupportedError). */
+export const IMPLEMENTED_NAMESPACES = [
+  'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
+  'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
+];
+
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
 export const UNSUPPORTED = Symbol.for('webext-replica.unsupported');
 
@@ -128,6 +141,9 @@ export const FIRED_EVENTS = new Set([
   'runtime.Port.onMessage', 'runtime.Port.onDisconnect',
   'alarms.onAlarm', 'notifications.onClicked', 'notifications.onClosed', 'notifications.onButtonClicked',
   'action.onClicked', 'permissions.onAdded', 'permissions.onRemoved',
+  'webNavigation.onBeforeNavigate', 'webNavigation.onCommitted', 'webNavigation.onDOMContentLoaded', 'webNavigation.onCompleted', 'webNavigation.onErrorOccurred',
+  'contextMenus.onClicked', 'commands.onCommand',
+  'tabGroups.onCreated', 'tabGroups.onUpdated', 'tabGroups.onMoved', 'tabGroups.onRemoved',
 ]);
 
 function fillFromSchema(b: Browser, ns: string, impl: Record<string, unknown>) {
@@ -174,9 +190,12 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   const alarms = new AlarmState();
   const ui = new UiState();
   const prompt = new PermissionPrompt();
+  const menus = new MenuState();
 
   const c: Record<string, unknown> = {};
-  c.tabs = fillFromSchema(b, 'tabs', merge(enums('tabs'), createTabsApi(b, strip)));
+  const groups = createGroupApis(b, strip, new GroupStore());
+  c.tabs = fillFromSchema(b, 'tabs', merge(enums('tabs'), createTabsApi(b, strip), groups.tabs));
+  c.tabGroups = fillFromSchema(b, 'tabGroups', merge(enums('tabGroups'), groups.tabGroups));
   c.windows = fillFromSchema(b, 'windows', merge(enums('windows'), createWindowsApi(b, strip)));
   c.runtime = fillFromSchema(b, 'runtime', merge(enums('runtime'), createRuntimeApi(b)));
   c.storage = fillFromSchema(b, 'storage', createStorageApi(b, storage));
@@ -184,6 +203,13 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.notifications = fillFromSchema(b, 'notifications', merge(enums('notifications'), createNotificationsApi(b, ui)));
   c.action = fillFromSchema(b, 'action', createActionApi(b, ui, strip));
   c.permissions = fillFromSchema(b, 'permissions', createPermissionsApi(b, prompt));
+  c.i18n = fillFromSchema(b, 'i18n', createI18nApi(b));
+  c.contextMenus = fillFromSchema(b, 'contextMenus', merge(enums('contextMenus'), createContextMenusApi(b, menus)));
+  c.commands = fillFromSchema(b, 'commands', createCommandsApi(b));
+  c.scripting = fillFromSchema(b, 'scripting', merge(enums('scripting'), createScriptingApi(b)));
+  c.webNavigation = fillFromSchema(b, 'webNavigation', merge(enums('webNavigation'), createWebNavigationApi(b)));
+  c.offscreen = fillFromSchema(b, 'offscreen', merge(enums('offscreen'), createOffscreenApi(b)));
+  c.sidePanel = fillFromSchema(b, 'sidePanel', merge(enums('sidePanel'), createSidePanelApi(b, strip)));
 
   // Every other namespace @types/chrome declares exists, unimplemented (UnsupportedError).
   for (const [typedName, surface] of Object.entries(namespaceSurface)) {
@@ -216,5 +242,5 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
     ownKeys: (t) => Reflect.ownKeys(t).filter(visible),
     getOwnPropertyDescriptor: (t, k) => (visible(k) ? Reflect.getOwnPropertyDescriptor(t, k) : undefined),
   }) as unknown as typeof chrome;
-  return { chrome: b.chrome, parts: { strip, storage, alarms, ui, prompt } };
+  return { chrome: b.chrome, parts: { strip, storage, alarms, ui, prompt, menus } };
 }

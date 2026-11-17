@@ -1,0 +1,182 @@
+{
+  "case": "scripting/registered",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "cs1",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "cs1",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "cs1",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Duplicate script ID 'cs1'"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "nofiles",
+            "matches": [
+              "http://reg.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'nofiles' must specify at least one js or css file."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "_bad",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script's ID '_bad' must not start with '_'"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "cs1",
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "cs1"
+          ]
+        }
+      ],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "cs1",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_end",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "registered"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "registered",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "cs1"
+          ]
+        }
+      ],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "cs1"
+          ]
+        }
+      ],
+      "call": "scripting.unregisterContentScripts",
+      "error": "Nonexistent script ID 'cs1'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    }
+  ]
+}

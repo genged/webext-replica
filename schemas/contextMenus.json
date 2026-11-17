@@ -1,0 +1,370 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "contextMenus",
+   "properties": {
+    "ACTION_MENU_TOP_LEVEL_LIMIT": {
+     "value": 6,
+     "type": "integer"
+    }
+   },
+   "types": [
+    {
+     "id": "ContextType",
+     "type": "string",
+     "enum": [
+      "all",
+      "page",
+      "frame",
+      "selection",
+      "link",
+      "editable",
+      "image",
+      "video",
+      "audio",
+      "launcher",
+      {
+       "name": "browser_action"
+      },
+      {
+       "name": "page_action"
+      },
+      {
+       "name": "action"
+      },
+      {
+       "name": "tab"
+      }
+     ]
+    },
+    {
+     "id": "ItemType",
+     "type": "string",
+     "enum": [
+      "normal",
+      "checkbox",
+      "radio",
+      "separator"
+     ]
+    },
+    {
+     "id": "OnClickData",
+     "type": "object",
+     "properties": {
+      "menuItemId": {
+       "choices": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "parentMenuItemId": {
+       "choices": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "optional": true
+      },
+      "mediaType": {
+       "type": "string",
+       "optional": true
+      },
+      "linkUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "srcUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "pageUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "frameUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "frameId": {
+       "type": "integer",
+       "optional": true
+      },
+      "selectionText": {
+       "type": "string",
+       "optional": true
+      },
+      "editable": {
+       "type": "boolean"
+      },
+      "wasChecked": {
+       "type": "boolean",
+       "optional": true
+      },
+      "checked": {
+       "type": "boolean",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "CreateProperties",
+     "type": "object",
+     "properties": {
+      "type": {
+       "$ref": "ItemType",
+       "optional": true
+      },
+      "id": {
+       "type": "string",
+       "optional": true
+      },
+      "title": {
+       "type": "string",
+       "optional": true
+      },
+      "checked": {
+       "type": "boolean",
+       "optional": true
+      },
+      "contexts": {
+       "type": "array",
+       "items": {
+        "$ref": "ContextType"
+       },
+       "minItems": 1,
+       "optional": true
+      },
+      "visible": {
+       "type": "boolean",
+       "optional": true
+      },
+      "onclick": {
+       "type": "function",
+       "optional": true,
+       "parameters": [
+        {
+         "name": "info",
+         "$ref": "OnClickData"
+        },
+        {
+         "name": "tab",
+         "$ref": "tabs.Tab"
+        }
+       ]
+      },
+      "parentId": {
+       "choices": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "optional": true
+      },
+      "documentUrlPatterns": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "optional": true
+      },
+      "targetUrlPatterns": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "optional": true
+      },
+      "enabled": {
+       "type": "boolean",
+       "optional": true
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "create",
+     "type": "function",
+     "returns": {
+      "choices": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       }
+      ]
+     },
+     "parameters": [
+      {
+       "$ref": "CreateProperties",
+       "name": "createProperties"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [],
+      "does_not_support_promises": "Synchronous return and callback crbug.com/40154924"
+     }
+    },
+    {
+     "name": "update",
+     "type": "function",
+     "parameters": [
+      {
+       "choices": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "name": "id"
+      },
+      {
+       "type": "object",
+       "name": "updateProperties",
+       "preserveNull": true,
+       "properties": {
+        "type": {
+         "$ref": "ItemType",
+         "optional": true
+        },
+        "title": {
+         "type": "string",
+         "optional": true
+        },
+        "checked": {
+         "type": "boolean",
+         "optional": true
+        },
+        "contexts": {
+         "type": "array",
+         "items": {
+          "$ref": "ContextType"
+         },
+         "minItems": 1,
+         "optional": true
+        },
+        "visible": {
+         "type": "boolean",
+         "optional": true
+        },
+        "onclick": {
+         "type": "function",
+         "optional": true,
+         "parameters": [
+          {
+           "name": "info",
+           "$ref": "OnClickData"
+          },
+          {
+           "name": "tab",
+           "$ref": "tabs.Tab"
+          }
+         ]
+        },
+        "parentId": {
+         "choices": [
+          {
+           "type": "integer"
+          },
+          {
+           "type": "string"
+          }
+         ],
+         "optional": true
+        },
+        "documentUrlPatterns": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "optional": true
+        },
+        "targetUrlPatterns": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "optional": true
+        },
+        "enabled": {
+         "type": "boolean",
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "remove",
+     "type": "function",
+     "parameters": [
+      {
+       "choices": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ],
+       "name": "menuItemId"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeAll",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onClicked",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "info",
+       "$ref": "OnClickData"
+      },
+      {
+       "name": "tab",
+       "$ref": "tabs.Tab",
+       "optional": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+  "case": "sidePanel/options",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {}
+      ],
+      "call": "sidePanel.getOptions",
+      "result": {
+        "enabled": true,
+        "path": "panel.html"
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.getOptions",
+      "result": {
+        "enabled": true,
+        "path": "panel.html"
+      }
+    },
+    {
+      "args": [
+        {
+          "enabled": true,
+          "path": "page.html",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.getOptions",
+      "result": {
+        "enabled": true,
+        "path": "page.html",
+        "tabId": "$tab1"
+      }
+    },
+    {
+      "args": [
+        {
+          "enabled": false
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "sidePanel.getOptions",
+      "result": {
+        "enabled": false,
+        "path": "panel.html"
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.getOptions",
+      "result": {
+        "enabled": true,
+        "path": "page.html",
+        "tabId": "$tab1"
+      }
+    },
+    {
+      "args": [
+        {
+          "enabled": true,
+          "path": "panel.html"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "sidePanel.getPanelBehavior",
+      "result": {
+        "openPanelOnActionClick": false
+      }
+    },
+    {
+      "args": [
+        {
+          "openPanelOnActionClick": true
+        }
+      ],
+      "call": "sidePanel.setPanelBehavior",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "sidePanel.getPanelBehavior",
+      "result": {
+        "openPanelOnActionClick": true
+      }
+    },
+    {
+      "args": [
+        {
+          "openPanelOnActionClick": false
+        }
+      ],
+      "call": "sidePanel.setPanelBehavior",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.open",
+      "error": "`sidePanel.open()` may only be called in response to a user gesture."
+    },
+    {
+      "args": [],
+      "call": "sidePanel.getLayout",
+      "result": {
+        "side": "right"
+      }
+    },
+    {
+      "args": [
+        {
+          "enabled": true,
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "path": "missing.html"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    }
+  ]
+}

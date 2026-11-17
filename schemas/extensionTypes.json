@@ -1,0 +1,201 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "extensionTypes",
+   "types": [
+    {
+     "id": "ColorArray",
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+     },
+     "minItems": 4,
+     "maxItems": 4
+    },
+    {
+     "id": "ImageDataType",
+     "type": "object",
+     "isInstanceOf": "ImageData",
+     "additionalProperties": {
+      "type": "any"
+     }
+    },
+    {
+     "id": "ImageFormat",
+     "type": "string",
+     "enum": [
+      "jpeg",
+      "png"
+     ]
+    },
+    {
+     "id": "Rect",
+     "type": "object",
+     "properties": {
+      "x": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "y": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "width": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "height": {
+       "type": "integer",
+       "minimum": 0
+      }
+     }
+    },
+    {
+     "id": "ImageDetails",
+     "type": "object",
+     "properties": {
+      "format": {
+       "$ref": "ImageFormat",
+       "optional": true
+      },
+      "quality": {
+       "type": "integer",
+       "optional": true,
+       "minimum": 0,
+       "maximum": 100
+      },
+      "rect": {
+       "$ref": "Rect",
+       "optional": true
+      },
+      "scale": {
+       "type": "number",
+       "optional": true,
+       "minimum": 0
+      }
+     }
+    },
+    {
+     "id": "RunAt",
+     "type": "string",
+     "enum": [
+      {
+       "name": "document_start"
+      },
+      {
+       "name": "document_end"
+      },
+      {
+       "name": "document_idle"
+      }
+     ]
+    },
+    {
+     "id": "CSSOrigin",
+     "type": "string",
+     "enum": [
+      "author",
+      "user"
+     ]
+    },
+    {
+     "id": "InjectDetails",
+     "type": "object",
+     "properties": {
+      "code": {
+       "type": "string",
+       "optional": true
+      },
+      "file": {
+       "type": "string",
+       "optional": true
+      },
+      "allFrames": {
+       "type": "boolean",
+       "optional": true
+      },
+      "frameId": {
+       "type": "integer",
+       "optional": true,
+       "minimum": 0
+      },
+      "matchAboutBlank": {
+       "type": "boolean",
+       "optional": true
+      },
+      "runAt": {
+       "$ref": "RunAt",
+       "optional": true
+      },
+      "cssOrigin": {
+       "$ref": "CSSOrigin",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "DeleteInjectionDetails",
+     "type": "object",
+     "properties": {
+      "code": {
+       "type": "string",
+       "optional": true
+      },
+      "file": {
+       "type": "string",
+       "optional": true
+      },
+      "allFrames": {
+       "type": "boolean",
+       "optional": true
+      },
+      "frameId": {
+       "type": "integer",
+       "optional": true,
+       "minimum": 0
+      },
+      "matchAboutBlank": {
+       "type": "boolean",
+       "optional": true
+      },
+      "cssOrigin": {
+       "$ref": "CSSOrigin",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "FrameType",
+     "type": "string",
+     "enum": [
+      "outermost_frame",
+      "fenced_frame",
+      "sub_frame"
+     ]
+    },
+    {
+     "id": "DocumentLifecycle",
+     "type": "string",
+     "enum": [
+      "prerender",
+      "active",
+      "cached",
+      "pending_deletion"
+     ]
+    },
+    {
+     "id": "ExecutionWorld",
+     "type": "string",
+     "enum": [
+      "ISOLATED",
+      "MAIN",
+      "USER_SCRIPT"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,74 +1,26 @@
 {
- "source": "https://raw.githubusercontent.com/chromium/chromium/157.0.8103.78/extensions/common/api/alarms.webidl",
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
  "schema": [
   {
    "namespace": "alarms",
-   "types": [
-    {
-     "id": "Alarm",
-     "type": "object",
-     "properties": {
-      "name": {
-       "type": "string"
-      },
-      "scheduledTime": {
-       "type": "number"
-      },
-      "periodInMinutes": {
-       "type": "number",
-       "optional": true
-      },
-      "persistAcrossSessions": {
-       "type": "boolean"
-      }
-     }
-    },
-    {
-     "id": "AlarmCreateInfo",
-     "type": "object",
-     "properties": {
-      "name": {
-       "type": "string",
-       "optional": true
-      },
-      "when": {
-       "type": "number",
-       "optional": true
-      },
-      "delayInMinutes": {
-       "type": "number",
-       "optional": true
-      },
-      "periodInMinutes": {
-       "type": "number",
-       "optional": true
-      },
-      "persistAcrossSessions": {
-       "type": "boolean",
-       "optional": true
-      }
-     }
-    }
-   ],
    "functions": [
     {
      "name": "create",
      "type": "function",
      "parameters": [
       {
-       "name": "name",
        "type": "string",
+       "name": "name",
        "optional": true
       },
       {
-       "name": "alarmInfo",
-       "$ref": "AlarmCreateInfo"
+       "$ref": "AlarmCreateInfo",
+       "name": "alarmInfo"
       }
      ],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
-      "parameters": []
+      "parameters": [],
+      "name": "callback"
      }
     },
     {
@@ -76,21 +28,20 @@
      "type": "function",
      "parameters": [
       {
-       "name": "name",
        "type": "string",
+       "name": "name",
        "optional": true
       }
      ],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
         "$ref": "Alarm",
-        "nullable": true
+        "optional": true,
+        "name": "alarm"
        }
-      ]
+      ],
+      "name": "callback"
      }
     },
     {
@@ -98,17 +49,16 @@
      "type": "function",
      "parameters": [],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
         "type": "array",
         "items": {
          "$ref": "Alarm"
-        }
+        },
+        "name": "alarms"
        }
-      ]
+      ],
+      "name": "callback"
      }
     },
     {
@@ -116,20 +66,19 @@
      "type": "function",
      "parameters": [
       {
-       "name": "name",
        "type": "string",
+       "name": "name",
        "optional": true
       }
      ],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
-        "type": "boolean"
+        "type": "boolean",
+        "name": "wasCleared"
        }
-      ]
+      ],
+      "name": "callback"
      }
     },
     {
@@ -137,16 +86,71 @@
      "type": "function",
      "parameters": [],
      "returns_async": {
-      "name": "callback",
-      "optional": true,
       "parameters": [
        {
-        "name": "result",
         "type": "boolean",
-        "nullable": true
+        "optional": true,
+        "name": "wasCleared"
        }
-      ]
+      ],
+      "name": "callback"
      }
+    }
+   ],
+   "types": [
+    {
+     "id": "Alarm",
+     "properties": {
+      "name": {
+       "type": "string",
+       "name": "name"
+      },
+      "scheduledTime": {
+       "type": "number",
+       "name": "scheduledTime"
+      },
+      "periodInMinutes": {
+       "type": "number",
+       "name": "periodInMinutes",
+       "optional": true
+      },
+      "persistAcrossSessions": {
+       "type": "boolean",
+       "name": "persistAcrossSessions"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "AlarmCreateInfo",
+     "properties": {
+      "name": {
+       "type": "string",
+       "name": "name",
+       "optional": true
+      },
+      "when": {
+       "type": "number",
+       "name": "when",
+       "optional": true
+      },
+      "delayInMinutes": {
+       "type": "number",
+       "name": "delayInMinutes",
+       "optional": true
+      },
+      "periodInMinutes": {
+       "type": "number",
+       "name": "periodInMinutes",
+       "optional": true
+      },
+      "persistAcrossSessions": {
+       "type": "boolean",
+       "name": "persistAcrossSessions",
+       "optional": true
+      }
+     },
+     "type": "object"
     }
    ],
    "events": [
@@ -155,13 +159,15 @@
      "type": "function",
      "parameters": [
       {
-       "name": "alarm",
-       "$ref": "Alarm"
+       "$ref": "Alarm",
+       "name": "alarm"
       }
      ]
     }
    ],
-   "properties": {}
+   "properties": {},
+   "platforms": null,
+   "deprecated": null
   }
  ]
 }

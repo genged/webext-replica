@@ -1,0 +1,273 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "history",
+   "types": [
+    {
+     "id": "TransitionType",
+     "type": "string",
+     "enum": [
+      {
+       "name": "link"
+      },
+      {
+       "name": "typed"
+      },
+      {
+       "name": "auto_bookmark"
+      },
+      {
+       "name": "auto_subframe"
+      },
+      {
+       "name": "manual_subframe"
+      },
+      {
+       "name": "generated"
+      },
+      {
+       "name": "auto_toplevel"
+      },
+      {
+       "name": "form_submit"
+      },
+      {
+       "name": "reload"
+      },
+      {
+       "name": "keyword"
+      },
+      {
+       "name": "keyword_generated"
+      }
+     ]
+    },
+    {
+     "id": "HistoryItem",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "minimum": 0
+      },
+      "url": {
+       "type": "string",
+       "optional": true
+      },
+      "title": {
+       "type": "string",
+       "optional": true
+      },
+      "lastVisitTime": {
+       "type": "number",
+       "optional": true
+      },
+      "visitCount": {
+       "type": "integer",
+       "optional": true
+      },
+      "typedCount": {
+       "type": "integer",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "VisitItem",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "minimum": 0
+      },
+      "visitId": {
+       "type": "string"
+      },
+      "visitTime": {
+       "type": "number",
+       "optional": true
+      },
+      "referringVisitId": {
+       "type": "string"
+      },
+      "transition": {
+       "$ref": "TransitionType"
+      },
+      "isLocal": {
+       "type": "boolean"
+      }
+     }
+    },
+    {
+     "id": "UrlDetails",
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "search",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "query",
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "startTime": {
+         "type": "number",
+         "optional": true
+        },
+        "endTime": {
+         "type": "number",
+         "optional": true
+        },
+        "maxResults": {
+         "type": "integer",
+         "optional": true,
+         "minimum": 0
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "results",
+        "type": "array",
+        "items": {
+         "$ref": "HistoryItem"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getVisits",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "details",
+       "$ref": "UrlDetails"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "results",
+        "type": "array",
+        "items": {
+         "$ref": "VisitItem"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "addUrl",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "details",
+       "$ref": "UrlDetails"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "deleteUrl",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "details",
+       "$ref": "UrlDetails"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "deleteRange",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "range",
+       "type": "object",
+       "properties": {
+        "startTime": {
+         "type": "number"
+        },
+        "endTime": {
+         "type": "number"
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": []
+     }
+    },
+    {
+     "name": "deleteAll",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": []
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onVisited",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "result",
+       "$ref": "HistoryItem"
+      }
+     ]
+    },
+    {
+     "name": "onVisitRemoved",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "removed",
+       "type": "object",
+       "properties": {
+        "allHistory": {
+         "type": "boolean"
+        },
+        "urls": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "optional": true
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

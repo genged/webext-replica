@@ -51,7 +51,12 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
 const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
 
 // Every http:// request goes through this proxy and gets an empty page.
-const server = createServer((_req, res) => {
+const server = createServer((req, res) => {
+  // cases/webNavigation/*: a host whose requests fail, for navigation errors.
+  if ((req.headers.host ?? req.url ?? '').includes('fail.test')) {
+    req.socket.destroy();
+    return;
+  }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
   res.end('<!doctype html>');
 });

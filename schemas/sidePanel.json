@@ -1,0 +1,285 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "sidePanel",
+   "types": [
+    {
+     "id": "SidePanel",
+     "properties": {
+      "default_path": {
+       "name": "default_path",
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "Side",
+     "type": "string",
+     "enum": [
+      {
+       "name": "left"
+      },
+      {
+       "name": "right"
+      }
+     ]
+    },
+    {
+     "id": "PanelLayout",
+     "properties": {
+      "side": {
+       "name": "side",
+       "$ref": "Side"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "PanelOptions",
+     "properties": {
+      "tabId": {
+       "optional": true,
+       "name": "tabId",
+       "type": "integer"
+      },
+      "path": {
+       "optional": true,
+       "name": "path",
+       "type": "string"
+      },
+      "enabled": {
+       "optional": true,
+       "name": "enabled",
+       "type": "boolean"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "PanelBehavior",
+     "properties": {
+      "openPanelOnActionClick": {
+       "optional": true,
+       "name": "openPanelOnActionClick",
+       "type": "boolean"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "GetPanelOptions",
+     "properties": {
+      "tabId": {
+       "optional": true,
+       "name": "tabId",
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "OpenOptions",
+     "properties": {
+      "windowId": {
+       "optional": true,
+       "name": "windowId",
+       "type": "integer"
+      },
+      "tabId": {
+       "optional": true,
+       "name": "tabId",
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "CloseOptions",
+     "properties": {
+      "windowId": {
+       "optional": true,
+       "name": "windowId",
+       "type": "integer"
+      },
+      "tabId": {
+       "optional": true,
+       "name": "tabId",
+       "type": "integer"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "PanelOpenedInfo",
+     "properties": {
+      "windowId": {
+       "name": "windowId",
+       "type": "integer"
+      },
+      "tabId": {
+       "optional": true,
+       "name": "tabId",
+       "type": "integer"
+      },
+      "path": {
+       "name": "path",
+       "type": "string"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "PanelClosedInfo",
+     "properties": {
+      "windowId": {
+       "name": "windowId",
+       "type": "integer"
+      },
+      "tabId": {
+       "optional": true,
+       "name": "tabId",
+       "type": "integer"
+      },
+      "path": {
+       "name": "path",
+       "type": "string"
+      }
+     },
+     "type": "object"
+    }
+   ],
+   "functions": [
+    {
+     "parameters": [
+      {
+       "name": "options",
+       "$ref": "PanelOptions"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": []
+     },
+     "name": "setOptions",
+     "type": "function"
+    },
+    {
+     "parameters": [
+      {
+       "name": "options",
+       "$ref": "GetPanelOptions"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "options",
+        "$ref": "PanelOptions"
+       }
+      ]
+     },
+     "name": "getOptions",
+     "type": "function"
+    },
+    {
+     "parameters": [
+      {
+       "name": "behavior",
+       "$ref": "PanelBehavior"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": []
+     },
+     "name": "setPanelBehavior",
+     "type": "function"
+    },
+    {
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "behavior",
+        "$ref": "PanelBehavior"
+       }
+      ]
+     },
+     "name": "getPanelBehavior",
+     "type": "function"
+    },
+    {
+     "parameters": [
+      {
+       "name": "options",
+       "$ref": "OpenOptions"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": []
+     },
+     "name": "open",
+     "type": "function"
+    },
+    {
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "layout",
+        "$ref": "PanelLayout"
+       }
+      ]
+     },
+     "name": "getLayout",
+     "type": "function"
+    },
+    {
+     "parameters": [
+      {
+       "name": "options",
+       "$ref": "CloseOptions"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": []
+     },
+     "name": "close",
+     "type": "function"
+    }
+   ],
+   "properties": {},
+   "events": [
+    {
+     "parameters": [
+      {
+       "name": "info",
+       "$ref": "PanelOpenedInfo"
+      }
+     ],
+     "name": "onOpened",
+     "type": "function"
+    },
+    {
+     "parameters": [
+      {
+       "name": "info",
+       "$ref": "PanelClosedInfo"
+      }
+     ],
+     "name": "onClosed",
+     "type": "function"
+    }
+   ],
+   "platforms": null,
+   "deprecated": null
+  }
+ ]
+}

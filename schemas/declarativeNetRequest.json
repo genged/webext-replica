@@ -1,0 +1,1299 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "declarativeNetRequest",
+   "functions": [
+    {
+     "name": "updateDynamicRules",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UpdateRuleOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getDynamicRules",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "GetRulesFilter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "Rule"
+        },
+        "name": "rules"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "updateSessionRules",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UpdateRuleOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getSessionRules",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "GetRulesFilter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "Rule"
+        },
+        "name": "rules"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "updateEnabledRulesets",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UpdateRulesetOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getEnabledRulesets",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "name": "rulesetIds"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "updateStaticRules",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UpdateStaticRulesOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getDisabledRuleIds",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "GetDisabledRuleIdsOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "name": "disabledRuleIds"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getMatchedRules",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "MatchedRulesFilter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "$ref": "RulesMatchedDetails",
+        "name": "details"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "setExtensionActionOptions",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "ExtensionActionOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "isRegexSupported",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RegexOptions",
+       "name": "regexOptions"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "$ref": "IsRegexSupportedResult",
+        "name": "result"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getAvailableStaticRuleCount",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "integer",
+        "name": "count"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "testMatchOutcome",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "TestMatchRequestDetails",
+       "name": "request"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "$ref": "TestMatchOutcomeResult",
+        "name": "result"
+       }
+      ],
+      "name": "callback"
+     }
+    }
+   ],
+   "types": [
+    {
+     "id": "ResourceType",
+     "type": "string",
+     "enum": [
+      {
+       "name": "main_frame"
+      },
+      {
+       "name": "sub_frame"
+      },
+      {
+       "name": "stylesheet"
+      },
+      {
+       "name": "script"
+      },
+      {
+       "name": "image"
+      },
+      {
+       "name": "font"
+      },
+      {
+       "name": "object"
+      },
+      {
+       "name": "xmlhttprequest"
+      },
+      {
+       "name": "ping"
+      },
+      {
+       "name": "csp_report"
+      },
+      {
+       "name": "media"
+      },
+      {
+       "name": "websocket"
+      },
+      {
+       "name": "webtransport"
+      },
+      {
+       "name": "webbundle"
+      },
+      {
+       "name": "other"
+      }
+     ]
+    },
+    {
+     "id": "RequestMethod",
+     "type": "string",
+     "enum": [
+      {
+       "name": "connect"
+      },
+      {
+       "name": "delete"
+      },
+      {
+       "name": "get"
+      },
+      {
+       "name": "head"
+      },
+      {
+       "name": "options"
+      },
+      {
+       "name": "patch"
+      },
+      {
+       "name": "post"
+      },
+      {
+       "name": "put"
+      },
+      {
+       "name": "other"
+      }
+     ]
+    },
+    {
+     "id": "DomainType",
+     "type": "string",
+     "enum": [
+      {
+       "name": "firstParty"
+      },
+      {
+       "name": "thirdParty"
+      }
+     ]
+    },
+    {
+     "id": "HeaderOperation",
+     "type": "string",
+     "enum": [
+      {
+       "name": "append"
+      },
+      {
+       "name": "set"
+      },
+      {
+       "name": "remove"
+      }
+     ]
+    },
+    {
+     "id": "RuleActionType",
+     "type": "string",
+     "enum": [
+      {
+       "name": "block"
+      },
+      {
+       "name": "redirect"
+      },
+      {
+       "name": "allow"
+      },
+      {
+       "name": "upgradeScheme"
+      },
+      {
+       "name": "modifyHeaders"
+      },
+      {
+       "name": "allowAllRequests"
+      }
+     ]
+    },
+    {
+     "id": "UnsupportedRegexReason",
+     "type": "string",
+     "enum": [
+      {
+       "name": "syntaxError"
+      },
+      {
+       "name": "memoryLimitExceeded"
+      }
+     ]
+    },
+    {
+     "id": "RuleConditionKeys",
+     "type": "string",
+     "enum": [
+      {
+       "name": "urlFilter"
+      },
+      {
+       "name": "regexFilter"
+      },
+      {
+       "name": "isUrlFilterCaseSensitive"
+      },
+      {
+       "name": "initiatorDomains"
+      },
+      {
+       "name": "excludedInitiatorDomains"
+      },
+      {
+       "name": "requestDomains"
+      },
+      {
+       "name": "excludedRequestDomains"
+      },
+      {
+       "name": "topDomains"
+      },
+      {
+       "name": "excludedTopDomains"
+      },
+      {
+       "name": "domains"
+      },
+      {
+       "name": "excludedDomains"
+      },
+      {
+       "name": "resourceTypes"
+      },
+      {
+       "name": "excludedResourceTypes"
+      },
+      {
+       "name": "requestMethods"
+      },
+      {
+       "name": "excludedRequestMethods"
+      },
+      {
+       "name": "domainType"
+      },
+      {
+       "name": "tabIds"
+      },
+      {
+       "name": "excludedTabIds"
+      },
+      {
+       "name": "responseHeaders"
+      },
+      {
+       "name": "excludedResponseHeaders"
+      }
+     ]
+    },
+    {
+     "id": "Ruleset",
+     "properties": {
+      "id": {
+       "type": "string",
+       "name": "id"
+      },
+      "path": {
+       "type": "string",
+       "name": "path"
+      },
+      "enabled": {
+       "type": "boolean",
+       "name": "enabled"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "QueryKeyValue",
+     "properties": {
+      "key": {
+       "type": "string",
+       "name": "key"
+      },
+      "value": {
+       "type": "string",
+       "name": "value"
+      },
+      "replaceOnly": {
+       "type": "boolean",
+       "name": "replaceOnly",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "QueryTransform",
+     "properties": {
+      "removeParams": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "removeParams",
+       "optional": true
+      },
+      "addOrReplaceParams": {
+       "type": "array",
+       "items": {
+        "$ref": "QueryKeyValue"
+       },
+       "name": "addOrReplaceParams",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "URLTransform",
+     "properties": {
+      "scheme": {
+       "type": "string",
+       "name": "scheme",
+       "optional": true
+      },
+      "host": {
+       "type": "string",
+       "name": "host",
+       "optional": true
+      },
+      "port": {
+       "type": "string",
+       "name": "port",
+       "optional": true
+      },
+      "path": {
+       "type": "string",
+       "name": "path",
+       "optional": true
+      },
+      "query": {
+       "type": "string",
+       "name": "query",
+       "optional": true
+      },
+      "queryTransform": {
+       "$ref": "QueryTransform",
+       "name": "queryTransform",
+       "optional": true
+      },
+      "fragment": {
+       "type": "string",
+       "name": "fragment",
+       "optional": true
+      },
+      "username": {
+       "type": "string",
+       "name": "username",
+       "optional": true
+      },
+      "password": {
+       "type": "string",
+       "name": "password",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "Redirect",
+     "properties": {
+      "extensionPath": {
+       "type": "string",
+       "name": "extensionPath",
+       "optional": true
+      },
+      "transform": {
+       "$ref": "URLTransform",
+       "name": "transform",
+       "optional": true
+      },
+      "url": {
+       "type": "string",
+       "name": "url",
+       "optional": true
+      },
+      "regexSubstitution": {
+       "type": "string",
+       "name": "regexSubstitution",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "HeaderInfo",
+     "properties": {
+      "header": {
+       "type": "string",
+       "name": "header"
+      },
+      "values": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "values",
+       "optional": true
+      },
+      "excludedValues": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "excludedValues",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "RuleCondition",
+     "properties": {
+      "urlFilter": {
+       "type": "string",
+       "name": "urlFilter",
+       "optional": true
+      },
+      "regexFilter": {
+       "type": "string",
+       "name": "regexFilter",
+       "optional": true
+      },
+      "isUrlFilterCaseSensitive": {
+       "type": "boolean",
+       "name": "isUrlFilterCaseSensitive",
+       "optional": true
+      },
+      "initiatorDomains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "initiatorDomains",
+       "optional": true
+      },
+      "excludedInitiatorDomains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "excludedInitiatorDomains",
+       "optional": true
+      },
+      "requestDomains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "requestDomains",
+       "optional": true
+      },
+      "excludedRequestDomains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "excludedRequestDomains",
+       "optional": true
+      },
+      "topDomains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "topDomains",
+       "optional": true
+      },
+      "excludedTopDomains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "excludedTopDomains",
+       "optional": true
+      },
+      "domains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "domains",
+       "optional": true,
+       "deprecated": "Use $(ref:initiatorDomains) instead"
+      },
+      "excludedDomains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "excludedDomains",
+       "optional": true,
+       "deprecated": "Use $(ref:excludedInitiatorDomains) instead"
+      },
+      "resourceTypes": {
+       "type": "array",
+       "items": {
+        "$ref": "ResourceType"
+       },
+       "name": "resourceTypes",
+       "optional": true
+      },
+      "excludedResourceTypes": {
+       "type": "array",
+       "items": {
+        "$ref": "ResourceType"
+       },
+       "name": "excludedResourceTypes",
+       "optional": true
+      },
+      "requestMethods": {
+       "type": "array",
+       "items": {
+        "$ref": "RequestMethod"
+       },
+       "name": "requestMethods",
+       "optional": true
+      },
+      "excludedRequestMethods": {
+       "type": "array",
+       "items": {
+        "$ref": "RequestMethod"
+       },
+       "name": "excludedRequestMethods",
+       "optional": true
+      },
+      "domainType": {
+       "$ref": "DomainType",
+       "name": "domainType",
+       "optional": true
+      },
+      "tabIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "name": "tabIds",
+       "optional": true
+      },
+      "excludedTabIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "name": "excludedTabIds",
+       "optional": true
+      },
+      "responseHeaders": {
+       "type": "array",
+       "items": {
+        "$ref": "HeaderInfo"
+       },
+       "name": "responseHeaders",
+       "optional": true
+      },
+      "excludedResponseHeaders": {
+       "type": "array",
+       "items": {
+        "$ref": "HeaderInfo"
+       },
+       "name": "excludedResponseHeaders",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "HeaderRegexOptions",
+     "properties": {
+      "matchAll": {
+       "type": "boolean",
+       "name": "matchAll",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "ModifyHeaderInfo",
+     "properties": {
+      "header": {
+       "type": "string",
+       "name": "header"
+      },
+      "operation": {
+       "$ref": "HeaderOperation",
+       "name": "operation"
+      },
+      "value": {
+       "type": "string",
+       "name": "value",
+       "optional": true
+      },
+      "regexFilter": {
+       "type": "string",
+       "name": "regexFilter",
+       "optional": true
+      },
+      "regexSubstitution": {
+       "type": "string",
+       "name": "regexSubstitution",
+       "optional": true
+      },
+      "regexOptions": {
+       "$ref": "HeaderRegexOptions",
+       "name": "regexOptions",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "RuleAction",
+     "properties": {
+      "type": {
+       "$ref": "RuleActionType",
+       "name": "type"
+      },
+      "redirect": {
+       "$ref": "Redirect",
+       "name": "redirect",
+       "optional": true
+      },
+      "requestHeaders": {
+       "type": "array",
+       "items": {
+        "$ref": "ModifyHeaderInfo"
+       },
+       "name": "requestHeaders",
+       "optional": true
+      },
+      "responseHeaders": {
+       "type": "array",
+       "items": {
+        "$ref": "ModifyHeaderInfo"
+       },
+       "name": "responseHeaders",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "Rule",
+     "properties": {
+      "id": {
+       "type": "integer",
+       "name": "id"
+      },
+      "priority": {
+       "type": "integer",
+       "name": "priority",
+       "optional": true
+      },
+      "condition": {
+       "$ref": "RuleCondition",
+       "name": "condition"
+      },
+      "action": {
+       "$ref": "RuleAction",
+       "name": "action"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "MatchedRule",
+     "properties": {
+      "ruleId": {
+       "type": "integer",
+       "name": "ruleId"
+      },
+      "rulesetId": {
+       "type": "string",
+       "name": "rulesetId"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "GetRulesFilter",
+     "properties": {
+      "ruleIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "name": "ruleIds",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "MatchedRuleInfo",
+     "properties": {
+      "rule": {
+       "$ref": "MatchedRule",
+       "name": "rule"
+      },
+      "timeStamp": {
+       "type": "number",
+       "name": "timeStamp"
+      },
+      "tabId": {
+       "type": "integer",
+       "name": "tabId"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "MatchedRulesFilter",
+     "properties": {
+      "tabId": {
+       "type": "integer",
+       "name": "tabId",
+       "optional": true
+      },
+      "minTimeStamp": {
+       "type": "number",
+       "name": "minTimeStamp",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "RulesMatchedDetails",
+     "properties": {
+      "rulesMatchedInfo": {
+       "type": "array",
+       "items": {
+        "$ref": "MatchedRuleInfo"
+       },
+       "name": "rulesMatchedInfo"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "RequestDetails",
+     "properties": {
+      "requestId": {
+       "type": "string",
+       "name": "requestId"
+      },
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "initiator": {
+       "type": "string",
+       "name": "initiator",
+       "optional": true
+      },
+      "method": {
+       "type": "string",
+       "name": "method"
+      },
+      "frameId": {
+       "type": "integer",
+       "name": "frameId"
+      },
+      "documentId": {
+       "type": "string",
+       "name": "documentId",
+       "optional": true
+      },
+      "frameType": {
+       "$ref": "extensionTypes.FrameType",
+       "name": "frameType",
+       "optional": true
+      },
+      "documentLifecycle": {
+       "$ref": "extensionTypes.DocumentLifecycle",
+       "name": "documentLifecycle",
+       "optional": true
+      },
+      "parentFrameId": {
+       "type": "integer",
+       "name": "parentFrameId"
+      },
+      "parentDocumentId": {
+       "type": "string",
+       "name": "parentDocumentId",
+       "optional": true
+      },
+      "tabId": {
+       "type": "integer",
+       "name": "tabId"
+      },
+      "type": {
+       "$ref": "ResourceType",
+       "name": "type"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "TestMatchRequestDetails",
+     "properties": {
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "initiator": {
+       "type": "string",
+       "name": "initiator",
+       "optional": true
+      },
+      "method": {
+       "$ref": "RequestMethod",
+       "name": "method",
+       "optional": true
+      },
+      "type": {
+       "$ref": "ResourceType",
+       "name": "type"
+      },
+      "tabId": {
+       "type": "integer",
+       "name": "tabId",
+       "optional": true
+      },
+      "topUrl": {
+       "type": "string",
+       "name": "topUrl",
+       "optional": true
+      },
+      "responseHeaders": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "any"
+       },
+       "name": "responseHeaders",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "MatchedRuleInfoDebug",
+     "properties": {
+      "rule": {
+       "$ref": "MatchedRule",
+       "name": "rule"
+      },
+      "request": {
+       "$ref": "RequestDetails",
+       "name": "request"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "DNRInfo",
+     "properties": {
+      "rule_resources": {
+       "type": "array",
+       "items": {
+        "$ref": "Ruleset"
+       },
+       "name": "rule_resources"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "RegexOptions",
+     "properties": {
+      "regex": {
+       "type": "string",
+       "name": "regex"
+      },
+      "isCaseSensitive": {
+       "type": "boolean",
+       "name": "isCaseSensitive",
+       "optional": true
+      },
+      "requireCapturing": {
+       "type": "boolean",
+       "name": "requireCapturing",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "IsRegexSupportedResult",
+     "properties": {
+      "isSupported": {
+       "type": "boolean",
+       "name": "isSupported"
+      },
+      "reason": {
+       "$ref": "UnsupportedRegexReason",
+       "name": "reason",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "TestMatchOutcomeResult",
+     "properties": {
+      "matchedRules": {
+       "type": "array",
+       "items": {
+        "$ref": "MatchedRule"
+       },
+       "name": "matchedRules"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "UpdateRuleOptions",
+     "properties": {
+      "removeRuleIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "name": "removeRuleIds",
+       "optional": true
+      },
+      "addRules": {
+       "type": "array",
+       "items": {
+        "$ref": "Rule"
+       },
+       "name": "addRules",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "UpdateRulesetOptions",
+     "properties": {
+      "disableRulesetIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "disableRulesetIds",
+       "optional": true
+      },
+      "enableRulesetIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "enableRulesetIds",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "UpdateStaticRulesOptions",
+     "properties": {
+      "rulesetId": {
+       "type": "string",
+       "name": "rulesetId"
+      },
+      "disableRuleIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "name": "disableRuleIds",
+       "optional": true
+      },
+      "enableRuleIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "name": "enableRuleIds",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "GetDisabledRuleIdsOptions",
+     "properties": {
+      "rulesetId": {
+       "type": "string",
+       "name": "rulesetId"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "TabActionCountUpdate",
+     "properties": {
+      "tabId": {
+       "type": "integer",
+       "name": "tabId"
+      },
+      "increment": {
+       "type": "integer",
+       "name": "increment"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "ExtensionActionOptions",
+     "properties": {
+      "displayActionCountAsBadgeText": {
+       "type": "boolean",
+       "name": "displayActionCountAsBadgeText",
+       "optional": true
+      },
+      "tabUpdate": {
+       "$ref": "TabActionCountUpdate",
+       "name": "tabUpdate",
+       "optional": true
+      }
+     },
+     "type": "object"
+    }
+   ],
+   "events": [
+    {
+     "name": "onRuleMatchedDebug",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "MatchedRuleInfoDebug",
+       "name": "info"
+      }
+     ]
+    }
+   ],
+   "properties": {
+    "GUARANTEED_MINIMUM_STATIC_RULES": {
+     "type": "integer",
+     "value": 30000
+    },
+    "MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES": {
+     "type": "integer",
+     "value": 5000,
+     "deprecated": "There is no longer a combined limit. See $(ref:MAX_NUMBER_OF_DYNAMIC_RULES) and $(ref:MAX_NUMBER_OF_SESSION_RULES)."
+    },
+    "MAX_NUMBER_OF_DYNAMIC_RULES": {
+     "type": "integer",
+     "value": 30000
+    },
+    "MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES": {
+     "type": "integer",
+     "value": 5000
+    },
+    "MAX_NUMBER_OF_SESSION_RULES": {
+     "type": "integer",
+     "value": 5000
+    },
+    "MAX_NUMBER_OF_UNSAFE_SESSION_RULES": {
+     "type": "integer",
+     "value": 5000
+    },
+    "GETMATCHEDRULES_QUOTA_INTERVAL": {
+     "type": "integer",
+     "value": 10
+    },
+    "MAX_GETMATCHEDRULES_CALLS_PER_INTERVAL": {
+     "type": "integer",
+     "value": 20
+    },
+    "MAX_NUMBER_OF_REGEX_RULES": {
+     "type": "integer",
+     "value": 1000
+    },
+    "MAX_NUMBER_OF_STATIC_RULESETS": {
+     "type": "integer",
+     "value": 100
+    },
+    "MAX_NUMBER_OF_ENABLED_STATIC_RULESETS": {
+     "type": "integer",
+     "value": 50
+    },
+    "DYNAMIC_RULESET_ID": {
+     "type": "string",
+     "value": "_dynamic"
+    },
+    "SESSION_RULESET_ID": {
+     "type": "string",
+     "value": "_session"
+    }
+   },
+   "platforms": null,
+   "deprecated": null
+  }
+ ]
+}

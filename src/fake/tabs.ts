@@ -15,6 +15,20 @@ const PNG_1X1 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8B
 const JPEG_1X1 =
   '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
 
+export function randomDocumentId(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return [...bytes].map((x) => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+/** The network error for a URL on a failing host (BrowserOptions.failingHosts), if any. */
+function failingHost(b: Browser, url: string): string | undefined {
+  try {
+    return b.options.failingHosts?.[new URL(url).hostname];
+  } catch {
+    return undefined;
+  }
+}
+
 /** The title Chrome shows for a page with no <title> (tabs/on-updated-load, tabs/default-urls). */
 export function defaultTitle(url: string): string {
   if (url === NEW_TAB_URL) return 'New Tab';
@@ -75,7 +89,7 @@ export class TabStrip {
       autoDiscardable: t.autoDiscardable,
       discarded: t.discarded,
       frozen: t.frozen,
-      groupId: -1,
+      groupId: t.groupId ?? -1,
       height: TAB_HEIGHT,
       highlighted: t.highlighted,
       id: t.id,
@@ -195,8 +209,29 @@ export class TabStrip {
     if (kind !== 'reload') t.pendingUrl = url;
     t.status = 'loading';
     const token = (t.loading = { url, reload: kind === 'reload' });
+    const transition = kind === 'reload' ? 'reload' : 'link';
     this.b.network(() => {
       if (t.loading !== token || !this.b.tabs.has(t.id)) return;
+      // webNavigation/events: onBeforeNavigate, then onCommitted (a new document),
+      // onDOMContentLoaded and onCompleted; a failing host gets onErrorOccurred instead.
+      const nav = (name: string, extra: Record<string, unknown> = {}) =>
+        this.ev(`webNavigation.${name}`, {
+          ...extra,
+          documentLifecycle: 'active',
+          frameId: 0,
+          frameType: 'outermost_frame',
+          parentFrameId: -1,
+          processId: 1,
+          tabId: t.id,
+          timeStamp: this.b.now,
+          url,
+        });
+      nav('onBeforeNavigate');
+      t.documentId = randomDocumentId();
+      const failure = failingHost(this.b, url);
+      t.navError = failure;
+      if (failure) nav('onErrorOccurred', { documentId: t.documentId, error: failure });
+      else nav('onCommitted', { documentId: t.documentId, transitionQualifiers: [], transitionType: transition });
       t.url = url;
       delete t.pendingUrl;
       t.title = defaultTitle(url);
@@ -213,13 +248,18 @@ export class TabStrip {
       const z = t.zoom ?? 1;
       const zs = t.zoomSettings ?? { mode: 'automatic', scope: 'per-origin' };
       this.ev('tabs.onZoomChange', { newZoomFactor: z, oldZoomFactor: z, tabId: t.id, zoomSettings: { ...zs } });
-      this.b.content.inject(t, 'commit');
+      if (!t.navError) this.b.content.inject(t, 'commit');
       this.b.network(() => {
         if (t.loading !== token || !this.b.tabs.has(t.id)) return;
         delete t.loading;
         t.status = 'complete';
+        if (!t.navError) {
+          for (const name of ['onDOMContentLoaded', 'onCompleted']) {
+            this.ev(`webNavigation.${name}`, { documentId: t.documentId, documentLifecycle: 'active', frameId: 0, frameType: 'outermost_frame', parentFrameId: -1, processId: 1, tabId: t.id, timeStamp: this.b.now, url: t.url });
+          }
+        }
         this.ev('tabs.onUpdated', t.id, { status: 'complete' }, this.toTab(t));
-        this.b.content.inject(t, 'complete');
+        if (!t.navError) this.b.content.inject(t, 'complete');
       });
     });
   }
@@ -358,6 +398,7 @@ export class TabStrip {
     if (wasActive) w.activeTabId = undefined;
     this.fixOpeners(t);
     this.b.content.destroy(t.id);
+    this.b.groupPrune?.();
     this.ev('tabs.onRemoved', t.id, { windowId: w.id, isWindowClosing });
     if (isWindowClosing) return;
     if (!w.tabs.length) {
@@ -489,7 +530,7 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
         if (q.frozen !== undefined && t.frozen !== q.frozen) return;
         if (q.status !== undefined && t.status !== q.status) return;
         if (q.index !== undefined && index !== q.index) return;
-        if (q.groupId !== undefined && q.groupId !== -1) return;
+        if (q.groupId !== undefined && (t.groupId ?? -1) !== q.groupId) return;
         if ((q as any).splitViewId !== undefined && (q as any).splitViewId !== -1) return;
         if (q.title !== undefined) {
           if (!strip.canSeeUrl(t) || !globMatch(q.title, t.title)) return;
@@ -626,7 +667,13 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
           w.tabs.splice(from, 1);
           w.tabs.splice(target, 0, t.id);
           b.event('tabs.onUpdated').dispatch(t.id, { pinned: t.pinned }, toTab(t));
+          // tabGroups/basics: a pinned tab leaves its group.
+          if (pinned && (t.groupId ?? -1) !== -1) {
+            t.groupId = -1;
+            b.event('tabs.onUpdated').dispatch(t.id, { groupId: -1 }, toTab(t));
+          }
           if (from !== target) b.event('tabs.onMoved').dispatch(t.id, { windowId: w.id, fromIndex: from, toIndex: target });
+          b.groupPrune?.(); // a group left empty is removed, as after tabs.ungroup (tabGroups/basics)
         });
       }
       if (p.muted !== undefined && p.muted !== t.muted) {

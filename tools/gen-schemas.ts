@@ -1,5 +1,5 @@
 /** Trims schemas/*.json (no descriptions) into src/generated/schemas.ts for the fake's validator. */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url).pathname;
 const strip = (v: any): any => {
@@ -13,9 +13,9 @@ const strip = (v: any): any => {
 };
 const out: any = {};
 let source = '';
-for (const ns of ['tabs', 'windows', 'storage', 'runtime', 'action', 'permissions', 'alarms', 'notifications']) {
-  const f = JSON.parse(readFileSync(`${root}schemas/${ns}.json`, 'utf8'));
-  source ||= f.source.replace(/\/[^/]+\/[^/]+\/[^/]+\/[^/]+\.json$/, '');
+for (const file of readdirSync(`${root}schemas`).filter((f) => f.endsWith('.json')).sort()) {
+  const f = JSON.parse(readFileSync(`${root}schemas/${file}`, 'utf8'));
+  source ||= f.source;
   for (const n of f.schema) out[n.namespace] = strip(n);
 }
 writeFileSync(

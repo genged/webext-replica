@@ -153,6 +153,66 @@ export const behaviors = {
       "alarms/fire"
     ]
   },
+  "commands.getAll": {
+    "status": "verified",
+    "cases": [
+      "commands/get-all"
+    ]
+  },
+  "commands.onCommand": {
+    "status": "unverified",
+    "cases": []
+  },
+  "contextMenus.create": {
+    "status": "verified",
+    "cases": [
+      "contextMenus/items"
+    ]
+  },
+  "contextMenus.onClicked": {
+    "status": "unverified",
+    "cases": []
+  },
+  "contextMenus.remove": {
+    "status": "verified",
+    "cases": [
+      "contextMenus/items"
+    ]
+  },
+  "contextMenus.removeAll": {
+    "status": "verified",
+    "cases": [
+      "contextMenus/items"
+    ]
+  },
+  "contextMenus.update": {
+    "status": "verified",
+    "cases": [
+      "contextMenus/items"
+    ]
+  },
+  "i18n.detectLanguage": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "i18n.getAcceptLanguages": {
+    "status": "verified",
+    "cases": [
+      "i18n/messages"
+    ]
+  },
+  "i18n.getMessage": {
+    "status": "verified",
+    "cases": [
+      "i18n/messages"
+    ]
+  },
+  "i18n.getUILanguage": {
+    "status": "verified",
+    "cases": [
+      "i18n/messages"
+    ]
+  },
   "notifications.clear": {
     "status": "verified",
     "cases": [
@@ -203,6 +263,24 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "notifications/lifecycle"
+    ]
+  },
+  "offscreen.closeDocument": {
+    "status": "verified",
+    "cases": [
+      "offscreen/document"
+    ]
+  },
+  "offscreen.createDocument": {
+    "status": "verified",
+    "cases": [
+      "offscreen/document"
+    ]
+  },
+  "offscreen.hasDocument": {
+    "status": "verified",
+    "cases": [
+      "offscreen/document"
     ]
   },
   "permissions.addHostAccessRequest": {
@@ -345,7 +423,9 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "content/send-message",
+      "offscreen/document",
       "runtime/messaging",
+      "scripting/registered",
       "worker/pending-response"
     ]
   },
@@ -448,6 +528,7 @@ export const behaviors = {
   "runtime.sendMessage": {
     "status": "verified",
     "cases": [
+      "offscreen/document",
       "ports/page-to-worker",
       "runtime/messaging",
       "runtime/send-message-no-receiver",
@@ -465,6 +546,96 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "runtime/misc"
+    ]
+  },
+  "scripting.executeScript": {
+    "status": "verified",
+    "cases": [
+      "scripting/execute"
+    ]
+  },
+  "scripting.getRegisteredContentScripts": {
+    "status": "verified",
+    "cases": [
+      "scripting/registered"
+    ]
+  },
+  "scripting.insertCSS": {
+    "status": "verified",
+    "cases": [
+      "scripting/execute"
+    ]
+  },
+  "scripting.registerContentScripts": {
+    "status": "verified",
+    "cases": [
+      "scripting/registered"
+    ]
+  },
+  "scripting.removeCSS": {
+    "status": "verified",
+    "cases": [
+      "scripting/execute"
+    ]
+  },
+  "scripting.unregisterContentScripts": {
+    "status": "verified",
+    "cases": [
+      "scripting/registered"
+    ]
+  },
+  "scripting.updateContentScripts": {
+    "status": "verified",
+    "cases": [
+      "scripting/registered"
+    ]
+  },
+  "sidePanel.close": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "sidePanel.getLayout": {
+    "status": "verified",
+    "cases": [
+      "sidePanel/options"
+    ]
+  },
+  "sidePanel.getOptions": {
+    "status": "verified",
+    "cases": [
+      "sidePanel/options"
+    ]
+  },
+  "sidePanel.getPanelBehavior": {
+    "status": "verified",
+    "cases": [
+      "sidePanel/options"
+    ]
+  },
+  "sidePanel.onClosed": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "sidePanel.onOpened": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "sidePanel.open": {
+    "status": "verified",
+    "cases": [
+      "sidePanel/options"
+    ]
+  },
+  "sidePanel.setOptions": {
+    "status": "verified",
+    "cases": [
+      "sidePanel/options"
+    ]
+  },
+  "sidePanel.setPanelBehavior": {
+    "status": "verified",
+    "cases": [
+      "sidePanel/options"
     ]
   },
   "storage.local.clear": {
@@ -707,6 +878,54 @@ export const behaviors = {
       "storage/areas"
     ]
   },
+  "tabGroups.get": {
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
+  },
+  "tabGroups.move": {
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
+  },
+  "tabGroups.onCreated": {
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
+  },
+  "tabGroups.onMoved": {
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
+  },
+  "tabGroups.onRemoved": {
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
+  },
+  "tabGroups.onUpdated": {
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
+  },
+  "tabGroups.query": {
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
+  },
+  "tabGroups.update": {
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
+  },
   "tabs.captureVisibleTab": {
     "status": "verified",
     "cases": [
@@ -747,7 +966,8 @@ export const behaviors = {
       "tabs/default-urls",
       "tabs/on-updated-load",
       "tabs/pin-events",
-      "tabs/validation"
+      "tabs/validation",
+      "webNavigation/events"
     ]
   },
   "tabs.createSplit": {
@@ -802,7 +1022,8 @@ export const behaviors = {
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
       "tabs/update-url",
-      "tabs/validation"
+      "tabs/validation",
+      "webNavigation/events"
     ]
   },
   "tabs.getAllInWindow": {
@@ -844,8 +1065,10 @@ export const behaviors = {
     ]
   },
   "tabs.group": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
   },
   "tabs.highlight": {
     "status": "verified",
@@ -1045,6 +1268,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "tabGroups/basics",
       "tabs/move-multiple",
       "tabs/move-reindexes",
       "tabs/pin-events",
@@ -1092,6 +1316,7 @@ export const behaviors = {
   "tabs.onUpdated": {
     "status": "verified",
     "cases": [
+      "tabGroups/basics",
       "tabs/create-events",
       "tabs/discard-history-zoom",
       "tabs/no-tabs-permission",
@@ -1126,6 +1351,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "tabGroups/basics",
       "tabs/create",
       "tabs/create-opener",
       "tabs/duplicate",
@@ -1149,7 +1375,8 @@ export const behaviors = {
   "tabs.reload": {
     "status": "verified",
     "cases": [
-      "tabs/on-updated-load"
+      "tabs/on-updated-load",
+      "webNavigation/events"
     ]
   },
   "tabs.remove": {
@@ -1190,7 +1417,8 @@ export const behaviors = {
     "cases": [
       "content/send-message",
       "content/sender-and-navigation",
-      "ports/content-script"
+      "ports/content-script",
+      "scripting/registered"
     ]
   },
   "tabs.sendRequest": {
@@ -1210,8 +1438,10 @@ export const behaviors = {
     ]
   },
   "tabs.ungroup": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabGroups/basics"
+    ]
   },
   "tabs.unsplit": {
     "status": "unsupported",
@@ -1239,6 +1469,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "tabGroups/basics",
       "tabs/discard-history-zoom",
       "tabs/get-errors",
       "tabs/highlight-update",
@@ -1249,8 +1480,67 @@ export const behaviors = {
       "tabs/update-active",
       "tabs/update-pinned",
       "tabs/update-url",
-      "tabs/validation"
+      "tabs/validation",
+      "webNavigation/events"
     ]
+  },
+  "webNavigation.getAllFrames": {
+    "status": "verified",
+    "cases": [
+      "webNavigation/events"
+    ]
+  },
+  "webNavigation.getFrame": {
+    "status": "verified",
+    "cases": [
+      "webNavigation/events"
+    ]
+  },
+  "webNavigation.onBeforeNavigate": {
+    "status": "verified",
+    "cases": [
+      "webNavigation/events"
+    ]
+  },
+  "webNavigation.onCommitted": {
+    "status": "verified",
+    "cases": [
+      "webNavigation/events"
+    ]
+  },
+  "webNavigation.onCompleted": {
+    "status": "verified",
+    "cases": [
+      "webNavigation/events"
+    ]
+  },
+  "webNavigation.onCreatedNavigationTarget": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "webNavigation.onDOMContentLoaded": {
+    "status": "verified",
+    "cases": [
+      "webNavigation/events"
+    ]
+  },
+  "webNavigation.onErrorOccurred": {
+    "status": "verified",
+    "cases": [
+      "webNavigation/events"
+    ]
+  },
+  "webNavigation.onHistoryStateUpdated": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "webNavigation.onReferenceFragmentUpdated": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "webNavigation.onTabReplaced": {
+    "status": "unsupported",
+    "cases": []
   },
   "windows.create": {
     "status": "verified",

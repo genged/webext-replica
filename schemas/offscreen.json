@@ -1,0 +1,125 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "offscreen",
+   "functions": [
+    {
+     "name": "createDocument",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "CreateParameters",
+       "name": "parameters"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "closeDocument",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "hasDocument",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "boolean",
+        "name": "result"
+       }
+      ],
+      "name": "callback"
+     }
+    }
+   ],
+   "types": [
+    {
+     "id": "Reason",
+     "type": "string",
+     "enum": [
+      {
+       "name": "TESTING"
+      },
+      {
+       "name": "AUDIO_PLAYBACK"
+      },
+      {
+       "name": "IFRAME_SCRIPTING"
+      },
+      {
+       "name": "DOM_SCRAPING"
+      },
+      {
+       "name": "BLOBS"
+      },
+      {
+       "name": "DOM_PARSER"
+      },
+      {
+       "name": "USER_MEDIA"
+      },
+      {
+       "name": "DISPLAY_MEDIA"
+      },
+      {
+       "name": "WEB_RTC"
+      },
+      {
+       "name": "CLIPBOARD"
+      },
+      {
+       "name": "LOCAL_STORAGE"
+      },
+      {
+       "name": "WORKERS"
+      },
+      {
+       "name": "BATTERY_STATUS"
+      },
+      {
+       "name": "MATCH_MEDIA"
+      },
+      {
+       "name": "GEOLOCATION"
+      }
+     ]
+    },
+    {
+     "id": "CreateParameters",
+     "properties": {
+      "reasons": {
+       "type": "array",
+       "items": {
+        "$ref": "Reason"
+       },
+       "name": "reasons"
+      },
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "justification": {
+       "type": "string",
+       "name": "justification"
+      }
+     },
+     "type": "object"
+    }
+   ],
+   "events": [],
+   "properties": {},
+   "platforms": null,
+   "deprecated": null
+  }
+ ]
+}

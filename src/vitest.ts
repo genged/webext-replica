@@ -11,7 +11,7 @@
  * script started (when given). After each test: fail if a chrome event listener threw.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromeVersion } from './status.js';
 import type { Manifest } from './manifest.js';
@@ -33,6 +33,10 @@ export interface ReplicaPluginOptions {
    * { 'content.js': './src/content.ts' }. Each matching page load runs a fresh instance.
    */
   contentScripts?: Record<string, string>;
+  /** Extension page source modules by path, e.g. { 'offscreen.html': './src/offscreen.ts' } (offscreen documents). */
+  pages?: Record<string, string>;
+  /** The extension's directory (for _locales and files). Default: the manifest's directory. */
+  extensionRoot?: string;
   /** Start the background script before each test. Default true when `background` is set. */
   startWorker?: boolean;
 }
@@ -43,6 +47,8 @@ export interface SetupConfig {
   allowUnverified?: string[] | '*';
   background?: string;
   contentScripts?: Record<string, string>;
+  pages?: Record<string, string>;
+  extensionRoot?: string;
   startWorker: boolean;
 }
 
@@ -66,6 +72,12 @@ export function replica(options: ReplicaPluginOptions = {}) {
         contentScripts: options.contentScripts
           ? Object.fromEntries(Object.entries(options.contentScripts).map(([js, src]) => [js, resolve(root, src)]))
           : undefined,
+        pages: options.pages ? Object.fromEntries(Object.entries(options.pages).map(([p, src]) => [p, resolve(root, src)])) : undefined,
+        extensionRoot: options.extensionRoot
+          ? resolve(root, options.extensionRoot)
+          : typeof options.manifest === 'string'
+            ? dirname(resolve(root, options.manifest))
+            : undefined,
         startWorker: options.startWorker ?? !!options.background,
       };
       // dist ships vitest-setup.js; inside this repo the source is .ts.
