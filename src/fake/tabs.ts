@@ -89,19 +89,24 @@ export class TabStrip {
     if (t.pendingUrl !== undefined) out.pendingUrl = t.pendingUrl;
     if (t.openerTabId !== undefined) out.openerTabId = t.openerTabId;
     if (t.favIconUrl !== undefined) out.favIconUrl = t.favIconUrl;
+    // tabs/no-tabs-permission: url/title/favIconUrl follow access to the committed URL,
+    // pendingUrl follows access to the pending one.
     if (!this.canSeeUrl(t)) {
       delete out.url;
-      delete out.pendingUrl;
       delete out.title;
       delete out.favIconUrl;
     }
+    if (t.pendingUrl !== undefined && !this.canAccess(t.pendingUrl)) delete out.pendingUrl;
     return out;
   }
 
-  /** The `tabs` permission or a matching host permission exposes url/title/favIconUrl. */
+  /** The `tabs` permission or a matching host permission exposes a URL. */
+  canAccess(url: string): boolean {
+    return this.b.hasPermission('tabs') || this.b.hasHostAccess(url);
+  }
+
   canSeeUrl(t: TabState): boolean {
-    if (this.b.hasPermission('tabs')) return true;
-    return this.b.hasHostAccess(t.url || t.pendingUrl || '');
+    return this.canAccess(t.url || t.pendingUrl || '');
   }
 
   toWindow(w: WindowState, populate: boolean): chrome.windows.Window {
@@ -185,7 +190,9 @@ export class TabStrip {
       if (url === NEW_TAB_URL) t.favIconUrl = '';
       else delete t.favIconUrl;
       t.status = 'loading';
-      this.ev('tabs.onUpdated', t.id, kind === 'reload' ? { status: 'loading' } : { status: 'loading', url }, this.toTab(t));
+      // tabs/no-tabs-permission: without access to the new URL, changeInfo has no url.
+      const change = kind === 'reload' || !this.canSeeUrl(t) ? { status: 'loading' } : { status: 'loading', url };
+      this.ev('tabs.onUpdated', t.id, change, this.toTab(t));
       this.b.network(() => {
         if (t.loading !== token || !this.b.tabs.has(t.id)) return;
         delete t.loading;
@@ -196,15 +203,21 @@ export class TabStrip {
   }
 
   /** Make a tab the active tab of its window (tabs/update-active). */
-  activate(t: TabState, opts: { silent?: boolean } = {}) {
+  activate(t: TabState, opts: { silent?: boolean; addToSelection?: boolean } = {}) {
     const w = this.window(t.windowId);
     if (w.activeTabId === t.id) return;
     w.activeTabId = t.id;
-    for (const id of w.tabs) this.b.tabs.get(id)!.highlighted = id === t.id;
+    // tabs/highlight-update: activation resets the selection, unless it came from highlighting.
+    if (!opts.addToSelection) for (const id of w.tabs) this.b.tabs.get(id)!.highlighted = false;
+    t.highlighted = true;
     t.lastAccessed = this.b.now;
     if (opts.silent) return;
     this.ev('tabs.onActivated', { tabId: t.id, windowId: w.id });
-    this.ev('tabs.onHighlighted', { windowId: w.id, tabIds: [t.id] });
+    this.ev('tabs.onHighlighted', { windowId: w.id, tabIds: this.selection(w) });
+  }
+
+  selection(w: WindowState): number[] {
+    return w.tabs.filter((id) => this.b.tabs.get(id)!.highlighted);
   }
 
   /**
@@ -281,7 +294,7 @@ export class TabStrip {
   }
 
   focusWindow(w: WindowState, opts: { silent?: boolean } = {}) {
-    if (this.b.lastFocusedWindowId === w.id && w.focused) return;
+    if (w.focused) return;
     for (const other of this.b.windows.values()) other.focused = other.id === w.id;
     this.b.lastFocusedWindowId = w.id;
     if (!opts.silent) this.ev('windows.onFocusChanged', w.id);
@@ -416,9 +429,9 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       if (p.url !== undefined) strip.navigate(t, strip.resolveUrl(p.url));
       if (p.active === true || (p as any).selected === true) strip.activate(t);
       if (p.highlighted !== undefined) {
-        if (p.highlighted && !t.highlighted) {
-          t.highlighted = true;
-          if (p.active === undefined) strip.activate(t);
+        if (p.highlighted && w.activeTabId !== t.id) {
+          // tabs/highlight-update: highlighting adds the tab to the selection and activates it.
+          strip.activate(t, { addToSelection: true });
         } else if (!p.highlighted && t.highlighted && w.activeTabId !== t.id) {
           t.highlighted = false;
           b.event('tabs.onHighlighted').dispatch({ windowId: w.id, tabIds: w.tabs.filter((id) => b.tabs.get(id)!.highlighted) });
@@ -427,15 +440,14 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       if (p.pinned !== undefined && p.pinned !== t.pinned) {
         // tabs/update-pinned: pinning moves the tab to the end of the pinned region;
         // unpinning moves it to the start of the unpinned region.
+        // tabs/pin-events: onUpdated reports the tab at its new index, then onMoved fires.
         const target = p.pinned ? strip.pinnedCount(w) : strip.pinnedCount(w) - 1;
         const from = w.tabs.indexOf(t.id);
         t.pinned = p.pinned;
-        if (from !== target) {
-          w.tabs.splice(from, 1);
-          w.tabs.splice(target, 0, t.id);
-          b.event('tabs.onMoved').dispatch(t.id, { windowId: w.id, fromIndex: from, toIndex: target });
-        }
+        w.tabs.splice(from, 1);
+        w.tabs.splice(target, 0, t.id);
         b.event('tabs.onUpdated').dispatch(t.id, { pinned: t.pinned }, toTab(t));
+        if (from !== target) b.event('tabs.onMoved').dispatch(t.id, { windowId: w.id, fromIndex: from, toIndex: target });
       }
       if (p.muted !== undefined && p.muted !== t.muted) {
         t.muted = p.muted;
@@ -463,9 +475,8 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
     }),
 
     remove: api('tabs', 'remove', (ids: number | number[]) => {
-      const list = Array.isArray(ids) ? ids : [ids];
-      const tabs = list.map((id) => strip.tab(id));
-      for (const t of tabs) if (b.tabs.has(t.id)) strip.removeTab(t, false);
+      // tabs/remove-multiple: tabs are removed in order until one is missing.
+      for (const id of Array.isArray(ids) ? ids : [ids]) strip.removeTab(strip.tab(id), false);
       return undefined;
     }),
 
@@ -548,23 +559,25 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
         strip.moveAcross(moving, w, 0);
         strip.activate(moving, { silent: false });
       } else {
+        // tabs/create-events: each tab is created active (its opener is the previous tab),
+        // then the first tab is activated again.
         const list = urls.length ? urls.map((u) => strip.resolveUrl(u)) : [NEW_TAB_URL];
+        let prev: TabState | undefined;
         let first: TabState | undefined;
         list.forEach((url, i) => {
-          // windows/create-remove: every tab after the first has the first as its opener.
-          const t = strip.newTab(w, i, { openerTabId: first?.id });
+          const t = strip.newTab(w, i, { openerTabId: prev?.id });
           strip.navigate(t, url, 'create');
-          if (!first) {
-            first = t;
-            w.activeTabId = t.id;
-            t.highlighted = true;
-          }
+          // tabs/create-events: inserting the next tab clears the previous tab's own opener.
+          if (prev) delete prev.openerTabId;
+          first ??= t;
+          prev = t;
+          w.activeTabId = t.id;
+          for (const id of w.tabs) b.tabs.get(id)!.highlighted = id === t.id;
           b.event('tabs.onCreated').dispatch(strip.toTab(t));
-          if (t === first) {
-            b.event('tabs.onActivated').dispatch({ tabId: t.id, windowId: w.id });
-            b.event('tabs.onHighlighted').dispatch({ windowId: w.id, tabIds: [t.id] });
-          }
+          b.event('tabs.onActivated').dispatch({ tabId: t.id, windowId: w.id });
+          b.event('tabs.onHighlighted').dispatch({ windowId: w.id, tabIds: [t.id] });
         });
+        if (first && first !== prev) strip.activate(first);
       }
       if (focused) strip.focusWindow(w);
       return strip.toWindow(w, true);
@@ -572,7 +585,12 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
 
     update: api('windows', 'update', (id: number, u: chrome.windows.UpdateInfo) => {
       const w = strip.resolveWindow(id);
-      if (u.state !== undefined) w.state = u.state as string;
+      if (u.state !== undefined) {
+        w.state = u.state as string;
+        // windows/focus-state: minimizing drops focus, restoring takes it.
+        if (u.state === 'minimized') w.focused = false;
+        else if (u.focused !== false) strip.focusWindow(w);
+      }
       if (u.left !== undefined) w.left = u.left;
       if (u.top !== undefined) w.top = u.top;
       if (u.width !== undefined) w.width = u.width;

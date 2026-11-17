@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "webext-replica probe (minimal)",
+  "version": "0.1.0",
+  "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+  "background": { "service_worker": "sw.js", "type": "module" },
+  "permissions": ["storage"],
+  "host_permissions": ["http://a.test/*"]
+}

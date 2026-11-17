@@ -1,0 +1,157 @@
+{
+  "case": "runtime/messaging",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "echo"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "echo",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "op": "async",
+          "value": "async"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "late": "async"
+      }
+    },
+    {
+      "args": [
+        {
+          "op": "promise",
+          "value": "promise"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "fromPromise": "promise"
+      }
+    },
+    {
+      "args": [
+        {
+          "op": "reject",
+          "value": "reject"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Uncaught Error: page said no"
+    },
+    {
+      "args": [
+        {
+          "op": "throw",
+          "value": "throw"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Uncaught Error: listener threw"
+    },
+    {
+      "args": [
+        {
+          "op": "twice",
+          "value": "twice"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": 1
+    },
+    {
+      "args": [
+        {
+          "op": "undefined",
+          "value": "undefined"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "op": "none",
+          "value": "none"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": {
+            "nested": [
+              1,
+              "two",
+              null
+            ]
+          }
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": {
+          "nested": [
+            1,
+            "two",
+            null
+          ]
+        },
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "runtime.sendMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "$ext",
+        {
+          "op": "echo",
+          "value": "own id"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "own id",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    }
+  ]
+}

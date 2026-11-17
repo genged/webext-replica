@@ -146,10 +146,38 @@ const byPlaceholder = (a: Json, b: Json) => {
   return n(a) - n(b);
 };
 
-export function normalizeTrace(trace: TraceEntry[]): TraceEntry[] {
+/** Within each events list, regroup `names` events by tab, keeping per-tab order. */
+function regroupPerTab(list: TraceEntry[], names: string[]) {
+  const slots: number[] = [];
+  list.forEach((e, i) => {
+    if (e.event && names.includes(e.event)) slots.push(i);
+    if (e.events) regroupPerTab(e.events, names);
+  });
+  const tabOf = (e: TraceEntry) => {
+    const a = e.args?.[0];
+    if (typeof a === 'string') return byPlaceholderKey(a);
+    if (a && typeof a === 'object' && 'tabId' in a) return byPlaceholderKey((a as any).tabId);
+    return 0;
+  };
+  const picked = slots.map((i) => list[i]);
+  const sorted = picked.map((e, i) => ({ e, i })).sort((x, y) => tabOf(x.e) - tabOf(y.e) || x.i - y.i).map((x) => x.e);
+  slots.forEach((slot, k) => (list[slot] = sorted[k]));
+}
+
+const byPlaceholderKey = (x: Json) => (typeof x === 'string' ? Number(x.replace(/^\$[a-z]+/, '')) : Number(x));
+
+export interface NormalizeOptions {
+  ordering?: { perTab?: string[] };
+}
+
+export function normalizeTrace(trace: TraceEntry[], opts: NormalizeOptions = {}): TraceEntry[] {
   const ids = new IdMap();
   const out = trace.map((e) => normEntry(e, ids));
   out.forEach(sortSets);
+  if (opts.ordering?.perTab?.length) {
+    regroupPerTab(out, opts.ordering.perTab);
+    for (const e of out) if (e.events) regroupPerTab(e.events, opts.ordering.perTab);
+  }
   return out;
 }
 
@@ -172,6 +200,6 @@ export interface Golden {
   trace: TraceEntry[];
 }
 
-export function goldenFile(name: string, chromeVersion: string, trace: TraceEntry[]): string {
-  return canonicalJson({ case: name, chrome: chromeVersion, trace: normalizeTrace(trace) });
+export function goldenFile(name: string, chromeVersion: string, trace: TraceEntry[], opts: NormalizeOptions = {}): string {
+  return canonicalJson({ case: name, chrome: chromeVersion, trace: normalizeTrace(trace, opts) });
 }

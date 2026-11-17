@@ -1,0 +1,314 @@
+{
+  "case": "storage/edge-values",
+  "chrome": "153.0.8010.12",
+  "trace": [
+    {
+      "args": [
+        {}
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "nested": {}
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "nested": {
+                "newValue": {}
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "arr": [
+            null
+          ]
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "arr": {
+                "newValue": [
+                  null
+                ]
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "nan": [
+            null,
+            null
+          ]
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "nan": {
+                "newValue": [
+                  null,
+                  null
+                ]
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "typed": {
+            "0": 1,
+            "1": 2
+          }
+        }
+      ],
+      "call": "storage.local.set",
+      "error": "Cannot serialize value to JSON"
+    },
+    {
+      "args": [
+        {
+          "buf": {}
+        }
+      ],
+      "call": "storage.local.set",
+      "error": "Cannot serialize value to JSON"
+    },
+    {
+      "args": [
+        {
+          "cls": {
+            "x": 1
+          }
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cls": {
+                "newValue": {
+                  "x": 1
+                }
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "": "empty key",
+          "ü": "ünïcode"
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "": {
+                "newValue": "empty key"
+              },
+              "ü": {
+                "newValue": "ünïcode"
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "": "empty key",
+        "arr": [
+          null
+        ],
+        "cls": {
+          "x": 1
+        },
+        "nan": [
+          null,
+          null
+        ],
+        "nested": {},
+        "ü": "ünïcode"
+      }
+    },
+    {
+      "args": [
+        [
+          "ü",
+          ""
+        ]
+      ],
+      "call": "storage.local.getBytesInUse",
+      "result": 24
+    },
+    {
+      "args": [
+        {
+          "x": null
+        }
+      ],
+      "call": "storage.local.set",
+      "events": [
+        {
+          "args": [
+            {
+              "x": {
+                "newValue": null
+              }
+            }
+          ],
+          "event": "storage.local.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "x": null
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "x": null
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "alsoMissing": null,
+          "missing": null
+        }
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "alsoMissing": null
+      }
+    },
+    {
+      "args": [
+        {
+          "a": 1
+        },
+        "notfn"
+      ],
+      "call": "storage.local.set",
+      "error": "Error in invocation of storage.set(object items, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "s": 1
+        }
+      ],
+      "call": "storage.session.set",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "storage.session.getKeys",
+      "result": [
+        "s"
+      ]
+    },
+    {
+      "args": [
+        {
+          "accessLevel": "TRUSTED_CONTEXTS"
+        }
+      ],
+      "call": "storage.local.setAccessLevel",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "accessLevel": "TRUSTED_AND_UNTRUSTED_CONTEXTS"
+        }
+      ],
+      "call": "storage.session.setAccessLevel",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.managed.get",
+      "result": {}
+    },
+    {
+      "args": [
+        {
+          "a": 1
+        }
+      ],
+      "call": "storage.managed.set",
+      "error": "This is a read-only store."
+    }
+  ]
+}
