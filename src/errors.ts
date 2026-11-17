@@ -1,4 +1,4 @@
-import type { BehaviorStatus } from './status.js';
+import { chromeVersion, type BehaviorStatus } from './status.js';
 
 const SPEC_URL = 'SPEC.md';
 
@@ -7,7 +7,7 @@ export class UnverifiedError extends Error {
   constructor(
     readonly behavior: string,
     readonly status: BehaviorStatus,
-    chrome = currentChrome(),
+    chrome = chromeVersion,
   ) {
     super(
       `chrome.${behavior} is not verified in webext-replica (Chrome ${chrome})\n` +
@@ -29,8 +29,3 @@ export class UnsupportedError extends Error {
   }
 }
 
-let chromeVersion = 'unknown';
-export const setChromeVersion = (v: string) => {
-  chromeVersion = v;
-};
-const currentChrome = () => chromeVersion;

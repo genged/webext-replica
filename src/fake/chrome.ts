@@ -91,6 +91,13 @@ function enums(ns: string): Record<string, Record<string, string>> {
   return out;
 }
 
+/** Merge objects keeping getters live (spread would read them once). */
+function merge(...parts: Record<string, unknown>[]): Record<string, unknown> {
+  const out = {};
+  for (const p of parts) Object.defineProperties(out, Object.getOwnPropertyDescriptors(p));
+  return out as Record<string, unknown>;
+}
+
 export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakeParts } {
   const strip = new TabStrip(b);
   const storage = new StorageState();
@@ -99,9 +106,9 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   const prompt = new PermissionPrompt();
 
   const c: Record<string, unknown> = {};
-  c.tabs = fillFromSchema(b, 'tabs', { ...enums('tabs'), ...createTabsApi(b, strip) });
-  c.windows = fillFromSchema(b, 'windows', { ...enums('windows'), ...createWindowsApi(b, strip) });
-  c.runtime = fillFromSchema(b, 'runtime', { ...enums('runtime'), ...createRuntimeApi(b) });
+  c.tabs = fillFromSchema(b, 'tabs', merge(enums('tabs'), createTabsApi(b, strip)));
+  c.windows = fillFromSchema(b, 'windows', merge(enums('windows'), createWindowsApi(b, strip)));
+  c.runtime = fillFromSchema(b, 'runtime', merge(enums('runtime'), createRuntimeApi(b)));
   c.storage = fillFromSchema(b, 'storage', createStorageApi(b, storage));
   c.alarms = fillFromIdl(b, 'alarms', createAlarmsApi(b, alarms));
   c.notifications = fillFromIdl(b, 'notifications', createNotificationsApi(b, ui));

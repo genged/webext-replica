@@ -1,0 +1,200 @@
+# Replica
+
+**webext-replica** is an in-memory replica of the Chrome extension APIs for unit tests.
+Every behavior it supports is verified against real Chrome. Tests run in milliseconds,
+with no browser.
+
+```ts
+test('closes duplicate tabs, keeps the active one', async () => {
+  const win = await replica.seed.window([
+    { url: 'https://a.com' },
+    { url: 'https://a.com', active: true },
+    { url: 'https://b.com' },
+  ]);
+
+  await closeDuplicateTabs();
+
+  const tabs = await chrome.tabs.query({ windowId: win.id });
+  expect(tabs).toMatchObject([
+    { url: 'https://a.com/', active: true, index: 0 },
+    { url: 'https://b.com/', index: 1 },
+  ]);
+});
+```
+
+Note `https://a.com/`: Chrome canonicalizes URLs, so the replica does too. Indexes shift
+when tabs close, events fire in Chrome's order, storage quotas throw, and a service worker
+that goes idle loses its memory.
+
+## Why
+
+Extension code calls a global `chrome` that only exists inside a browser. Until now there
+were two options:
+
+- **Stub libraries** (jest-chrome, sinon-chrome) copy the API's shape but have no
+  behavior, so every test hand-writes its own results.
+- **Real-browser tests** (Playwright) are faithful, but slow and flaky.
+
+Bugs around tab indexes, event order and the MV3 service worker lifecycle slip through
+both. webext-replica combines the speed of a fake with the trust of a real browser. Real
+Chrome is the judge: every case runs in Chrome and against the replica, and the two traces
+must match byte for byte.
+
+## Install
+
+```bash
+npm i -D webext-replica vitest @types/chrome
+```
+
+```ts
+// vitest.config.ts
+import { defineConfig } from 'vitest/config';
+import { replica } from 'webext-replica/vitest';
+
+export default defineConfig({
+  plugins: [
+    replica({
+      manifest: './manifest.json',        // permissions are enforced as in Chrome
+      background: './src/background.ts', // started before each test, restartable
+      chrome: 'stable',
+    }),
+  ],
+});
+```
+
+Before each test the plugin creates a fresh browser, installs `globalThis.chrome`, and
+starts your background script. After each test it fails the test if a `chrome` event
+listener threw.
+
+## Two objects, never mixed
+
+| Object | What it is | Who uses it |
+| --- | --- | --- |
+| `chrome` | The extension API exactly as Chrome exposes it | Your extension code and your assertions |
+| `replica` | Controls for seeding state and simulating the user and browser | Tests only |
+
+`chrome` has only what Chrome has, so your code can't come to depend on test-only
+features.
+
+| Namespace | Does |
+| --- | --- |
+| `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`. Starting state, no events fired. |
+| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification` |
+| `replica.worker` | `start`, `idle`, `crash`, `wake`, `state`, `run`. Controls the MV3 service worker. |
+| `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time for alarms. |
+| `replica.permissions` | `grant`, `revoke`, `answerPrompt`, `requests`, `has` |
+| `replica.notifications` | `shown()`, `active()`. What the user would see. |
+| `replica.page(name)` | Run code as an extension page (`popup`, `options`). |
+| `replica.settle()` | Wait for page loads, woken workers and listener chains. |
+| `replica.events()` | Every event the replica dispatched, in order. |
+
+## The service worker lifecycle
+
+```ts
+test('survives service worker restart', async () => {
+  await chrome.runtime.sendMessage({ type: 'save-session' });
+  await replica.worker.idle(); // worker shuts down: its listeners and globals are gone
+  await replica.worker.wake();
+  expect(await chrome.storage.session.get('session')).toBeDefined();
+});
+```
+
+While the worker is stopped, events it listened to wake it, as in Chrome. A message,
+a tab event or an alarm re-runs your background script from scratch and delivers the
+event to the fresh instance. Code started by `replica.worker` runs in the worker's
+context. The test body runs as an extension page. As in Chrome, a context never receives
+its own `runtime.sendMessage`.
+
+## Unverified behavior fails loudly
+
+```
+✗ chrome.alarms.create is not verified in webext-replica (Chrome 153.0.8010.12)
+  Status: prior — see SPEC.md#alarms.create
+  Allow with: replica({ allowUnverified: ['alarms.create'] })
+```
+
+Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a golden trace from a named
+Chrome version), **prior** (implemented, not yet verified), or **unsupported**. A test that
+touches anything but verified behavior fails with a pointer to its SPEC.md entry, unless
+you opt in. `allowUnverified` takes names (`'alarms.create'`), namespaces (`'alarms'`) or
+`'*'`.
+
+To list every API your extension calls and its status:
+
+```bash
+npx webext-replica report src
+```
+
+```
+  ✓ chrome.tabs.query            verified (Chrome 153.0.8010.12)  src/background.ts
+  ✓ chrome.storage.local.set     verified (Chrome 153.0.8010.12)  src/background.ts
+  ~ chrome.alarms.create         prior                            src/background.ts
+```
+
+## What's covered
+
+Release 0.1 is verified against **Chrome for Testing 153.0.8010.12**:
+
+- **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload, and
+  every tab-strip event. Includes pinned regions, multi-selection, openers, permission
+  gating of `url`/`title`, and Chrome's exact argument-validation messages.
+- **windows**: create, get, getAll, getCurrent, getLastFocused, update, remove, focus.
+- **storage**: local, sync, session and managed: get/set/remove/clear/getKeys/getBytesInUse,
+  `onChanged`, value conversion, quotas, and session storage's heap-byte accounting.
+- **runtime**: messaging between contexts, getURL, getManifest, id, lastError.
+
+`alarms`, `notifications`, `action` and `permissions` are implemented as prior.
+Everything else in those namespaces exists, so feature detection works, but throws
+`UnsupportedError`. See [SPEC.md](SPEC.md) for each behavior, the case that measured it,
+and what surprised us. For example, `storage.session.getBytesInUse({k: 'v'})` is `0`.
+
+## How it's verified
+
+```
+cases/        one script per behavior, runs in both worlds
+mandrel/      real Chrome: a probe MV3 extension driven by Playwright
+goldens/      normalized traces + STAMP (Chrome version + hash)
+src/fake/     the replica
+tools/gates/  replay · stamp · coverage · types (no browser)
+```
+
+1. A **case** calls the API through a recording proxy and listens to events.
+2. The **mandrel** runs every case 3× in Chrome for Testing (headed under Xvfb). A golden
+   is written only if all runs agree after normalization: IDs become `$tab1`, timestamps
+   and display geometry are dropped.
+3. **Replay** runs every case against the replica and requires the same bytes.
+4. A fast-check **generator** adds random tab-strip call sequences. Its first run found
+   a dozen behaviors no hand-written case covered, such as Chromium's `FixOpeners` and
+   `ForgetAllOpeners`, the index-based selection model, and how `tabs.move` places
+   several tabs.
+
+Four gates run on every push, without a browser:
+
+| Gate | Blocks |
+| --- | --- |
+| Replay | Any behavior drift in the replica |
+| Golden stamp | Editing expected results to make tests pass |
+| Coverage | Silent gaps between Chromium's API schema, SPEC.md and the evidence |
+| Types | Drift between the replica's surface and `@types/chrome` |
+
+A daily canary re-records every case when Chrome stable changes, and opens a pull request
+such as "Chrome 154 changed 3 behaviors". That PR is the only way agent work on the
+replica starts.
+
+## Developing
+
+```bash
+npm test               # unit tests + replay of every golden
+npm run gates          # the four CI gates
+npm run mandrel        # re-record goldens in real Chrome (needs xvfb on Linux)
+npm run mandrel -- tabs/move   # one prefix
+npm run show -- tabs/move      # compact view of a golden
+npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, status
+```
+
+To add a behavior: write a case in `cases/`, run the mandrel, make replay pass, then run
+`npm run gen`. The SPEC.md row promotes itself to verified.
+
+## License
+
+MIT

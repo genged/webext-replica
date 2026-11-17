@@ -1,29 +1,33 @@
 /** Setup file injected by the vitest plugin. */
 import { afterEach, beforeEach, vi } from 'vitest';
-import { installChrome, resetReplica } from './index.js';
+import { currentReplica, installChrome, resetReplica } from './index.js';
 import { ENV_KEY, type SetupConfig } from './vitest.js';
 
 const config: SetupConfig = JSON.parse(process.env[ENV_KEY] ?? '{"startWorker":false}');
 
-installChrome();
-
-beforeEach(async () => {
-  const r = resetReplica({
-    manifest: config.manifest,
-    allowUnverified: config.allowUnverified,
+const options = () => ({
+  manifest: config.manifest,
+  allowUnverified: config.allowUnverified,
     background: config.background
       ? async () => {
           vi.resetModules();
           await import(/* @vite-ignore */ config.background!);
         }
       : undefined,
-  });
+});
+
+// Test files may import extension code before the first beforeEach: give it a replica
+// configured like the real ones.
+resetReplica(options());
+installChrome();
+
+beforeEach(async () => {
+  const r = resetReplica(options());
   installChrome();
   if (config.startWorker) await r.worker.start();
 });
 
 afterEach(async (ctx) => {
-  const { currentReplica } = await import('./index.js');
   const r = currentReplica();
   await r.settle();
   const errors = r.listenerErrors();

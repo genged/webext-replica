@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    name: gates (no browser)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Types gate
+        run: npm run gate:types
+      - name: Golden stamp gate
+        run: npm run gate:stamp
+        env:
+          # On pull requests, commits that touch goldens/ must come from the mandrel.
+          BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+          MANDREL_AUTHORS: ${{ vars.MANDREL_AUTHORS }}
+      - name: Replay gate
+        run: npm run gate:replay
+      - name: Coverage gate
+        run: npm run gate:coverage
+      - name: Unit tests
+        run: npx vitest run
+      - name: Build
+        run: npm run build
+
+  verify-goldens:
+    # Golden changes are re-recorded in real Chrome: the final check that nobody edited
+    # expected results by hand.
+    name: verify goldens in real Chrome
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: changed
+        run: |
+          if git diff --quiet "origin/${{ github.base_ref }}"...HEAD -- goldens cases harness mandrel; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.changed.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.changed.outputs.run == 'true'
+        run: npm ci && sudo apt-get install -y xvfb
+      - name: Install the stamped Chrome for Testing
+        if: steps.changed.outputs.run == 'true'
+        run: |
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('goldens/STAMP','utf8')).chrome")
+          npx --yes @puppeteer/browsers install "chrome@$VERSION" --path "$RUNNER_TEMP/cft" --install-deps
+          echo "CHROME_PATH=$(ls -d $RUNNER_TEMP/cft/chrome/*/chrome-linux64/chrome)" >> "$GITHUB_ENV"
+      - name: Re-record and compare
+        if: steps.changed.outputs.run == 'true'
+        run: |
+          npm run mandrel
+          git diff --exit-code -- goldens
