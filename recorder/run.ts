@@ -160,6 +160,16 @@ async function restartWorker(extensionName: string, wake: 'tab'): Promise<Worker
 // 'allow' would also ignore the extension's filename).
 const ownDownloads = () => cdp.send('Browser.setDownloadBehavior', { behavior: 'default' });
 
+/** Flip an extension's "Allow User Scripts" toggle, as the user does on chrome://extensions. */
+async function setUserScripts(extensionName: string, allowed: boolean) {
+  const page = await ctx.newPage();
+  await page.goto('chrome://extensions');
+  const id = new URL(origins.get(extensionName)!).host;
+  await page.evaluate(([extensionId, userScriptsAccess]) => (chrome as any).developerPrivate.updateExtensionConfiguration({ extensionId, userScriptsAccess }), [id, allowed] as const);
+  await page.close();
+  await new Promise((r) => setTimeout(r, 300));
+}
+
 const names = [...owner.keys()].sort();
 const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
 mkdirSync(recordings, { recursive: true });
@@ -174,6 +184,7 @@ for (const name of selected) {
     const phases = phaseCount(def);
     let windows: number[] = [];
     const trace: unknown[] = [];
+    if (def.options.userScripts) await setUserScripts(ext, true);
     let worker = await workerOf(ext);
     await ownDownloads();
     for (let phase = 0; phase < phases; phase++) {
@@ -186,6 +197,7 @@ for (const name of selected) {
       trace.push(...r.trace);
       windows = r.windows;
     }
+    if (def.options.userScripts) await setUserScripts(ext, false);
     const out = recordingFile(name, chromeVersion, trace as any, def.options);
     outputs.push(out);
     const rawFile = join(raw, `${name}.run${i}.json`);

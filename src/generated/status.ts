@@ -1934,6 +1934,52 @@ export const behaviors = {
       "webRequest/events"
     ]
   },
+  "userScripts.configureWorld": {
+    "status": "verified",
+    "cases": [
+      "userScripts/register"
+    ]
+  },
+  "userScripts.execute": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "userScripts.getScripts": {
+    "status": "verified",
+    "cases": [
+      "userScripts/register"
+    ]
+  },
+  "userScripts.getWorldConfigurations": {
+    "status": "verified",
+    "cases": [
+      "userScripts/register"
+    ]
+  },
+  "userScripts.register": {
+    "status": "verified",
+    "cases": [
+      "userScripts/register"
+    ]
+  },
+  "userScripts.resetWorldConfiguration": {
+    "status": "verified",
+    "cases": [
+      "userScripts/register"
+    ]
+  },
+  "userScripts.unregister": {
+    "status": "verified",
+    "cases": [
+      "userScripts/register"
+    ]
+  },
+  "userScripts.update": {
+    "status": "verified",
+    "cases": [
+      "userScripts/register"
+    ]
+  },
   "webNavigation.getAllFrames": {
     "status": "verified",
     "cases": [

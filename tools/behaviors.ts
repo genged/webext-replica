@@ -19,7 +19,7 @@ export interface Behavior {
 }
 
 export function inventory(): Behavior[] {
-  const b = new Browser({ allowUnverified: '*' });
+  const b = new Browser({ allowUnverified: '*', userScriptsEnabled: true });
   const { chrome } = buildChrome(b);
   const out: Behavior[] = [];
   const seen = new Set<string>();

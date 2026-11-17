@@ -1,0 +1,306 @@
+{
+  "case": "userScripts/register",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "available",
+      "value": "object"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "u1",
+            "js": [
+              {
+                "code": "document.title = \"from user script\""
+              }
+            ],
+            "matches": [
+              "http://us.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "u2",
+            "js": [
+              {
+                "file": "content.js"
+              }
+            ],
+            "matches": [
+              "http://us.test/*"
+            ],
+            "runAt": "document_end",
+            "world": "USER_SCRIPT"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u1",
+          "js": [
+            {
+              "code": "document.title = \"from user script\""
+            }
+          ],
+          "matches": [
+            "http://us.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "u2",
+          "js": [
+            {
+              "file": "content.js"
+            }
+          ],
+          "matches": [
+            "http://us.test/*"
+          ],
+          "runAt": "document_end",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "u2"
+          ]
+        }
+      ],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u2",
+          "js": [
+            {
+              "file": "content.js"
+            }
+          ],
+          "matches": [
+            "http://us.test/*"
+          ],
+          "runAt": "document_end",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "u1",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://us.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Duplicate script ID 'u1'"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "_x",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://us.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Script's ID '_x' must not start with '_'"
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "nojs",
+            "matches": [
+              "http://us.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "User script with ID 'nojs' must specify at least one js source."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "both",
+            "js": [
+              {
+                "code": "1",
+                "file": "content.js"
+              }
+            ],
+            "matches": [
+              "http://us.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "User script with ID 'both' must specify exactly one of 'code' or 'file' as a js source."
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://us.test/skip"
+            ],
+            "id": "u1"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "u1"
+          ]
+        }
+      ],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeMatches": [
+            "http://us.test/skip"
+          ],
+          "id": "u1",
+          "js": [
+            {
+              "code": "document.title = \"from user script\""
+            }
+          ],
+          "matches": [
+            "http://us.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "nope",
+            "matches": [
+              "http://x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 'nope' does not exist or is not fully registered"
+    },
+    {
+      "args": [
+        {
+          "csp": "script-src 'self'",
+          "messaging": true
+        }
+      ],
+      "call": "userScripts.configureWorld",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getWorldConfigurations",
+      "result": [
+        {
+          "csp": "script-src 'self'",
+          "messaging": true
+        }
+      ]
+    },
+    {
+      "args": [],
+      "call": "userScripts.resetWorldConfiguration",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getWorldConfigurations",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "u1"
+          ]
+        }
+      ],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "u1"
+          ]
+        }
+      ],
+      "call": "userScripts.unregister",
+      "error": "Nonexistent script ID 'u1'"
+    },
+    {
+      "args": [],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": []
+    }
+  ]
+}

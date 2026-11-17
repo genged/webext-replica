@@ -23,6 +23,7 @@ import { createWebNavigationApi } from './webnavigation.js';
 import { createScriptingApi } from './scripting.js';
 import { RuleState, createDnrApi, createWebRequestApi } from './network.js';
 import { createDownloadsApi } from './downloads.js';
+import { createUserScriptsApi } from './userscripts.js';
 import { createBookmarksApi, createCookiesApi, createHistoryApi, createIdentityApi, createIdleApi, createSessionsApi } from './profile.js';
 import { MenuState, createCommandsApi, createContextMenusApi, createSidePanelApi } from './menus.js';
 
@@ -129,7 +130,7 @@ function unsupportedNamespace(b: Browser, ns: string, surface: { functions: stri
 export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
-  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads',
+  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -219,6 +220,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.declarativeNetRequest = fillFromSchema(b, 'declarativeNetRequest', merge(enums('declarativeNetRequest'), createDnrApi(b, b.rules)));
   c.webRequest = fillFromSchema(b, 'webRequest', merge(enums('webRequest'), createWebRequestApi(b)));
   c.downloads = fillFromSchema(b, 'downloads', merge(enums('downloads'), createDownloadsApi(b)));
+  c.userScripts = fillFromSchema(b, 'userScripts', merge(enums('userScripts'), createUserScriptsApi(b)));
   c.cookies = fillFromSchema(b, 'cookies', merge(enums('cookies'), createCookiesApi(b)));
   c.bookmarks = fillFromSchema(b, 'bookmarks', merge(enums('bookmarks'), createBookmarksApi(b)));
   c.history = fillFromSchema(b, 'history', merge(enums('history'), createHistoryApi(b)));
