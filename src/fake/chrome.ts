@@ -77,7 +77,8 @@ export const FIRED_EVENTS = new Set([
   'tabs.onDetached', 'tabs.onAttached', 'tabs.onRemoved',
   'windows.onCreated', 'windows.onRemoved', 'windows.onFocusChanged',
   'storage.onChanged', 'storage.local.onChanged', 'storage.sync.onChanged', 'storage.session.onChanged', 'storage.managed.onChanged',
-  'runtime.onMessage', 'runtime.onMessageExternal', 'runtime.onInstalled',
+  'runtime.onMessage', 'runtime.onMessageExternal', 'runtime.onInstalled', 'runtime.onConnect',
+  'runtime.Port.onMessage', 'runtime.Port.onDisconnect',
   'alarms.onAlarm', 'notifications.onClicked', 'notifications.onClosed', 'notifications.onButtonClicked',
   'action.onClicked', 'permissions.onAdded', 'permissions.onRemoved',
 ]);

@@ -1,9 +1,13 @@
+import { connectFromHere, installPortResponder, type PortLog } from './port-responder.js';
+
 /**
  * The other end of messaging cases: an extension page that answers runtime messages.
  * Installed in recorder/extension/page.html in Chrome, and in a page context in the fake.
  * The message's `op` picks the listener's behavior.
  */
 export function installResponder(c: typeof chrome) {
+  const portLog: PortLog = [];
+  installPortResponder(c, 'page', portLog);
   c.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
     const seen = { id: sender.id === c.runtime.id ? '$self' : sender.id, url: sender.url?.replace(c.runtime.id, '$ext'), origin: sender.origin?.replace(c.runtime.id, '$ext'), hasTab: 'tab' in sender, frameId: sender.frameId ?? null, documentId: typeof sender.documentId };
     switch (msg?.op) {
@@ -33,6 +37,14 @@ export function installResponder(c: typeof chrome) {
           (e: Error) => c.storage.local.set({ askBack: { rejected: e.message } }),
         );
         sendResponse('asked');
+        return;
+      case 'portLog':
+        sendResponse(portLog.splice(0));
+        return;
+      case 'connectWorker':
+        // Open a port from this page to the extension (the service worker answers).
+        connectFromHere(c, 'page', portLog, msg.name, msg.messages ?? []);
+        sendResponse('connecting');
         return;
       case 'none':
       default:

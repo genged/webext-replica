@@ -145,6 +145,22 @@ same top-level worker script (`harness/worker-script.ts`).
 - Content-script match patterns appear in `permissions.getAll().origins`
   (`permissions/basics`).
 
+**Ports (`runtime.connect`, `tabs.connect`)**
+- `connect()` returns the port at once. Messages posted before the far end exists are
+  delivered, in order, once it does. With no `onConnect` listener on the other side, the
+  port's `onDisconnect` fires with `runtime.lastError` set to `Could not establish
+  connection. Receiving end does not exist.` The same happens for `tabs.connect` to a tab,
+  frame or tab ID without a content script (`ports/no-receiver`, `ports/content-script`).
+- Each receiving context gets its own port, whose `sender` follows the message-sender
+  rules. An extension page open in a tab also reports `tab`, `frameId` and `documentId`
+  (`ports/page-to-worker`).
+- `disconnect()` fires the other end's `onDisconnect`, never your own, and calling it
+  twice is harmless. Messages sent just before a disconnect still arrive first. After a
+  disconnect, `postMessage` on either end throws `Attempting to use a disconnected port
+  object` (`ports/worker-to-page`).
+- When the service worker stops, the ports it held disconnect: the page's
+  `onDisconnect` fires with no `lastError` (`worker/open-port`).
+
 **Alarms, notifications, action, permissions**
 - Alarms default to `persistAcrossSessions: true`. `clearAll()` resolves `undefined`
   (Chrome 153 resolved `true`). A due or past alarm fires on a later task, not inside `create()`. An
@@ -266,11 +282,11 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### runtime
 
-6 verified · 1 unverified · 27 unsupported
+12 verified · 1 unverified · 25 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `runtime.connect` | unsupported | — |  |
+| `runtime.connect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.connectNative` | unsupported | — |  |
 | `runtime.getBackgroundPage` | unsupported | — |  |
 | `runtime.getContexts` | unsupported | — |  |
@@ -281,7 +297,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.getVersion` | unsupported | — |  |
 | `runtime.markListenerRegistrationComplete` | unsupported | — |  |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — |  |
-| `runtime.onConnect` | unsupported | — |  |
+| `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.onConnectExternal` | unsupported | — |  |
 | `runtime.onConnectNative` | unsupported | — |  |
 | `runtime.onEnabled` | unsupported | — |  |
@@ -297,11 +313,15 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `runtime.onUserScriptConnect` | unsupported | — |  |
 | `runtime.onUserScriptMessage` | unsupported | — |  |
 | `runtime.openOptionsPage` | unsupported | — |  |
+| `runtime.Port.disconnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, worker/open-port |  |
+| `runtime.Port.onMessage` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.Port.postMessage` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.reload` | unsupported | — |  |
 | `runtime.requestUpdateCheck` | unsupported | — |  |
 | `runtime.restart` | unsupported | — |  |
 | `runtime.restartAfterDelay` | unsupported | — |  |
-| `runtime.sendMessage` | verified | runtime/messaging, runtime/send-message-no-receiver, worker/pending-response |  |
+| `runtime.sendMessage` | verified | ports/page-to-worker, runtime/messaging, runtime/send-message-no-receiver, worker/open-port, worker/pending-response |  |
 | `runtime.sendNativeMessage` | unsupported | — |  |
 | `runtime.setUninstallURL` | unsupported | — |  |
 
@@ -347,12 +367,12 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### tabs
 
-19 verified · 0 unverified · 25 unsupported
+20 verified · 0 unverified · 24 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | unsupported | — |  |
-| `tabs.connect` | unsupported | — |  |
+| `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
 | `tabs.create` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation |  |
 | `tabs.createSplit` | unsupported | — |  |
 | `tabs.detectLanguage` | unsupported | — |  |
@@ -388,7 +408,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.reload` | verified | tabs/on-updated-load |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
 | `tabs.removeCSS` | unsupported | — |  |
-| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation |  |
+| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script |  |
 | `tabs.sendRequest` | unsupported | — |  |
 | `tabs.setZoom` | unsupported | — |  |
 | `tabs.setZoomSettings` | unsupported | — |  |

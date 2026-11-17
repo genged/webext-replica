@@ -1,0 +1,136 @@
+{
+  "case": "ports/no-receiver",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "name": "nobody"
+        }
+      ],
+      "call": "runtime.connect",
+      "events": [
+        {
+          "args": [
+            "nobody",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "nobody",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "nobody",
+        "anyone?"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "name": "plain"
+        }
+      ],
+      "call": "tabs.connect",
+      "events": [
+        {
+          "args": [
+            "plain tab",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "plain",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "plain tab",
+        "anyone?"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "name": "missing"
+        }
+      ],
+      "call": "tabs.connect",
+      "events": [
+        {
+          "args": [
+            "missing tab",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "missing",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "missing tab",
+        "anyone?"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "name": 5
+        }
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): Error at parameter 'connectInfo': Error at property 'name': Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "call": "tabs.connect",
+      "error": "Error in invocation of tabs.connect(integer tabId, optional object connectInfo): No matching signature.",
+      "sync": true
+    }
+  ]
+}

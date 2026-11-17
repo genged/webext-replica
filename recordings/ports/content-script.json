@@ -1,0 +1,175 @@
+{
+  "case": "ports/content-script",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "$tab1",
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "to the content script",
+        "one"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "to the content script",
+            {
+              "echo": "one"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "to the content script"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "frameId": 7,
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "events": [
+        {
+          "args": [
+            "to frame 7",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "to frame 7",
+        "x"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "messages": [
+            "from the page",
+            "bye"
+          ],
+          "name": "echo",
+          "op": "connectWorker"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": "connecting"
+    },
+    {
+      "note": "the worker saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": "$doc1",
+            "frameId": 0,
+            "id": "$self",
+            "origin": "http://cs.test",
+            "tabId": "$tab1",
+            "url": "http://cs.test/"
+          },
+          "who": "worker"
+        },
+        {
+          "event": "onMessage",
+          "msg": "from the page",
+          "name": "echo",
+          "who": "worker"
+        },
+        {
+          "event": "onMessage",
+          "msg": "bye",
+          "name": "echo",
+          "who": "worker"
+        }
+      ]
+    },
+    {
+      "note": "the content script saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": "chrome-extension://$ext",
+            "tabId": null,
+            "url": "chrome-extension://$ext/sw.js"
+          },
+          "who": "content"
+        },
+        {
+          "event": "onMessage",
+          "msg": "one",
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "connected",
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "reply",
+          "msg": {
+            "echo": "from the page"
+          },
+          "who": "content"
+        },
+        {
+          "event": "their end disconnected",
+          "lastError": null,
+          "who": "content"
+        }
+      ]
+    }
+  ]
+}

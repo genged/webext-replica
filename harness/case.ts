@@ -63,6 +63,8 @@ export interface World {
   openPage(): Promise<chrome.tabs.Tab>;
   /** URL served by the recorder's local page server. The fake treats it like any other URL. */
   url(host: string, path?: string): string;
+  /** Tell settle() that something happened (port events are not in the recorder's activity hooks). */
+  activity?(): void;
   /** Current time: the wall clock in Chrome, the virtual clock in the fake. */
   now(): number;
   /** Let time pass: a real sleep in Chrome, advancing the virtual clock (firing alarms) in the fake. */
@@ -88,6 +90,11 @@ export interface CaseContext {
   openPage(): Promise<chrome.tabs.Tab>;
   /** Wait (quietly) until a tab has finished loading. Listened events are recorded. */
   waitForLoad(tabId: number): Promise<void>;
+  /**
+   * Record a runtime.Port: its postMessage/disconnect calls and onMessage/onDisconnect
+   * events go into the trace under `label` (onDisconnect records runtime.lastError).
+   */
+  port(port: chrome.runtime.Port, label: string): { postMessage(message: unknown): void; disconnect(): void; port: chrome.runtime.Port };
   /** Run a call that is expected to fail. Its error is recorded by the proxy; the case continues. */
   attempt(fn: () => unknown): Promise<void>;
   /** The current service worker instance: see harness/worker-script.ts. */
@@ -219,6 +226,10 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
       })();
     }
     entry.result = toJson(out);
+    // Events that follow a synchronous call (e.g. a Port's messages after runtime.connect)
+    // belong to it, until the next call starts.
+    entry.events = [];
+    eventSink = entry.events;
     return out;
   };
 
@@ -277,6 +288,30 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
     },
     async waitForLoad(tabId) {
       await t.quiet(() => waitLoaded(realChrome, tabId, world));
+    },
+    port(port, label) {
+      const push = (e: TraceEntry) => {
+        world.activity?.();
+        (eventSink ?? trace).push(e);
+      };
+      port.onMessage.addListener((msg: unknown) => push({ event: 'runtime.Port.onMessage', args: [label, toJson(msg)] }));
+      port.onDisconnect.addListener(() => {
+        push({ event: 'runtime.Port.onDisconnect', args: [label, { lastError: realChrome.runtime.lastError?.message ?? null }] });
+      });
+      const call = (name: 'postMessage' | 'disconnect', args: unknown[]) => {
+        const entry: TraceEntry = { call: `runtime.Port.${name}`, args: [label, ...args.map(toJson)] as Json[] };
+        trace.push(entry);
+        try {
+          (port[name] as (...a: unknown[]) => void)(...args);
+          entry.result = null;
+        } catch (e) {
+          entry.error = errorMessage(e);
+          entry.sync = true;
+        }
+        entry.events = [];
+        eventSink = entry.events;
+      };
+      return { port, postMessage: (m) => call('postMessage', [m]), disconnect: () => call('disconnect', []) };
     },
     async attempt(fn) {
       try {

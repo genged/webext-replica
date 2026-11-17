@@ -1,0 +1,92 @@
+{
+  "case": "ports/page-to-worker",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "messages": [
+            "a",
+            {
+              "b": 2
+            },
+            "bye"
+          ],
+          "name": "echo",
+          "op": "connectWorker"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": "connecting"
+    },
+    {
+      "note": "the worker saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": "$doc1",
+            "frameId": 0,
+            "id": "$self",
+            "origin": "chrome-extension://$ext",
+            "tabId": "$tab1",
+            "url": "chrome-extension://$ext/page.html"
+          },
+          "who": "worker"
+        },
+        {
+          "event": "onMessage",
+          "msg": "a",
+          "name": "echo",
+          "who": "worker"
+        },
+        {
+          "event": "onMessage",
+          "msg": {
+            "b": 2
+          },
+          "name": "echo",
+          "who": "worker"
+        },
+        {
+          "event": "onMessage",
+          "msg": "bye",
+          "name": "echo",
+          "who": "worker"
+        }
+      ]
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "connected",
+          "name": "echo",
+          "who": "page"
+        },
+        {
+          "event": "reply",
+          "msg": {
+            "echo": "a"
+          },
+          "who": "page"
+        },
+        {
+          "event": "reply",
+          "msg": {
+            "echo": {
+              "b": 2
+            }
+          },
+          "who": "page"
+        },
+        {
+          "event": "their end disconnected",
+          "lastError": null,
+          "who": "page"
+        }
+      ]
+    }
+  ]
+}
