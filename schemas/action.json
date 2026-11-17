@@ -1,5 +1,5 @@
 {
- "source": "https://raw.githubusercontent.com/chromium/chromium/153.0.8010.12/chrome/common/extensions/api/action.json",
+ "source": "https://raw.githubusercontent.com/chromium/chromium/157.0.8103.78/chrome/common/extensions/api/action.json",
  "schema": [
   {
    "namespace": "action",

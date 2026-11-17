@@ -71,8 +71,9 @@ export async function deliver(
     const fail = (e: unknown) => {
       if (settled) return;
       settled = true;
-      // runtime/messaging: a throwing or rejecting listener rejects the sender with "Uncaught <error>".
-      reject(new Error(`Uncaught ${String(e)}`));
+      // runtime/messaging, content/send-message: a throwing or rejecting listener rejects the
+      // sender with the error's message (Chrome 153 prefixed it with "Uncaught Error: ").
+      reject(new Error(e instanceof Error ? e.message : String(e)));
     };
     const contexts = ev.listenersIn(to).map((r) => r.context);
     const results = ev.dispatchTo(to, [payload, sender, respond], fail);

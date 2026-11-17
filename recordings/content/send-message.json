@@ -1,6 +1,6 @@
 {
   "case": "content/send-message",
-  "chrome": "153.0.8010.12",
+  "chrome": "157.0.8103.78",
   "trace": [
     {
       "args": [
@@ -56,7 +56,7 @@
         }
       ],
       "call": "tabs.sendMessage",
-      "error": "Uncaught Error: content script threw"
+      "error": "content script threw"
     },
     {
       "args": [

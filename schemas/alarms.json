@@ -1,5 +1,5 @@
 {
- "source": "https://raw.githubusercontent.com/chromium/chromium/153.0.8010.12/extensions/common/api/alarms.webidl",
+ "source": "https://raw.githubusercontent.com/chromium/chromium/157.0.8103.78/extensions/common/api/alarms.webidl",
  "schema": [
   {
    "namespace": "alarms",
@@ -142,7 +142,8 @@
       "parameters": [
        {
         "name": "result",
-        "type": "boolean"
+        "type": "boolean",
+        "nullable": true
        }
       ]
      }
