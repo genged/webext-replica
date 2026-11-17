@@ -4,7 +4,7 @@
   "trace": [
     {
       "args": [
-        60
+        14400
       ],
       "call": "idle.queryState",
       "result": "active"
