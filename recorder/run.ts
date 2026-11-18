@@ -214,6 +214,15 @@ for (const name of selected) {
   } else {
     unstable++;
     console.log(`  UNSTABLE ${name} (runs disagree; see .recorder-raw/${name}.run*.json)`);
+    // Show where the runs part, so a disagreement on a CI machine can be read from its log.
+    const other = outputs.findIndex((o) => o !== outputs[0]);
+    const [x, y] = [outputs[0].split('\n'), outputs[other].split('\n')];
+    let at = 0;
+    while (at < x.length && x[at] === y[at]) at++;
+    for (let k = Math.max(0, at - 3); k < Math.min(Math.max(x.length, y.length), at + 6); k++) {
+      if (x[k] === y[k]) console.log(`      ${x[k]}`);
+      else console.log(`    0:${x[k] ?? ''}\n    ${other}:${y[k] ?? ''}`);
+    }
     for (let i = 0; i < RUNS; i++) writeFileSync(join(raw, `${name}.norm${i}.json`), outputs[i]);
   }
 }
