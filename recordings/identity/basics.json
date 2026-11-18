@@ -45,7 +45,7 @@
       "args": [
         {
           "interactive": false,
-          "url": "http://auth.test/"
+          "url": "http://webauth.test/"
         }
       ],
       "call": "identity.launchWebAuthFlow",

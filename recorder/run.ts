@@ -131,6 +131,12 @@ for (const w of ctx.serviceWorkers()) {
   for (const n of await w.evaluate(() => (self as any).__caseNames() as string[])) owner.set(n, extensionName);
 }
 
+/** The onInstalled details each extension's first worker got (handed to later instances). */
+const installDetails = new Map<string, unknown>();
+for (const w of ctx.serviceWorkers()) {
+  installDetails.set(await w.evaluate(() => (self as any).__extension), await w.evaluate(() => (self as any).__installedDetails()));
+}
+
 /** Each extension's current service worker handle: the launch handle until a restart. */
 const current = new Map<string, Worker>();
 for (const w of ctx.serviceWorkers()) {
@@ -321,6 +327,7 @@ for (const name of selected) {
     authChallenged = false;
     if (def.options.userScripts) await setUserScripts(ext, true);
     let worker = await workerOf(ext);
+    await worker.evaluate((d) => (self as any).__rememberInstall(d), installDetails.get(ext));
     await ownDownloads();
     for (let phase = 0; phase < phases; phase++) {
       if (phase > 0) {

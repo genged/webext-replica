@@ -22,6 +22,17 @@ chrome.storage?.onChanged.addListener(touch);
 
 // Captured at install, before any case runs (cases/runtime/on-installed).
 let installed: unknown = null;
+// What the first instance captured, handed to a later instance by the recorder at a case's
+// start (an earlier case may have restarted the extension). Not set between a case's phases,
+// so a worker woken mid-case still reports its own (cases/runtime/disable-enable).
+let installedAtStart: unknown = null;
+(self as any).__installedDetails = async () => {
+  await installedReady;
+  return installed ?? installedAtStart;
+};
+(self as any).__rememberInstall = (details: unknown) => {
+  installedAtStart = details;
+};
 const installedReady = new Promise<void>((resolve) => {
   chrome.runtime.onInstalled.addListener((details) => {
     installed = details;
@@ -64,7 +75,7 @@ const world: World = {
   worker: () => instance,
   async installed() {
     await installedReady;
-    return installed;
+    return installed ?? installedAtStart;
   },
   async openPage() {
     const w = (await chrome.windows.create({ url: chrome.runtime.getURL('page.html') }))!;
