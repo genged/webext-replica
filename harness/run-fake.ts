@@ -12,7 +12,7 @@ import { recordingFile } from './normalize.js';
 import { disableExtension, enableExtension } from '../src/fake/worker.js';
 import { grant, setSiteAccess } from '../src/fake/permissions.js';
 import { managedSchema, setManagedPolicy } from '../src/fake/storage.js';
-import { pinAction, pressShortcut } from '../src/fake/ui.js';
+import { clickNotification, pinAction, pressShortcut } from '../src/fake/ui.js';
 import { contextMenuKeys } from '../src/fake/menus.js';
 import { connectExternal, sendExternalMessage } from '../src/fake/external.js';
 import { fragment, historyState, openFromPage } from '../src/fake/pagescript.js';
@@ -70,7 +70,12 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
       else if (action.op === 'grantHost') grant(b, { origins: [action.origin] });
       else if (action.op === 'pinAction') pinAction(b, parts.ui, action.pinned);
       else if (action.op === 'sortBookmarks') b.sortBookmarks!(action.folderId);
-      else if (action.op === 'contextMenu') {
+      else if (action.op === 'clickNotification') {
+        // The notification on screen: the most recently shown one still open.
+        const id = [...parts.ui.notifications.keys()].pop();
+        if (id !== undefined) clickNotification(b, id, action.at === 'body' ? undefined : action.at.button);
+        await b.settle();
+      } else if (action.op === 'contextMenu') {
         contextMenuKeys(b, parts.menus, parts.strip, action.keys);
         await b.settle();
       } else if (action.op === 'keys') {

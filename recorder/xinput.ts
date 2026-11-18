@@ -224,6 +224,33 @@ export class XInput {
     await this.sync();
   }
 
+  private small(opcode: number, window: number) {
+    const r = Buffer.alloc(8);
+    r.writeUInt8(opcode, 0);
+    r.writeUInt16LE(2, 2);
+    r.writeUInt32LE(window, 4);
+    return this.request(r);
+  }
+
+  /**
+   * The windows on screen: mapped, viewable children of the root, with their geometry
+   * (QueryTree = 15, GetWindowAttributes = 3, GetGeometry = 14). With no window manager under
+   * Xvfb, every Chrome window and popup is a direct child of the root.
+   */
+  async windows(): Promise<Array<{ id: number; x: number; y: number; width: number; height: number; overrideRedirect: boolean }>> {
+    const tree = await this.small(15, this.root);
+    const n = tree.readUInt16LE(16);
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      const id = tree.readUInt32LE(32 + i * 4);
+      const attrs = await this.small(3, id);
+      if (attrs[26] !== 2) continue; // not viewable
+      const g = await this.small(14, id);
+      out.push({ id, x: g.readInt16LE(12), y: g.readInt16LE(14), width: g.readUInt16LE(16), height: g.readUInt16LE(18), overrideRedirect: attrs[27] === 1 });
+    }
+    return out;
+  }
+
   close() {
     this.socket.end();
   }

@@ -718,18 +718,21 @@ export const behaviors = {
   "notifications.clear": {
     "status": "verified",
     "cases": [
+      "notifications/click",
       "notifications/lifecycle"
     ]
   },
   "notifications.create": {
     "status": "verified",
     "cases": [
+      "notifications/click",
       "notifications/lifecycle"
     ]
   },
   "notifications.getAll": {
     "status": "verified",
     "cases": [
+      "notifications/click",
       "notifications/lifecycle"
     ]
   },
@@ -740,16 +743,21 @@ export const behaviors = {
     ]
   },
   "notifications.onButtonClicked": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/click"
+    ]
   },
   "notifications.onClicked": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/click"
+    ]
   },
   "notifications.onClosed": {
     "status": "verified",
     "cases": [
+      "notifications/click",
       "notifications/lifecycle"
     ]
   },

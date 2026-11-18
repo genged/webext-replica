@@ -235,11 +235,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   needs a window manager is not verified: which window gets focus after the focused one
   closes, and minimize or maximize (Xvfb has no window manager, so `state` changes are
   ignored).
-- **User-triggered events can't be recorded:** `action.onClicked`, `notifications.onClicked`
-  and `notifications.onButtonClicked`, `contextMenus.onClicked`, `commands.onCommand`, `permissions.onAdded` and `permissions.onRemoved`
-  (they need a prompt), `runtime.onMessageExternal` (it needs a second extension), and
-  `storage.managed.onChanged` (it needs an administrator's policy change).
-  They stay unverified. `replica.user.*` fires them.
+- **What a person does is recorded through Chrome's own input and pages:** real key presses
+  and clicks go through the X server's XTEST extension (`recorder/xinput.ts`: shortcuts, the
+  context menu, notification popups), and chrome://extensions, chrome://bookmarks and
+  chrome://policy actions through the private APIs behind their buttons. Positions are
+  Chrome 157's layout: the toolbar button is clicked through its shortcut, a menu item is
+  chosen by its first letter, and a notification button by its place in the popup's
+  bottom row (`notifications/click` checks each).
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
 - **User scripts**: `userScripts.execute` runs `code` strings with a user-script `chrome`
@@ -463,17 +465,17 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### notifications
 
-6 verified · 2 unverified · 2 unsupported
+8 verified · 0 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `notifications.clear` | verified | notifications/lifecycle |  |
-| `notifications.create` | verified | notifications/lifecycle |  |
-| `notifications.getAll` | verified | notifications/lifecycle |  |
+| `notifications.clear` | verified | notifications/click, notifications/lifecycle |  |
+| `notifications.create` | verified | notifications/click, notifications/lifecycle |  |
+| `notifications.getAll` | verified | notifications/click, notifications/lifecycle |  |
 | `notifications.getPermissionLevel` | verified | notifications/lifecycle |  |
-| `notifications.onButtonClicked` | unverified | — |  |
-| `notifications.onClicked` | unverified | — |  |
-| `notifications.onClosed` | verified | notifications/lifecycle |  |
+| `notifications.onButtonClicked` | verified | notifications/click |  |
+| `notifications.onClicked` | verified | notifications/click |  |
+| `notifications.onClosed` | verified | notifications/click, notifications/lifecycle |  |
 | `notifications.onPermissionLevelChanged` | unsupported | — | Fires when the user changes the extension's notification permission in Chrome's settings. |
 | `notifications.onShowSettings` | unsupported | — | Fires when the user clicks a notification's settings button (needs OS-level input). |
 | `notifications.update` | verified | notifications/lifecycle |  |

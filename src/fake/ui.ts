@@ -76,6 +76,17 @@ export function pinAction(b: Browser, s: UiState, pinned: boolean) {
   b.event('action.onUserSettingsChanged').dispatch({ isOnToolbar: pinned });
 }
 
+/**
+ * The user clicks a notification's body or one of its buttons (notifications/click):
+ * onClicked(id) or onButtonClicked(id, index), inside a user gesture. The notification stays.
+ */
+export function clickNotification(b: Browser, id: string, buttonIndex?: number) {
+  b.contexts.withGesture(() => {
+    if (buttonIndex === undefined) b.event('notifications.onClicked').dispatch(id);
+    else b.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
+  });
+}
+
 /** Badge colors: '#rgb', '#rrggbb', 'rgb()/rgba()' strings, or [r, g, b, a]. */
 export function parseColor(c: string | number[]): RGBA {
   if (Array.isArray(c)) return [c[0], c[1], c[2], c[3] ?? 255] as RGBA;

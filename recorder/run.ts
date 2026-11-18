@@ -224,6 +224,21 @@ async function hostAction(extensionName: string, action: { op: string; [k: strin
     await new Promise((r) => setTimeout(r, 500));
     return null;
   }
+  if (action.op === 'clickNotification') {
+    xinput ??= await XInput.open();
+    // Without a notification service, Chrome draws each notification as its own popup: an
+    // override-redirect window in the bottom-right corner of the screen. Take the lowest one.
+    const popups = (await xinput.windows()).filter((w) => w.overrideRedirect && w.x + w.width > xinput!.width / 2 && w.y > xinput!.height / 2);
+    const popup = popups.sort((a, b) => b.y - a.y)[0];
+    if (!popup) throw new Error('clickNotification: no notification popup on screen');
+    const at = action.at as 'body' | { button: number };
+    // The body is above the action buttons; the buttons sit left to right in the bottom row,
+    // about 90 px apart (Chrome 157's notification view; cases/notifications/click checks each).
+    const [x, y] = at === 'body' ? [popup.x + popup.width / 2, popup.y + 40] : [popup.x + 40 + at.button * 90, popup.y + popup.height - 18];
+    await xinput.click(x, y);
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
   if (action.op === 'contextMenu') {
     xinput ??= await XInput.open();
     const w = await focusedWindow(extensionName);

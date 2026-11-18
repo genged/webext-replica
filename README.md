@@ -183,13 +183,12 @@ Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a recording from
 Chrome version), **unverified** (implemented, not yet verified), or **unsupported**. A test that
 touches anything but verified behavior fails with a pointer to its SPEC.md entry, unless
 you opt in. `allowUnverified` takes names (`'action.onClicked'`), namespaces (`'action'`) or
-`'*'`. Today the only unverified behaviors are five events that need OS-level input: a click on
-the toolbar button, a context menu or a notification, and a keyboard shortcut. The recorder
-can't produce those in Chrome. `replica.user.*` fires them.
-
-The recorder does produce what a person does in Chrome's own pages: site access and pinning on
-chrome://extensions, sorting in the bookmark manager, clicks that give an extension page a user
-gesture, policies, another extension's messages, and a page's own script.
+`'*'`. Today nothing is unverified: every behavior desktop Chrome lets the recorder produce is
+recorded, including what only a person does. Real key presses and clicks go through the X
+server (XTEST): shortcuts, the toolbar button, context menus, notification popups. The recorder
+also acts in Chrome's own pages (site access and pinning on chrome://extensions, the bookmark
+manager, policies), clicks extension pages for user gestures, messages from another extension,
+and runs a page's own script. The gate stays for whatever a new Chrome version adds.
 
 To list every API your extension calls and its status:
 

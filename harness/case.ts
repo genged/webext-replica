@@ -111,7 +111,8 @@ export type HostAction =
   | { op: 'pageScript'; tabId: number; action: 'pushState' | 'replaceState' | 'hash' | 'open'; url: string } // the page's own script
   | { op: 'setPolicy'; values: Record<string, unknown> | null } // an administrator sets the extension's policy (storage.managed); null removes it
   | { op: 'keys'; keys: string } // real key presses (XTEST) in the focused window: 'Control+Shift+y'
-  | { op: 'contextMenu'; keys: string[] }; // a real right-click in the focused window's page, then keys in the menu
+  | { op: 'contextMenu'; keys: string[] } // a real right-click in the focused window's page, then keys in the menu
+  | { op: 'clickNotification'; at: 'body' | { button: number } }; // a real click on the notification popup
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */

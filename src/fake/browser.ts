@@ -84,6 +84,8 @@ export interface BrowserOptions {
   messages?: Record<string, Record<string, { message: string; placeholders?: Record<string, { content: string }> }>>;
   /** The browser's UI language. Default 'en-US'. */
   uiLocale?: string;
+  /** @internal Where behavior statuses come from (default: SPEC.md's table). Tests of the gate replace it. */
+  statusOf?: (behavior: string) => BehaviorStatus | undefined;
   /** Hosts that answer 401 until a webRequest.onAuthRequired listener gives credentials. */
   authHosts?: Record<string, { realm: string; scheme?: string; username?: string; password?: string }>;
   /** Static DNR rules by ruleset id, when the extension's files aren't on disk. */
@@ -290,7 +292,7 @@ export class Browser {
 
   /** Throw unless `behavior` is verified or explicitly allowed. */
   gate(behavior: string) {
-    const status = statusOf(behavior);
+    const status = (this.options.statusOf ?? statusOf)(behavior);
     if (status === 'verified') return;
     if (this.allowed(behavior)) return;
     if (status === 'unsupported' || status === undefined) throw this.unsupported(behavior);

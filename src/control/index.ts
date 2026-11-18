@@ -8,7 +8,7 @@ import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
 import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
-import { pinAction, pressShortcut } from '../fake/ui.js';
+import { clickNotification, pinAction, pressShortcut } from '../fake/ui.js';
 import { disableExtension, enableExtension } from '../fake/worker.js';
 import { clickMenuItem, contextMenuKeys, type MenuClickOptions } from '../fake/menus.js';
 import { managedSchema, setManagedPolicy } from '../fake/storage.js';
@@ -312,10 +312,7 @@ export class Replica {
       return undefined;
     },
     clickNotification: async (id: string, buttonIndex?: number) => {
-      this.browser.contexts.withGesture(() => {
-        if (buttonIndex === undefined) this.browser.event('notifications.onClicked').dispatch(id);
-        else this.browser.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
-      });
+      clickNotification(this.browser, id, buttonIndex);
       await this.settle();
     },
     /**
