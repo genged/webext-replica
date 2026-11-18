@@ -111,7 +111,13 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
   const popupUrl = (p: string) => (p ? `chrome-extension://${b.extensionId}/${p.replace(/^\//, '')}` : '');
   return {
     setBadgeText: api('action', 'setBadgeText', (d: { text?: string; tabId?: number }) => write(s.badgeText, d.tabId, d.text)),
-    getBadgeText: api('action', 'getBadgeText', (d: { tabId?: number }) => read(s.badgeText, d, () => '')),
+    // declarativeNetRequest/feedback: with displayActionCountAsBadgeText, a tab without its own
+    // badge text shows how many rules matched in it.
+    getBadgeText: api('action', 'getBadgeText', (d: { tabId?: number }) => {
+      const count = d.tabId !== undefined && b.rules?.countAsBadge ? b.rules.actionCount.get(d.tabId) : undefined;
+      if (count && !s.badgeText.has(d.tabId!)) return String(count);
+      return read(s.badgeText, d, () => '');
+    }),
     setBadgeBackgroundColor: api('action', 'setBadgeBackgroundColor', (d: { color: string | number[]; tabId?: number }) => write(s.badgeColor, d.tabId, parseColor(d.color))),
     getBadgeBackgroundColor: api('action', 'getBadgeBackgroundColor', (d: { tabId?: number }) => [...read(s.badgeColor, d, () => [0, 0, 0, 0] as RGBA)]),
     setBadgeTextColor: api('action', 'setBadgeTextColor', (d: { color: string | number[]; tabId?: number }) => write(s.badgeTextColor, d.tabId, parseColor(d.color))),

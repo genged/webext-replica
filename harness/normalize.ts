@@ -177,6 +177,7 @@ const NAMESPACE_KEY_KINDS: Record<string, Record<string, Kind>> = {
   sessions: { sessionId: 'session' },
   // Browser-wide counters that keep going across runs (webRequest/events, downloads/basics).
   webRequest: { requestId: 'req' },
+  declarativeNetRequest: { requestId: 'req' },
   downloads: { id: 'dl' },
 };
 

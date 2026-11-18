@@ -1,0 +1,4 @@
+[
+  { "id": 1, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||static-block.test", "resourceTypes": ["main_frame"] } },
+  { "id": 2, "priority": 1, "action": { "type": "block" }, "condition": { "urlFilter": "||static-two.test", "resourceTypes": ["main_frame"] } }
+]

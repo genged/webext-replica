@@ -28,7 +28,12 @@
     "idle",
     "declarativeNetRequest",
     "webRequest",
-    "userScripts"
+    "userScripts",
+    "declarativeNetRequestFeedback",
+    "webRequestAuthProvider",
+    "downloads.ui",
+    "downloads.shelf",
+    "downloads.open"
   ],
   "action": {
     "default_title": "recorder"
@@ -63,5 +68,19 @@
         "default": "Ctrl+Shift+U"
       }
     }
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules/static1.json"
+      },
+      {
+        "id": "ruleset_2",
+        "enabled": false,
+        "path": "rules/static2.json"
+      }
+    ]
   }
 }

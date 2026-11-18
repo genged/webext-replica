@@ -36,9 +36,10 @@ const known = new Set(knownPermissions);
  * order measured for the permissions the recorder holds; others sort alphabetically after.
  */
 const ID_ORDER = [
-  'alarms', 'bookmarks', 'contextMenus', 'cookies', 'downloads', 'history', 'identity', 'idle', 'nativeMessaging',
-  'notifications', 'sessions', 'storage', 'tabs', 'webNavigation', 'webRequest', 'declarativeNetRequest', 'tabGroups',
-  'scripting', 'offscreen', 'sidePanel', 'userScripts',
+  'alarms', 'bookmarks', 'contextMenus', 'cookies', 'downloads', 'downloads.open', 'downloads.shelf', 'history', 'identity',
+  'idle', 'nativeMessaging', 'notifications', 'sessions', 'storage', 'tabs', 'webNavigation', 'webRequest',
+  'declarativeNetRequest', 'declarativeNetRequestFeedback', 'tabGroups', 'scripting', 'offscreen', 'sidePanel',
+  'downloads.ui', 'webRequestAuthProvider', 'userScripts',
 ];
 const byChromeOrder = (a: string, b: string) => {
   const ia = ID_ORDER.indexOf(a);

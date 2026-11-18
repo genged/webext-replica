@@ -260,12 +260,14 @@
     {
       "args": [],
       "call": "declarativeNetRequest.getAvailableStaticRuleCount",
-      "result": 330000
+      "result": 329998
     },
     {
       "args": [],
       "call": "declarativeNetRequest.getEnabledRulesets",
-      "result": []
+      "result": [
+        "ruleset_1"
+      ]
     },
     {
       "note": "constants",

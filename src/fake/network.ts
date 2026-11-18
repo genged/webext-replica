@@ -6,6 +6,8 @@
  */
 import type { Browser, TabState } from './browser.js';
 import { matchPattern } from './browser.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 // ------------------------------------------------------------------ declarativeNetRequest
 
@@ -71,15 +73,36 @@ function ruleMatches(r: Rule, url: string, type: string, method = 'get'): boolea
   return true;
 }
 
+interface StaticRuleset {
+  id: string;
+  rules: Rule[];
+  enabled: boolean;
+  disabled: Set<number>;
+}
+
+export interface MatchedRule {
+  rule: { ruleId: number; rulesetId: string };
+  tabId: number;
+  timeStamp: number;
+}
+
 export class RuleState {
   dynamic: Rule[] = [];
   session: Rule[] = [];
+  /** The manifest's declarative_net_request.rule_resources (declarativeNetRequest/static). */
+  static: StaticRuleset[] = [];
+  /** Rules that matched requests (getMatchedRules). */
+  matched: MatchedRule[] = [];
+  /** setExtensionActionOptions: show the per-tab match count as the badge. */
+  countAsBadge = false;
+  actionCount = new Map<number, number>();
 
   /** The winning rule for a request, with its ruleset ID. */
   match(url: string, type: string): { rule: Rule; rulesetId: string } | undefined {
     const all = [
       ...this.dynamic.map((rule) => ({ rule, rulesetId: '_dynamic' })),
       ...this.session.map((rule) => ({ rule, rulesetId: '_session' })),
+      ...this.static.filter((r) => r.enabled).flatMap((r) => r.rules.filter((rule) => !r.disabled.has(rule.id)).map((rule) => ({ rule, rulesetId: r.id }))),
     ].filter((x) => ruleMatches(x.rule, url, type));
     all.sort((a, b) => (b.rule.priority ?? 1) - (a.rule.priority ?? 1) || (ACTION_RANK[b.rule.action.type] ?? 0) - (ACTION_RANK[a.rule.action.type] ?? 0));
     return all[0];
@@ -104,7 +127,25 @@ function validateRule(r: Rule, taken: Set<number>) {
   }
 }
 
+/** Load the manifest's static rulesets from the extension's files. */
+export function loadStaticRulesets(b: Browser, s: RuleState) {
+  const resources = ((b.manifest.declarative_net_request as { rule_resources?: Array<{ id: string; enabled: boolean; path: string }> } | undefined)?.rule_resources) ?? [];
+  s.static = resources.map((r) => {
+    const file = b.options.extensionRoot ? join(b.options.extensionRoot, r.path) : '';
+    const rules = file && existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Rule[]) : ((b.options.staticRules?.[r.id] ?? []) as Rule[]);
+    return { id: r.id, rules, enabled: r.enabled, disabled: new Set<number>() };
+  });
+}
+
+/** Static rules count against a shared quota (declarativeNetRequest/static: 330000 minus enabled rules). */
+const STATIC_RULE_QUOTA = 330000;
+
 export function createDnrApi(b: Browser, s: RuleState) {
+  const ruleset = (id: string) => {
+    const r = s.static.find((x) => x.id === id);
+    if (!r) throw new Error(`Invalid ruleset id: ${id}.`);
+    return r;
+  };
   const update = (which: 'dynamic' | 'session') => (o: { addRules?: Rule[]; removeRuleIds?: number[] }) => {
     const remove = new Set(o.removeRuleIds ?? []);
     const kept = s[which].filter((r) => !remove.has(r.id));
@@ -135,8 +176,37 @@ export function createDnrApi(b: Browser, s: RuleState) {
         return { isSupported: false, reason: 'syntaxError' };
       }
     }),
-    getAvailableStaticRuleCount: b.api('declarativeNetRequest', 'getAvailableStaticRuleCount', () => 330000),
-    getEnabledRulesets: b.api('declarativeNetRequest', 'getEnabledRulesets', () => []),
+    getAvailableStaticRuleCount: b.api('declarativeNetRequest', 'getAvailableStaticRuleCount', () =>
+      STATIC_RULE_QUOTA - s.static.filter((r) => r.enabled).reduce((n, r) => n + r.rules.length, 0),
+    ),
+    getEnabledRulesets: b.api('declarativeNetRequest', 'getEnabledRulesets', () => s.static.filter((r) => r.enabled).map((r) => r.id)),
+    updateEnabledRulesets: b.api('declarativeNetRequest', 'updateEnabledRulesets', (o: { enableRulesetIds?: string[]; disableRulesetIds?: string[] }) => {
+      const off = (o.disableRulesetIds ?? []).map(ruleset);
+      const on = (o.enableRulesetIds ?? []).map(ruleset);
+      for (const r of off) r.enabled = false;
+      for (const r of on) r.enabled = true;
+      return undefined;
+    }),
+    updateStaticRules: b.api('declarativeNetRequest', 'updateStaticRules', (o: { rulesetId: string; disableRuleIds?: number[]; enableRuleIds?: number[] }) => {
+      const r = ruleset(o.rulesetId);
+      for (const id of o.disableRuleIds ?? []) r.disabled.add(id);
+      for (const id of o.enableRuleIds ?? []) r.disabled.delete(id);
+      return undefined;
+    }),
+    getDisabledRuleIds: b.api('declarativeNetRequest', 'getDisabledRuleIds', (o: { rulesetId: string }) => [...ruleset(o.rulesetId).disabled].sort((x, y) => x - y)),
+    getMatchedRules: b.api('declarativeNetRequest', 'getMatchedRules', (f: { tabId?: number; minTimeStamp?: number } = {}) => ({
+      rulesMatchedInfo: s.matched.filter((m) => (f?.tabId === undefined || m.tabId === f.tabId) && (f?.minTimeStamp === undefined || m.timeStamp >= f.minTimeStamp)).map((m) => structuredClone(m)),
+    })),
+    // declarativeNetRequest/feedback: the badge shows the tab's match count; tabUpdate adds to it.
+    setExtensionActionOptions: b.api('declarativeNetRequest', 'setExtensionActionOptions', (o: { displayActionCountAsBadgeText?: boolean; tabUpdate?: { tabId: number; increment: number } }) => {
+      if (o.displayActionCountAsBadgeText !== undefined) s.countAsBadge = o.displayActionCountAsBadgeText;
+      if (o.tabUpdate) {
+        if (!b.tabs.has(o.tabUpdate.tabId)) throw new Error(`No tab with id: ${o.tabUpdate.tabId}.`);
+        s.actionCount.set(o.tabUpdate.tabId, (s.actionCount.get(o.tabUpdate.tabId) ?? 0) + o.tabUpdate.increment);
+      }
+      return undefined;
+    }),
+    onRuleMatchedDebug: b.event('declarativeNetRequest.onRuleMatchedDebug'),
     MAX_NUMBER_OF_DYNAMIC_RULES: 30000,
     MAX_NUMBER_OF_SESSION_RULES: 5000,
     MAX_NUMBER_OF_REGEX_RULES: 1000,
@@ -162,18 +232,23 @@ export function createWebRequestApi(b: Browser) {
   };
   for (const name of WR_EVENTS) {
     const ev = b.event(`webRequest.${name}`);
-    const wrappers = new Map<Function, (d: Record<string, unknown>) => unknown>();
+    const wrappers = new Map<Function, (d: Record<string, unknown>, respond?: (r: unknown) => void) => unknown>();
     out[name] = {
-      addListener(cb: (d: unknown) => unknown, filter: RequestFilter, _extraInfoSpec?: string[]) {
+      addListener(cb: (d: unknown, callback?: (r: unknown) => void) => unknown, filter: RequestFilter, extraInfoSpec: string[] = []) {
         if (typeof cb !== 'function' || !filter || !Array.isArray(filter.urls)) {
           throw new TypeError(`Error in invocation of webRequest.${name}.addListener(function callback, webRequest.RequestFilter filter, optional array extraInfoSpec): No matching signature.`);
         }
-        const w = (d: Record<string, unknown>) => {
+        const w = (d: Record<string, unknown>, respond?: (r: unknown) => void) => {
           if (!filter.urls.some((p) => matchPattern(p, d.url as string))) return;
           if (filter.types && !filter.types.includes(d.type as string)) return;
           if (filter.tabId !== undefined && filter.tabId !== d.tabId) return;
           if (filter.windowId !== undefined && b.tabs.get(d.tabId as number)?.windowId !== filter.windowId) return;
-          return cb(d);
+          // webRequest/auth: an asyncBlocking listener answers through its callback, a
+          // blocking one with its return value.
+          if (respond && extraInfoSpec.includes('asyncBlocking')) return cb(d, respond);
+          const r = cb(d);
+          if (respond && extraInfoSpec.includes('blocking') && r) respond(r);
+          return r;
         };
         wrappers.set(cb, w);
         ev.addListener(w);
@@ -215,6 +290,16 @@ export function pageRequest(b: Browser, t: TabState, url: string, initiator: str
   const fire = (name: string, extra: Record<string, unknown> = {}) => b.event(`webRequest.${name}`).dispatch({ ...base(), ...extra });
   const rules = b.rules;
   const m = rules?.match(url, 'main_frame');
+  // A new page load (not a redirect's continuation) starts a new match count for the tab.
+  if (rules && requestId === nextRequest - 1) rules.actionCount.delete(t.id);
+  if (rules && m) {
+    // declarativeNetRequest/feedback: a match is logged, counted, and reported to unpacked extensions.
+    const rule = { ruleId: m.rule.id, rulesetId: m.rulesetId };
+    rules.matched.push({ rule, tabId: t.id, timeStamp: b.now });
+    rules.actionCount.set(t.id, (rules.actionCount.get(t.id) ?? 0) + 1);
+    const { timeStamp: _t, ...request } = base();
+    b.event('declarativeNetRequest.onRuleMatchedDebug').dispatch({ request, rule });
+  }
   if (m && m.rule.action.type === 'block') {
     fire('onBeforeRequest');
     fire('onErrorOccurred', { error: 'net::ERR_BLOCKED_BY_CLIENT', fromCache: false });
@@ -236,6 +321,37 @@ export function pageRequest(b: Browser, t: TabState, url: string, initiator: str
   if (failure) {
     fire('onErrorOccurred', { error: failure, fromCache: false });
     return { url, error: failure };
+  }
+  const host = (() => {
+    try {
+      return new URL(url);
+    } catch {
+      return undefined;
+    }
+  })();
+  const auth = host && b.options.authHosts?.[host.hostname];
+  if (auth) {
+    // webRequest/auth: a 401 asks extensions for credentials (onAuthRequired); with them the
+    // request is sent again and completes.
+    const challenge = { statusCode: 401, statusLine: 'HTTP/1.1 401 Unauthorized' };
+    fire('onHeadersReceived', challenge);
+    let answer: { authCredentials?: { username: string; password: string }; cancel?: boolean } | undefined;
+    const respond = (r: unknown) => {
+      answer ??= r as typeof answer;
+    };
+    b.event('webRequest.onAuthRequired').dispatch(
+      { ...base(), challenger: { host: host!.hostname, port: Number(host!.port) || (host!.protocol === 'https:' ? 443 : 80) }, isProxy: false, realm: auth.realm, scheme: auth.scheme ?? 'basic', ...challenge },
+      respond,
+    );
+    const ok = answer?.authCredentials && (auth.username === undefined || (answer.authCredentials.username === auth.username && answer.authCredentials.password === auth.password));
+    if (answer?.cancel || !ok) {
+      // Without credentials Chrome asks the user; the replica's user cancels: the 401 page loads.
+      fire('onResponseStarted', { fromCache: false, ip: '127.0.0.1', ...challenge });
+      fire('onCompleted', { fromCache: false, ip: '127.0.0.1', ...challenge });
+      return { url };
+    }
+    fire('onBeforeSendHeaders');
+    fire('onSendHeaders');
   }
   const status = { statusCode: 200, statusLine: 'HTTP/1.1 200 OK' };
   fire('onHeadersReceived', status);

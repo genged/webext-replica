@@ -41,6 +41,8 @@ export interface ReplicaOptions {
   failingHosts?: Record<string, string>;
   /** The user turned on "Allow User Scripts" for the extension (chrome.userScripts exists only then). */
   userScriptsEnabled?: boolean;
+  /** Hosts that answer 401 until a webRequest.onAuthRequired listener gives credentials. */
+  authHosts?: BrowserOptions['authHosts'];
   /** Where chrome.downloads saves files. */
   downloadsDir?: string;
   /** Bodies for downloaded URLs: { 'https://a.test/x.json': { body: '{}', mime: 'application/json' } }. */
@@ -115,6 +117,7 @@ export class Replica {
       uiLocale: options.uiLocale,
       failingHosts: options.failingHosts,
       downloadsDir: options.downloadsDir,
+      authHosts: options.authHosts,
       userScriptsEnabled: options.userScriptsEnabled,
       downloads: options.downloads,
     };

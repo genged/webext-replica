@@ -46,15 +46,28 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   cpSync(join(extension, manifest), join(out, 'manifest.json'));
   cpSync(join(extension, 'page.html'), join(out, 'page.html'));
   for (const f of ['options.html', 'panel.html']) cpSync(join(extension, f), join(out, f));
-  if (name === 'full') cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
+  if (name === 'full') {
+    cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
+    cpSync(join(extension, 'rules'), join(out, 'rules'), { recursive: true });
+  }
 }
 const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
 
+let authChallenged = false;
 // Every http:// request goes through this proxy and gets an empty page.
 const server = createServer((req, res) => {
   // cases/webNavigation/*: a host whose requests fail, for navigation errors.
   if ((req.headers.host ?? req.url ?? '').includes('fail.test')) {
     req.socket.destroy();
+    return;
+  }
+  // cases/webRequest/auth: a host that asks for HTTP authentication until it gets some.
+  // Each run's first request is challenged even with credentials: Chrome caches them and
+  // sends them up front on later runs, which would skip onAuthRequired.
+  if ((req.headers.host ?? '').startsWith('auth.test') && (!authChallenged || !req.headers.authorization)) {
+    authChallenged = true;
+    res.writeHead(401, { 'www-authenticate': 'Basic realm="replica"', 'content-type': 'text/html', 'cache-control': 'no-store' });
+    res.end('<!doctype html>');
     return;
   }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
@@ -184,6 +197,7 @@ for (const name of selected) {
     const phases = phaseCount(def);
     let windows: number[] = [];
     const trace: unknown[] = [];
+    authChallenged = false;
     if (def.options.userScripts) await setUserScripts(ext, true);
     let worker = await workerOf(ext);
     await ownDownloads();

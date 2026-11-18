@@ -259,7 +259,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.disable` | verified | action/badge-title-popup |  |
 | `action.enable` | verified | action/badge-title-popup |  |
 | `action.getBadgeBackgroundColor` | verified | action/badge-title-popup |  |
-| `action.getBadgeText` | verified | action/badge-title-popup |  |
+| `action.getBadgeText` | verified | action/badge-title-popup, declarativeNetRequest/feedback |  |
 | `action.getBadgeTextColor` | verified | action/badge-title-popup |  |
 | `action.getPopup` | verified | action/badge-title-popup |  |
 | `action.getTitle` | verified | action/badge-title-popup |  |
@@ -350,47 +350,47 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### declarativeNetRequest
 
-8 verified · 0 unverified · 6 unsupported
+14 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `declarativeNetRequest.getAvailableStaticRuleCount` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.getDisabledRuleIds` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.getAvailableStaticRuleCount` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
+| `declarativeNetRequest.getDisabledRuleIds` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
 | `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.getMatchedRules` | unsupported | — | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
+| `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
+| `declarativeNetRequest.getMatchedRules` | verified | declarativeNetRequest/feedback | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
 | `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/rules |  |
 | `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.onRuleMatchedDebug` | unsupported | — | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
-| `declarativeNetRequest.setExtensionActionOptions` | unsupported | — | Changes the toolbar badge; not recorded yet. |
-| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.onRuleMatchedDebug` | verified | declarativeNetRequest/feedback | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
+| `declarativeNetRequest.setExtensionActionOptions` | verified | declarativeNetRequest/feedback | Changes the toolbar badge; not recorded yet. |
+| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
 | `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.updateEnabledRulesets` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
-| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.updateStaticRules` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.updateEnabledRulesets` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules |  |
+| `declarativeNetRequest.updateStaticRules` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
 
 ### downloads
 
-10 verified · 0 unverified · 8 unsupported
+16 verified · 0 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `downloads.acceptDanger` | unsupported | — | Needs a dangerous download and a user prompt. |
+| `downloads.acceptDanger` | verified | downloads/extras | Needs a dangerous download and a user prompt. |
 | `downloads.cancel` | verified | downloads/basics |  |
-| `downloads.download` | verified | downloads/basics |  |
+| `downloads.download` | verified | downloads/basics, downloads/extras |  |
 | `downloads.erase` | verified | downloads/basics |  |
-| `downloads.getFileIcon` | unsupported | — | Returns an OS icon image. |
+| `downloads.getFileIcon` | verified | downloads/extras | Returns an OS icon image. |
 | `downloads.onChanged` | verified | downloads/basics |  |
 | `downloads.onCreated` | verified | downloads/basics |  |
-| `downloads.onDeterminingFilename` | unsupported | — | Not recorded yet. |
-| `downloads.onErased` | verified | downloads/basics |  |
-| `downloads.open` | unsupported | — | Opens the file in the OS (needs a user gesture). |
+| `downloads.onDeterminingFilename` | verified | downloads/extras | Not recorded yet. |
+| `downloads.onErased` | verified | downloads/basics, downloads/extras |  |
+| `downloads.open` | verified | downloads/extras | Opens the file in the OS (needs a user gesture). |
 | `downloads.pause` | verified | downloads/basics |  |
-| `downloads.removeFile` | verified | downloads/basics |  |
+| `downloads.removeFile` | verified | downloads/basics, downloads/extras |  |
 | `downloads.resume` | verified | downloads/basics |  |
 | `downloads.search` | verified | downloads/basics |  |
-| `downloads.setShelfEnabled` | unsupported | — | Deprecated; the download shelf is gone. |
-| `downloads.setUiOptions` | unsupported | — | Changes browser UI; not recorded yet. |
+| `downloads.setShelfEnabled` | verified | downloads/extras | Deprecated; the download shelf is gone. |
+| `downloads.setUiOptions` | verified | downloads/extras | Changes browser UI; not recorded yet. |
 | `downloads.show` | unsupported | — | Opens the OS file manager. |
 | `downloads.showDefaultFolder` | unsupported | — | Opens the OS file manager. |
 
@@ -637,12 +637,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
-| `tabs.create` | verified | declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events, webRequest/events |  |
+| `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
 | `tabs.createSplit` | unsupported | — |  |
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
-| `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events |  |
+| `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events, webRequest/auth |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
 | `tabs.getZoom` | verified | tabs/discard-history-zoom |  |
 | `tabs.getZoomSettings` | verified | tabs/discard-history-zoom |  |
@@ -706,17 +706,17 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### webRequest
 
-9 verified · 0 unverified · 2 unsupported
+10 verified · 0 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `webRequest.handlerBehaviorChanged` | verified | webRequest/events |  |
 | `webRequest.onActionIgnored` | unsupported | — | Fires when another extension's change wins; needs a second extension. |
-| `webRequest.onAuthRequired` | unsupported | — | Needs a server asking for HTTP authentication; not recorded yet. |
+| `webRequest.onAuthRequired` | verified | webRequest/auth | Needs a server asking for HTTP authentication; not recorded yet. |
 | `webRequest.onBeforeRedirect` | verified | declarativeNetRequest/rules |  |
 | `webRequest.onBeforeRequest` | verified | declarativeNetRequest/rules, webRequest/events |  |
 | `webRequest.onBeforeSendHeaders` | verified | webRequest/events |  |
-| `webRequest.onCompleted` | verified | webRequest/events |  |
+| `webRequest.onCompleted` | verified | webRequest/auth, webRequest/events |  |
 | `webRequest.onErrorOccurred` | verified | webRequest/events |  |
 | `webRequest.onHeadersReceived` | verified | webRequest/events |  |
 | `webRequest.onResponseStarted` | verified | webRequest/events |  |

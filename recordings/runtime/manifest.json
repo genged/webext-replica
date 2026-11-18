@@ -63,6 +63,20 @@
           }
         ],
         "current_locale": "en_US",
+        "declarative_net_request": {
+          "rule_resources": [
+            {
+              "enabled": true,
+              "id": "ruleset_1",
+              "path": "rules/static1.json"
+            },
+            {
+              "enabled": false,
+              "id": "ruleset_2",
+              "path": "rules/static2.json"
+            }
+          ]
+        },
         "default_locale": "en",
         "description": "Runs webext-replica cases in real Chrome. Never published.",
         "host_permissions": [
@@ -92,7 +106,12 @@
           "idle",
           "declarativeNetRequest",
           "webRequest",
-          "userScripts"
+          "userScripts",
+          "declarativeNetRequestFeedback",
+          "webRequestAuthProvider",
+          "downloads.ui",
+          "downloads.shelf",
+          "downloads.open"
         ],
         "side_panel": {
           "default_path": "panel.html"

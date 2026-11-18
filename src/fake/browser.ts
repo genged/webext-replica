@@ -82,6 +82,10 @@ export interface BrowserOptions {
   messages?: Record<string, Record<string, { message: string; placeholders?: Record<string, { content: string }> }>>;
   /** The browser's UI language. Default 'en-US'. */
   uiLocale?: string;
+  /** Hosts that answer 401 until a webRequest.onAuthRequired listener gives credentials. */
+  authHosts?: Record<string, { realm: string; scheme?: string; username?: string; password?: string }>;
+  /** Static DNR rules by ruleset id, when the extension's files aren't on disk. */
+  staticRules?: Record<string, unknown[]>;
   /** Where chrome.downloads saves files. Default '/home/user/Downloads'. */
   downloadsDir?: string;
   /** Bodies the fake's server sends for downloads, by URL (default: a small HTML page). */

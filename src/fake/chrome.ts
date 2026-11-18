@@ -22,7 +22,7 @@ import { createI18nApi } from './i18n.js';
 import { createOffscreenApi } from './offscreen.js';
 import { createWebNavigationApi } from './webnavigation.js';
 import { createScriptingApi } from './scripting.js';
-import { RuleState, createDnrApi, createWebRequestApi } from './network.js';
+import { RuleState, createDnrApi, createWebRequestApi, loadStaticRulesets } from './network.js';
 import { createDownloadsApi } from './downloads.js';
 import { createUserScriptsApi } from './userscripts.js';
 import { createBookmarksApi, createCookiesApi, createHistoryApi, createIdentityApi, createIdleApi, createSessionsApi } from './profile.js';
@@ -212,7 +212,8 @@ export const FIRED_EVENTS = new Set([
   'contextMenus.onClicked', 'commands.onCommand',
   'cookies.onChanged', 'bookmarks.onCreated', 'bookmarks.onChanged', 'bookmarks.onMoved', 'bookmarks.onRemoved',
   'webRequest.onBeforeRequest', 'webRequest.onBeforeSendHeaders', 'webRequest.onSendHeaders', 'webRequest.onHeadersReceived',
-  'webRequest.onResponseStarted', 'webRequest.onBeforeRedirect', 'webRequest.onCompleted', 'webRequest.onErrorOccurred',
+  'webRequest.onResponseStarted', 'webRequest.onBeforeRedirect', 'webRequest.onCompleted', 'webRequest.onErrorOccurred', 'webRequest.onAuthRequired',
+  'declarativeNetRequest.onRuleMatchedDebug', 'downloads.onDeterminingFilename',
   'downloads.onCreated', 'downloads.onChanged', 'downloads.onErased',
   'history.onVisited', 'history.onVisitRemoved', 'sessions.onChanged', 'idle.onStateChanged',
   'tabGroups.onCreated', 'tabGroups.onUpdated', 'tabGroups.onMoved', 'tabGroups.onRemoved',
@@ -280,6 +281,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.contextMenus = fillFromSchema(b, 'contextMenus', merge(enums('contextMenus'), createContextMenusApi(b, menus)));
   c.commands = fillFromSchema(b, 'commands', createCommandsApi(b));
   b.rules = new RuleState();
+  loadStaticRulesets(b, b.rules);
   c.declarativeNetRequest = fillFromSchema(b, 'declarativeNetRequest', merge(enums('declarativeNetRequest'), createDnrApi(b, b.rules)));
   c.webRequest = fillFromSchema(b, 'webRequest', merge(enums('webRequest'), createWebRequestApi(b)));
   c.downloads = fillFromSchema(b, 'downloads', merge(enums('downloads'), createDownloadsApi(b)));

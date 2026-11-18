@@ -1,0 +1,175 @@
+{
+  "case": "declarativeNetRequest/feedback",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "displayActionCountAsBadgeText": true
+        }
+      ],
+      "call": "declarativeNetRequest.setExtensionActionOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||feedback.test"
+              },
+              "id": 10,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "active": false,
+          "url": "http://feedback.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "events": [
+        {
+          "args": [
+            {
+              "request": {
+                "documentLifecycle": "active",
+                "frameId": 0,
+                "frameType": "outermost_frame",
+                "method": "GET",
+                "parentFrameId": -1,
+                "requestId": "$req1",
+                "tabId": "$tab1",
+                "type": "main_frame",
+                "url": "http://feedback.test/"
+              },
+              "rule": {
+                "ruleId": 10,
+                "rulesetId": "_session"
+              }
+            }
+          ],
+          "event": "declarativeNetRequest.onRuleMatchedDebug"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://feedback.test/",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "declarativeNetRequest.getMatchedRules",
+      "result": {
+        "rulesMatchedInfo": [
+          {
+            "rule": {
+              "ruleId": 10,
+              "rulesetId": "_session"
+            },
+            "tabId": "$tab1",
+            "timeStamp": "$time"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeText",
+      "result": "1"
+    },
+    {
+      "args": [
+        {
+          "tabUpdate": {
+            "increment": 2,
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "declarativeNetRequest.setExtensionActionOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeText",
+      "result": "3"
+    },
+    {
+      "args": [
+        {
+          "tabUpdate": {
+            "increment": 1,
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "declarativeNetRequest.setExtensionActionOptions",
+      "error": "No tab with id: $tab2."
+    },
+    {
+      "args": [
+        {
+          "displayActionCountAsBadgeText": false
+        }
+      ],
+      "call": "declarativeNetRequest.setExtensionActionOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeText",
+      "result": ""
+    }
+  ]
+}
