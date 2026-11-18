@@ -82,5 +82,8 @@
         "path": "rules/static2.json"
       }
     ]
+  },
+  "storage": {
+    "managed_schema": "managed_schema.json"
   }
 }

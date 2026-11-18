@@ -9,6 +9,7 @@ import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
 import { pinAction } from '../fake/ui.js';
+import { managedSchema, setManagedPolicy } from '../fake/storage.js';
 import { connectExternal, sendExternalMessage } from '../fake/external.js';
 import { fragment, historyState, openFromPage } from '../fake/pagescript.js';
 import { WORKER, pageContext } from '../fake/context.js';
@@ -444,6 +445,20 @@ export class Replica {
     /** Requests the extension made, in order. */
     requests: () => this.parts.prompt.requests,
     has: (p: string) => this.browser.hasPermission(p),
+  };
+
+  // ------------------------------------------------------------------ the administrator
+
+  readonly admin = {
+    /**
+     * Set the extension's enterprise policy (chrome.storage.managed): values that don't fit the
+     * manifest's storage.managed_schema are dropped, and storage.onChanged reports the change.
+     * null removes the policy.
+     */
+    setPolicy: async (values: Record<string, unknown> | null) => {
+      setManagedPolicy(this.browser, this.parts.storage, values, managedSchema(this.browser));
+      await this.settle();
+    },
   };
 
   // ------------------------------------------------------------------ page scripts

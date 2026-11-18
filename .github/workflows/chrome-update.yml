@@ -48,6 +48,8 @@ jobs:
           # Chrome's shared libraries (apt, via sudo). @puppeteer/browsers --install-deps needs
           # to run as root, which the runner user isn't.
           npx playwright install-deps chromium
+          # cases/storage/managed-policy writes the extension's policy where Chrome for Testing reads it.
+          sudo mkdir -p /etc/opt/chrome_for_testing/policies/managed && sudo chmod 777 /etc/opt/chrome_for_testing/policies/managed
           npx --yes @puppeteer/browsers install "chrome@${{ steps.version.outputs.latest }}" --path "$RUNNER_TEMP/cft"
           export CHROME_PATH=$(ls -d $RUNNER_TEMP/cft/chrome/*/chrome-linux64/chrome)
           # The API schemas compiled into that Chrome (no network, exact version).

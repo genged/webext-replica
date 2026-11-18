@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "properties": {
+    "theme": { "type": "string" },
+    "limit": { "type": "integer" },
+    "sites": { "type": "array", "items": { "type": "string" } }
+  }
+}

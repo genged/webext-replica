@@ -1,0 +1,171 @@
+{
+  "case": "storage/managed-policy",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.managed.get",
+      "events": [
+        {
+          "args": [
+            {
+              "limit": {
+                "newValue": 3
+              },
+              "sites": {
+                "newValue": [
+                  "a.test"
+                ]
+              },
+              "theme": {
+                "newValue": "dark"
+              }
+            }
+          ],
+          "event": "storage.managed.onChanged"
+        },
+        {
+          "args": [
+            {
+              "limit": {
+                "newValue": 3
+              },
+              "sites": {
+                "newValue": [
+                  "a.test"
+                ]
+              },
+              "theme": {
+                "newValue": "dark"
+              }
+            },
+            "managed"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": {}
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.managed.get",
+      "events": [
+        {
+          "args": [
+            {
+              "sites": {
+                "oldValue": [
+                  "a.test"
+                ]
+              },
+              "theme": {
+                "newValue": "light",
+                "oldValue": "dark"
+              }
+            }
+          ],
+          "event": "storage.managed.onChanged"
+        },
+        {
+          "args": [
+            {
+              "sites": {
+                "oldValue": [
+                  "a.test"
+                ]
+              },
+              "theme": {
+                "newValue": "light",
+                "oldValue": "dark"
+              }
+            },
+            "managed"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": {
+        "limit": 3,
+        "sites": [
+          "a.test"
+        ],
+        "theme": "dark"
+      }
+    },
+    {
+      "args": [
+        "theme"
+      ],
+      "call": "storage.managed.get",
+      "events": [
+        {
+          "args": [
+            {
+              "limit": {
+                "oldValue": 3
+              }
+            }
+          ],
+          "event": "storage.managed.onChanged"
+        },
+        {
+          "args": [
+            {
+              "limit": {
+                "oldValue": 3
+              }
+            },
+            "managed"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": {
+        "theme": "light"
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.managed.get",
+      "events": [
+        {
+          "args": [
+            {
+              "theme": {
+                "oldValue": "light"
+              }
+            }
+          ],
+          "event": "storage.managed.onChanged"
+        },
+        {
+          "args": [
+            {
+              "theme": {
+                "oldValue": "light"
+              }
+            },
+            "managed"
+          ],
+          "event": "storage.onChanged"
+        }
+      ],
+      "result": {
+        "theme": "light"
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.managed.get",
+      "result": {}
+    }
+  ]
+}

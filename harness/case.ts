@@ -99,7 +99,8 @@ export type HostAction =
   | { op: 'gesture'; call: string; args: unknown[] } // click a button on the extension's page, which makes the call (user activation)
   | { op: 'externalMessage'; message: unknown } // another extension's worker sends runtime.sendMessage(thisExtension, message)
   | { op: 'externalConnect'; name: string; messages: unknown[] } // another extension connects, posts, and reports what came back
-  | { op: 'pageScript'; tabId: number; action: 'pushState' | 'replaceState' | 'hash' | 'open'; url: string }; // the page's own script
+  | { op: 'pageScript'; tabId: number; action: 'pushState' | 'replaceState' | 'hash' | 'open'; url: string } // the page's own script
+  | { op: 'setPolicy'; values: Record<string, unknown> | null }; // an administrator sets the extension's policy (storage.managed); null removes it
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */

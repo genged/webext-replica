@@ -116,6 +116,9 @@
         "side_panel": {
           "default_path": "panel.html"
         },
+        "storage": {
+          "managed_schema": "managed_schema.json"
+        },
         "version": "0.1.0"
       }
     },

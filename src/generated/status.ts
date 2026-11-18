@@ -1263,7 +1263,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "storage/areas",
-      "storage/edge-values"
+      "storage/edge-values",
+      "storage/managed-policy"
     ]
   },
   "storage.managed.getBytesInUse": {
@@ -1279,8 +1280,10 @@ export const behaviors = {
     ]
   },
   "storage.managed.onChanged": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "storage/managed-policy"
+    ]
   },
   "storage.managed.remove": {
     "status": "verified",
@@ -1303,6 +1306,7 @@ export const behaviors = {
   "storage.onChanged": {
     "status": "verified",
     "cases": [
+      "storage/managed-policy",
       "storage/on-changed"
     ]
   },

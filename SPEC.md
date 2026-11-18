@@ -590,7 +590,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### storage
 
-32 verified · 1 unverified · 0 unsupported
+33 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -603,14 +603,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `storage.local.set` | verified | storage/areas, storage/bytes-in-use, storage/edge-values, storage/get-keys, storage/on-changed, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/restart-state |  |
 | `storage.local.setAccessLevel` | verified | storage/areas, storage/edge-values |  |
 | `storage.managed.clear` | verified | storage/areas |  |
-| `storage.managed.get` | verified | storage/areas, storage/edge-values |  |
+| `storage.managed.get` | verified | storage/areas, storage/edge-values, storage/managed-policy |  |
 | `storage.managed.getBytesInUse` | verified | storage/areas |  |
 | `storage.managed.getKeys` | verified | storage/areas |  |
-| `storage.managed.onChanged` | unverified | — |  |
+| `storage.managed.onChanged` | verified | storage/managed-policy |  |
 | `storage.managed.remove` | verified | storage/areas |  |
 | `storage.managed.set` | verified | storage/edge-values |  |
 | `storage.managed.setAccessLevel` | verified | storage/areas |  |
-| `storage.onChanged` | verified | storage/on-changed |  |
+| `storage.onChanged` | verified | storage/managed-policy, storage/on-changed |  |
 | `storage.session.clear` | verified | storage/areas |  |
 | `storage.session.get` | verified | storage/areas, worker/restart-state |  |
 | `storage.session.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/session-bytes |  |

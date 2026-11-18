@@ -49,6 +49,7 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   if (name === 'full') {
     cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
     cpSync(join(extension, 'rules'), join(out, 'rules'), { recursive: true });
+    cpSync(join(extension, 'managed_schema.json'), join(out, 'managed_schema.json'));
   }
 }
 const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
@@ -189,6 +190,23 @@ async function setUserScripts(extensionName: string, allowed: boolean) {
  */
 async function hostAction(extensionName: string, action: { op: string; [k: string]: unknown }) {
   const id = new URL(origins.get(extensionName)!).host;
+  if (action.op === 'setPolicy') {
+    // An administrator's policy for the extension (chrome.storage.managed). Chrome for
+    // Testing reads this directory; chrome://policy's "Reload policies" applies it now.
+    const dir = '/etc/opt/chrome_for_testing/policies/managed';
+    const file = join(dir, 'webext-replica.json');
+    if (action.values === null) rmSync(file, { force: true });
+    else {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(file, JSON.stringify({ '3rdparty': { extensions: { [id]: action.values } } }));
+    }
+    const page = await ctx.newPage();
+    await page.goto('chrome://policy');
+    await page.click('#reload-policies');
+    await new Promise((r) => setTimeout(r, 1000));
+    await page.close();
+    return null;
+  }
   if (action.op === 'pageScript') {
     // The page's own script (its main world), run through the extension.
     const worker = await workerOf(extensionName);

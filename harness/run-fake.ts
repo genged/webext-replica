@@ -10,6 +10,7 @@ import { workerTopLevel, type WorkerInstance } from './worker-script.js';
 import { installContentScript } from './content-script.js';
 import { recordingFile } from './normalize.js';
 import { grant, setSiteAccess } from '../src/fake/permissions.js';
+import { managedSchema, setManagedPolicy } from '../src/fake/storage.js';
 import { pinAction } from '../src/fake/ui.js';
 import { connectExternal, sendExternalMessage } from '../src/fake/external.js';
 import { fragment, historyState, openFromPage } from '../src/fake/pagescript.js';
@@ -67,7 +68,10 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
       else if (action.op === 'grantHost') grant(b, { origins: [action.origin] });
       else if (action.op === 'pinAction') pinAction(b, parts.ui, action.pinned);
       else if (action.op === 'sortBookmarks') b.sortBookmarks!(action.folderId);
-      else if (action.op === 'pageScript') {
+      else if (action.op === 'setPolicy') {
+        setManagedPolicy(b, parts.storage, action.values, managedSchema(b));
+        await b.settle();
+      } else if (action.op === 'pageScript') {
         const t = b.tabs.get(action.tabId)!;
         if (action.action === 'pushState' || action.action === 'replaceState') historyState(b, t, action.url, action.action === 'replaceState');
         else if (action.action === 'hash') fragment(b, t, action.url);
