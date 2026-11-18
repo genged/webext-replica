@@ -241,8 +241,13 @@ export const behaviors = {
     ]
   },
   "runtime.connect": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "ports/content-script",
+      "ports/no-receiver",
+      "ports/page-to-worker",
+      "ports/worker-to-page"
+    ]
   },
   "runtime.connectNative": {
     "status": "unsupported",
@@ -292,8 +297,12 @@ export const behaviors = {
     "cases": []
   },
   "runtime.onConnect": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "ports/content-script",
+      "ports/page-to-worker",
+      "ports/worker-to-page"
+    ]
   },
   "runtime.onConnectExternal": {
     "status": "unsupported",
@@ -361,6 +370,41 @@ export const behaviors = {
     "status": "unsupported",
     "cases": []
   },
+  "runtime.Port.disconnect": {
+    "status": "verified",
+    "cases": [
+      "ports/content-script",
+      "ports/page-to-worker",
+      "ports/worker-to-page"
+    ]
+  },
+  "runtime.Port.onDisconnect": {
+    "status": "verified",
+    "cases": [
+      "ports/content-script",
+      "ports/no-receiver",
+      "ports/page-to-worker",
+      "ports/worker-to-page",
+      "worker/open-port"
+    ]
+  },
+  "runtime.Port.onMessage": {
+    "status": "verified",
+    "cases": [
+      "ports/content-script",
+      "ports/page-to-worker",
+      "ports/worker-to-page"
+    ]
+  },
+  "runtime.Port.postMessage": {
+    "status": "verified",
+    "cases": [
+      "ports/content-script",
+      "ports/no-receiver",
+      "ports/page-to-worker",
+      "ports/worker-to-page"
+    ]
+  },
   "runtime.reload": {
     "status": "unsupported",
     "cases": []
@@ -380,8 +424,10 @@ export const behaviors = {
   "runtime.sendMessage": {
     "status": "verified",
     "cases": [
+      "ports/page-to-worker",
       "runtime/messaging",
       "runtime/send-message-no-receiver",
+      "worker/open-port",
       "worker/pending-response"
     ]
   },
@@ -638,8 +684,11 @@ export const behaviors = {
     "cases": []
   },
   "tabs.connect": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "ports/content-script",
+      "ports/no-receiver"
+    ]
   },
   "tabs.create": {
     "status": "verified",
@@ -1091,7 +1140,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "content/send-message",
-      "content/sender-and-navigation"
+      "content/sender-and-navigation",
+      "ports/content-script"
     ]
   },
   "tabs.sendRequest": {

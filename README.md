@@ -163,8 +163,9 @@ Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
 - **windows**: create, get, getAll, getCurrent, getLastFocused, update, remove, focus.
 - **storage**: local, sync, session and managed: get/set/remove/clear/getKeys/getBytesInUse,
   `onChanged`, value conversion, quotas, and session storage's heap-byte accounting.
-- **runtime**: messaging between the worker, pages and content scripts; onInstalled;
-  getURL, getManifest, id, lastError.
+- **runtime**: one-time messages and long-lived ports (`runtime.connect`, `tabs.connect`)
+  between the worker, pages and content scripts; onInstalled; getURL, getManifest, id,
+  lastError.
 - **The service worker lifecycle**: what survives a restart, waking on events, and
   promised responses that never arrive.
 - **alarms**, **notifications**, **action**, **permissions**: everything that doesn't need a

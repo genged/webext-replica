@@ -10,6 +10,17 @@ interface Registration {
 }
 
 /**
+ * Event arguments are copied per listener, as Chrome serializes them; functions
+ * (sendResponse) and live objects (a runtime.Port) are passed as they are.
+ */
+export function cloneArg(a: unknown): unknown {
+  if (typeof a === 'function' || isLive(a)) return a;
+  return structuredClone(a);
+}
+
+const isLive = (a: unknown) => !!a && typeof a === 'object' && typeof (a as { postMessage?: unknown }).postMessage === 'function';
+
+/**
  * chrome.events.Event. Listeners run synchronously in registration order, each with
  * its own deep copy of the arguments (Chrome serializes event args per listener),
  * inside the context that registered them.
@@ -21,6 +32,10 @@ export class FakeEvent<F extends Listener = Listener> {
     private readonly browser: Browser,
     readonly name: string,
   ) {}
+
+  toJSON() {
+    return {};
+  }
 
   addListener(callback: F): void {
     if (typeof callback !== 'function') {
@@ -81,7 +96,7 @@ export class FakeEvent<F extends Listener = Listener> {
       out.push(
         this.browser.runIn(r.context, () => {
           try {
-            return r.fn(...args.map((a) => (typeof a === 'function' ? a : structuredClone(a))));
+            return r.fn(...args.map(cloneArg));
           } catch (e) {
             if (onThrow) onThrow(e);
             else this.browser.listenerError(this.name, e);

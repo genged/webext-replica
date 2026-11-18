@@ -39,6 +39,9 @@ export function inventory(): Behavior[] {
   };
   for (const ns of ['tabs', 'windows', 'storage', 'runtime']) walk((chrome as any)[ns], ns, true);
   for (const ns of ['alarms', 'notifications', 'action', 'permissions']) walk((chrome as any)[ns], ns, false);
+  // The runtime.Port object's own members (they live on a Port, not on a namespace).
+  for (const f of ['postMessage', 'disconnect']) add({ name: `runtime.Port.${f}`, kind: 'function', implemented: true, inSchema: true });
+  for (const e of ['onMessage', 'onDisconnect']) add({ name: `runtime.Port.${e}`, kind: 'event', implemented: true, inSchema: true });
   // Schema entries the fake has no object for at all.
   for (const ns of ['tabs', 'windows', 'runtime']) {
     for (const f of schemas[ns].functions ?? []) add({ name: `${ns}.${f.name}`, kind: 'function', implemented: false, inSchema: true });

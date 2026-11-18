@@ -3,6 +3,7 @@
  */
 import { Browser, isValidPattern, matchPattern, type TabState, type WindowState } from './browser.js';
 import { deliver, senderFor } from './runtime.js';
+import { openPort } from './ports.js';
 
 export const TAB_WIDTH = 1280;
 export const TAB_HEIGHT = 633;
@@ -611,6 +612,17 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
           .filter((c) => options?.documentId === undefined || b.content.doc(c)?.documentId === options.documentId),
       );
       return deliver(b, 'runtime.onMessage', from, message, senderFor(b, from, { toContentScript: true }), (c) => targets.has(c));
+    }),
+
+    connect: api('tabs', 'connect', (tabId: number, info?: { name?: string; frameId?: number; documentId?: string }) => {
+      // ports/content-script, ports/no-receiver: only that tab's (frame's) content scripts answer.
+      const from = b.currentContext();
+      const targets = new Set(
+        b.content
+          .contextsOf(tabId, info?.frameId)
+          .filter((c) => info?.documentId === undefined || b.content.doc(c)?.documentId === info.documentId),
+      );
+      return openPort(b, from, info?.name ?? '', (c) => targets.has(c), senderFor(b, from, { toContentScript: true }));
     }),
 
     highlight: api('tabs', 'highlight', (info: chrome.tabs.HighlightInfo) => {

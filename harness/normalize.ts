@@ -45,6 +45,7 @@ const POSITIONAL: Record<string, Kind[]> = {
   'tabs.group': [],
   'tabs.ungroup': ['tab'],
   'tabs.sendMessage': ['tab'],
+  'tabs.connect': ['tab'],
   'tabs.getZoom': ['tab'],
   'tabs.setZoom': ['tab'],
   'action.enable': ['tab'],
