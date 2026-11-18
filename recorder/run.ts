@@ -20,6 +20,7 @@ import { chromium, type Worker } from 'playwright';
 import { recordingFile } from '../harness/normalize.js';
 import { cases } from '../cases/index.js';
 import { phaseCount, type LifecycleWake } from '../harness/case.js';
+import { XInput } from './xinput.js';
 import { VERSION_FILE, versionFileFor } from '../tools/recordings-lib.js';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -205,8 +206,37 @@ async function setUserScripts(extensionName: string, allowed: boolean) {
  * World.host: what a person does in Chrome's own UI, done from Chrome's pages, whose
  * private APIs (developerPrivate, bookmarkManagerPrivate) back those buttons.
  */
+let xinput: XInput | undefined;
+/** The focused Chrome window's bounds on screen, as the case's extension sees them. */
+async function focusedWindow(extensionName: string) {
+  const worker = await workerOf(extensionName);
+  return worker.evaluate(() => chrome.windows.getLastFocused().then((w) => ({ left: w.left!, top: w.top!, width: w.width!, height: w.height! })));
+}
+
 async function hostAction(extensionName: string, action: { op: string; [k: string]: unknown }) {
   const id = new URL(origins.get(extensionName)!).host;
+  if (action.op === 'keys') {
+    xinput ??= await XInput.open();
+    // No window manager under Xvfb: the keyboard goes to the window under the pointer.
+    const w = await focusedWindow(extensionName);
+    await xinput.move(w.left + w.width / 2, w.top + w.height / 2);
+    await xinput.press(action.keys as string);
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
+  if (action.op === 'contextMenu') {
+    xinput ??= await XInput.open();
+    const w = await focusedWindow(extensionName);
+    // The middle of the page area (below the toolbar): a right-click there is a "page" context.
+    await xinput.click(w.left + w.width / 2, w.top + w.height * 0.6, 3);
+    await new Promise((r) => setTimeout(r, 500));
+    for (const k of action.keys as string[]) {
+      await xinput.press(k);
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
   if (action.op === 'setPolicy') {
     // An administrator's policy for the extension (chrome.storage.managed). Chrome for
     // Testing reads this directory; chrome://policy's "Reload policies" applies it now.
@@ -370,6 +400,7 @@ for (const name of selected) {
 }
 
 await cdpBrowser.close().catch(() => {});
+xinput?.close();
 await ctx.close();
 server.close();
 

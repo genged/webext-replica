@@ -163,3 +163,51 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
     onClosed: b.event('sidePanel.onClosed'),
   };
 }
+
+export interface MenuClickOptions {
+  tabId?: number;
+  selectionText?: string;
+  linkUrl?: string;
+  srcUrl?: string;
+  mediaType?: string;
+  editable?: boolean;
+}
+
+/**
+ * The user clicks a context menu item (contextMenus/click): onClicked gets the item, the page
+ * and frame URLs and frame 0, with the tab; a checkbox or radio item toggles first.
+ */
+export function clickMenuItem(b: Browser, s: MenuState, strip: TabStrip, menuItemId: string | number, opts: MenuClickOptions = {}) {
+  const item = s.items.get(String(menuItemId));
+  if (!item) throw new Error(`replica.user.clickMenuItem: no menu item with id ${menuItemId}`);
+  const w = strip.resolveWindow(undefined);
+  const t = b.tabs.get(opts.tabId ?? w.activeTabId!);
+  const info: Record<string, unknown> = { editable: opts.editable ?? false, frameId: 0, frameUrl: t?.url, menuItemId: item.id, pageUrl: t?.url };
+  if (item.parentId !== undefined) info.parentMenuItemId = item.parentId;
+  for (const k of ['selectionText', 'linkUrl', 'srcUrl', 'mediaType'] as const) if (opts[k] !== undefined) info[k] = opts[k];
+  if (item.type === 'checkbox' || item.type === 'radio') {
+    info.wasChecked = !!item.checked;
+    item.checked = item.type === 'radio' ? true : !item.checked;
+    info.checked = item.checked;
+  }
+  const tab = t && strip.toTab(t);
+  b.contexts.withGesture(() => b.event('contextMenus.onClicked').dispatch(info, tab));
+}
+
+/**
+ * A right-click in the page, then keys in the menu (contextMenus/click): a letter moves to the
+ * extension's first top-level "page" item whose title starts with it, Return clicks it.
+ * (Chrome's own items are not modeled; tests should pick a letter none of them starts with.)
+ */
+export function contextMenuKeys(b: Browser, s: MenuState, strip: TabStrip, keys: string[]) {
+  const shown = [...s.items.values()].filter((i) => i.parentId === undefined && ((i.contexts as string[] | undefined) ?? ['page']).some((c) => c === 'page' || c === 'all'));
+  let selected: MenuItem | undefined;
+  for (const k of keys) {
+    if (/^(return|enter)$/i.test(k)) {
+      if (selected) clickMenuItem(b, s, strip, selected.id);
+      return;
+    }
+    if (/^escape$/i.test(k)) return;
+    if (k.length === 1) selected = shown.find((i) => String(i.title ?? '').toLowerCase().startsWith(k.toLowerCase())) ?? selected;
+  }
+}

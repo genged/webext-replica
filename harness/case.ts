@@ -87,9 +87,10 @@ export interface World {
 }
 
 /**
- * Browser-UI actions a case can ask for (World.host). The recorder opens tabs to do them, so a
- * case that uses one must not listen to tab or window events. Key presses can't be done this
- * way: CDP input reaches the page, not Chrome's shortcuts (an experiment with Ctrl+T).
+ * Browser-UI actions a case can ask for (World.host). The recorder opens tabs to do most of
+ * them, so a case that uses one must not listen to tab or window events. Real keyboard and
+ * mouse input goes through the X server (recorder/xinput.ts): CDP input reaches a page, not
+ * Chrome's shortcuts or menus (an experiment with Ctrl+T).
  */
 /**
  * How a lifecycle case gets from one phase to the next: 'tab' stops the worker and wakes it
@@ -108,7 +109,9 @@ export type HostAction =
   | { op: 'externalMessage'; message: unknown } // another extension's worker sends runtime.sendMessage(thisExtension, message)
   | { op: 'externalConnect'; name: string; messages: unknown[] } // another extension connects, posts, and reports what came back
   | { op: 'pageScript'; tabId: number; action: 'pushState' | 'replaceState' | 'hash' | 'open'; url: string } // the page's own script
-  | { op: 'setPolicy'; values: Record<string, unknown> | null }; // an administrator sets the extension's policy (storage.managed); null removes it
+  | { op: 'setPolicy'; values: Record<string, unknown> | null } // an administrator sets the extension's policy (storage.managed); null removes it
+  | { op: 'keys'; keys: string } // real key presses (XTEST) in the focused window: 'Control+Shift+y'
+  | { op: 'contextMenu'; keys: string[] }; // a real right-click in the focused window's page, then keys in the menu
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */

@@ -8,13 +8,13 @@ test('unsupported APIs fail loudly with a pointer to SPEC.md', async () => {
 });
 
 test('unverified behaviors fail unless allowed', async () => {
-  const manifest = { manifest_version: 3, name: 'x', version: '1', action: {} };
+  const manifest = { manifest_version: 3, name: 'x', version: '1', permissions: ['notifications'] };
   const strict = createReplica({ manifest });
-  // action.onClicked can't be recorded in Chrome (nothing but a user clicks the toolbar button).
-  expect(() => strict.chrome.action.onClicked.addListener(() => {})).toThrow(UnverifiedError);
-  expect(() => strict.chrome.action.onClicked.addListener(() => {})).toThrow(/Allow with: replica\(\{ allowUnverified: \['action.onClicked'\] \}\)/);
-  const lenient = createReplica({ manifest, allowUnverified: ['action.onClicked'] });
-  expect(() => lenient.chrome.action.onClicked.addListener(() => {})).not.toThrow();
+  // notifications.onClicked isn't recorded yet (a click on Chrome's notification popup).
+  expect(() => strict.chrome.notifications.onClicked.addListener(() => {})).toThrow(UnverifiedError);
+  expect(() => strict.chrome.notifications.onClicked.addListener(() => {})).toThrow(/Allow with: replica\(\{ allowUnverified: \['notifications.onClicked'\] \}\)/);
+  const lenient = createReplica({ manifest, allowUnverified: ['notifications.onClicked'] });
+  expect(() => lenient.chrome.notifications.onClicked.addListener(() => {})).not.toThrow();
 });
 
 test('alarms are verified: no opt-in needed', async () => {

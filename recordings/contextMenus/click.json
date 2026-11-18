@@ -1,0 +1,55 @@
+{
+  "case": "contextMenus/click",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "contexts": [
+            "page"
+          ],
+          "id": "zebra",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "menuItemId": "zebra",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": "zebra"
+    }
+  ]
+}

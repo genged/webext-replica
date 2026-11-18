@@ -256,7 +256,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### action
 
-17 verified · 1 unverified · 0 unsupported
+18 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -269,7 +269,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.getTitle` | verified | action/badge-title-popup |  |
 | `action.getUserSettings` | verified | action/badge-title-popup, action/user-settings |  |
 | `action.isEnabled` | verified | action/badge-title-popup |  |
-| `action.onClicked` | unverified | — |  |
+| `action.onClicked` | verified | commands/press |  |
 | `action.onUserSettingsChanged` | verified | action/user-settings |  |
 | `action.openPopup` | verified | action/icon-popup |  |
 | `action.setBadgeBackgroundColor` | verified | action/badge-title-popup |  |
@@ -319,21 +319,21 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### commands
 
-1 verified · 1 unverified · 0 unsupported
+2 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `commands.getAll` | verified | commands/get-all |  |
-| `commands.onCommand` | unverified | — | Fired by `replica.user.pressCommand`. |
+| `commands.onCommand` | verified | commands/press | Fired by `replica.user.pressCommand`. |
 
 ### contextMenus
 
-4 verified · 1 unverified · 0 unsupported
+5 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `contextMenus.create` | verified | contextMenus/items |  |
-| `contextMenus.onClicked` | unverified | — | Fired by `replica.user.clickMenuItem`. |
+| `contextMenus.create` | verified | contextMenus/click, contextMenus/items |  |
+| `contextMenus.onClicked` | verified | contextMenus/click | Fired by `replica.user.clickMenuItem`. |
 | `contextMenus.remove` | verified | contextMenus/items |  |
 | `contextMenus.removeAll` | verified | contextMenus/items |  |
 | `contextMenus.update` | verified | contextMenus/items |  |

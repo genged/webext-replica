@@ -8,8 +8,9 @@ import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
 import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
-import { pinAction } from '../fake/ui.js';
+import { pinAction, pressShortcut } from '../fake/ui.js';
 import { disableExtension, enableExtension } from '../fake/worker.js';
+import { clickMenuItem, contextMenuKeys, type MenuClickOptions } from '../fake/menus.js';
 import { managedSchema, setManagedPolicy } from '../fake/storage.js';
 import { connectExternal, sendExternalMessage } from '../fake/external.js';
 import { fragment, historyState, openFromPage } from '../fake/pagescript.js';
@@ -321,24 +322,16 @@ export class Replica {
      * Click a context menu item (contextMenus.onClicked with Chrome's documented OnClickData).
      * A checkbox or radio item toggles first. Clicks can't be recorded, so this is unverified.
      */
-    clickMenuItem: async (menuItemId: string | number, opts: { tabId?: number; selectionText?: string; linkUrl?: string; srcUrl?: string; mediaType?: string; editable?: boolean } = {}) => {
-      const item = this.parts.menus.items.get(String(menuItemId));
-      if (!item) throw new Error(`replica.user.clickMenuItem: no menu item with id ${menuItemId}`);
-      const w = this.strip.resolveWindow(undefined);
-      const t = this.browser.tabs.get(opts.tabId ?? w.activeTabId!);
-      const info: Record<string, unknown> = { editable: opts.editable ?? false, frameId: 0, menuItemId: item.id, pageUrl: t?.url };
-      if (item.parentId !== undefined) info.parentMenuItemId = item.parentId;
-      for (const k of ['selectionText', 'linkUrl', 'srcUrl', 'mediaType'] as const) if (opts[k] !== undefined) info[k] = opts[k];
-      if (item.type === 'checkbox' || item.type === 'radio') {
-        info.wasChecked = !!item.checked;
-        item.checked = item.type === 'radio' ? true : !item.checked;
-        info.checked = item.checked;
-      }
-      const tab = t && this.strip.toTab(t);
-      this.browser.contexts.withGesture(() => this.browser.event('contextMenus.onClicked').dispatch(info, tab));
+    clickMenuItem: async (menuItemId: string | number, opts: MenuClickOptions = {}) => {
+      clickMenuItem(this.browser, this.parts.menus, this.strip, menuItemId, opts);
       await this.settle();
     },
-    /** Press a manifest command's shortcut (commands.onCommand with the active tab). Unverified. */
+    /** Press keys ('Ctrl+Shift+Y'): the manifest command with that shortcut runs (commands/press). */
+    pressKeys: async (keys: string) => {
+      if (!pressShortcut(this.browser, this.parts.ui, this.strip, keys)) throw new Error(`replica.user.pressKeys: no command in the manifest has the shortcut ${keys}`);
+      await this.settle();
+    },
+    /** Press a manifest command's shortcut (commands.onCommand with the active tab). */
     pressCommand: async (name: string) => {
       const cmds = (this.browser.manifest.commands ?? {}) as Record<string, unknown>;
       if (!(name in cmds)) throw new Error(`replica.user.pressCommand: the manifest has no command "${name}"`);

@@ -166,3 +166,50 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     onClicked: b.event('action.onClicked'),
   };
 }
+
+/**
+ * The user clicks the toolbar button with no popup set (commands/press, via _execute_action's
+ * shortcut): action.onClicked with the focused window's active tab, inside a user gesture.
+ * Returns false when there is a popup to open instead, or the action is disabled.
+ */
+export function clickActionButton(b: Browser, s: UiState, strip: TabStrip): boolean {
+  const w = strip.resolveWindow(undefined);
+  const tabId = w.activeTabId!;
+  const popup = s.popup.get(tabId) ?? s.popup.get('default') ?? ((b.manifest.action as { default_popup?: string } | undefined)?.default_popup ?? '');
+  if (popup) return false;
+  if ((s.enabled.has(tabId) ? s.enabled.get(tabId) : s.enabled.get('default')) === false) return false;
+  const tab = strip.toTab(b.tabs.get(tabId)!);
+  b.contexts.withGesture(() => b.event('action.onClicked').dispatch(tab));
+  return true;
+}
+
+/** Normalized key chord: 'Control+Shift+y' and 'Ctrl+Shift+Y' are the same. */
+const chord = (k: string) =>
+  k
+    .split('+')
+    .map((p) => p.trim().toLowerCase().replace(/^control$/, 'ctrl').replace(/^command$/, 'ctrl'))
+    .sort()
+    .join('+');
+
+/**
+ * The user presses a key chord (commands/press): the manifest command it is the shortcut for
+ * fires commands.onCommand with the active tab; _execute_action clicks the toolbar button.
+ * Returns the command's name, or undefined if no command has that shortcut.
+ */
+export function pressShortcut(b: Browser, s: UiState, strip: TabStrip, keys: string): string | undefined {
+  const cmds = (b.manifest.commands ?? {}) as Record<string, { suggested_key?: Record<string, string> }>;
+  const name = Object.keys(cmds).find((n) => {
+    const k = cmds[n].suggested_key;
+    const shortcut = k?.linux ?? k?.default;
+    return shortcut !== undefined && chord(shortcut) === chord(keys);
+  });
+  if (!name) return undefined;
+  if (name === '_execute_action') {
+    clickActionButton(b, s, strip);
+    return name;
+  }
+  const w = strip.resolveWindow(undefined);
+  const t = b.tabs.get(w.activeTabId!);
+  b.contexts.withGesture(() => b.event('commands.onCommand').dispatch(name, t && strip.toTab(t)));
+  return name;
+}

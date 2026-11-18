@@ -58,8 +58,10 @@ export const behaviors = {
     ]
   },
   "action.onClicked": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "commands/press"
+    ]
   },
   "action.onUserSettingsChanged": {
     "status": "verified",
@@ -269,18 +271,23 @@ export const behaviors = {
     ]
   },
   "commands.onCommand": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "commands/press"
+    ]
   },
   "contextMenus.create": {
     "status": "verified",
     "cases": [
+      "contextMenus/click",
       "contextMenus/items"
     ]
   },
   "contextMenus.onClicked": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "contextMenus/click"
+    ]
   },
   "contextMenus.remove": {
     "status": "verified",
