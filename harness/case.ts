@@ -352,10 +352,18 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
   return { trace, windows };
 }
 
+/**
+ * Wait until a tab has finished loading and stays loaded. On a slow machine Chrome loads the
+ * New Tab page a second time right after the first load completes (tabs/default-urls was
+ * unstable on GitHub's runners: a tabs.get just after one 'complete' reading saw 'loading'),
+ * so one reading isn't enough: require several in a row, settling in between.
+ */
 async function waitLoaded(c: typeof chrome, tabId: number, world: World) {
-  for (let i = 0; i < 200; i++) {
+  let streak = 0;
+  for (let i = 0; i < 300; i++) {
     const tab = await c.tabs.get(tabId);
-    if (tab.status === 'complete' && !tab.pendingUrl) return;
+    streak = tab.status === 'complete' && !tab.pendingUrl ? streak + 1 : 0;
+    if (streak >= 5) return;
     await world.settle();
   }
   throw new Error(`tab ${tabId} did not finish loading`);
