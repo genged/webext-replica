@@ -1,0 +1,91 @@
+{
+  "case": "action/icon-popup",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "imageData": {
+            "colorSpace": "srgb",
+            "data": {
+              "0": 255,
+              "1": 0,
+              "2": 0,
+              "3": 255
+            },
+            "height": 1,
+            "width": 1
+          }
+        }
+      ],
+      "call": "action.setIcon",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "imageData": {
+            "16": {
+              "colorSpace": "srgb",
+              "data": {
+                "0": 255,
+                "1": 0,
+                "2": 0,
+                "3": 255
+              },
+              "height": 1,
+              "width": 1
+            }
+          }
+        }
+      ],
+      "call": "action.setIcon",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "path": "missing.png"
+        }
+      ],
+      "call": "action.setIcon",
+      "error": "Failed to set icon 'missing.png': Failed to fetch"
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.setIcon",
+      "error": "Either the path or imageData property must be specified.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "action.openPopup",
+      "error": "Extension does not have a popup on the active tab."
+    },
+    {
+      "args": [
+        {
+          "popup": "page.html"
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "action.openPopup",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "popup": ""
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    }
+  ]
+}

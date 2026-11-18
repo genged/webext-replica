@@ -1,0 +1,244 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "tabGroups",
+   "types": [
+    {
+     "id": "Color",
+     "type": "string",
+     "enum": [
+      "grey",
+      "blue",
+      "red",
+      "yellow",
+      "green",
+      "pink",
+      "purple",
+      "cyan",
+      "orange"
+     ]
+    },
+    {
+     "id": "TabGroup",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "collapsed": {
+       "type": "boolean"
+      },
+      "color": {
+       "$ref": "Color"
+      },
+      "title": {
+       "type": "string",
+       "optional": true
+      },
+      "windowId": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "shared": {
+       "type": "boolean"
+      }
+     }
+    }
+   ],
+   "properties": {
+    "TAB_GROUP_ID_NONE": {
+     "value": -1,
+     "type": "integer"
+    }
+   },
+   "functions": [
+    {
+     "name": "get",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "groupId",
+       "minimum": 0
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "group",
+        "$ref": "TabGroup"
+       }
+      ]
+     }
+    },
+    {
+     "name": "query",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "object",
+       "name": "queryInfo",
+       "properties": {
+        "collapsed": {
+         "type": "boolean",
+         "optional": true
+        },
+        "color": {
+         "$ref": "Color",
+         "optional": true
+        },
+        "title": {
+         "type": "string",
+         "optional": true
+        },
+        "shared": {
+         "type": "boolean",
+         "optional": true
+        },
+        "windowId": {
+         "type": "integer",
+         "optional": true,
+         "minimum": -2
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "result",
+        "type": "array",
+        "items": {
+         "$ref": "TabGroup"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "update",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "groupId",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "name": "updateProperties",
+       "properties": {
+        "collapsed": {
+         "type": "boolean",
+         "optional": true
+        },
+        "color": {
+         "$ref": "Color",
+         "optional": true
+        },
+        "title": {
+         "type": "string",
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "group",
+        "$ref": "TabGroup",
+        "optional": true
+       }
+      ]
+     }
+    },
+    {
+     "name": "move",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "groupId",
+       "minimum": 0
+      },
+      {
+       "type": "object",
+       "name": "moveProperties",
+       "properties": {
+        "windowId": {
+         "type": "integer",
+         "minimum": -2,
+         "optional": true
+        },
+        "index": {
+         "type": "integer",
+         "minimum": -1
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "group",
+        "$ref": "TabGroup",
+        "optional": true
+       }
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onCreated",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "TabGroup",
+       "name": "group"
+      }
+     ]
+    },
+    {
+     "name": "onUpdated",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "TabGroup",
+       "name": "group"
+      }
+     ]
+    },
+    {
+     "name": "onMoved",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "TabGroup",
+       "name": "group"
+      }
+     ]
+    },
+    {
+     "name": "onRemoved",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "TabGroup",
+       "name": "group"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

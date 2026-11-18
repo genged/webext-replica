@@ -10,16 +10,22 @@
  */
 import { Replica, createReplica, type ReplicaOptions } from './control/index.js';
 
-let current: Replica | undefined;
+/**
+ * The current replica lives on globalThis, not in this module: Jest loads the background
+ * script in an isolated module registry (a fresh instance per test), and the copy of this
+ * package that script imports must see the same replica as the test.
+ */
+const STATE = Symbol.for('webext-replica.current');
+const store = globalThis as unknown as { [STATE]?: Replica };
 
-/** Replace the current replica with a fresh one. The vitest plugin calls this before each test. */
+/** Replace the current replica with a fresh one. The vitest and Jest setups call this before each test. */
 export function resetReplica(options: ReplicaOptions = {}): Replica {
-  current = createReplica(options);
-  return current;
+  store[STATE] = createReplica(options);
+  return store[STATE];
 }
 
 export function currentReplica(): Replica {
-  return (current ??= createReplica());
+  return (store[STATE] ??= createReplica());
 }
 
 /** The test controls. Always the current test's replica. */

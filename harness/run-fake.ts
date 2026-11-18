@@ -17,7 +17,7 @@ export const extensionManifests = {
 };
 
 export async function runInFake(def: CaseDef, chromeVersion: string): Promise<string> {
-  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*' });
+  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*', extensionRoot: `${root}recorder/extension`, failingHosts: { 'fail.test': 'net::ERR_EMPTY_RESPONSE' }, userScriptsEnabled: !!def.options.userScripts });
   const { chrome, parts } = buildChrome(b);
   // The recorder's browser starts with Playwright's window holding one about:blank tab.
   const w = parts.strip.newWindow({ focused: true });
@@ -42,6 +42,8 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
   await b.settle();
   // The recorder extension's manifest content script (http://cs.test/*).
   b.content.register('content.js', () => installContentScript(chrome));
+  // The recorder extension's page.html, when it is opened as an offscreen document.
+  b.pageLoaders.set('page.html', () => installResponder(chrome));
   const world: World = {
     name: 'replica',
     worker: () => instance!,

@@ -154,6 +154,10 @@ function parse(ns: string, spec: Spec, v: unknown): unknown {
       return v;
     case 'array': {
       if (!Array.isArray(v)) throw typeErr();
+      // tabGroups/basics: tabs.group({tabIds: []}) fails the array choice's minItems (the
+      // message inside a choice is swallowed; the standalone wording is api_errors.cc's).
+      if (typeof s.minItems === 'number' && v.length < s.minItems) throw new ParseError(`Array must have at least ${s.minItems} items; found ${v.length}.`);
+      if (typeof s.maxItems === 'number' && v.length > s.maxItems) throw new ParseError(`Array must have at most ${s.maxItems} items; found ${v.length}.`);
       const item = s.items ?? { type: 'any' };
       return v.map((x, i) => {
         try {

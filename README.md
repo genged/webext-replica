@@ -66,6 +66,28 @@ Before each test the plugin creates a fresh browser, installs `globalThis.chrome
 starts your background script. After each test it fails the test if a `chrome` event
 listener threw.
 
+### With Jest
+
+```bash
+npm i -D webext-replica jest ts-jest @types/chrome
+```
+
+```js
+// jest.config.js
+const { replica } = require('webext-replica/jest');
+
+module.exports = replica(
+  { manifest: './manifest.json', background: './src/background.ts', chrome: 'stable' },
+  { preset: 'ts-jest', testEnvironment: 'node' }, // the rest of your Jest config
+);
+```
+
+`replica(options, config)` returns your Jest config with the setup file added. It does the
+same as the vitest plugin and takes the same options. Each test gets a fresh instance of
+your background script (`jest.isolateModules`). CommonJS transforms (ts-jest, babel-jest)
+and Jest's native ESM mode (`jest.config.mjs`, `--experimental-vm-modules`) both work.
+`examples/tab-tidy-jest` runs the demo extension's tests this way.
+
 ## Two objects, never mixed
 
 | Object | What it is | Who uses it |
@@ -79,7 +101,7 @@ features.
 | Namespace | Does |
 | --- | --- |
 | `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`. Starting state, no events fired. |
-| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification` |
+| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture` |
 | `replica.worker` | `start`, `idle`, `crash`, `wake`, `state`, `run`. Controls the MV3 service worker. |
 | `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time for alarms. |
 | `replica.permissions` | `grant`, `revoke`, `answerPrompt`, `requests`, `has` |
@@ -123,7 +145,19 @@ replica({
 When a page matching the manifest's `content_scripts` finishes loading, the replica runs
 a fresh instance of your content script for that document. `tabs.sendMessage` reaches it,
 and its `runtime.sendMessage` reaches the worker, with the `tab`, `frameId` and
-`documentId` Chrome reports. Navigating away tears it down.
+`documentId` Chrome reports. Navigating away tears it down. Scripts registered with
+`scripting.registerContentScripts` inject the same way, and `scripting.executeScript`
+runs its function in the tab's content-script context.
+
+Offscreen documents work like content scripts: give a module per page, and
+`offscreen.createDocument` runs it as an extension page that receives runtime messages.
+
+```ts
+replica({ manifest: './manifest.json', pages: { 'offscreen.html': './src/offscreen.ts' } });
+```
+
+`chrome.i18n` reads `_locales` next to the manifest (or `extensionRoot`), in the UI
+locale `en-US` unless `uiLocale` says otherwise.
 
 ## Unverified behavior fails loudly
 
@@ -137,9 +171,9 @@ Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a recording from
 Chrome version), **unverified** (implemented, not yet verified), or **unsupported**. A test that
 touches anything but verified behavior fails with a pointer to its SPEC.md entry, unless
 you opt in. `allowUnverified` takes names (`'action.onClicked'`), namespaces (`'action'`) or
-`'*'`. Today the only unverified behaviors are 7 events that only a user, an administrator or
-another extension can trigger (a toolbar click, a managed-policy change), which the
-recorder can't produce in Chrome.
+`'*'`. Today the only unverified behaviors are events that only a user, an administrator or
+another extension can trigger (a toolbar or context-menu click, a keyboard shortcut, a
+managed-policy change), which the recorder can't produce in Chrome. `replica.user.*` fires them.
 
 To list every API your extension calls and its status:
 
@@ -168,12 +202,15 @@ Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
   lastError.
 - **The service worker lifecycle**: what survives a restart, waking on events, and
   promised responses that never arrive.
+- **tabs** extras: discard, back/forward history, zoom, captureVisibleTab, detectLanguage.
+- **tabGroups** (and `tabs.group`/`ungroup`), **webNavigation** (the events of every load,
+  failed loads via `failingHosts`), **scripting** (executeScript, CSS, registered content
+  scripts), **i18n**, **contextMenus**, **commands**, **sidePanel**, **offscreen**.
 - **alarms**, **notifications**, **action**, **permissions**: everything that doesn't need a
   real user click.
 
 Everything else Chrome exposes exists too, under the same permission rules as Chrome, so
-feature detection works: the rest of tabs and runtime (tab groups, zoom, …) and every other
-namespace (`contextMenus`, `scripting`, `bookmarks`, …). Calling any of it throws
+feature detection works: every other namespace (`bookmarks`, `cookies`, …). Calling any of it throws
 `UnsupportedError` pointing at SPEC.md. See [SPEC.md](SPEC.md)
 for each behavior, the case that measured it, and what surprised us. For example,
 `storage.session.getBytesInUse({k: 'v'})` is `0`.

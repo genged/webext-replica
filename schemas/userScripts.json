@@ -1,0 +1,376 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "userScripts",
+   "functions": [
+    {
+     "name": "register",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "array",
+       "items": {
+        "$ref": "RegisteredUserScript"
+       },
+       "name": "scripts"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getScripts",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UserScriptFilter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "RegisteredUserScript"
+        },
+        "name": "scripts"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "unregister",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UserScriptFilter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "update",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "array",
+       "items": {
+        "$ref": "RegisteredUserScript"
+       },
+       "name": "scripts"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "execute",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UserScriptInjection",
+       "name": "injection"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "InjectionResult"
+        },
+        "name": "result"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "configureWorld",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "WorldProperties",
+       "name": "properties"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getWorldConfigurations",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "WorldProperties"
+        },
+        "name": "worlds"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "resetWorldConfiguration",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "worldId",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    }
+   ],
+   "types": [
+    {
+     "id": "ExecutionWorld",
+     "type": "string",
+     "enum": [
+      {
+       "name": "MAIN"
+      },
+      {
+       "name": "USER_SCRIPT"
+      }
+     ]
+    },
+    {
+     "id": "ScriptSource",
+     "properties": {
+      "code": {
+       "type": "string",
+       "name": "code",
+       "optional": true
+      },
+      "file": {
+       "type": "string",
+       "name": "file",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "RegisteredUserScript",
+     "properties": {
+      "allFrames": {
+       "type": "boolean",
+       "name": "allFrames",
+       "optional": true
+      },
+      "excludeMatches": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "excludeMatches",
+       "optional": true
+      },
+      "id": {
+       "type": "string",
+       "name": "id"
+      },
+      "includeGlobs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "includeGlobs",
+       "optional": true
+      },
+      "excludeGlobs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "excludeGlobs",
+       "optional": true
+      },
+      "js": {
+       "type": "array",
+       "items": {
+        "$ref": "ScriptSource"
+       },
+       "name": "js",
+       "optional": true
+      },
+      "matches": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "matches",
+       "optional": true
+      },
+      "runAt": {
+       "$ref": "extensionTypes.RunAt",
+       "name": "runAt",
+       "optional": true
+      },
+      "world": {
+       "$ref": "ExecutionWorld",
+       "name": "world",
+       "optional": true
+      },
+      "worldId": {
+       "type": "string",
+       "name": "worldId",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "UserScriptFilter",
+     "properties": {
+      "ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "ids",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "InjectionTarget",
+     "properties": {
+      "allFrames": {
+       "type": "boolean",
+       "name": "allFrames",
+       "optional": true
+      },
+      "documentIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "documentIds",
+       "optional": true
+      },
+      "frameIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "name": "frameIds",
+       "optional": true
+      },
+      "tabId": {
+       "type": "integer",
+       "name": "tabId"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "InjectionResult",
+     "properties": {
+      "documentId": {
+       "type": "string",
+       "name": "documentId"
+      },
+      "frameId": {
+       "type": "integer",
+       "name": "frameId"
+      },
+      "result": {
+       "type": "any",
+       "name": "result",
+       "optional": true
+      },
+      "error": {
+       "type": "string",
+       "name": "error",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "UserScriptInjection",
+     "properties": {
+      "injectImmediately": {
+       "type": "boolean",
+       "name": "injectImmediately",
+       "optional": true
+      },
+      "js": {
+       "type": "array",
+       "items": {
+        "$ref": "ScriptSource"
+       },
+       "name": "js"
+      },
+      "target": {
+       "$ref": "InjectionTarget",
+       "name": "target"
+      },
+      "world": {
+       "$ref": "ExecutionWorld",
+       "name": "world",
+       "optional": true
+      },
+      "worldId": {
+       "type": "string",
+       "name": "worldId",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "WorldProperties",
+     "properties": {
+      "worldId": {
+       "type": "string",
+       "name": "worldId",
+       "optional": true
+      },
+      "csp": {
+       "type": "string",
+       "name": "csp",
+       "optional": true
+      },
+      "messaging": {
+       "type": "boolean",
+       "name": "messaging",
+       "optional": true
+      }
+     },
+     "type": "object"
+    }
+   ],
+   "events": [],
+   "properties": {},
+   "platforms": null,
+   "deprecated": null
+  }
+ ]
+}

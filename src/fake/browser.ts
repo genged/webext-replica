@@ -6,6 +6,7 @@
  */
 import { FakeEvent } from './events.js';
 import { signature, validate } from './schema.js';
+import { schemas } from '../generated/schemas.js';
 import { statusOf, type BehaviorStatus } from '../status.js';
 import { UnsupportedError, UnverifiedError } from '../errors.js';
 import { ContextTracker } from './context.js';
@@ -32,6 +33,19 @@ export interface TabState {
   frozen: boolean;
   favIconUrl?: string;
   lastAccessed: number;
+  /** Zoom factor and settings (tabs/discard-history-zoom). */
+  zoom?: number;
+  zoomSettings?: { mode: string; scope: string };
+  /** Session history: entries and whether a user gesture made each navigation. */
+  history?: { entries: Array<{ url: string; user: boolean }>; index: number };
+  /** Tab group (-1 for none). */
+  groupId?: number;
+  /** The current document's ID (a new one per navigation). */
+  documentId?: string;
+  /** The network error of the last load, if it failed. */
+  navError?: string;
+  /** Language tabs.detectLanguage reports ('und' when the page has no text). */
+  language?: string;
   /** Load in progress: commits on the next network task. */
   loading?: { url: string; reload: boolean };
 }
@@ -54,6 +68,26 @@ export interface BrowserOptions {
   manifest?: Manifest;
   /** Behaviors allowed even though their SPEC.md status is not verified. '*' allows all. */
   allowUnverified?: string[] | '*';
+  /**
+   * The extension's directory, to check files the API loads (action.setIcon({path})).
+   * Without it, any path is assumed to exist.
+   */
+  extensionRoot?: string;
+  /**
+   * Hosts whose page loads fail (the replica's stand-in for an unreachable server), with
+   * the network error Chrome would report. The recorder fails fail.test with net::ERR_EMPTY_RESPONSE.
+   */
+  failingHosts?: Record<string, string>;
+  /** The extension's messages per locale (otherwise read from extensionRoot/_locales). */
+  messages?: Record<string, Record<string, { message: string; placeholders?: Record<string, { content: string }> }>>;
+  /** The browser's UI language. Default 'en-US'. */
+  uiLocale?: string;
+  /** Where chrome.downloads saves files. Default '/home/user/Downloads'. */
+  downloadsDir?: string;
+  /** Bodies the fake's server sends for downloads, by URL (default: a small HTML page). */
+  downloads?: Record<string, { body: string; mime: string }>;
+  /** userScripts is only available once the user allows it (developer mode). Default false. */
+  userScriptsEnabled?: boolean;
   /** Extension ID. Default: a fixed 32-character ID. */
   extensionId?: string;
 }
@@ -65,11 +99,18 @@ const macrotask = () => new Promise<void>((r) => realSetTimeout(r, 0));
 export class Browser {
   readonly options: BrowserOptions;
   readonly extensionId: string;
+  /** The browser UI language (i18n.getUILanguage, runtime.getManifest().current_locale). */
+  get uiLocale(): string {
+    return this.options.uiLocale ?? 'en-US';
+  }
+  /** runtime.dynamicId: a per-session ID. */
+  readonly dynamicId = crypto.randomUUID();
   manifest: Manifest;
   readonly granted = new Set<string>();
   readonly grantedOrigins = new Set<string>();
 
-  nextId = 1;
+  /** Tab, window and group IDs. Chrome's are large; starting high keeps small numbers (frame 7) from looking like IDs. */
+  nextId = 1_000_000;
   readonly windows = new Map<number, WindowState>();
   readonly tabs = new Map<number, TabState>();
   /** Window that most recently had focus, for currentWindow / lastFocusedWindow. */
@@ -87,12 +128,35 @@ export class Browser {
   chrome!: typeof chrome;
   readonly worker: WorkerHost;
   readonly content: ContentScripts;
+  /** Removes tab groups that lost their last tab (set by tabgroups.ts). */
+  groupPrune?: () => void;
   /** Set by buildChrome. */
   strip!: import('./tabs.js').TabStrip;
   /** Open runtime.Port ends (src/fake/ports.ts). */
   readonly ports = new Set<import('./ports.js').FakePort>();
+  /** Times of recent tabs.captureVisibleTab calls (2 per second, tabs/capture-language). */
+  captureTimes: number[] = [];
+  /** runtime.requestUpdateCheck calls so far: the first says no_update, later ones throttled. */
+  updateChecks = 0;
+  /** runtime.getContexts' contextId for the service worker. */
+  workerContextId = crypto.randomUUID();
+  uninstallUrl = '';
+  /** permissions.addHostAccessRequest entries: tab IDs. */
+  readonly hostAccessRequests = new Set<number>();
   /** Extension pages shown in a tab: context -> the tab and document (their sender carries them). */
   readonly pageTabs = new Map<string, { tabId: number; documentId: string }>();
+  /** Loaders for extension pages by path (offscreen documents), like content script loaders. */
+  readonly pageLoaders = new Map<string, () => unknown>();
+  /** Called when a tab's navigation commits (history visits). */
+  /** declarativeNetRequest rules, consulted by page loads. */
+  rules?: import('./network.js').RuleState;
+  /** What chrome.idle.queryState reports (replica.user.setIdleState changes it). */
+  idleState: 'active' | 'idle' | 'locked' = 'active';
+  readonly commitHooks: Array<(t: TabState) => void> = [];
+  /** Called when a tab is closed on its own, not with its window (sessions). */
+  readonly closeHooks: Array<(t: TabState, windowId: number, index: number) => void> = [];
+  /** The open offscreen document, if any. */
+  offscreen?: { url: string; documentId: string; reasons: string[] };
   /** Message channels waiting for a response from these contexts. */
   readonly openChannels = new Set<{ waiting: Set<string>; close: () => void }>();
 
@@ -278,6 +342,24 @@ export class Browser {
   }
 
   /**
+   * api() when Chromium's schema for the function is vendored (argument validation),
+   * plain() until it is.
+   */
+  apiOr(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { sync?: boolean } = {}) {
+    const has = (schemas[ns]?.functions ?? []).some((f: { name: string }) => f.name === fn);
+    if (has) return this.api(ns, fn, impl, opts);
+    if (opts.sync) {
+      const browser = this;
+      const f = (...raw: unknown[]) => {
+        browser.gate(`${ns}.${fn}`);
+        return impl(...raw);
+      };
+      return f;
+    }
+    return this.plain(`${ns}.${fn}`, impl);
+  }
+
+  /**
    * An API function for a namespace whose schema is not vendored (IDL-defined APIs
    * such as alarms). No argument validation; promise or trailing-callback style.
    */
@@ -321,7 +403,7 @@ export interface PlainOpts {
 /** Chrome extension match patterns: <all_urls>, scheme://host/path with * wildcards. */
 export function matchPattern(pattern: string, url: string): boolean {
   if (pattern === '<all_urls>') return /^(https?|wss?|ftp|file|data|urn):/.test(url);
-  const m = /^(\*|https?|wss?|file|ftp|urn):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.exec(pattern);
+  const m = /^(\*|https?|wss?|file|ftp|urn|chrome-extension):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.exec(pattern);
   if (!m) return false;
   let u: URL;
   try {
@@ -347,5 +429,5 @@ export const isOrigin = (p: string) => p === '<all_urls>' || p.includes('://');
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export function isValidPattern(pattern: string): boolean {
-  return pattern === '<all_urls>' || /^(\*|https?|wss?|file|ftp|urn):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.test(pattern);
+  return pattern === '<all_urls>' || /^(\*|https?|wss?|file|ftp|urn|chrome-extension):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.test(pattern);
 }

@@ -1,0 +1,371 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "scripting",
+   "functions": [
+    {
+     "name": "executeScript",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "ScriptInjection",
+       "name": "injection"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "InjectionResult"
+        },
+        "name": "results"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "insertCSS",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "CSSInjection",
+       "name": "injection"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "removeCSS",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "CSSInjection",
+       "name": "injection"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "registerContentScripts",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "array",
+       "items": {
+        "$ref": "RegisteredContentScript"
+       },
+       "name": "scripts"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getRegisteredContentScripts",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "ContentScriptFilter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "RegisteredContentScript"
+        },
+        "name": "scripts"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "unregisterContentScripts",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "ContentScriptFilter",
+       "name": "filter",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "updateContentScripts",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "array",
+       "items": {
+        "$ref": "RegisteredContentScript"
+       },
+       "name": "scripts"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    }
+   ],
+   "types": [
+    {
+     "id": "StyleOrigin",
+     "type": "string",
+     "enum": [
+      {
+       "name": "AUTHOR"
+      },
+      {
+       "name": "USER"
+      }
+     ]
+    },
+    {
+     "id": "ExecutionWorld",
+     "type": "string",
+     "enum": [
+      {
+       "name": "ISOLATED"
+      },
+      {
+       "name": "MAIN"
+      }
+     ]
+    },
+    {
+     "id": "InjectionTarget",
+     "properties": {
+      "tabId": {
+       "type": "integer",
+       "name": "tabId"
+      },
+      "frameIds": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "name": "frameIds",
+       "optional": true
+      },
+      "documentIds": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "documentIds",
+       "optional": true
+      },
+      "allFrames": {
+       "type": "boolean",
+       "name": "allFrames",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "ScriptInjection",
+     "properties": {
+      "func": {
+       "name": "func",
+       "type": "function",
+       "parameters": [],
+       "optional": true,
+       "serializableFunction": true
+      },
+      "args": {
+       "type": "array",
+       "items": {
+        "type": "any"
+       },
+       "name": "args",
+       "optional": true
+      },
+      "function": {
+       "name": "function",
+       "type": "function",
+       "parameters": [],
+       "optional": true,
+       "serializableFunction": true
+      },
+      "files": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "files",
+       "optional": true
+      },
+      "target": {
+       "$ref": "InjectionTarget",
+       "name": "target"
+      },
+      "world": {
+       "$ref": "ExecutionWorld",
+       "name": "world",
+       "optional": true
+      },
+      "injectImmediately": {
+       "type": "boolean",
+       "name": "injectImmediately",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "CSSInjection",
+     "properties": {
+      "target": {
+       "$ref": "InjectionTarget",
+       "name": "target"
+      },
+      "css": {
+       "type": "string",
+       "name": "css",
+       "optional": true
+      },
+      "files": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "files",
+       "optional": true
+      },
+      "origin": {
+       "$ref": "StyleOrigin",
+       "name": "origin",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "InjectionResult",
+     "properties": {
+      "result": {
+       "type": "any",
+       "name": "result",
+       "optional": true
+      },
+      "frameId": {
+       "type": "integer",
+       "name": "frameId"
+      },
+      "documentId": {
+       "type": "string",
+       "name": "documentId"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "RegisteredContentScript",
+     "properties": {
+      "id": {
+       "type": "string",
+       "name": "id"
+      },
+      "matches": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "matches",
+       "optional": true
+      },
+      "excludeMatches": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "excludeMatches",
+       "optional": true
+      },
+      "css": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "css",
+       "optional": true
+      },
+      "js": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "js",
+       "optional": true
+      },
+      "allFrames": {
+       "type": "boolean",
+       "name": "allFrames",
+       "optional": true
+      },
+      "matchOriginAsFallback": {
+       "type": "boolean",
+       "name": "matchOriginAsFallback",
+       "optional": true
+      },
+      "runAt": {
+       "$ref": "extensionTypes.RunAt",
+       "name": "runAt",
+       "optional": true
+      },
+      "persistAcrossSessions": {
+       "type": "boolean",
+       "name": "persistAcrossSessions",
+       "optional": true
+      },
+      "world": {
+       "$ref": "ExecutionWorld",
+       "name": "world",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "ContentScriptFilter",
+     "properties": {
+      "ids": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "ids",
+       "optional": true
+      }
+     },
+     "type": "object"
+    }
+   ],
+   "events": [],
+   "properties": {},
+   "platforms": null,
+   "deprecated": null
+  }
+ ]
+}

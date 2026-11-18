@@ -39,6 +39,11 @@ export interface CaseOptions {
    */
   extension?: 'full' | 'minimal';
   /**
+   * Turn on "Allow User Scripts" for the extension during the case (chrome.userScripts is
+   * hidden until the user does). The recorder flips the toggle through chrome://extensions.
+   */
+  userScripts?: boolean;
+  /**
    * A lifecycle case: `fn` is phase 0, then for each later phase the service worker is
    * stopped, `wake` wakes it (a new tab: its top-level tabs.onCreated listener), and the
    * phase runs in the new worker instance.
@@ -77,7 +82,8 @@ export interface World {
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */
-  listen(event: chrome.events.Event<(...args: any[]) => void>): void;
+  /** Record an event's dispatches. Extra arguments go to addListener (webRequest's filter). */
+  listen(event: chrome.events.Event<(...args: any[]) => void>, ...addListenerArgs: unknown[]): void;
   /** Record a derived value under a label. */
   record(label: string, value: unknown): void;
   /** Run setup code whose calls are not recorded. Events from listened emitters still are. */
@@ -236,14 +242,14 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
   const wrapped = wrap(realChrome, '');
 
   const t: CaseContext = {
-    listen(ev) {
+    listen(ev, ...extra) {
       const path = (ev as any)[EVENT_PATH] as string | undefined;
       if (!path) throw new Error('t.listen: pass an event reached through the case\'s chrome argument');
       const fn = (...args: any[]) => {
         const e: TraceEntry = { event: path, args: args.map(toJson) as Json[] };
         (eventSink ?? trace).push(e);
       };
-      ev.addListener(fn);
+      (ev.addListener as (...a: unknown[]) => void)(fn, ...extra);
       listeners.push({ ev, fn });
     },
     record(label, value) {
@@ -346,10 +352,18 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
   return { trace, windows };
 }
 
+/**
+ * Wait until a tab has finished loading and stays loaded. On a slow machine Chrome loads the
+ * New Tab page a second time right after the first load completes (tabs/default-urls was
+ * unstable on GitHub's runners: a tabs.get just after one 'complete' reading saw 'loading'),
+ * so one reading isn't enough: require several in a row, settling in between.
+ */
 async function waitLoaded(c: typeof chrome, tabId: number, world: World) {
-  for (let i = 0; i < 200; i++) {
+  let streak = 0;
+  for (let i = 0; i < 300; i++) {
     const tab = await c.tabs.get(tabId);
-    if (tab.status === 'complete' && !tab.pendingUrl) return;
+    streak = tab.status === 'complete' && !tab.pendingUrl ? streak + 1 : 0;
+    if (streak >= 5) return;
     await world.settle();
   }
   throw new Error(`tab ${tabId} did not finish loading`);

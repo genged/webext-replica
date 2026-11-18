@@ -1,0 +1,151 @@
+{
+  "case": "contextMenus/items",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "contexts": [
+            "all"
+          ],
+          "id": "root",
+          "title": "Root"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "root"
+    },
+    {
+      "note": "create returns",
+      "value": "root"
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "selection"
+          ],
+          "id": "child",
+          "parentId": "root",
+          "title": "Child %s"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "child"
+    },
+    {
+      "args": [
+        {
+          "id": "sep",
+          "parentId": "root",
+          "type": "separator"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "sep"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "check",
+          "title": "Check",
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "check"
+    },
+    {
+      "note": "lastError after creates",
+      "value": null
+    },
+    {
+      "note": "duplicate id",
+      "value": "Cannot create item with duplicate id root"
+    },
+    {
+      "note": "missing parent",
+      "value": "Cannot find menu item with id nope"
+    },
+    {
+      "note": "no id",
+      "value": "Extensions using event pages or Service Workers must pass an id parameter to chrome.contextMenus.create"
+    },
+    {
+      "args": [
+        "child",
+        {
+          "enabled": false,
+          "title": "Renamed"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "nope",
+        {
+          "title": "x"
+        }
+      ],
+      "call": "contextMenus.update",
+      "error": "Cannot find menu item with id nope"
+    },
+    {
+      "args": [
+        "child"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        "child"
+      ],
+      "call": "contextMenus.remove",
+      "error": "Cannot find menu item with id child"
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "nope"
+          ],
+          "id": "bad",
+          "title": "x"
+        }
+      ],
+      "call": "contextMenus.create",
+      "error": "Error in invocation of contextMenus.create(contextMenus.CreateProperties createProperties, optional function callback): Error at parameter 'createProperties': Error at property 'contexts': Error at index 0: Value must be one of action, all, audio, browser_action, editable, frame, image, launcher, link, page, page_action, selection, tab, video.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "id": "click",
+          "title": "x"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "click"
+    },
+    {
+      "args": [],
+      "call": "contextMenus.removeAll",
+      "result": null
+    },
+    {
+      "args": [
+        "root"
+      ],
+      "call": "contextMenus.remove",
+      "error": "Cannot find menu item with id root"
+    },
+    {
+      "note": "ACTION_MENU_TOP_LEVEL_LIMIT",
+      "value": 6
+    }
+  ]
+}

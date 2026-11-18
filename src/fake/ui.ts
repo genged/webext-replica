@@ -1,6 +1,8 @@
 /** chrome.notifications and chrome.action: what the user sees and clicks. */
 import type { Browser } from './browser.js';
 import type { TabStrip } from './tabs.js';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 type RGBA = [number, number, number, number];
 type Scope = number | 'default';
@@ -15,6 +17,8 @@ export class UiState {
   title = new Map<Scope, string>();
   popup = new Map<Scope, string>();
   enabled = new Map<Scope, boolean>();
+  /** The popup action.openPopup() opened, if any. */
+  popupOpen?: string;
 }
 
 /**
@@ -94,6 +98,16 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     else m.set(k, v);
   };
   const manifestAction = () => (b.manifest.action ?? {}) as { default_title?: string; default_popup?: string };
+  const setIcon = api('action', 'setIcon', (d: { path?: string | Record<string, string>; imageData?: unknown; tabId?: number }) => {
+    if (d.tabId !== undefined) strip.tab(d.tabId);
+    if (d.path !== undefined && b.options.extensionRoot) {
+      const paths = typeof d.path === 'string' ? [d.path] : Object.values(d.path);
+      for (const p of paths) {
+        if (!existsSync(join(b.options.extensionRoot, p.replace(/^\//, '')))) throw new Error(`Failed to set icon '${p}': Failed to fetch`);
+      }
+    }
+    return undefined;
+  });
   const popupUrl = (p: string) => (p ? `chrome-extension://${b.extensionId}/${p.replace(/^\//, '')}` : '');
   return {
     setBadgeText: api('action', 'setBadgeText', (d: { text?: string; tabId?: number }) => write(s.badgeText, d.tabId, d.text)),
@@ -115,6 +129,25 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     disable: api('action', 'disable', (tabId?: number) => void s.enabled.set(scope(tabId), false)),
     isEnabled: api('action', 'isEnabled', (tabId?: number) => read(s.enabled, { tabId }, () => true)),
     getUserSettings: api('action', 'getUserSettings', () => ({ isOnToolbar: false })),
+    setIcon: Object.assign(
+      (details: { path?: unknown; imageData?: unknown; tabId?: number }, ...rest: unknown[]) => {
+        // action/icon-popup: neither path nor imageData is a synchronous error.
+        if (details && typeof details === 'object' && details.path === undefined && details.imageData === undefined) {
+          throw new Error('Either the path or imageData property must be specified.');
+        }
+        return setIcon(details, ...rest);
+      },
+      { [Symbol.for('webext-replica.unsupported')]: false },
+    ),
+    openPopup: api('action', 'openPopup', () => {
+      const w = [...b.windows.values()].find((x) => x.focused);
+      if (!w) throw new Error('Could not find an active browser window.');
+      const tabId = w.activeTabId;
+      const popup = (tabId !== undefined && s.popup.get(tabId)) || s.popup.get('default') || popupUrl(manifestAction().default_popup ?? '');
+      if (!popup) throw new Error('Extension does not have a popup on the active tab.');
+      s.popupOpen = popup;
+      return undefined;
+    }),
     onClicked: b.event('action.onClicked'),
   };
 }

@@ -1,0 +1,28 @@
+{
+  "case": "idle/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        14400
+      ],
+      "call": "idle.queryState",
+      "result": "active"
+    },
+    {
+      "args": [
+        30
+      ],
+      "call": "idle.setDetectionInterval",
+      "result": null
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "idle.queryState",
+      "error": "Error in invocation of idle.queryState(integer detectionIntervalInSeconds, optional function callback): Error at parameter 'detectionIntervalInSeconds': Value must be at least 15.",
+      "sync": true
+    }
+  ]
+}

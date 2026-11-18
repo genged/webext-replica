@@ -1,0 +1,959 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "downloads",
+   "functions": [
+    {
+     "name": "download",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "DownloadOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "integer",
+        "name": "downloadId"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "search",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "DownloadQuery",
+       "name": "query"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "DownloadItem"
+        },
+        "name": "results"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "pause",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "resume",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "cancel",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "getFileIcon",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      },
+      {
+       "$ref": "GetFileIconOptions",
+       "name": "options",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "string",
+        "optional": true,
+        "name": "iconURL"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "open",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "show",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      }
+     ]
+    },
+    {
+     "name": "showDefaultFolder",
+     "type": "function",
+     "parameters": []
+    },
+    {
+     "name": "erase",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "DownloadQuery",
+       "name": "query"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "type": "integer"
+        },
+        "name": "erasedIds"
+       }
+      ],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "removeFile",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "acceptDanger",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "setShelfEnabled",
+     "type": "function",
+     "deprecated": "Use $(ref:setUiOptions) instead.",
+     "parameters": [
+      {
+       "type": "boolean",
+       "name": "enabled"
+      }
+     ]
+    },
+    {
+     "name": "setUiOptions",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UiOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    }
+   ],
+   "types": [
+    {
+     "id": "HeaderNameValuePair",
+     "properties": {
+      "name": {
+       "type": "string",
+       "name": "name"
+      },
+      "value": {
+       "type": "string",
+       "name": "value"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "FilenameConflictAction",
+     "type": "string",
+     "enum": [
+      {
+       "name": "uniquify"
+      },
+      {
+       "name": "overwrite"
+      },
+      {
+       "name": "prompt"
+      }
+     ]
+    },
+    {
+     "id": "FilenameSuggestion",
+     "properties": {
+      "filename": {
+       "type": "string",
+       "name": "filename"
+      },
+      "conflictAction": {
+       "$ref": "FilenameConflictAction",
+       "name": "conflictAction",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "HttpMethod",
+     "type": "string",
+     "enum": [
+      {
+       "name": "GET"
+      },
+      {
+       "name": "POST"
+      }
+     ]
+    },
+    {
+     "id": "InterruptReason",
+     "type": "string",
+     "enum": [
+      {
+       "name": "FILE_FAILED"
+      },
+      {
+       "name": "FILE_ACCESS_DENIED"
+      },
+      {
+       "name": "FILE_NO_SPACE"
+      },
+      {
+       "name": "FILE_NAME_TOO_LONG"
+      },
+      {
+       "name": "FILE_TOO_LARGE"
+      },
+      {
+       "name": "FILE_VIRUS_INFECTED"
+      },
+      {
+       "name": "FILE_TRANSIENT_ERROR"
+      },
+      {
+       "name": "FILE_BLOCKED"
+      },
+      {
+       "name": "FILE_SECURITY_CHECK_FAILED"
+      },
+      {
+       "name": "FILE_TOO_SHORT"
+      },
+      {
+       "name": "FILE_HASH_MISMATCH"
+      },
+      {
+       "name": "FILE_SAME_AS_SOURCE"
+      },
+      {
+       "name": "NETWORK_FAILED"
+      },
+      {
+       "name": "NETWORK_TIMEOUT"
+      },
+      {
+       "name": "NETWORK_DISCONNECTED"
+      },
+      {
+       "name": "NETWORK_SERVER_DOWN"
+      },
+      {
+       "name": "NETWORK_INVALID_REQUEST"
+      },
+      {
+       "name": "SERVER_FAILED"
+      },
+      {
+       "name": "SERVER_NO_RANGE"
+      },
+      {
+       "name": "SERVER_BAD_CONTENT"
+      },
+      {
+       "name": "SERVER_UNAUTHORIZED"
+      },
+      {
+       "name": "SERVER_CERT_PROBLEM"
+      },
+      {
+       "name": "SERVER_FORBIDDEN"
+      },
+      {
+       "name": "SERVER_UNREACHABLE"
+      },
+      {
+       "name": "SERVER_CONTENT_LENGTH_MISMATCH"
+      },
+      {
+       "name": "SERVER_CROSS_ORIGIN_REDIRECT"
+      },
+      {
+       "name": "USER_CANCELED"
+      },
+      {
+       "name": "USER_SHUTDOWN"
+      },
+      {
+       "name": "CRASH"
+      }
+     ]
+    },
+    {
+     "id": "DownloadOptions",
+     "properties": {
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "filename": {
+       "type": "string",
+       "name": "filename",
+       "optional": true
+      },
+      "conflictAction": {
+       "$ref": "FilenameConflictAction",
+       "name": "conflictAction",
+       "optional": true
+      },
+      "saveAs": {
+       "type": "boolean",
+       "name": "saveAs",
+       "optional": true
+      },
+      "method": {
+       "$ref": "HttpMethod",
+       "name": "method",
+       "optional": true
+      },
+      "headers": {
+       "type": "array",
+       "items": {
+        "$ref": "HeaderNameValuePair"
+       },
+       "name": "headers",
+       "optional": true
+      },
+      "body": {
+       "type": "string",
+       "name": "body",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "DangerType",
+     "type": "string",
+     "enum": [
+      {
+       "name": "file"
+      },
+      {
+       "name": "url"
+      },
+      {
+       "name": "content"
+      },
+      {
+       "name": "uncommon"
+      },
+      {
+       "name": "host"
+      },
+      {
+       "name": "unwanted"
+      },
+      {
+       "name": "safe"
+      },
+      {
+       "name": "accepted"
+      },
+      {
+       "name": "allowlistedByPolicy"
+      },
+      {
+       "name": "asyncScanning"
+      },
+      {
+       "name": "asyncLocalPasswordScanning"
+      },
+      {
+       "name": "passwordProtected"
+      },
+      {
+       "name": "blockedTooLarge"
+      },
+      {
+       "name": "sensitiveContentWarning"
+      },
+      {
+       "name": "sensitiveContentBlock"
+      },
+      {
+       "name": "deepScannedFailed"
+      },
+      {
+       "name": "deepScannedSafe"
+      },
+      {
+       "name": "deepScannedOpenedDangerous"
+      },
+      {
+       "name": "promptForScanning"
+      },
+      {
+       "name": "promptForLocalPasswordScanning"
+      },
+      {
+       "name": "accountCompromise"
+      },
+      {
+       "name": "blockedScanFailed"
+      },
+      {
+       "name": "forceSaveToGdrive"
+      },
+      {
+       "name": "forceSaveToOnedrive"
+      }
+     ]
+    },
+    {
+     "id": "State",
+     "type": "string",
+     "enum": [
+      {
+       "name": "in_progress"
+      },
+      {
+       "name": "interrupted"
+      },
+      {
+       "name": "complete"
+      }
+     ]
+    },
+    {
+     "id": "DownloadItem",
+     "properties": {
+      "id": {
+       "type": "integer",
+       "name": "id"
+      },
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "finalUrl": {
+       "type": "string",
+       "name": "finalUrl"
+      },
+      "referrer": {
+       "type": "string",
+       "name": "referrer"
+      },
+      "filename": {
+       "type": "string",
+       "name": "filename"
+      },
+      "incognito": {
+       "type": "boolean",
+       "name": "incognito"
+      },
+      "danger": {
+       "$ref": "DangerType",
+       "name": "danger"
+      },
+      "mime": {
+       "type": "string",
+       "name": "mime"
+      },
+      "startTime": {
+       "type": "string",
+       "name": "startTime"
+      },
+      "endTime": {
+       "type": "string",
+       "name": "endTime",
+       "optional": true
+      },
+      "estimatedEndTime": {
+       "type": "string",
+       "name": "estimatedEndTime",
+       "optional": true
+      },
+      "state": {
+       "$ref": "State",
+       "name": "state"
+      },
+      "paused": {
+       "type": "boolean",
+       "name": "paused"
+      },
+      "canResume": {
+       "type": "boolean",
+       "name": "canResume"
+      },
+      "error": {
+       "$ref": "InterruptReason",
+       "name": "error",
+       "optional": true
+      },
+      "bytesReceived": {
+       "type": "number",
+       "name": "bytesReceived"
+      },
+      "totalBytes": {
+       "type": "number",
+       "name": "totalBytes"
+      },
+      "fileSize": {
+       "type": "number",
+       "name": "fileSize"
+      },
+      "exists": {
+       "type": "boolean",
+       "name": "exists"
+      },
+      "byExtensionId": {
+       "type": "string",
+       "name": "byExtensionId",
+       "optional": true
+      },
+      "byExtensionName": {
+       "type": "string",
+       "name": "byExtensionName",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "DownloadQuery",
+     "properties": {
+      "query": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "query",
+       "optional": true
+      },
+      "startedBefore": {
+       "type": "string",
+       "name": "startedBefore",
+       "optional": true
+      },
+      "startedAfter": {
+       "type": "string",
+       "name": "startedAfter",
+       "optional": true
+      },
+      "endedBefore": {
+       "type": "string",
+       "name": "endedBefore",
+       "optional": true
+      },
+      "endedAfter": {
+       "type": "string",
+       "name": "endedAfter",
+       "optional": true
+      },
+      "totalBytesGreater": {
+       "type": "number",
+       "name": "totalBytesGreater",
+       "optional": true
+      },
+      "totalBytesLess": {
+       "type": "number",
+       "name": "totalBytesLess",
+       "optional": true
+      },
+      "filenameRegex": {
+       "type": "string",
+       "name": "filenameRegex",
+       "optional": true
+      },
+      "urlRegex": {
+       "type": "string",
+       "name": "urlRegex",
+       "optional": true
+      },
+      "finalUrlRegex": {
+       "type": "string",
+       "name": "finalUrlRegex",
+       "optional": true
+      },
+      "limit": {
+       "type": "integer",
+       "name": "limit",
+       "optional": true
+      },
+      "orderBy": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "name": "orderBy",
+       "optional": true
+      },
+      "id": {
+       "type": "integer",
+       "name": "id",
+       "optional": true
+      },
+      "url": {
+       "type": "string",
+       "name": "url",
+       "optional": true
+      },
+      "finalUrl": {
+       "type": "string",
+       "name": "finalUrl",
+       "optional": true
+      },
+      "filename": {
+       "type": "string",
+       "name": "filename",
+       "optional": true
+      },
+      "danger": {
+       "$ref": "DangerType",
+       "name": "danger",
+       "optional": true
+      },
+      "mime": {
+       "type": "string",
+       "name": "mime",
+       "optional": true
+      },
+      "startTime": {
+       "type": "string",
+       "name": "startTime",
+       "optional": true
+      },
+      "endTime": {
+       "type": "string",
+       "name": "endTime",
+       "optional": true
+      },
+      "state": {
+       "$ref": "State",
+       "name": "state",
+       "optional": true
+      },
+      "paused": {
+       "type": "boolean",
+       "name": "paused",
+       "optional": true
+      },
+      "error": {
+       "$ref": "InterruptReason",
+       "name": "error",
+       "optional": true
+      },
+      "bytesReceived": {
+       "type": "number",
+       "name": "bytesReceived",
+       "optional": true
+      },
+      "totalBytes": {
+       "type": "number",
+       "name": "totalBytes",
+       "optional": true
+      },
+      "fileSize": {
+       "type": "number",
+       "name": "fileSize",
+       "optional": true
+      },
+      "exists": {
+       "type": "boolean",
+       "name": "exists",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "StringDelta",
+     "properties": {
+      "previous": {
+       "type": "string",
+       "name": "previous",
+       "optional": true
+      },
+      "current": {
+       "type": "string",
+       "name": "current",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "DoubleDelta",
+     "properties": {
+      "previous": {
+       "type": "number",
+       "name": "previous",
+       "optional": true
+      },
+      "current": {
+       "type": "number",
+       "name": "current",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "BooleanDelta",
+     "properties": {
+      "previous": {
+       "type": "boolean",
+       "name": "previous",
+       "optional": true
+      },
+      "current": {
+       "type": "boolean",
+       "name": "current",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "DownloadDelta",
+     "properties": {
+      "id": {
+       "type": "integer",
+       "name": "id"
+      },
+      "url": {
+       "$ref": "StringDelta",
+       "name": "url",
+       "optional": true
+      },
+      "finalUrl": {
+       "$ref": "StringDelta",
+       "name": "finalUrl",
+       "optional": true
+      },
+      "filename": {
+       "$ref": "StringDelta",
+       "name": "filename",
+       "optional": true
+      },
+      "danger": {
+       "$ref": "StringDelta",
+       "name": "danger",
+       "optional": true
+      },
+      "mime": {
+       "$ref": "StringDelta",
+       "name": "mime",
+       "optional": true
+      },
+      "startTime": {
+       "$ref": "StringDelta",
+       "name": "startTime",
+       "optional": true
+      },
+      "endTime": {
+       "$ref": "StringDelta",
+       "name": "endTime",
+       "optional": true
+      },
+      "state": {
+       "$ref": "StringDelta",
+       "name": "state",
+       "optional": true
+      },
+      "canResume": {
+       "$ref": "BooleanDelta",
+       "name": "canResume",
+       "optional": true
+      },
+      "paused": {
+       "$ref": "BooleanDelta",
+       "name": "paused",
+       "optional": true
+      },
+      "error": {
+       "$ref": "StringDelta",
+       "name": "error",
+       "optional": true
+      },
+      "totalBytes": {
+       "$ref": "DoubleDelta",
+       "name": "totalBytes",
+       "optional": true
+      },
+      "fileSize": {
+       "$ref": "DoubleDelta",
+       "name": "fileSize",
+       "optional": true
+      },
+      "exists": {
+       "$ref": "BooleanDelta",
+       "name": "exists",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "GetFileIconOptions",
+     "properties": {
+      "size": {
+       "type": "integer",
+       "name": "size",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "UiOptions",
+     "properties": {
+      "enabled": {
+       "type": "boolean",
+       "name": "enabled"
+      }
+     },
+     "type": "object"
+    }
+   ],
+   "events": [
+    {
+     "name": "onCreated",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "DownloadItem",
+       "name": "downloadItem"
+      }
+     ]
+    },
+    {
+     "name": "onErased",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "downloadId"
+      }
+     ]
+    },
+    {
+     "name": "onChanged",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "DownloadDelta",
+       "name": "downloadDelta"
+      }
+     ]
+    },
+    {
+     "name": "onDeterminingFilename",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "DownloadItem",
+       "name": "downloadItem"
+      },
+      {
+       "name": "suggest",
+       "type": "function",
+       "parameters": [
+        {
+         "$ref": "FilenameSuggestion",
+         "name": "suggestion",
+         "optional": true
+        }
+       ]
+      }
+     ],
+     "options": {
+      "maxListeners": 1
+     }
+    }
+   ],
+   "properties": {},
+   "platforms": null,
+   "deprecated": null
+  }
+ ]
+}

@@ -1,0 +1,722 @@
+{
+  "case": "cookies/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "name": "a",
+          "url": "http://cookie.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "cookie.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "a",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "cookie.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "a",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "a",
+          "url": "http://cookie.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "cookie.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "a",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "a",
+          "path": "/",
+          "url": "http://cookie.test/",
+          "value": "2"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "cookie.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "a",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "cookie.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "a",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "2"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "cookie.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "a",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "2"
+      }
+    },
+    {
+      "args": [
+        {
+          "expirationDate": 4102444800,
+          "httpOnly": true,
+          "name": "b",
+          "sameSite": "lax",
+          "url": "http://cookie.test/",
+          "value": "x"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "cookie.test",
+                "expirationDate": "$time",
+                "hostOnly": true,
+                "httpOnly": true,
+                "name": "b",
+                "path": "/",
+                "sameSite": "lax",
+                "secure": false,
+                "session": false,
+                "storeId": "0",
+                "value": "x"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "cookie.test",
+        "expirationDate": "$time",
+        "hostOnly": true,
+        "httpOnly": true,
+        "name": "b",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": false,
+        "session": false,
+        "storeId": "0",
+        "value": "x"
+      }
+    },
+    {
+      "note": "expiry capped at days from now",
+      "value": 400
+    },
+    {
+      "args": [
+        {
+          "name": "p",
+          "path": "/deep",
+          "url": "http://cookie.test/deep/page",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "cookie.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "p",
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "cookie.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "p",
+        "path": "/deep",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "v"
+      }
+    },
+    {
+      "args": [
+        {
+          "domain": "cookie.test",
+          "name": "dom",
+          "url": "http://cookie.test/",
+          "value": "d"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": ".cookie.test",
+                "hostOnly": false,
+                "httpOnly": false,
+                "name": "dom",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "d"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": ".cookie.test",
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "dom",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "d"
+      }
+    },
+    {
+      "args": [
+        {
+          "domain": "cookie.test"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "cookie.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "p",
+          "path": "/deep",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "cookie.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "a",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "2"
+        },
+        {
+          "domain": "cookie.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": true,
+          "name": "b",
+          "path": "/",
+          "sameSite": "lax",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "x"
+        },
+        {
+          "domain": ".cookie.test",
+          "hostOnly": false,
+          "httpOnly": false,
+          "name": "dom",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "d"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "http://cookie.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "cookie.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "a",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "2"
+        },
+        {
+          "domain": "cookie.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": true,
+          "name": "b",
+          "path": "/",
+          "sameSite": "lax",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "x"
+        },
+        {
+          "domain": ".cookie.test",
+          "hostOnly": false,
+          "httpOnly": false,
+          "name": "dom",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "d"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "http://cookie.test/deep/x"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "cookie.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "p",
+          "path": "/deep",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "cookie.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "a",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "2"
+        },
+        {
+          "domain": "cookie.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": true,
+          "name": "b",
+          "path": "/",
+          "sameSite": "lax",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "x"
+        },
+        {
+          "domain": ".cookie.test",
+          "hostOnly": false,
+          "httpOnly": false,
+          "name": "dom",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "d"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "a"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "cookie.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "a",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "nope",
+          "url": "http://cookie.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "a",
+          "url": "http://cookie.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "cookie.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "a",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "2"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "a",
+        "storeId": "0",
+        "url": "http://cookie.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "a",
+          "url": "http://cookie.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "a",
+        "storeId": "0",
+        "url": "http://cookie.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "expirationDate": 1000,
+          "name": "old",
+          "url": "http://cookie.test/",
+          "value": "gone"
+        }
+      ],
+      "call": "cookies.set",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "cookies.getAllCookieStores",
+      "result": [
+        {
+          "id": "0",
+          "tabIds": [
+            "$tab1"
+          ]
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "url": "not a url",
+          "value": "y"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "domain": "cookie.test",
+          "name": "x",
+          "url": "http://other.test/",
+          "value": "y"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"x\"."
+    },
+    {
+      "args": [
+        {
+          "name": "a"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "Error in invocation of cookies.get(cookies.CookieDetails details, optional function callback): Error at parameter 'details': Missing required property 'url'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "sameSite": "no_restriction",
+          "secure": true,
+          "url": "https://secure.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "secure.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "s",
+                "path": "/",
+                "sameSite": "no_restriction",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "cookie.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "p",
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "cookie.test",
+                "expirationDate": "$time",
+                "hostOnly": true,
+                "httpOnly": true,
+                "name": "b",
+                "path": "/",
+                "sameSite": "lax",
+                "secure": false,
+                "session": false,
+                "storeId": "0",
+                "value": "x"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": ".cookie.test",
+                "hostOnly": false,
+                "httpOnly": false,
+                "name": "dom",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "d"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "secure.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "s",
+                "path": "/",
+                "sameSite": "no_restriction",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "secure.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "s",
+        "path": "/",
+        "sameSite": "no_restriction",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    }
+  ]
+}

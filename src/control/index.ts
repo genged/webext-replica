@@ -26,6 +26,25 @@ export interface ReplicaOptions {
    * the loader in a fresh content-script context; it must return a fresh module instance.
    */
   contentScripts?: Record<string, ContentLoader>;
+  /**
+   * Extension page loaders, keyed by path (e.g. { 'offscreen.html': () => import('./src/offscreen') }).
+   * chrome.offscreen.createDocument runs the one for its URL in the offscreen document's context.
+   */
+  pages?: Record<string, () => unknown>;
+  /** The extension's directory on disk: _locales for chrome.i18n, files for action.setIcon and scripting. */
+  extensionRoot?: string;
+  /** The extension's messages per locale, instead of reading extensionRoot/_locales. */
+  messages?: BrowserOptions['messages'];
+  /** The browser UI language. Default 'en-US'. */
+  uiLocale?: string;
+  /** Hosts whose pages fail to load, with the network error (e.g. { 'down.test': 'net::ERR_CONNECTION_REFUSED' }). */
+  failingHosts?: Record<string, string>;
+  /** The user turned on "Allow User Scripts" for the extension (chrome.userScripts exists only then). */
+  userScriptsEnabled?: boolean;
+  /** Where chrome.downloads saves files. */
+  downloadsDir?: string;
+  /** Bodies for downloaded URLs: { 'https://a.test/x.json': { body: '{}', mime: 'application/json' } }. */
+  downloads?: Record<string, { body: string; mime: string }>;
 }
 
 export interface SeedTab {
@@ -88,13 +107,24 @@ export class Replica {
   readonly chrome: typeof chrome;
 
   constructor(readonly options: ReplicaOptions = {}) {
-    const bopts: BrowserOptions = { manifest: options.manifest, allowUnverified: options.allowUnverified };
+    const bopts: BrowserOptions = {
+      manifest: options.manifest,
+      allowUnverified: options.allowUnverified,
+      extensionRoot: options.extensionRoot,
+      messages: options.messages,
+      uiLocale: options.uiLocale,
+      failingHosts: options.failingHosts,
+      downloadsDir: options.downloadsDir,
+      userScriptsEnabled: options.userScriptsEnabled,
+      downloads: options.downloads,
+    };
     this.browser = new Browser(bopts);
     const built = buildChrome(this.browser);
     this.chrome = built.chrome;
     this.parts = built.parts;
     if (options.background) this.browser.worker.register(options.background);
     for (const [js, loader] of Object.entries(options.contentScripts ?? {})) this.browser.content.register(js, loader);
+    for (const [path, loader] of Object.entries(options.pages ?? {})) this.browser.pageLoaders.set(path.replace(/^\.?\//, ''), loader);
   }
 
   private get strip() {
@@ -205,6 +235,7 @@ export class Replica {
       favIconUrl: spec.favIconUrl ?? (url === NEW_TAB_URL ? '' : undefined),
       openerTabId: spec.openerTabId ?? (spec.openerIndex !== undefined ? siblings[spec.openerIndex] : undefined),
     });
+    t.history = { entries: [{ url, user: true }], index: 0 };
     if (spec.active) {
       w.activeTabId = t.id;
       for (const id of w.tabs) this.browser.tabs.get(id)!.highlighted = id === t.id;
@@ -243,7 +274,7 @@ export class Replica {
       await this.settle();
     },
     navigate: async (tabId: number, url: string) => {
-      this.strip.navigate(this.strip.tab(tabId), this.strip.resolveUrl(url));
+      this.strip.navigate(this.strip.tab(tabId), this.strip.resolveUrl(url), 'navigate', { user: true });
       await this.settle();
     },
     reload: async (tabId: number) => {
@@ -276,6 +307,43 @@ export class Replica {
         if (buttonIndex === undefined) this.browser.event('notifications.onClicked').dispatch(id);
         else this.browser.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
       });
+      await this.settle();
+    },
+    /**
+     * Click a context menu item (contextMenus.onClicked with Chrome's documented OnClickData).
+     * A checkbox or radio item toggles first. Clicks can't be recorded, so this is unverified.
+     */
+    clickMenuItem: async (menuItemId: string | number, opts: { tabId?: number; selectionText?: string; linkUrl?: string; srcUrl?: string; mediaType?: string; editable?: boolean } = {}) => {
+      const item = this.parts.menus.items.get(String(menuItemId));
+      if (!item) throw new Error(`replica.user.clickMenuItem: no menu item with id ${menuItemId}`);
+      const w = this.strip.resolveWindow(undefined);
+      const t = this.browser.tabs.get(opts.tabId ?? w.activeTabId!);
+      const info: Record<string, unknown> = { editable: opts.editable ?? false, frameId: 0, menuItemId: item.id, pageUrl: t?.url };
+      if (item.parentId !== undefined) info.parentMenuItemId = item.parentId;
+      for (const k of ['selectionText', 'linkUrl', 'srcUrl', 'mediaType'] as const) if (opts[k] !== undefined) info[k] = opts[k];
+      if (item.type === 'checkbox' || item.type === 'radio') {
+        info.wasChecked = !!item.checked;
+        item.checked = item.type === 'radio' ? true : !item.checked;
+        info.checked = item.checked;
+      }
+      const tab = t && this.strip.toTab(t);
+      this.browser.contexts.withGesture(() => this.browser.event('contextMenus.onClicked').dispatch(info, tab));
+      await this.settle();
+    },
+    /** Press a manifest command's shortcut (commands.onCommand with the active tab). Unverified. */
+    pressCommand: async (name: string) => {
+      const cmds = (this.browser.manifest.commands ?? {}) as Record<string, unknown>;
+      if (!(name in cmds)) throw new Error(`replica.user.pressCommand: the manifest has no command "${name}"`);
+      const w = this.strip.resolveWindow(undefined);
+      const t = this.browser.tabs.get(w.activeTabId!);
+      this.browser.contexts.withGesture(() => this.browser.event('commands.onCommand').dispatch(name, t && this.strip.toTab(t)));
+      await this.settle();
+    },
+    /** The user goes idle, locks the screen, or comes back (idle.onStateChanged). Unverified. */
+    setIdleState: async (state: 'active' | 'idle' | 'locked') => {
+      if (this.browser.idleState === state) return;
+      this.browser.idleState = state;
+      this.browser.event('idle.onStateChanged').dispatch(state);
       await this.settle();
     },
     /** Run code as if the user just clicked something (permissions.request needs this). */

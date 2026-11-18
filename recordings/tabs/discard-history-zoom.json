@@ -1,0 +1,663 @@
+{
+  "case": "tabs/discard-history-zoom",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.discard",
+      "events": [
+        {
+          "args": [
+            "$tab2",
+            "$tab1"
+          ],
+          "event": "tabs.onReplaced"
+        },
+        {
+          "args": [
+            "$tab2",
+            {
+              "discarded": true,
+              "status": "unloaded"
+            },
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": true,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "unloaded",
+              "title": "t0.test",
+              "url": "http://t0.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": true,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "unloaded",
+        "title": "t0.test",
+        "url": "http://t0.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.get",
+      "error": "No tab with id: $tab1."
+    },
+    {
+      "args": [
+        "$tab2"
+      ],
+      "call": "tabs.get",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": true,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "unloaded",
+        "title": "t0.test",
+        "url": "http://t0.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab3"
+      ],
+      "call": "tabs.discard",
+      "events": [
+        {
+          "args": [
+            "$tab4",
+            "$tab3"
+          ],
+          "event": "tabs.onReplaced"
+        },
+        {
+          "args": [
+            "$tab4",
+            {
+              "discarded": true,
+              "status": "unloaded"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": true,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab4",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "unloaded",
+              "title": "w.test",
+              "url": "http://w.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        }
+      ],
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": true,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab4",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "unloaded",
+        "title": "w.test",
+        "url": "http://w.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab5"
+      ],
+      "call": "tabs.discard",
+      "error": "No tab with id: $tab5."
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "events": [
+        {
+          "args": [
+            "$tab2",
+            {
+              "discarded": false,
+              "status": "unloaded"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "unloaded",
+              "title": "t0.test",
+              "url": "http://t0.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        },
+        {
+          "args": [
+            "$tab2",
+            {
+              "status": "loading",
+              "url": "http://t0.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "t0.test",
+              "url": "http://t0.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        },
+        {
+          "args": [
+            {
+              "newZoomFactor": 1,
+              "oldZoomFactor": 1,
+              "tabId": "$tab2",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-origin"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        },
+        {
+          "args": [
+            "$tab2",
+            {
+              "status": "complete"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 1,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "t0.test",
+              "url": "http://t0.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        }
+      ],
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://t0.test/",
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "t0.test",
+        "url": "http://t0.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab2"
+      ],
+      "call": "tabs.get",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "t0.test",
+        "url": "http://t0.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab6",
+        {
+          "url": "http://second.test/"
+        }
+      ],
+      "call": "tabs.update",
+      "events": [
+        {
+          "args": [
+            "$tab6",
+            {
+              "status": "loading",
+              "url": "http://second.test/"
+            },
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab6",
+              "incognito": false,
+              "index": 2,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "second.test",
+              "url": "http://second.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        },
+        {
+          "args": [
+            {
+              "newZoomFactor": 1,
+              "oldZoomFactor": 1,
+              "tabId": "$tab6",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-origin"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        },
+        {
+          "args": [
+            "$tab6",
+            {
+              "status": "complete"
+            },
+            {
+              "active": false,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": false,
+              "id": "$tab6",
+              "incognito": false,
+              "index": 2,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": false,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "second.test",
+              "url": "http://second.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onUpdated"
+        }
+      ],
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab6",
+        "incognito": false,
+        "index": 2,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://second.test/",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "t1.test",
+        "url": "http://t1.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab6"
+      ],
+      "call": "tabs.goBack",
+      "error": "Cannot find a next page in history."
+    },
+    {
+      "args": [
+        "$tab6"
+      ],
+      "call": "tabs.goForward",
+      "error": "Cannot find a next page in history."
+    },
+    {
+      "args": [
+        "$tab6"
+      ],
+      "call": "tabs.get",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab6",
+        "incognito": false,
+        "index": 2,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "second.test",
+        "url": "http://second.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$tab6"
+      ],
+      "call": "tabs.getZoom",
+      "result": 1
+    },
+    {
+      "args": [
+        "$tab6"
+      ],
+      "call": "tabs.getZoomSettings",
+      "result": {
+        "defaultZoomFactor": 1,
+        "mode": "automatic",
+        "scope": "per-origin"
+      }
+    },
+    {
+      "args": [
+        "$tab6",
+        1.5
+      ],
+      "call": "tabs.setZoom",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 1.5,
+              "oldZoomFactor": 1,
+              "tabId": "$tab6",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-origin"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab6"
+      ],
+      "call": "tabs.getZoom",
+      "result": 1.5
+    },
+    {
+      "args": [
+        "$tab6",
+        0
+      ],
+      "call": "tabs.setZoom",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 1,
+              "oldZoomFactor": 1.5,
+              "tabId": "$tab6",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-origin"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab6"
+      ],
+      "call": "tabs.getZoom",
+      "result": 1
+    },
+    {
+      "args": [
+        "$tab6",
+        {
+          "mode": "automatic",
+          "scope": "per-tab"
+        }
+      ],
+      "call": "tabs.setZoomSettings",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 1,
+              "oldZoomFactor": 1,
+              "tabId": "$tab6",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-tab"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab6"
+      ],
+      "call": "tabs.getZoomSettings",
+      "result": {
+        "defaultZoomFactor": 1,
+        "mode": "automatic",
+        "scope": "per-tab"
+      }
+    },
+    {
+      "args": [
+        "$tab6",
+        99
+      ],
+      "call": "tabs.setZoom",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 99.00000000000001,
+              "oldZoomFactor": 1,
+              "tabId": "$tab6",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-tab"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab6",
+        {
+          "mode": "disabled",
+          "scope": "per-origin"
+        }
+      ],
+      "call": "tabs.setZoomSettings",
+      "error": "Can only set scope to \"per-origin\" in \"automatic\" mode."
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "webNavigation",
+   "types": [
+    {
+     "id": "TransitionType",
+     "type": "string",
+     "enum": [
+      "link",
+      "typed",
+      "auto_bookmark",
+      "auto_subframe",
+      "manual_subframe",
+      "generated",
+      "start_page",
+      "form_submit",
+      "reload",
+      "keyword",
+      "keyword_generated"
+     ]
+    },
+    {
+     "id": "TransitionQualifier",
+     "type": "string",
+     "enum": [
+      "client_redirect",
+      "server_redirect",
+      "forward_back",
+      "from_address_bar"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "name": "getFrame",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer",
+         "optional": true,
+         "minimum": 0
+        },
+        "processId": {
+         "type": "integer",
+         "optional": true,
+         "deprecated": "Frames are now uniquely identified by their tab ID and frame ID; the process ID is no longer needed and therefore ignored."
+        },
+        "frameId": {
+         "type": "integer",
+         "optional": true,
+         "minimum": 0
+        },
+        "documentId": {
+         "type": "string",
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "type": "object",
+        "name": "details",
+        "optional": true,
+        "properties": {
+         "errorOccurred": {
+          "type": "boolean"
+         },
+         "url": {
+          "type": "string"
+         },
+         "parentFrameId": {
+          "type": "integer"
+         },
+         "documentId": {
+          "type": "string"
+         },
+         "parentDocumentId": {
+          "type": "string",
+          "optional": true
+         },
+         "documentLifecycle": {
+          "$ref": "extensionTypes.DocumentLifecycle"
+         },
+         "frameType": {
+          "$ref": "extensionTypes.FrameType"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getAllFrames",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "details",
+        "type": "array",
+        "optional": true,
+        "items": {
+         "type": "object",
+         "properties": {
+          "errorOccurred": {
+           "type": "boolean"
+          },
+          "processId": {
+           "type": "integer"
+          },
+          "frameId": {
+           "type": "integer"
+          },
+          "parentFrameId": {
+           "type": "integer"
+          },
+          "url": {
+           "type": "string"
+          },
+          "documentId": {
+           "type": "string"
+          },
+          "parentDocumentId": {
+           "type": "string",
+           "optional": true
+          },
+          "documentLifecycle": {
+           "$ref": "extensionTypes.DocumentLifecycle"
+          },
+          "frameType": {
+           "$ref": "extensionTypes.FrameType"
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onBeforeNavigate",
+     "type": "function",
+     "filters": [
+      {
+       "name": "url",
+       "type": "array",
+       "items": {
+        "$ref": "events.UrlFilter"
+       }
+      }
+     ],
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer"
+        },
+        "url": {
+         "type": "string"
+        },
+        "processId": {
+         "type": "integer",
+         "deprecated": "The processId is no longer set for this event, since the process which will render the resulting document is not known until onCommit."
+        },
+        "frameId": {
+         "type": "integer"
+        },
+        "parentFrameId": {
+         "type": "integer"
+        },
+        "timeStamp": {
+         "type": "number"
+        },
+        "parentDocumentId": {
+         "type": "string",
+         "optional": true
+        },
+        "documentLifecycle": {
+         "$ref": "extensionTypes.DocumentLifecycle"
+        },
+        "frameType": {
+         "$ref": "extensionTypes.FrameType"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onCommitted",
+     "type": "function",
+     "filters": [
+      {
+       "name": "url",
+       "type": "array",
+       "items": {
+        "$ref": "events.UrlFilter"
+       }
+      }
+     ],
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer"
+        },
+        "url": {
+         "type": "string"
+        },
+        "processId": {
+         "type": "integer"
+        },
+        "frameId": {
+         "type": "integer"
+        },
+        "parentFrameId": {
+         "type": "integer"
+        },
+        "transitionType": {
+         "$ref": "TransitionType"
+        },
+        "transitionQualifiers": {
+         "type": "array",
+         "items": {
+          "$ref": "TransitionQualifier"
+         }
+        },
+        "timeStamp": {
+         "type": "number"
+        },
+        "documentId": {
+         "type": "string"
+        },
+        "parentDocumentId": {
+         "type": "string",
+         "optional": true
+        },
+        "documentLifecycle": {
+         "$ref": "extensionTypes.DocumentLifecycle"
+        },
+        "frameType": {
+         "$ref": "extensionTypes.FrameType"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onDOMContentLoaded",
+     "type": "function",
+     "filters": [
+      {
+       "name": "url",
+       "type": "array",
+       "items": {
+        "$ref": "events.UrlFilter"
+       }
+      }
+     ],
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer"
+        },
+        "url": {
+         "type": "string"
+        },
+        "processId": {
+         "type": "integer"
+        },
+        "frameId": {
+         "type": "integer"
+        },
+        "parentFrameId": {
+         "type": "integer"
+        },
+        "timeStamp": {
+         "type": "number"
+        },
+        "documentId": {
+         "type": "string"
+        },
+        "parentDocumentId": {
+         "type": "string",
+         "optional": true
+        },
+        "documentLifecycle": {
+         "$ref": "extensionTypes.DocumentLifecycle"
+        },
+        "frameType": {
+         "$ref": "extensionTypes.FrameType"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onCompleted",
+     "type": "function",
+     "filters": [
+      {
+       "name": "url",
+       "type": "array",
+       "items": {
+        "$ref": "events.UrlFilter"
+       }
+      }
+     ],
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer"
+        },
+        "url": {
+         "type": "string"
+        },
+        "processId": {
+         "type": "integer"
+        },
+        "frameId": {
+         "type": "integer"
+        },
+        "parentFrameId": {
+         "type": "integer"
+        },
+        "timeStamp": {
+         "type": "number"
+        },
+        "documentId": {
+         "type": "string"
+        },
+        "parentDocumentId": {
+         "type": "string",
+         "optional": true
+        },
+        "documentLifecycle": {
+         "$ref": "extensionTypes.DocumentLifecycle"
+        },
+        "frameType": {
+         "$ref": "extensionTypes.FrameType"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onErrorOccurred",
+     "type": "function",
+     "filters": [
+      {
+       "name": "url",
+       "type": "array",
+       "items": {
+        "$ref": "events.UrlFilter"
+       }
+      }
+     ],
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer"
+        },
+        "url": {
+         "type": "string"
+        },
+        "processId": {
+         "type": "integer",
+         "deprecated": "The processId is no longer set for this event."
+        },
+        "frameId": {
+         "type": "integer"
+        },
+        "parentFrameId": {
+         "type": "integer"
+        },
+        "error": {
+         "type": "string"
+        },
+        "timeStamp": {
+         "type": "number"
+        },
+        "documentId": {
+         "type": "string"
+        },
+        "parentDocumentId": {
+         "type": "string",
+         "optional": true
+        },
+        "documentLifecycle": {
+         "$ref": "extensionTypes.DocumentLifecycle"
+        },
+        "frameType": {
+         "$ref": "extensionTypes.FrameType"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onCreatedNavigationTarget",
+     "type": "function",
+     "filters": [
+      {
+       "name": "url",
+       "type": "array",
+       "items": {
+        "$ref": "events.UrlFilter"
+       }
+      }
+     ],
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "sourceTabId": {
+         "type": "integer"
+        },
+        "sourceProcessId": {
+         "type": "integer"
+        },
+        "sourceFrameId": {
+         "type": "integer"
+        },
+        "url": {
+         "type": "string"
+        },
+        "tabId": {
+         "type": "integer"
+        },
+        "timeStamp": {
+         "type": "number"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onReferenceFragmentUpdated",
+     "type": "function",
+     "filters": [
+      {
+       "name": "url",
+       "type": "array",
+       "items": {
+        "$ref": "events.UrlFilter"
+       }
+      }
+     ],
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer"
+        },
+        "url": {
+         "type": "string"
+        },
+        "processId": {
+         "type": "integer"
+        },
+        "frameId": {
+         "type": "integer"
+        },
+        "parentFrameId": {
+         "type": "integer"
+        },
+        "transitionType": {
+         "$ref": "TransitionType"
+        },
+        "transitionQualifiers": {
+         "type": "array",
+         "items": {
+          "$ref": "TransitionQualifier"
+         }
+        },
+        "timeStamp": {
+         "type": "number"
+        },
+        "documentId": {
+         "type": "string"
+        },
+        "parentDocumentId": {
+         "type": "string",
+         "optional": true
+        },
+        "documentLifecycle": {
+         "$ref": "extensionTypes.DocumentLifecycle"
+        },
+        "frameType": {
+         "$ref": "extensionTypes.FrameType"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onTabReplaced",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "replacedTabId": {
+         "type": "integer"
+        },
+        "tabId": {
+         "type": "integer"
+        },
+        "timeStamp": {
+         "type": "number"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "onHistoryStateUpdated",
+     "type": "function",
+     "filters": [
+      {
+       "name": "url",
+       "type": "array",
+       "items": {
+        "$ref": "events.UrlFilter"
+       }
+      }
+     ],
+     "parameters": [
+      {
+       "type": "object",
+       "name": "details",
+       "properties": {
+        "tabId": {
+         "type": "integer"
+        },
+        "url": {
+         "type": "string"
+        },
+        "processId": {
+         "type": "integer"
+        },
+        "frameId": {
+         "type": "integer"
+        },
+        "parentFrameId": {
+         "type": "integer"
+        },
+        "transitionType": {
+         "$ref": "TransitionType"
+        },
+        "transitionQualifiers": {
+         "type": "array",
+         "items": {
+          "$ref": "TransitionQualifier"
+         }
+        },
+        "timeStamp": {
+         "type": "number"
+        },
+        "documentId": {
+         "type": "string"
+        },
+        "parentDocumentId": {
+         "type": "string",
+         "optional": true
+        },
+        "documentLifecycle": {
+         "$ref": "extensionTypes.DocumentLifecycle"
+        },
+        "frameType": {
+         "$ref": "extensionTypes.FrameType"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

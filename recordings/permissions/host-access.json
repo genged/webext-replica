@@ -1,0 +1,49 @@
+{
+  "case": "permissions/host-access",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Extension cannot add a host access request for a host it already has access to."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://w.test/*"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Must specify either 'documentId' or 'tabId'."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Must specify either 'documentId' or 'tabId'."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "No tab with id: $tab2."
+    }
+  ]
+}

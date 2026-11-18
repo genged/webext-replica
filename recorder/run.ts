@@ -45,11 +45,18 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   });
   cpSync(join(extension, manifest), join(out, 'manifest.json'));
   cpSync(join(extension, 'page.html'), join(out, 'page.html'));
+  for (const f of ['options.html', 'panel.html']) cpSync(join(extension, f), join(out, f));
+  if (name === 'full') cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
 }
 const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
 
 // Every http:// request goes through this proxy and gets an empty page.
-const server = createServer((_req, res) => {
+const server = createServer((req, res) => {
+  // cases/webNavigation/*: a host whose requests fail, for navigation errors.
+  if ((req.headers.host ?? req.url ?? '').includes('fail.test')) {
+    req.socket.destroy();
+    return;
+  }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
   res.end('<!doctype html>');
 });
@@ -148,6 +155,21 @@ async function restartWorker(extensionName: string, wake: 'tab'): Promise<Worker
   throw new Error(`${extensionName}: no new service worker instance after the restart`);
 }
 
+// Playwright intercepts downloads (into its artifacts directory, renamed to a GUID) whenever
+// it connects. Give Chrome its own behavior back before each case (cases/downloads/*;
+// 'allow' would also ignore the extension's filename).
+const ownDownloads = () => cdp.send('Browser.setDownloadBehavior', { behavior: 'default' });
+
+/** Flip an extension's "Allow User Scripts" toggle, as the user does on chrome://extensions. */
+async function setUserScripts(extensionName: string, allowed: boolean) {
+  const page = await ctx.newPage();
+  await page.goto('chrome://extensions');
+  const id = new URL(origins.get(extensionName)!).host;
+  await page.evaluate(([extensionId, userScriptsAccess]) => (chrome as any).developerPrivate.updateExtensionConfiguration({ extensionId, userScriptsAccess }), [id, allowed] as const);
+  await page.close();
+  await new Promise((r) => setTimeout(r, 300));
+}
+
 const names = [...owner.keys()].sort();
 const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
 mkdirSync(recordings, { recursive: true });
@@ -162,16 +184,20 @@ for (const name of selected) {
     const phases = phaseCount(def);
     let windows: number[] = [];
     const trace: unknown[] = [];
+    if (def.options.userScripts) await setUserScripts(ext, true);
     let worker = await workerOf(ext);
+    await ownDownloads();
     for (let phase = 0; phase < phases; phase++) {
       if (phase > 0) {
         worker = await restartWorker(ext, def.options.lifecycle!.wake);
+        await ownDownloads();
         trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
       }
       const r = await worker.evaluate(([n, p, last, open]) => (self as any).__runCase(n, p, last, open), [name, phase, phase === phases - 1, windows] as const);
       trace.push(...r.trace);
       windows = r.windows;
     }
+    if (def.options.userScripts) await setUserScripts(ext, false);
     const out = recordingFile(name, chromeVersion, trace as any, def.options);
     outputs.push(out);
     const rawFile = join(raw, `${name}.run${i}.json`);
