@@ -5,10 +5,36 @@
  */
 import type { Browser } from './browser.js';
 import type { UserScript } from './content.js';
+import { deliver, senderFor } from './runtime.js';
+import { openPort } from './ports.js';
+import { WORKER } from './context.js';
+
+/**
+ * userScripts/execute: run user script code in a document's user script world and give its
+ * completion value (a promise is awaited; a throw gives null). The world's chrome has
+ * runtime.sendMessage/connect only when the world was configured with messaging before it
+ * was created (the replica has no DOM: code that touches the page fails).
+ */
+function runUserCode(b: Browser, docContext: string, code: string, messaging: boolean, main: boolean): Promise<unknown> {
+  const from = `userscript:${docContext}`;
+  const sender = () => senderFor(b, docContext, { toContentScript: false });
+  const toExtension = (c: string) => c === WORKER || c.startsWith('page:');
+  const runtime = messaging
+    ? {
+        id: b.extensionId,
+        sendMessage: (message: unknown) => deliver(b, 'runtime.onUserScriptMessage', from, message, sender(), toExtension),
+        connect: (o: { name?: string } = {}) => openPort(b, from, o.name ?? '', toExtension, sender(), 'runtime.onUserScriptConnect'),
+      }
+    : undefined;
+  const scope = main ? {} : { runtime };
+  return b.runIn(from, async () => await new Function('chrome', `return eval(${JSON.stringify(code)})`)(scope));
+}
 
 export function createUserScriptsApi(b: Browser) {
   const reg = b.content.userScripts;
   const worlds = new Map<string, Record<string, unknown>>();
+  /** A document's user script world keeps the configuration it was created with. */
+  const createdWith = new Map<string, boolean>();
   const view = (u: UserScript) => ({
     allFrames: u.allFrames ?? false,
     ...(u.excludeGlobs ? { excludeGlobs: u.excludeGlobs } : {}),
@@ -55,6 +81,27 @@ export function createUserScriptsApi(b: Browser) {
       for (const id of f.ids) if (!reg.has(id)) throw new Error(`Nonexistent script ID '${id}'`);
       for (const id of f.ids) reg.delete(id);
       return undefined;
+    }),
+    execute: b.api('userScripts', 'execute', async (inj: { target: { tabId: number; frameIds?: number[] }; js: Array<{ code?: string; file?: string }>; world?: string }) => {
+      const t = b.tabs.get(inj.target.tabId);
+      if (!t) throw new Error(`No tab with id: ${inj.target.tabId}`);
+      if (!inj.js?.length) throw new Error('User script must specify at least one js source.');
+      for (const s of inj.js) if ((s.code === undefined) === (s.file === undefined)) throw new Error("User script must specify exactly one of 'code' or 'file' as a js source.");
+      const doc = b.content.docFor(t);
+      if (!createdWith.has(doc.documentId)) createdWith.set(doc.documentId, !!worlds.get('')?.messaging);
+      let result: unknown = null;
+      for (const s of inj.js) {
+        try {
+          if (s.code !== undefined) result = await runUserCode(b, doc.context, s.code, createdWith.get(doc.documentId)!, inj.world === 'MAIN');
+          else {
+            const loader = b.content.loaders.get(s.file!.replace(/^\.?\//, ''));
+            result = loader ? await b.runIn(doc.context, async () => await loader()) : null;
+          }
+        } catch {
+          result = null;
+        }
+      }
+      return [{ documentId: doc.documentId, frameId: 0, result: result === undefined ? null : JSON.parse(JSON.stringify(result) ?? 'null') }];
     }),
     configureWorld: b.api('userScripts', 'configureWorld', (p: { worldId?: string; csp?: string; messaging?: boolean }) => {
       worlds.set(p.worldId ?? '', structuredClone(p));

@@ -1,0 +1,253 @@
+{
+  "case": "userScripts/execute",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "1 + 1"
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "Promise.resolve(41).then((x) => x + 1)"
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": 42
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "typeof chrome.runtime"
+            },
+            {
+              "code": "\"second\""
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": "second"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "typeof chrome"
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          },
+          "world": "MAIN"
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": "object"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "throw new Error(\"boom\")"
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "target": {
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "js": [],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "User script must specify at least one js source."
+    },
+    {
+      "args": [
+        {
+          "messaging": true
+        }
+      ],
+      "call": "userScripts.configureWorld",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "chrome.runtime.sendMessage({ from: \"user script\" })"
+            }
+          ],
+          "target": {
+            "tabId": "$tab3"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": {
+            "back": {
+              "from": "user script"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "note": "user script message",
+      "value": {
+        "m": {
+          "from": "user script"
+        },
+        "sender": {
+          "frameId": 0,
+          "keys": [
+            "documentId",
+            "documentLifecycle",
+            "frameId",
+            "id",
+            "origin",
+            "tab",
+            "url"
+          ],
+          "tab": true,
+          "url": "http://us2.test/",
+          "userScriptWorldId": null
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "chrome.runtime.connect({ name: \"us\" }).postMessage(\"hi\"); \"posted\""
+            }
+          ],
+          "target": {
+            "tabId": "$tab3"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "posted"
+        }
+      ]
+    },
+    {
+      "note": "user script port",
+      "value": {
+        "name": "us",
+        "sender": {
+          "frameId": 0,
+          "keys": [
+            "documentId",
+            "documentLifecycle",
+            "frameId",
+            "id",
+            "origin",
+            "tab",
+            "url"
+          ],
+          "tab": true,
+          "url": "http://us2.test/",
+          "userScriptWorldId": null
+        }
+      }
+    },
+    {
+      "note": "port message",
+      "value": "hi"
+    }
+  ]
+}

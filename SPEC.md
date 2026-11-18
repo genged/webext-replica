@@ -242,8 +242,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   They stay unverified. `replica.user.*` fires them.
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
-- **User scripts** given as `code` are stored but never run (no page); `file` sources run
-  the content script loader registered for that path.
+- **User scripts**: `userScripts.execute` runs `code` strings with a user-script `chrome`
+  (`runtime.sendMessage`/`connect` when the world was configured with messaging before it
+  was created), but there is no DOM, so code that touches the page fails. Registered user
+  scripts' `code` is not run on page loads; `file` sources run the content script loader
+  registered for that path.
 - **Content scripts** run in frame 0 only, and the replica has no DOM: the script's logic
   runs, but `document` is whatever your test environment provides (e.g. jsdom).
 
@@ -502,7 +505,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### runtime
 
-25 verified · 0 unverified · 12 unsupported
+27 verified · 0 unverified · 10 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -529,8 +532,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.onSuspend` | unsupported | — |  |
 | `runtime.onSuspendCanceled` | unsupported | — |  |
 | `runtime.onUpdateAvailable` | unsupported | — |  |
-| `runtime.onUserScriptConnect` | unsupported | — |  |
-| `runtime.onUserScriptMessage` | unsupported | — |  |
+| `runtime.onUserScriptConnect` | verified | userScripts/execute |  |
+| `runtime.onUserScriptMessage` | verified | userScripts/execute |  |
 | `runtime.openOptionsPage` | verified | runtime/misc |  |
 | `runtime.Port.disconnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
@@ -684,12 +687,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### userScripts
 
-7 verified · 0 unverified · 1 unsupported
+8 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `userScripts.configureWorld` | verified | userScripts/register |  |
-| `userScripts.execute` | unsupported | — | Runs code strings in a page; the replica has no page to run them in. |
+| `userScripts.configureWorld` | verified | userScripts/execute, userScripts/register |  |
+| `userScripts.execute` | verified | userScripts/execute | Runs code strings in a page; the replica has no page to run them in. |
 | `userScripts.getScripts` | verified | userScripts/register |  |
 | `userScripts.getWorldConfigurations` | verified | userScripts/register |  |
 | `userScripts.register` | verified | userScripts/register |  |

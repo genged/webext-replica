@@ -954,12 +954,16 @@ export const behaviors = {
     "cases": []
   },
   "runtime.onUserScriptConnect": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "userScripts/execute"
+    ]
   },
   "runtime.onUserScriptMessage": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "userScripts/execute"
+    ]
   },
   "runtime.openOptionsPage": {
     "status": "verified",
@@ -1999,12 +2003,15 @@ export const behaviors = {
   "userScripts.configureWorld": {
     "status": "verified",
     "cases": [
+      "userScripts/execute",
       "userScripts/register"
     ]
   },
   "userScripts.execute": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "userScripts/execute"
+    ]
   },
   "userScripts.getScripts": {
     "status": "verified",
