@@ -502,7 +502,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### runtime
 
-23 verified · 1 unverified · 13 unsupported
+25 verified · 0 unverified · 12 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -517,13 +517,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.getVersion` | verified | runtime/misc |  |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — |  |
 | `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.onConnectExternal` | unsupported | — |  |
+| `runtime.onConnectExternal` | verified | runtime/external |  |
 | `runtime.onConnectNative` | unsupported | — |  |
 | `runtime.onEnabled` | unsupported | — |  |
 | `runtime.onExtensionLoaded` | unsupported | — |  |
 | `runtime.onInstalled` | verified | runtime/on-installed |  |
 | `runtime.onMessage` | verified | content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
-| `runtime.onMessageExternal` | unverified | — |  |
+| `runtime.onMessageExternal` | verified | runtime/external |  |
 | `runtime.onRestartRequired` | unsupported | — |  |
 | `runtime.onStartup` | unsupported | — |  |
 | `runtime.onSuspend` | unsupported | — |  |
@@ -571,16 +571,16 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### sidePanel
 
-7 verified · 0 unverified · 2 unsupported
+9 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `sidePanel.close` | verified | sidePanel/close | Not recorded yet. |
+| `sidePanel.close` | verified | sidePanel/close, sidePanel/open-close | Not recorded yet. |
 | `sidePanel.getLayout` | verified | sidePanel/options |  |
 | `sidePanel.getOptions` | verified | sidePanel/options |  |
 | `sidePanel.getPanelBehavior` | verified | sidePanel/options |  |
-| `sidePanel.onClosed` | unsupported | — | Fires when the user closes the panel; open() itself needs a user gesture. |
-| `sidePanel.onOpened` | unsupported | — | Fires when the panel opens; open() needs a user gesture. |
+| `sidePanel.onClosed` | verified | sidePanel/open-close | Fires when the user closes the panel; open() itself needs a user gesture. |
+| `sidePanel.onOpened` | verified | sidePanel/open-close | Fires when the panel opens; open() needs a user gesture. |
 | `sidePanel.open` | verified | sidePanel/options |  |
 | `sidePanel.setOptions` | verified | sidePanel/options |  |
 | `sidePanel.setPanelBehavior` | verified | sidePanel/options |  |
@@ -653,7 +653,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
-| `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events, webRequest/auth |  |
+| `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events, webNavigation/page-script, webRequest/auth |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
 | `tabs.getZoom` | verified | tabs/discard-history-zoom |  |
 | `tabs.getZoomSettings` | verified | tabs/discard-history-zoom |  |
@@ -699,20 +699,20 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### webNavigation
 
-7 verified · 0 unverified · 4 unsupported
+10 verified · 0 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `webNavigation.getAllFrames` | verified | webNavigation/events |  |
 | `webNavigation.getFrame` | verified | webNavigation/events |  |
-| `webNavigation.onBeforeNavigate` | verified | webNavigation/events |  |
-| `webNavigation.onCommitted` | verified | webNavigation/events |  |
-| `webNavigation.onCompleted` | verified | webNavigation/events |  |
-| `webNavigation.onCreatedNavigationTarget` | unsupported | — | Needs a page opening a window (window.open, target=_blank); the fake has no page scripts. |
+| `webNavigation.onBeforeNavigate` | verified | webNavigation/events, webNavigation/page-script |  |
+| `webNavigation.onCommitted` | verified | webNavigation/events, webNavigation/page-script |  |
+| `webNavigation.onCompleted` | verified | webNavigation/events, webNavigation/page-script |  |
+| `webNavigation.onCreatedNavigationTarget` | verified | webNavigation/page-script | Needs a page opening a window (window.open, target=_blank); the fake has no page scripts. |
 | `webNavigation.onDOMContentLoaded` | verified | webNavigation/events |  |
 | `webNavigation.onErrorOccurred` | verified | webNavigation/events |  |
-| `webNavigation.onHistoryStateUpdated` | unsupported | — | Needs page script (history.pushState); the fake has no page scripts. |
-| `webNavigation.onReferenceFragmentUpdated` | unsupported | — | Needs in-page fragment navigation; not modeled. |
+| `webNavigation.onHistoryStateUpdated` | verified | webNavigation/page-script | Needs page script (history.pushState); the fake has no page scripts. |
+| `webNavigation.onReferenceFragmentUpdated` | verified | webNavigation/page-script | Needs in-page fragment navigation; not modeled. |
 | `webNavigation.onTabReplaced` | unsupported | — | Fires on prerender/instant tab swaps; not modeled. |
 
 ### webRequest

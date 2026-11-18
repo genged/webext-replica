@@ -894,8 +894,10 @@ export const behaviors = {
     ]
   },
   "runtime.onConnectExternal": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/external"
+    ]
   },
   "runtime.onConnectNative": {
     "status": "unsupported",
@@ -926,8 +928,10 @@ export const behaviors = {
     ]
   },
   "runtime.onMessageExternal": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/external"
+    ]
   },
   "runtime.onRestartRequired": {
     "status": "unsupported",
@@ -1113,7 +1117,8 @@ export const behaviors = {
   "sidePanel.close": {
     "status": "verified",
     "cases": [
-      "sidePanel/close"
+      "sidePanel/close",
+      "sidePanel/open-close"
     ]
   },
   "sidePanel.getLayout": {
@@ -1135,12 +1140,16 @@ export const behaviors = {
     ]
   },
   "sidePanel.onClosed": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "sidePanel/open-close"
+    ]
   },
   "sidePanel.onOpened": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "sidePanel/open-close"
+    ]
   },
   "sidePanel.open": {
     "status": "verified",
@@ -1551,6 +1560,7 @@ export const behaviors = {
       "tabs/update-url",
       "tabs/validation",
       "webNavigation/events",
+      "webNavigation/page-script",
       "webRequest/auth"
     ]
   },
@@ -2047,24 +2057,29 @@ export const behaviors = {
   "webNavigation.onBeforeNavigate": {
     "status": "verified",
     "cases": [
-      "webNavigation/events"
+      "webNavigation/events",
+      "webNavigation/page-script"
     ]
   },
   "webNavigation.onCommitted": {
     "status": "verified",
     "cases": [
-      "webNavigation/events"
+      "webNavigation/events",
+      "webNavigation/page-script"
     ]
   },
   "webNavigation.onCompleted": {
     "status": "verified",
     "cases": [
-      "webNavigation/events"
+      "webNavigation/events",
+      "webNavigation/page-script"
     ]
   },
   "webNavigation.onCreatedNavigationTarget": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "webNavigation/page-script"
+    ]
   },
   "webNavigation.onDOMContentLoaded": {
     "status": "verified",
@@ -2079,12 +2094,16 @@ export const behaviors = {
     ]
   },
   "webNavigation.onHistoryStateUpdated": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "webNavigation/page-script"
+    ]
   },
   "webNavigation.onReferenceFragmentUpdated": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "webNavigation/page-script"
+    ]
   },
   "webNavigation.onTabReplaced": {
     "status": "unsupported",

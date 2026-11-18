@@ -9,6 +9,8 @@ import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
 import { pinAction } from '../fake/ui.js';
+import { connectExternal, sendExternalMessage } from '../fake/external.js';
+import { fragment, historyState, openFromPage } from '../fake/pagescript.js';
 import { WORKER, pageContext } from '../fake/context.js';
 import type { WorkerLoader, WorkerState } from '../fake/worker.js';
 import type { ContentLoader } from '../fake/content.js';
@@ -441,6 +443,40 @@ export class Replica {
     /** Requests the extension made, in order. */
     requests: () => this.parts.prompt.requests,
     has: (p: string) => this.browser.hasPermission(p),
+  };
+
+  // ------------------------------------------------------------------ page scripts
+
+  /**
+   * What the page in a tab does with its own script (the replica runs no page scripts):
+   * history changes, fragment changes and window.open, with Chrome's webNavigation events.
+   */
+  inPage(tabId: number) {
+    const t = () => this.strip.tab(tabId);
+    return {
+      pushState: async (url: string) => (historyState(this.browser, t(), url, false), this.settle()),
+      replaceState: async (url: string) => (historyState(this.browser, t(), url, true), this.settle()),
+      setHash: async (hash: string) => (fragment(this.browser, t(), hash), this.settle()),
+      open: async (url: string) => {
+        const tab = await openFromPage(this.browser, t(), url);
+        await this.settle();
+        return tab;
+      },
+    };
+  }
+
+  // ------------------------------------------------------------------ other extensions
+
+  /** Another extension messaging this one (runtime.onMessageExternal / onConnectExternal). */
+  readonly external = {
+    /** Another extension calls runtime.sendMessage(yourId, message). Resolves with your listener's response. */
+    sendMessage: async (message: unknown, opts: { extensionId?: string } = {}) => {
+      const r = await sendExternalMessage(this.browser, message, opts.extensionId);
+      await this.settle();
+      return r;
+    },
+    /** Another extension calls runtime.connect(yourId, { name }). Returns its end of the port. */
+    connect: (name = '', opts: { extensionId?: string } = {}) => connectExternal(this.browser, name, opts.extensionId) as unknown as chrome.runtime.Port,
   };
 
   // ------------------------------------------------------------------ what the user sees

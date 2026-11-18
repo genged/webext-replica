@@ -14,7 +14,9 @@ const instance = workerTopLevel(chrome);
 let lastActivity = Date.now();
 const touch = () => { lastActivity = Date.now(); };
 for (const ns of [chrome.tabs, chrome.windows, chrome.runtime] as any[]) {
-  for (const k of Object.keys(ns)) if (k.startsWith('on') && ns[k]?.addListener) ns[k].addListener(touch);
+  // (Not the external events: a listener there would make every external message "received";
+  // cases/runtime/external measures what happens when nobody listens.)
+  for (const k of Object.keys(ns)) if (k.startsWith('on') && !/External$/.test(k) && ns[k]?.addListener) ns[k].addListener(touch);
 }
 chrome.storage?.onChanged.addListener(touch);
 

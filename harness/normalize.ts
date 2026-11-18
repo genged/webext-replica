@@ -28,6 +28,7 @@ export const VOLATILE_WINDOW_FIELDS = ['left', 'top', 'width', 'height'] as cons
 const KEY_KINDS: Record<string, Kind> = {
   tabId: 'tab',
   openerTabId: 'tab',
+  sourceTabId: 'tab',
   addedTabId: 'tab',
   removedTabId: 'tab',
   tabIds: 'tab',
@@ -210,7 +211,7 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
     if (tab && (VOLATILE_TAB_FIELDS as readonly string[]).includes(k)) continue;
     if (win && (VOLATILE_WINDOW_FIELDS as readonly string[]).includes(k)) continue;
     // webNavigation and webRequest details carry a wall-clock time and a renderer process ID.
-    if ((k === 'timeStamp' || k === 'processId') && typeof x === 'number') {
+    if ((k === 'timeStamp' || k === 'processId' || k === 'sourceProcessId') && typeof x === 'number') {
       out[k] = k === 'timeStamp' ? '$time' : '$process';
       continue;
     }

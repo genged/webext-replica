@@ -86,12 +86,20 @@ export interface World {
   host(action: HostAction): Promise<unknown>;
 }
 
-/** Browser-UI actions a case can ask for (World.host). */
+/**
+ * Browser-UI actions a case can ask for (World.host). The recorder opens tabs to do them, so a
+ * case that uses one must not listen to tab or window events. Key presses can't be done this
+ * way: CDP input reaches the page, not Chrome's shortcuts (an experiment with Ctrl+T).
+ */
 export type HostAction =
   | { op: 'siteAccess'; access: 'ON_CLICK' | 'ON_ALL_SITES' } // chrome://extensions: "Site access"
   | { op: 'grantHost'; origin: string } // chrome://extensions: allow one site (with site access "on click")
   | { op: 'pinAction'; pinned: boolean } // pin or unpin the toolbar button
-  | { op: 'sortBookmarks'; folderId: string }; // the bookmark manager's "Sort by name"
+  | { op: 'sortBookmarks'; folderId: string } // the bookmark manager's "Sort by name"
+  | { op: 'gesture'; call: string; args: unknown[] } // click a button on the extension's page, which makes the call (user activation)
+  | { op: 'externalMessage'; message: unknown } // another extension's worker sends runtime.sendMessage(thisExtension, message)
+  | { op: 'externalConnect'; name: string; messages: unknown[] } // another extension connects, posts, and reports what came back
+  | { op: 'pageScript'; tabId: number; action: 'pushState' | 'replaceState' | 'hash' | 'open'; url: string }; // the page's own script
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */

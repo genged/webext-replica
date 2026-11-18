@@ -108,6 +108,12 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
   const global: PanelOptions = { enabled: true };
   const perTab = new Map<number, PanelOptions>();
   let openPanelOnActionClick = false;
+  /** Windows whose side panel is open, with the page it shows. */
+  const open = new Map<number, string>();
+  const panelPath = (tabId?: number) => {
+    const p = (tabId !== undefined ? perTab.get(tabId)?.path : undefined) ?? global.path ?? manifestPath() ?? '';
+    return '/' + p.replace(/^\//, '');
+  };
   const manifestPath = () => (b.manifest.side_panel as { default_path?: string } | undefined)?.default_path;
   return {
     getOptions: b.api('sidePanel', 'getOptions', (o: { tabId?: number }) => {
@@ -127,9 +133,16 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
       if (o.openPanelOnActionClick !== undefined) openPanelOnActionClick = o.openPanelOnActionClick;
       return undefined;
     }),
+    // sidePanel/open-close: onOpened and onClosed report the panel's page and window.
     open: b.api('sidePanel', 'open', (o: { windowId?: number; tabId?: number }) => {
       if (!b.contexts.inGesture()) throw new Error('`sidePanel.open()` may only be called in response to a user gesture.');
-      if (o.tabId !== undefined) strip.tab(o.tabId);
+      const windowId = o.windowId ?? (o.tabId !== undefined ? strip.tab(o.tabId).windowId : undefined);
+      if (windowId === undefined || !b.windows.has(windowId)) throw new Error(`No window with id: ${o.windowId}.`);
+      if (!open.has(windowId)) {
+        const path = panelPath(o.tabId);
+        open.set(windowId, path);
+        b.event('sidePanel.onOpened').dispatch({ path, ...(o.tabId !== undefined ? { tabId: o.tabId } : {}), windowId });
+      }
       return undefined;
     }),
     getLayout: b.apiOr('sidePanel', 'getLayout', () => ({ side: 'right' })),
@@ -139,6 +152,11 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
       if (o.tabId === undefined && o.windowId === undefined) throw new Error('At least one of `tabId` and `windowId` must be provided');
       if (o.windowId !== undefined && !b.windows.has(o.windowId)) throw new Error(`No window with id: ${o.windowId}.`);
       if (o.tabId !== undefined) throw new Error(`No active tab-specific side panel for tabId: ${o.tabId}`);
+      const path = open.get(o.windowId!);
+      if (path !== undefined) {
+        open.delete(o.windowId!);
+        b.event('sidePanel.onClosed').dispatch({ path, windowId: o.windowId });
+      }
       return undefined;
     }),
     onOpened: b.event('sidePanel.onOpened'),

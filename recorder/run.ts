@@ -189,9 +189,56 @@ async function setUserScripts(extensionName: string, allowed: boolean) {
  */
 async function hostAction(extensionName: string, action: { op: string; [k: string]: unknown }) {
   const id = new URL(origins.get(extensionName)!).host;
+  if (action.op === 'pageScript') {
+    // The page's own script (its main world), run through the extension.
+    const worker = await workerOf(extensionName);
+    // (The page function is built from source in the worker: tsx's helpers don't exist there.)
+    const body = `if (a === 'pushState') history.pushState({}, '', u);
+      else if (a === 'replaceState') history.replaceState({}, '', u);
+      else if (a === 'hash') location.hash = u;
+      else if (a === 'open') window.open(u, '_blank');`;
+    await worker.evaluate(
+      ([tabId, act, url, src]) => chrome.scripting.executeScript({ target: { tabId }, world: 'MAIN', args: [act, url], func: new Function('a', 'u', src) as (a: string, u: string) => void }),
+      [action.tabId as number, action.action as string, action.url as string, body] as const,
+    );
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
+  if (action.op === 'externalMessage' || action.op === 'externalConnect') {
+    // The recorder's other extension is the other party.
+    const other = await workerOf(extensionName === 'full' ? 'minimal' : 'full');
+    if (action.op === 'externalMessage') {
+      return other.evaluate(
+        ([target, message]) => chrome.runtime.sendMessage(target, message).then((response) => ({ response: response ?? null }), (e: Error) => ({ error: e.message })),
+        [id, action.message] as const,
+      );
+    }
+    return other.evaluate(
+      ([target, name, messages]) =>
+        new Promise((resolve) => {
+          const log: unknown[] = [];
+          const port = chrome.runtime.connect(target, { name });
+          port.onMessage.addListener((m) => log.push({ message: m }));
+          port.onDisconnect.addListener(() => log.push({ disconnected: chrome.runtime.lastError?.message ?? null }));
+          for (const m of messages) port.postMessage(m);
+          setTimeout(() => {
+            port.disconnect();
+            resolve(log);
+          }, 500);
+        }),
+      [id, action.name as string, action.messages as unknown[]] as const,
+    );
+  }
   const page = await ctx.newPage();
   try {
-    if (action.op === 'sortBookmarks') {
+    if (action.op === 'gesture') {
+      // A real click on the extension's own page: the page makes the call with user activation.
+      await page.goto(`${origins.get(extensionName)}/page.html`);
+      await page.evaluate((c) => ((window as any).__gestureCall = c), { call: action.call as string, args: action.args as unknown[] });
+      await page.click('#gesture');
+      await page.waitForFunction(() => (window as any).__gestureResult !== null);
+      return await page.evaluate(() => (window as any).__gestureResult);
+    } else if (action.op === 'sortBookmarks') {
       await page.goto('chrome://bookmarks');
       await page.evaluate((folderId) => (chrome as any).bookmarkManagerPrivate.sortChildren(folderId), action.folderId as string);
     } else {

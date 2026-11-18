@@ -11,6 +11,8 @@ import { installContentScript } from './content-script.js';
 import { recordingFile } from './normalize.js';
 import { grant, setSiteAccess } from '../src/fake/permissions.js';
 import { pinAction } from '../src/fake/ui.js';
+import { connectExternal, sendExternalMessage } from '../src/fake/external.js';
+import { fragment, historyState, openFromPage } from '../src/fake/pagescript.js';
 
 const root = new URL('..', import.meta.url).pathname;
 export const extensionManifests = {
@@ -65,6 +67,42 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
       else if (action.op === 'grantHost') grant(b, { origins: [action.origin] });
       else if (action.op === 'pinAction') pinAction(b, parts.ui, action.pinned);
       else if (action.op === 'sortBookmarks') b.sortBookmarks!(action.folderId);
+      else if (action.op === 'pageScript') {
+        const t = b.tabs.get(action.tabId)!;
+        if (action.action === 'pushState' || action.action === 'replaceState') historyState(b, t, action.url, action.action === 'replaceState');
+        else if (action.action === 'hash') fragment(b, t, action.url);
+        else await openFromPage(b, t, action.url);
+        await b.settle();
+      } else if (action.op === 'externalMessage') {
+        const r = await sendExternalMessage(b, action.message).then((response) => ({ response: response ?? null }), (e: Error) => ({ error: e.message }));
+        await b.settle();
+        return r;
+      } else if (action.op === 'externalConnect') {
+        // As the recorder's other extension does: post, collect what comes back, disconnect.
+        const log: unknown[] = [];
+        const port = connectExternal(b, action.name);
+        port.onMessage.addListener((m: unknown) => void log.push({ message: m }));
+        port.onDisconnect.addListener(() => void log.push({ disconnected: b.lastError?.message ?? null }));
+        for (const m of action.messages) port.postMessage(m);
+        await b.settle();
+        if (port.connected) port.disconnect();
+        await b.settle();
+        return log;
+      } else if (action.op === 'gesture') {
+        // The extension's page makes the call inside a user gesture.
+        const path = action.call.split('.');
+        const result = await b.contexts.withGesture(() =>
+          b.runIn(pageContext('gesture'), async () => {
+            const owner = path.slice(0, -1).reduce((o: any, k) => o?.[k], chrome);
+            return (owner[path[path.length - 1]] as (...a: unknown[]) => Promise<unknown>).apply(owner, action.args);
+          }),
+        ).then(
+          (r) => ({ result: r ?? null }),
+          (e: Error) => ({ error: e.message }),
+        );
+        await b.settle();
+        return result;
+      }
       await b.settle();
       return null;
     },
