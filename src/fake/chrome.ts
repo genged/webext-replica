@@ -9,7 +9,8 @@
 import { Browser } from './browser.js';
 import { schemas } from '../generated/schemas.js';
 import { namespaceSurface } from '../generated/type-data.js';
-import { permissionGatedMembers, recordedMembers } from '../generated/surface.js';
+import { manifestV2Members, manifestV2Namespaces, pageOnlyMembers, permissionGatedMembers, recordedMembers } from '../generated/surface.js';
+import { ManifestV2Error } from '../errors.js';
 import { TabStrip, createTabsApi, createWindowsApi } from './tabs.js';
 import { StorageState, createStorageApi } from './storage.js';
 import { createRuntimeApi } from './runtime.js';
@@ -21,7 +22,7 @@ import { createI18nApi } from './i18n.js';
 import { createOffscreenApi } from './offscreen.js';
 import { createWebNavigationApi } from './webnavigation.js';
 import { createScriptingApi } from './scripting.js';
-import { RuleState, createDnrApi, createWebRequestApi } from './network.js';
+import { RuleState, createDnrApi, createWebRequestApi, loadStaticRulesets } from './network.js';
 import { createDownloadsApi } from './downloads.js';
 import { createUserScriptsApi } from './userscripts.js';
 import { createBookmarksApi, createCookiesApi, createHistoryApi, createIdentityApi, createIdleApi, createSessionsApi } from './profile.js';
@@ -57,6 +58,51 @@ function namespaceVisible(b: Browser, key: string): boolean {
   return false;
 }
 
+/** What replaces each MV2 API in MV3 (Chrome's migration guide). */
+const MV3_REPLACEMENT: Record<string, string> = {
+  browserAction: 'chrome.action',
+  pageAction: 'chrome.action',
+  declarativeWebRequest: 'chrome.declarativeNetRequest',
+  'tabs.executeScript': 'chrome.scripting.executeScript',
+  'tabs.insertCSS': 'chrome.scripting.insertCSS',
+  'tabs.removeCSS': 'chrome.scripting.removeCSS',
+  'tabs.getSelected': 'chrome.tabs.query({ active: true, currentWindow: true })',
+  'tabs.getAllInWindow': 'chrome.tabs.query({ windowId })',
+  'tabs.sendRequest': 'chrome.tabs.sendMessage',
+  'tabs.onSelectionChanged': 'chrome.tabs.onActivated',
+  'tabs.onActiveChanged': 'chrome.tabs.onActivated',
+  'tabs.onHighlightChanged': 'chrome.tabs.onHighlighted',
+  'extension.sendRequest': 'chrome.runtime.sendMessage',
+  'extension.onRequest': 'chrome.runtime.onMessage',
+  'extension.onRequestExternal': 'chrome.runtime.onMessageExternal',
+  'extension.getURL': 'chrome.runtime.getURL',
+  'extension.lastError': 'chrome.runtime.lastError',
+  'extension.getExtensionTabs': 'chrome.runtime.getContexts({ contextTypes: ["TAB"] })',
+};
+
+const mv2Error = (name: string) => new ManifestV2Error(`chrome.${name}`, MV3_REPLACEMENT[name]);
+
+/** Manifest keys that only Manifest V2 has, and their MV3 replacement. */
+const MV2_MANIFEST_KEYS: Record<string, string> = {
+  browser_action: '"action"',
+  page_action: '"action"',
+  'background.scripts': '"background": { "service_worker": "…" }',
+  'background.page': '"background": { "service_worker": "…" }',
+  'background.persistent': '"background": { "service_worker": "…" } (service workers are never persistent)',
+};
+
+/** webext-replica runs Manifest V3 extensions only: refuse an MV2 manifest up front. */
+function checkManifest(m: Record<string, any> | undefined) {
+  if (!m) return;
+  if (m.manifest_version !== undefined && m.manifest_version !== 3) {
+    throw new ManifestV2Error(`"manifest_version": ${JSON.stringify(m.manifest_version)}`, '"manifest_version": 3');
+  }
+  for (const [key, replacement] of Object.entries(MV2_MANIFEST_KEYS)) {
+    const [top, sub] = key.split('.');
+    if (sub ? m[top] && typeof m[top] === 'object' && sub in m[top] : top in m) throw new ManifestV2Error(`The manifest key "${key}"`, replacement);
+  }
+}
+
 /**
  * Make each namespace show exactly the members Chrome shows a service worker
  * (runtime/namespaces, src/generated/surface.ts): drop the rest (MV2-only members such as
@@ -67,7 +113,7 @@ function conformToRecorded(b: Browser, c: Record<string, unknown>) {
   for (const [ns, members] of Object.entries(recordedMembers)) {
     const obj = c[ns] as Record<string, unknown> | undefined;
     if (!obj || typeof obj !== 'object') continue;
-    const keep = new Set(members);
+    const keep = new Set([...members, ...(pageOnlyMembers[ns] ?? [])]);
     for (const k of Object.keys(obj)) if (!keep.has(k)) delete obj[k];
     for (const k of members) {
       if (k in obj) continue;
@@ -87,16 +133,32 @@ function conformToRecorded(b: Browser, c: Record<string, unknown>) {
         obj[k] = stub;
       }
     }
-    const gated = Object.entries(permissionGatedMembers).filter(([name]) => name.startsWith(ns + '.'));
-    if (gated.length) {
-      const hidden = (k: string | symbol) => gated.some(([name, perm]) => name === `${ns}.${String(k)}` && !b.hasPermission(perm) && !!b.options.manifest);
-      c[ns] = new Proxy(obj, {
-        get: (t, k) => (hidden(k) ? undefined : Reflect.get(t, k)),
-        has: (t, k) => !hidden(k) && Reflect.has(t, k),
-        ownKeys: (t) => Reflect.ownKeys(t).filter((k) => !hidden(k)),
-        getOwnPropertyDescriptor: (t, k) => (hidden(k) ? undefined : Reflect.getOwnPropertyDescriptor(t, k)),
+    // runtime/namespaces-page: some members exist only on extension pages, not in the worker.
+    const pageOnly = new Set(pageOnlyMembers[ns] ?? []);
+    for (const k of pageOnly) {
+      if (k in obj) continue;
+      const stub = b.plain(`${ns}.${k}`, () => {
+        throw b.unsupported(`${ns}.${k}`);
       });
+      (stub as any)[UNSUPPORTED] = true;
+      obj[k] = stub;
     }
+    const mv2 = new Set(manifestV2Members.filter((n) => n.startsWith(ns + '.')).map((n) => n.slice(ns.length + 1)));
+    const gated = Object.entries(permissionGatedMembers).filter(([name]) => name.startsWith(ns + '.'));
+    const hidden = (k: string | symbol) =>
+      (typeof k === 'string' && pageOnly.has(k) && !b.currentContext().startsWith('page:')) ||
+      gated.some(([name, perm]) => name === `${ns}.${String(k)}` && !b.hasPermission(perm) && !!b.options.manifest);
+    c[ns] = new Proxy(obj, {
+      get: (t, k) => {
+        // An MV2 API is absent, as in Chrome ('in' and Object.keys don't see it), but using
+        // it fails the test with what to use instead.
+        if (typeof k === 'string' && mv2.has(k)) throw mv2Error(`${ns}.${k}`);
+        return hidden(k) ? undefined : Reflect.get(t, k);
+      },
+      has: (t, k) => !hidden(k) && Reflect.has(t, k),
+      ownKeys: (t) => Reflect.ownKeys(t).filter((k) => !hidden(k)),
+      getOwnPropertyDescriptor: (t, k) => (hidden(k) ? undefined : Reflect.getOwnPropertyDescriptor(t, k)),
+    });
   }
 }
 
@@ -130,7 +192,7 @@ function unsupportedNamespace(b: Browser, ns: string, surface: { functions: stri
 export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
-  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts',
+  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts', 'extension',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -142,15 +204,18 @@ export const FIRED_EVENTS = new Set([
   'tabs.onDetached', 'tabs.onAttached', 'tabs.onRemoved', 'tabs.onReplaced', 'tabs.onZoomChange', 'windows.onBoundsChanged',
   'windows.onCreated', 'windows.onRemoved', 'windows.onFocusChanged',
   'storage.onChanged', 'storage.local.onChanged', 'storage.sync.onChanged', 'storage.session.onChanged', 'storage.managed.onChanged',
-  'runtime.onMessage', 'runtime.onMessageExternal', 'runtime.onInstalled', 'runtime.onConnect',
+  'runtime.onUserScriptMessage', 'runtime.onUserScriptConnect', 'runtime.onEnabled', 'runtime.onExtensionLoaded',
+  'runtime.onMessage', 'runtime.onMessageExternal', 'runtime.onInstalled', 'runtime.onConnect', 'runtime.onConnectExternal',
   'runtime.Port.onMessage', 'runtime.Port.onDisconnect',
   'alarms.onAlarm', 'notifications.onClicked', 'notifications.onClosed', 'notifications.onButtonClicked',
   'action.onClicked', 'permissions.onAdded', 'permissions.onRemoved',
+  'webNavigation.onHistoryStateUpdated', 'webNavigation.onReferenceFragmentUpdated', 'webNavigation.onCreatedNavigationTarget',
   'webNavigation.onBeforeNavigate', 'webNavigation.onCommitted', 'webNavigation.onDOMContentLoaded', 'webNavigation.onCompleted', 'webNavigation.onErrorOccurred',
-  'contextMenus.onClicked', 'commands.onCommand',
+  'contextMenus.onClicked', 'commands.onCommand', 'action.onUserSettingsChanged', 'bookmarks.onChildrenReordered', 'sidePanel.onOpened', 'sidePanel.onClosed',
   'cookies.onChanged', 'bookmarks.onCreated', 'bookmarks.onChanged', 'bookmarks.onMoved', 'bookmarks.onRemoved',
   'webRequest.onBeforeRequest', 'webRequest.onBeforeSendHeaders', 'webRequest.onSendHeaders', 'webRequest.onHeadersReceived',
-  'webRequest.onResponseStarted', 'webRequest.onBeforeRedirect', 'webRequest.onCompleted', 'webRequest.onErrorOccurred',
+  'webRequest.onResponseStarted', 'webRequest.onBeforeRedirect', 'webRequest.onCompleted', 'webRequest.onErrorOccurred', 'webRequest.onAuthRequired',
+  'declarativeNetRequest.onRuleMatchedDebug', 'downloads.onDeterminingFilename',
   'downloads.onCreated', 'downloads.onChanged', 'downloads.onErased',
   'history.onVisited', 'history.onVisitRemoved', 'sessions.onChanged', 'idle.onStateChanged',
   'tabGroups.onCreated', 'tabGroups.onUpdated', 'tabGroups.onMoved', 'tabGroups.onRemoved',
@@ -186,6 +251,20 @@ function enums(ns: string): Record<string, Record<string, string>> {
   return out;
 }
 
+/** chrome.extension, MV3's remains (cases/runtime/extension, runtime/page-only). */
+function createExtensionApi(b: Browser) {
+  return {
+    inIncognitoContext: false,
+    // runtime/extension: true for the recorder's unpacked extension (the user can turn it off).
+    isAllowedFileSchemeAccess: b.api('extension', 'isAllowedFileSchemeAccess', () => b.options.fileSchemeAccess ?? true),
+    isAllowedIncognitoAccess: b.api('extension', 'isAllowedIncognitoAccess', () => false),
+    setUpdateUrlData: b.api('extension', 'setUpdateUrlData', () => undefined, { sync: true }),
+    // One realm here, so each open extension page's window is globalThis.
+    getViews: b.api('extension', 'getViews', () => [...b.pageTabs.values()].filter((info) => b.tabs.has(info.tabId)).map(() => globalThis), { sync: true }),
+    getBackgroundPage: b.api('extension', 'getBackgroundPage', () => null, { sync: true }),
+  };
+}
+
 /** Merge objects keeping getters live (spread would read them once). */
 function merge(...parts: Record<string, unknown>[]): Record<string, unknown> {
   const out = {};
@@ -194,6 +273,7 @@ function merge(...parts: Record<string, unknown>[]): Record<string, unknown> {
 }
 
 export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakeParts } {
+  checkManifest(b.options.manifest as Record<string, any> | undefined);
   const strip = new TabStrip(b);
   b.strip = strip;
   const storage = new StorageState();
@@ -216,7 +296,9 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.i18n = fillFromSchema(b, 'i18n', createI18nApi(b));
   c.contextMenus = fillFromSchema(b, 'contextMenus', merge(enums('contextMenus'), createContextMenusApi(b, menus)));
   c.commands = fillFromSchema(b, 'commands', createCommandsApi(b));
+  c.extension = fillFromSchema(b, 'extension', merge(enums('extension'), createExtensionApi(b)));
   b.rules = new RuleState();
+  loadStaticRulesets(b, b.rules);
   c.declarativeNetRequest = fillFromSchema(b, 'declarativeNetRequest', merge(enums('declarativeNetRequest'), createDnrApi(b, b.rules)));
   c.webRequest = fillFromSchema(b, 'webRequest', merge(enums('webRequest'), createWebRequestApi(b)));
   c.downloads = fillFromSchema(b, 'downloads', merge(enums('downloads'), createDownloadsApi(b)));
@@ -236,6 +318,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   for (const [typedName, surface] of Object.entries(namespaceSurface)) {
     const ns = typedName === '_debugger' ? 'debugger' : typedName; // `debugger` is reserved in TypeScript
     const [top, ...rest] = ns.split('.');
+    if (manifestV2Namespaces.includes(top)) continue;
     if (!rest.length) {
       if (!(top in c)) c[top] = unsupportedNamespace(b, ns, surface);
       continue;
@@ -258,7 +341,10 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   // (tabs/no-tabs-permission: chrome.alarms is undefined without "alarms").
   const visible = (k: string | symbol) => typeof k !== 'string' || namespaceVisible(b, k);
   b.chrome = new Proxy(c, {
-    get: (t, k) => (visible(k) ? Reflect.get(t, k) : undefined),
+    get: (t, k) => {
+      if (typeof k === 'string' && manifestV2Namespaces.includes(k)) throw mv2Error(k);
+      return visible(k) ? Reflect.get(t, k) : undefined;
+    },
     has: (t, k) => visible(k) && Reflect.has(t, k),
     ownKeys: (t) => Reflect.ownKeys(t).filter(visible),
     getOwnPropertyDescriptor: (t, k) => (visible(k) ? Reflect.getOwnPropertyDescriptor(t, k) : undefined),

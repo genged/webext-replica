@@ -8,6 +8,12 @@ import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
 import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
+import { clickNotification, pinAction, pressShortcut } from '../fake/ui.js';
+import { disableExtension, enableExtension } from '../fake/worker.js';
+import { clickMenuItem, contextMenuKeys, type MenuClickOptions } from '../fake/menus.js';
+import { managedSchema, setManagedPolicy } from '../fake/storage.js';
+import { connectExternal, sendExternalMessage } from '../fake/external.js';
+import { fragment, historyState, openFromPage } from '../fake/pagescript.js';
 import { WORKER, pageContext } from '../fake/context.js';
 import type { WorkerLoader, WorkerState } from '../fake/worker.js';
 import type { ContentLoader } from '../fake/content.js';
@@ -41,6 +47,8 @@ export interface ReplicaOptions {
   failingHosts?: Record<string, string>;
   /** The user turned on "Allow User Scripts" for the extension (chrome.userScripts exists only then). */
   userScriptsEnabled?: boolean;
+  /** Hosts that answer 401 until a webRequest.onAuthRequired listener gives credentials. */
+  authHosts?: BrowserOptions['authHosts'];
   /** Where chrome.downloads saves files. */
   downloadsDir?: string;
   /** Bodies for downloaded URLs: { 'https://a.test/x.json': { body: '{}', mime: 'application/json' } }. */
@@ -115,6 +123,7 @@ export class Replica {
       uiLocale: options.uiLocale,
       failingHosts: options.failingHosts,
       downloadsDir: options.downloadsDir,
+      authHosts: options.authHosts,
       userScriptsEnabled: options.userScriptsEnabled,
       downloads: options.downloads,
     };
@@ -303,34 +312,23 @@ export class Replica {
       return undefined;
     },
     clickNotification: async (id: string, buttonIndex?: number) => {
-      this.browser.contexts.withGesture(() => {
-        if (buttonIndex === undefined) this.browser.event('notifications.onClicked').dispatch(id);
-        else this.browser.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
-      });
+      clickNotification(this.browser, id, buttonIndex);
       await this.settle();
     },
     /**
      * Click a context menu item (contextMenus.onClicked with Chrome's documented OnClickData).
      * A checkbox or radio item toggles first. Clicks can't be recorded, so this is unverified.
      */
-    clickMenuItem: async (menuItemId: string | number, opts: { tabId?: number; selectionText?: string; linkUrl?: string; srcUrl?: string; mediaType?: string; editable?: boolean } = {}) => {
-      const item = this.parts.menus.items.get(String(menuItemId));
-      if (!item) throw new Error(`replica.user.clickMenuItem: no menu item with id ${menuItemId}`);
-      const w = this.strip.resolveWindow(undefined);
-      const t = this.browser.tabs.get(opts.tabId ?? w.activeTabId!);
-      const info: Record<string, unknown> = { editable: opts.editable ?? false, frameId: 0, menuItemId: item.id, pageUrl: t?.url };
-      if (item.parentId !== undefined) info.parentMenuItemId = item.parentId;
-      for (const k of ['selectionText', 'linkUrl', 'srcUrl', 'mediaType'] as const) if (opts[k] !== undefined) info[k] = opts[k];
-      if (item.type === 'checkbox' || item.type === 'radio') {
-        info.wasChecked = !!item.checked;
-        item.checked = item.type === 'radio' ? true : !item.checked;
-        info.checked = item.checked;
-      }
-      const tab = t && this.strip.toTab(t);
-      this.browser.contexts.withGesture(() => this.browser.event('contextMenus.onClicked').dispatch(info, tab));
+    clickMenuItem: async (menuItemId: string | number, opts: MenuClickOptions = {}) => {
+      clickMenuItem(this.browser, this.parts.menus, this.strip, menuItemId, opts);
       await this.settle();
     },
-    /** Press a manifest command's shortcut (commands.onCommand with the active tab). Unverified. */
+    /** Press keys ('Ctrl+Shift+Y'): the manifest command with that shortcut runs (commands/press). */
+    pressKeys: async (keys: string) => {
+      if (!pressShortcut(this.browser, this.parts.ui, this.strip, keys)) throw new Error(`replica.user.pressKeys: no command in the manifest has the shortcut ${keys}`);
+      await this.settle();
+    },
+    /** Press a manifest command's shortcut (commands.onCommand with the active tab). */
     pressCommand: async (name: string) => {
       const cmds = (this.browser.manifest.commands ?? {}) as Record<string, unknown>;
       if (!(name in cmds)) throw new Error(`replica.user.pressCommand: the manifest has no command "${name}"`);
@@ -339,11 +337,36 @@ export class Replica {
       this.browser.contexts.withGesture(() => this.browser.event('commands.onCommand').dispatch(name, t && this.strip.toTab(t)));
       await this.settle();
     },
-    /** The user goes idle, locks the screen, or comes back (idle.onStateChanged). Unverified. */
+    /** Turn the extension off on chrome://extensions: the worker stops, session storage is cleared. */
+    disableExtension: async () => {
+      disableExtension(this.browser, this.parts.storage.areas.session);
+      await this.settle();
+    },
+    /** ...and on: a new worker instance gets runtime.onEnabled and onExtensionLoaded({ reason: 'enable' }). */
+    enableExtension: async () => {
+      await enableExtension(this.browser);
+    },
+    /** Grant the extension a site on chrome://extensions (permissions.onAdded). */
+    grantSite: async (origin: string) => {
+      grant(this.browser, { origins: [origin] });
+      await this.settle();
+    },
+    /** Pin or unpin the toolbar button (action.onUserSettingsChanged). */
+    pinAction: async (pinned: boolean) => {
+      pinAction(this.browser, this.parts.ui, pinned);
+      await this.settle();
+    },
+    /** "Sort by name" in the bookmark manager (bookmarks.onChildrenReordered). */
+    sortBookmarks: async (folderId: string) => {
+      this.browser.sortBookmarks!(folderId);
+      await this.settle();
+    },
+    /**
+     * The user comes back ('active'), goes idle, or locks the screen (idle.onStateChanged).
+     * Without it the user is idle once the detection interval has passed since the browser started.
+     */
     setIdleState: async (state: 'active' | 'idle' | 'locked') => {
-      if (this.browser.idleState === state) return;
-      this.browser.idleState = state;
-      this.browser.event('idle.onStateChanged').dispatch(state);
+      this.browser.idle?.set(state);
       await this.settle();
     },
     /** Run code as if the user just clicked something (permissions.request needs this). */
@@ -422,6 +445,54 @@ export class Replica {
     /** Requests the extension made, in order. */
     requests: () => this.parts.prompt.requests,
     has: (p: string) => this.browser.hasPermission(p),
+  };
+
+  // ------------------------------------------------------------------ the administrator
+
+  readonly admin = {
+    /**
+     * Set the extension's enterprise policy (chrome.storage.managed): values that don't fit the
+     * manifest's storage.managed_schema are dropped, and storage.onChanged reports the change.
+     * null removes the policy.
+     */
+    setPolicy: async (values: Record<string, unknown> | null) => {
+      setManagedPolicy(this.browser, this.parts.storage, values, managedSchema(this.browser));
+      await this.settle();
+    },
+  };
+
+  // ------------------------------------------------------------------ page scripts
+
+  /**
+   * What the page in a tab does with its own script (the replica runs no page scripts):
+   * history changes, fragment changes and window.open, with Chrome's webNavigation events.
+   */
+  inPage(tabId: number) {
+    const t = () => this.strip.tab(tabId);
+    return {
+      pushState: async (url: string) => (historyState(this.browser, t(), url, false), this.settle()),
+      replaceState: async (url: string) => (historyState(this.browser, t(), url, true), this.settle()),
+      setHash: async (hash: string) => (fragment(this.browser, t(), hash), this.settle()),
+      open: async (url: string) => {
+        const tab = await openFromPage(this.browser, t(), url);
+        await this.settle();
+        return tab;
+      },
+    };
+  }
+
+  // ------------------------------------------------------------------ other extensions
+
+  /** Another extension messaging this one (runtime.onMessageExternal / onConnectExternal). */
+  readonly external = {
+    /** Another extension calls runtime.sendMessage(yourId, message). Resolves with your listener's response. */
+    sendMessage: async (message: unknown, opts: { extensionId?: string } = {}) => {
+      const r = await sendExternalMessage(this.browser, message, opts.extensionId);
+      await this.settle();
+      return r;
+    },
+    /** Another extension calls runtime.connect(yourId, { name }). Returns its end of the port. */
+    connect: (name = '', opts: { extensionId?: string } = {}) => connectExternal(this.browser, name, opts.extensionId) as unknown as chrome.runtime.Port,
   };
 
   // ------------------------------------------------------------------ what the user sees

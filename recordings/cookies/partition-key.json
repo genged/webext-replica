@@ -1,0 +1,48 @@
+{
+  "case": "cookies/partition-key",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "result": {
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "http://pk.test"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 7,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "Invalid `frameId`."
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "Invalid `tabId`."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "Either `documentId` or `tabId` must be specified."
+    }
+  ]
+}

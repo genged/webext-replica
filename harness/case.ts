@@ -48,7 +48,7 @@ export interface CaseOptions {
    * stopped, `wake` wakes it (a new tab: its top-level tabs.onCreated listener), and the
    * phase runs in the new worker instance.
    */
-  lifecycle?: { wake: 'tab'; phases: CaseFn[] };
+  lifecycle?: { wake: LifecycleWake; phases: CaseFn[] };
   /**
    * Orderings the case does NOT guarantee. Events listed in `perTab` keep their order
    * within each tab, but events for different tabs may interleave (parallel page loads),
@@ -78,7 +78,41 @@ export interface World {
   installed(): Promise<unknown>;
   /** The current service worker instance (harness/worker-script.ts). */
   worker(): import('./worker-script.js').WorkerInstance;
+  /**
+   * Do what a person does in the browser's own UI. The recorder does it from Chrome's pages
+   * (chrome://extensions, chrome://bookmarks) through Playwright; the fake through
+   * replica.user. See HostAction.
+   */
+  host(action: HostAction): Promise<unknown>;
 }
+
+/**
+ * Browser-UI actions a case can ask for (World.host). The recorder opens tabs to do most of
+ * them, so a case that uses one must not listen to tab or window events. Real keyboard and
+ * mouse input goes through the X server (recorder/xinput.ts): CDP input reaches a page, not
+ * Chrome's shortcuts or menus (an experiment with Ctrl+T).
+ */
+/**
+ * How a lifecycle case gets from one phase to the next: 'tab' stops the worker and wakes it
+ * with a new tab; 'disableEnable' turns the extension off and on again, as the user does on
+ * chrome://extensions. (runtime.reload() can't be recorded: Chrome leaves an extension loaded
+ * with --load-extension disabled after it reloads itself.)
+ */
+export type LifecycleWake = 'tab' | 'disableEnable';
+
+export type HostAction =
+  | { op: 'siteAccess'; access: 'ON_CLICK' | 'ON_ALL_SITES' } // chrome://extensions: "Site access"
+  | { op: 'grantHost'; origin: string } // chrome://extensions: allow one site (with site access "on click")
+  | { op: 'pinAction'; pinned: boolean } // pin or unpin the toolbar button
+  | { op: 'sortBookmarks'; folderId: string } // the bookmark manager's "Sort by name"
+  | { op: 'gesture'; call: string; args: unknown[] } // click a button on the extension's page, which makes the call (user activation)
+  | { op: 'externalMessage'; message: unknown } // another extension's worker sends runtime.sendMessage(thisExtension, message)
+  | { op: 'externalConnect'; name: string; messages: unknown[] } // another extension connects, posts, and reports what came back
+  | { op: 'pageScript'; tabId: number; action: 'pushState' | 'replaceState' | 'hash' | 'open'; url: string } // the page's own script
+  | { op: 'setPolicy'; values: Record<string, unknown> | null } // an administrator sets the extension's policy (storage.managed); null removes it
+  | { op: 'keys'; keys: string } // real key presses (XTEST) in the focused window: 'Control+Shift+y'
+  | { op: 'contextMenu'; keys: string[] } // a real right-click in the focused window's page, then keys in the menu
+  | { op: 'clickNotification'; at: 'body' | { button: number } }; // a real click on the notification popup
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */
@@ -105,6 +139,8 @@ export interface CaseContext {
   attempt(fn: () => unknown): Promise<void>;
   /** The current service worker instance: see harness/worker-script.ts. */
   worker(): import('./worker-script.js').WorkerInstance;
+  /** Do what a person does in the browser's UI (World.host). Not recorded; events it causes are. */
+  host(action: HostAction): Promise<unknown>;
   /** See World.now / World.wait / World.installed. */
   now(): number;
   installed(): Promise<unknown>;
@@ -330,6 +366,11 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
     now: () => world.now(),
     installed: () => world.installed(),
     worker: () => world.worker(),
+    async host(action) {
+      const r = await world.host(action);
+      await world.settle();
+      return r;
+    },
     async wait(ms) {
       await world.wait(ms);
       await world.settle();

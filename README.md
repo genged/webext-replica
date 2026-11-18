@@ -101,7 +101,10 @@ features.
 | Namespace | Does |
 | --- | --- |
 | `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`. Starting state, no events fired. |
-| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture` |
+| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture`, `setIdleState`, `grantSite`, `pinAction`, `sortBookmarks`, `disableExtension`, `enableExtension` |
+| `replica.inPage(tabId)` | `pushState`, `replaceState`, `setHash`, `open`: what the page's own script does (webNavigation events). |
+| `replica.external` | `sendMessage`, `connect`: another extension messaging yours. |
+| `replica.admin` | `setPolicy(values)`: an enterprise policy (`chrome.storage.managed`), checked against your managed schema. |
 | `replica.worker` | `start`, `idle`, `crash`, `wake`, `state`, `run`. Controls the MV3 service worker. |
 | `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time for alarms. |
 | `replica.permissions` | `grant`, `revoke`, `answerPrompt`, `requests`, `has` |
@@ -159,6 +162,15 @@ replica({ manifest: './manifest.json', pages: { 'offscreen.html': './src/offscre
 `chrome.i18n` reads `_locales` next to the manifest (or `extensionRoot`), in the UI
 locale `en-US` unless `uiLocale` says otherwise.
 
+## Manifest V3 only
+
+An MV2 manifest, or an MV2 API, fails the test with what to use instead:
+
+```
+ManifestV2Error: chrome.tabs.executeScript is a Manifest V2 API. Chrome removed it in Manifest V3, and webext-replica supports MV3 only.
+  Use chrome.scripting.executeScript instead.
+```
+
 ## Unverified behavior fails loudly
 
 ```
@@ -171,9 +183,12 @@ Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a recording from
 Chrome version), **unverified** (implemented, not yet verified), or **unsupported**. A test that
 touches anything but verified behavior fails with a pointer to its SPEC.md entry, unless
 you opt in. `allowUnverified` takes names (`'action.onClicked'`), namespaces (`'action'`) or
-`'*'`. Today the only unverified behaviors are events that only a user, an administrator or
-another extension can trigger (a toolbar or context-menu click, a keyboard shortcut, a
-managed-policy change), which the recorder can't produce in Chrome. `replica.user.*` fires them.
+`'*'`. Today nothing is unverified: every behavior desktop Chrome lets the recorder produce is
+recorded, including what only a person does. Real key presses and clicks go through the X
+server (XTEST): shortcuts, the toolbar button, context menus, notification popups. The recorder
+also acts in Chrome's own pages (site access and pinning on chrome://extensions, the bookmark
+manager, policies), clicks extension pages for user gestures, messages from another extension,
+and runs a page's own script. The gate stays for whatever a new Chrome version adds.
 
 To list every API your extension calls and its status:
 

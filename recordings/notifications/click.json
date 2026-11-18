@@ -1,0 +1,167 @@
+{
+  "case": "notifications/click",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "b0",
+        {
+          "buttons": [
+            {
+              "title": "First"
+            },
+            {
+              "title": "Second"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+          "message": "Click me",
+          "requireInteraction": true,
+          "title": "Replica",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "events": [
+        {
+          "args": [
+            "b0",
+            0
+          ],
+          "event": "notifications.onButtonClicked"
+        }
+      ],
+      "result": "b0"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b0": true
+      }
+    },
+    {
+      "args": [
+        "b0"
+      ],
+      "call": "notifications.clear",
+      "events": [
+        {
+          "args": [
+            "b0",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": true
+    },
+    {
+      "args": [
+        "b1",
+        {
+          "buttons": [
+            {
+              "title": "First"
+            },
+            {
+              "title": "Second"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+          "message": "Click me",
+          "requireInteraction": true,
+          "title": "Replica",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "events": [
+        {
+          "args": [
+            "b1",
+            1
+          ],
+          "event": "notifications.onButtonClicked"
+        }
+      ],
+      "result": "b1"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b1": true
+      }
+    },
+    {
+      "args": [
+        "b1"
+      ],
+      "call": "notifications.clear",
+      "events": [
+        {
+          "args": [
+            "b1",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": true
+    },
+    {
+      "args": [
+        "body",
+        {
+          "buttons": [
+            {
+              "title": "First"
+            },
+            {
+              "title": "Second"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+          "message": "Click me",
+          "requireInteraction": true,
+          "title": "Replica",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "events": [
+        {
+          "args": [
+            "body"
+          ],
+          "event": "notifications.onClicked"
+        }
+      ],
+      "result": "body"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "body": true
+      }
+    },
+    {
+      "args": [
+        "body"
+      ],
+      "call": "notifications.clear",
+      "events": [
+        {
+          "args": [
+            "body",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": true
+    }
+  ]
+}

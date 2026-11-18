@@ -17,6 +17,8 @@ export class UiState {
   title = new Map<Scope, string>();
   popup = new Map<Scope, string>();
   enabled = new Map<Scope, boolean>();
+  /** Whether the user pinned the toolbar button (action.getUserSettings). */
+  onToolbar = false;
   /** The popup action.openPopup() opened, if any. */
   popupOpen?: string;
 }
@@ -67,6 +69,24 @@ export function createNotificationsApi(b: Browser, s: UiState) {
   };
 }
 
+/** The user pins or unpins the toolbar button (action/user-settings). */
+export function pinAction(b: Browser, s: UiState, pinned: boolean) {
+  if (s.onToolbar === pinned) return;
+  s.onToolbar = pinned;
+  b.event('action.onUserSettingsChanged').dispatch({ isOnToolbar: pinned });
+}
+
+/**
+ * The user clicks a notification's body or one of its buttons (notifications/click):
+ * onClicked(id) or onButtonClicked(id, index), inside a user gesture. The notification stays.
+ */
+export function clickNotification(b: Browser, id: string, buttonIndex?: number) {
+  b.contexts.withGesture(() => {
+    if (buttonIndex === undefined) b.event('notifications.onClicked').dispatch(id);
+    else b.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
+  });
+}
+
 /** Badge colors: '#rgb', '#rrggbb', 'rgb()/rgba()' strings, or [r, g, b, a]. */
 export function parseColor(c: string | number[]): RGBA {
   if (Array.isArray(c)) return [c[0], c[1], c[2], c[3] ?? 255] as RGBA;
@@ -111,7 +131,13 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
   const popupUrl = (p: string) => (p ? `chrome-extension://${b.extensionId}/${p.replace(/^\//, '')}` : '');
   return {
     setBadgeText: api('action', 'setBadgeText', (d: { text?: string; tabId?: number }) => write(s.badgeText, d.tabId, d.text)),
-    getBadgeText: api('action', 'getBadgeText', (d: { tabId?: number }) => read(s.badgeText, d, () => '')),
+    // declarativeNetRequest/feedback: with displayActionCountAsBadgeText, a tab without its own
+    // badge text shows how many rules matched in it.
+    getBadgeText: api('action', 'getBadgeText', (d: { tabId?: number }) => {
+      const count = d.tabId !== undefined && b.rules?.countAsBadge ? b.rules.actionCount.get(d.tabId) : undefined;
+      if (count && !s.badgeText.has(d.tabId!)) return String(count);
+      return read(s.badgeText, d, () => '');
+    }),
     setBadgeBackgroundColor: api('action', 'setBadgeBackgroundColor', (d: { color: string | number[]; tabId?: number }) => write(s.badgeColor, d.tabId, parseColor(d.color))),
     getBadgeBackgroundColor: api('action', 'getBadgeBackgroundColor', (d: { tabId?: number }) => [...read(s.badgeColor, d, () => [0, 0, 0, 0] as RGBA)]),
     setBadgeTextColor: api('action', 'setBadgeTextColor', (d: { color: string | number[]; tabId?: number }) => write(s.badgeTextColor, d.tabId, parseColor(d.color))),
@@ -128,7 +154,7 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     enable: api('action', 'enable', (tabId?: number) => void s.enabled.set(scope(tabId), true)),
     disable: api('action', 'disable', (tabId?: number) => void s.enabled.set(scope(tabId), false)),
     isEnabled: api('action', 'isEnabled', (tabId?: number) => read(s.enabled, { tabId }, () => true)),
-    getUserSettings: api('action', 'getUserSettings', () => ({ isOnToolbar: false })),
+    getUserSettings: api('action', 'getUserSettings', () => ({ isOnToolbar: s.onToolbar })),
     setIcon: Object.assign(
       (details: { path?: unknown; imageData?: unknown; tabId?: number }, ...rest: unknown[]) => {
         // action/icon-popup: neither path nor imageData is a synchronous error.
@@ -150,4 +176,51 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     }),
     onClicked: b.event('action.onClicked'),
   };
+}
+
+/**
+ * The user clicks the toolbar button with no popup set (commands/press, via _execute_action's
+ * shortcut): action.onClicked with the focused window's active tab, inside a user gesture.
+ * Returns false when there is a popup to open instead, or the action is disabled.
+ */
+export function clickActionButton(b: Browser, s: UiState, strip: TabStrip): boolean {
+  const w = strip.resolveWindow(undefined);
+  const tabId = w.activeTabId!;
+  const popup = s.popup.get(tabId) ?? s.popup.get('default') ?? ((b.manifest.action as { default_popup?: string } | undefined)?.default_popup ?? '');
+  if (popup) return false;
+  if ((s.enabled.has(tabId) ? s.enabled.get(tabId) : s.enabled.get('default')) === false) return false;
+  const tab = strip.toTab(b.tabs.get(tabId)!);
+  b.contexts.withGesture(() => b.event('action.onClicked').dispatch(tab));
+  return true;
+}
+
+/** Normalized key chord: 'Control+Shift+y' and 'Ctrl+Shift+Y' are the same. */
+const chord = (k: string) =>
+  k
+    .split('+')
+    .map((p) => p.trim().toLowerCase().replace(/^control$/, 'ctrl').replace(/^command$/, 'ctrl'))
+    .sort()
+    .join('+');
+
+/**
+ * The user presses a key chord (commands/press): the manifest command it is the shortcut for
+ * fires commands.onCommand with the active tab; _execute_action clicks the toolbar button.
+ * Returns the command's name, or undefined if no command has that shortcut.
+ */
+export function pressShortcut(b: Browser, s: UiState, strip: TabStrip, keys: string): string | undefined {
+  const cmds = (b.manifest.commands ?? {}) as Record<string, { suggested_key?: Record<string, string> }>;
+  const name = Object.keys(cmds).find((n) => {
+    const k = cmds[n].suggested_key;
+    const shortcut = k?.linux ?? k?.default;
+    return shortcut !== undefined && chord(shortcut) === chord(keys);
+  });
+  if (!name) return undefined;
+  if (name === '_execute_action') {
+    clickActionButton(b, s, strip);
+    return name;
+  }
+  const w = strip.resolveWindow(undefined);
+  const t = b.tabs.get(w.activeTabId!);
+  b.contexts.withGesture(() => b.event('commands.onCommand').dispatch(name, t && strip.toTab(t)));
+  return name;
 }

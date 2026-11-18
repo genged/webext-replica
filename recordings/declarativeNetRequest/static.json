@@ -1,0 +1,181 @@
+{
+  "case": "declarativeNetRequest/static",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getEnabledRulesets",
+      "result": [
+        "ruleset_1"
+      ]
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getAvailableStaticRuleCount",
+      "result": 329998
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://static-block.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "ruleset_1"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://static-off.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "disableRulesetIds": [
+            "ruleset_1"
+          ],
+          "enableRulesetIds": [
+            "ruleset_2"
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateEnabledRulesets",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getEnabledRulesets",
+      "result": [
+        "ruleset_2"
+      ]
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://static-block.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://static-off.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "ruleset_2"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "enableRulesetIds": [
+            "nope"
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateEnabledRulesets",
+      "error": "Invalid ruleset id: nope."
+    },
+    {
+      "args": [
+        {
+          "disableRuleIds": [
+            2
+          ],
+          "rulesetId": "ruleset_1"
+        }
+      ],
+      "call": "declarativeNetRequest.updateStaticRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "rulesetId": "ruleset_1"
+        }
+      ],
+      "call": "declarativeNetRequest.getDisabledRuleIds",
+      "result": [
+        2
+      ]
+    },
+    {
+      "args": [
+        {
+          "enableRuleIds": [
+            2
+          ],
+          "rulesetId": "ruleset_1"
+        }
+      ],
+      "call": "declarativeNetRequest.updateStaticRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "rulesetId": "ruleset_1"
+        }
+      ],
+      "call": "declarativeNetRequest.getDisabledRuleIds",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "disableRuleIds": [
+            1
+          ],
+          "rulesetId": "nope"
+        }
+      ],
+      "call": "declarativeNetRequest.updateStaticRules",
+      "error": "Invalid ruleset id: nope."
+    },
+    {
+      "args": [
+        {
+          "rulesetId": "nope"
+        }
+      ],
+      "call": "declarativeNetRequest.getDisabledRuleIds",
+      "error": "Invalid ruleset id: nope."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "declarativeNetRequest.getDisabledRuleIds",
+      "error": "Error in invocation of declarativeNetRequest.getDisabledRuleIds(declarativeNetRequest.GetDisabledRuleIdsOptions options, optional function callback): Error at parameter 'options': Missing required property 'rulesetId'.",
+      "sync": true
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "case": "identity/accounts",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "identity.getAccounts",
+      "result": []
+    }
+  ]
+}

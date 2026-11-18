@@ -23,6 +23,9 @@ interface Item {
   error?: string;
 }
 
+/** A 1x1 transparent PNG: what getFileIcon answers (Chrome's is the OS's icon for the file type). */
+const ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+
 /** The body the fake's server sends (the same page tabs load). */
 const PAGE = { body: '<!doctype html>', mime: 'text/html' };
 
@@ -125,7 +128,16 @@ export function createDownloadsApi(b: Browser) {
           changed(d, { endTime: { current: d.endTime }, error: { current: d.error }, state: { current: 'interrupted', previous: 'in_progress' } });
           return;
         }
-        d.filename = finalName(o.filename, url, d.mime, o.conflictAction ?? 'uniquify');
+        let requested = o.filename;
+        let conflict = o.conflictAction ?? 'uniquify';
+        // downloads/extras: onDeterminingFilename listeners see the name Chrome would pick (no
+        // folder) and may suggest another.
+        const name = finalName(o.filename, url, d.mime, conflict).split('/').pop()!;
+        b.event('downloads.onDeterminingFilename').dispatch({ ...view(d, true), filename: name }, (s?: { filename?: string; conflictAction?: string }) => {
+          if (s?.filename) requested = s.filename;
+          if (s?.conflictAction) conflict = s.conflictAction;
+        });
+        d.filename = finalName(requested, url, d.mime, conflict);
         changed(d, { filename: { current: d.filename, previous: '' } });
         const size = Buffer.byteLength(body.body);
         d.bytesReceived = d.totalBytes = d.fileSize = size;
@@ -173,13 +185,36 @@ export function createDownloadsApi(b: Browser) {
     }),
     removeFile: b.api('downloads', 'removeFile', (id: number) => {
       const d = items.get(id);
-      if (!d || d.state !== 'complete') throw new Error('Download must be complete');
+      if (!d) throw new Error('Invalid downloadId');
+      if (!d.exists) throw new Error('Download file already deleted'); // downloads/extras
+      if (d.state !== 'complete') throw new Error('Download must be complete');
       d.exists = false;
       changed(d, { exists: { current: false, previous: true } });
       return undefined;
     }),
     onCreated: b.event('downloads.onCreated'),
     onChanged: b.event('downloads.onChanged'),
+    setUiOptions: b.api('downloads', 'setUiOptions', () => undefined),
+    // downloads/show: these open the OS file manager; even an unknown id answers undefined.
+    show: b.api('downloads', 'show', () => undefined),
+    showDefaultFolder: b.api('downloads', 'showDefaultFolder', () => undefined),
+    setShelfEnabled: b.api('downloads', 'setShelfEnabled', () => undefined),
+    // downloads/extras: opening a file needs a user gesture.
+    open: b.api('downloads', 'open', (id: number) => {
+      if (!b.contexts.inGesture()) throw new Error('User gesture required');
+      if (!items.has(id)) throw new Error('Invalid downloadId');
+      return undefined;
+    }),
+    // downloads/extras: on a download that isn't dangerous, acceptDanger erases it.
+    acceptDanger: b.api('downloads', 'acceptDanger', (id: number) => {
+      if (items.delete(id)) b.event('downloads.onErased').dispatch(id);
+      return undefined;
+    }),
+    getFileIcon: b.api('downloads', 'getFileIcon', (id: number, o: { size?: number } = {}) => {
+      if (o?.size !== undefined && o.size !== 16 && o.size !== 32) throw new Error('Invalid `size`. Must be either `16` or `32`.');
+      if (!items.get(id)?.filename) throw new Error('Invalid downloadId');
+      return ICON;
+    }),
     onErased: b.event('downloads.onErased'),
     onDeterminingFilename: b.event('downloads.onDeterminingFilename'),
   };

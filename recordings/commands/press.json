@@ -1,0 +1,61 @@
+{
+  "case": "commands/press",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "tidy",
+        {
+          "active": true,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": true,
+          "id": "$tab1",
+          "incognito": false,
+          "index": 0,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": true,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "keys.test",
+          "url": "http://keys.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "event": "commands.onCommand"
+    },
+    {
+      "args": [
+        {
+          "active": true,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": true,
+          "id": "$tab1",
+          "incognito": false,
+          "index": 0,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": true,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "keys.test",
+          "url": "http://keys.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "event": "action.onClicked"
+    }
+  ]
+}

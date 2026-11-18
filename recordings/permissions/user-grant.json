@@ -1,0 +1,120 @@
+{
+  "case": "permissions/user-grant",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "origins": [
+            "http://a.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "events": [
+        {
+          "args": [
+            {
+              "origins": [
+                "http://a.test/*"
+              ],
+              "permissions": []
+            }
+          ],
+          "event": "permissions.onRemoved"
+        }
+      ],
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://a.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "permissions.getAll",
+      "events": [
+        {
+          "args": [
+            {
+              "origins": [
+                "http://a.test/*"
+              ],
+              "permissions": []
+            }
+          ],
+          "event": "permissions.onAdded"
+        }
+      ],
+      "result": {
+        "origins": [],
+        "permissions": [
+          "storage"
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://a.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://a.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.remove",
+      "error": "You cannot remove required permissions."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://a.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://a.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "permissions.getAll",
+      "result": {
+        "origins": [
+          "http://a.test/*"
+        ],
+        "permissions": [
+          "storage"
+        ]
+      }
+    }
+  ]
+}

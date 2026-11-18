@@ -42,6 +42,8 @@ export interface TabState {
   groupId?: number;
   /** The current document's ID (a new one per navigation). */
   documentId?: string;
+  /** The split view the tab is in (tabs.createSplit), or -1. */
+  splitViewId?: number;
   /** The network error of the last load, if it failed. */
   navError?: string;
   /** Language tabs.detectLanguage reports ('und' when the page has no text). */
@@ -82,6 +84,14 @@ export interface BrowserOptions {
   messages?: Record<string, Record<string, { message: string; placeholders?: Record<string, { content: string }> }>>;
   /** The browser's UI language. Default 'en-US'. */
   uiLocale?: string;
+  /** @internal Where behavior statuses come from (default: SPEC.md's table). Tests of the gate replace it. */
+  statusOf?: (behavior: string) => BehaviorStatus | undefined;
+  /** Hosts that answer 401 until a webRequest.onAuthRequired listener gives credentials. */
+  authHosts?: Record<string, { realm: string; scheme?: string; username?: string; password?: string }>;
+  /** Static DNR rules by ruleset id, when the extension's files aren't on disk. */
+  staticRules?: Record<string, unknown[]>;
+  /** Whether the user allowed the extension file:// URLs (extension.isAllowedFileSchemeAccess). Default true, as for an unpacked extension. */
+  fileSchemeAccess?: boolean;
   /** Where chrome.downloads saves files. Default '/home/user/Downloads'. */
   downloadsDir?: string;
   /** Bodies the fake's server sends for downloads, by URL (default: a small HTML page). */
@@ -150,8 +160,14 @@ export class Browser {
   /** Called when a tab's navigation commits (history visits). */
   /** declarativeNetRequest rules, consulted by page loads. */
   rules?: import('./network.js').RuleState;
-  /** What chrome.idle.queryState reports (replica.user.setIdleState changes it). */
-  idleState: 'active' | 'idle' | 'locked' = 'active';
+  /** The bookmark manager's "Sort by name" for a folder (bookmarks.ts installs it). */
+  sortBookmarks?: (folderId: string) => void;
+  /** Idle detection (src/fake/profile.ts IdleMonitor); replica.user.setIdleState drives it. */
+  idle?: import('./profile.js').IdleMonitor;
+  /** The user turned the extension off (replica.user.disableExtension). */
+  disabled = false;
+  /** Called after virtual time moves (advanceClock). */
+  readonly clockHooks: Array<() => void> = [];
   readonly commitHooks: Array<(t: TabState) => void> = [];
   /** Called when a tab is closed on its own, not with its window (sessions). */
   readonly closeHooks: Array<(t: TabState, windowId: number, index: number) => void> = [];
@@ -276,7 +292,7 @@ export class Browser {
 
   /** Throw unless `behavior` is verified or explicitly allowed. */
   gate(behavior: string) {
-    const status = statusOf(behavior);
+    const status = (this.options.statusOf ?? statusOf)(behavior);
     if (status === 'verified') return;
     if (this.allowed(behavior)) return;
     if (status === 'unsupported' || status === undefined) throw this.unsupported(behavior);

@@ -1,0 +1,76 @@
+{
+  "case": "sidePanel/open-close",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "path": "/panel.html",
+          "windowId": "$win1"
+        }
+      ],
+      "event": "sidePanel.onOpened"
+    },
+    {
+      "note": "open",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open again",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    }
+  ]
+}

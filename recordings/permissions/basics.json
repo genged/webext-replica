@@ -16,6 +16,8 @@
           "contextMenus",
           "cookies",
           "downloads",
+          "downloads.open",
+          "downloads.shelf",
           "history",
           "identity",
           "idle",
@@ -27,10 +29,13 @@
           "webNavigation",
           "webRequest",
           "declarativeNetRequest",
+          "declarativeNetRequestFeedback",
           "tabGroups",
           "scripting",
           "offscreen",
           "sidePanel",
+          "downloads.ui",
+          "webRequestAuthProvider",
           "userScripts"
         ]
       }

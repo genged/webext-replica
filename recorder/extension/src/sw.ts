@@ -4,7 +4,7 @@
  * The recorder drives it over CDP with `self.__runCase(name)`.
  */
 import { cases } from '../../../cases/index.js';
-import { runCase, type World } from '../../../harness/case.js';
+import { runCase, type HostAction, type World } from '../../../harness/case.js';
 import { workerTopLevel } from '../../../harness/worker-script.js';
 
 // Top-level code first, as in a real extension: these listeners wake the worker.
@@ -14,12 +14,25 @@ const instance = workerTopLevel(chrome);
 let lastActivity = Date.now();
 const touch = () => { lastActivity = Date.now(); };
 for (const ns of [chrome.tabs, chrome.windows, chrome.runtime] as any[]) {
-  for (const k of Object.keys(ns)) if (k.startsWith('on') && ns[k]?.addListener) ns[k].addListener(touch);
+  // (Not the external events: a listener there would make every external message "received";
+  // cases/runtime/external measures what happens when nobody listens.)
+  for (const k of Object.keys(ns)) if (k.startsWith('on') && !/External$/.test(k) && ns[k]?.addListener) ns[k].addListener(touch);
 }
 chrome.storage?.onChanged.addListener(touch);
 
 // Captured at install, before any case runs (cases/runtime/on-installed).
 let installed: unknown = null;
+// What the first instance captured, handed to a later instance by the recorder at a case's
+// start (an earlier case may have restarted the extension). Not set between a case's phases,
+// so a worker woken mid-case still reports its own (cases/runtime/disable-enable).
+let installedAtStart: unknown = null;
+(self as any).__installedDetails = async () => {
+  await installedReady;
+  return installed ?? installedAtStart;
+};
+(self as any).__rememberInstall = (details: unknown) => {
+  installedAtStart = details;
+};
 const installedReady = new Promise<void>((resolve) => {
   chrome.runtime.onInstalled.addListener((details) => {
     installed = details;
@@ -30,8 +43,24 @@ const installedReady = new Promise<void>((resolve) => {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// World.host: the recorder (Node) polls this queue during a case, does the action in
+// Chrome's own pages, and answers through __hostDone.
+const hostQueue: Array<{ id: number; action: HostAction }> = [];
+const hostWaiting = new Map<number, (r: unknown) => void>();
+let hostNext = 1;
+(self as any).__hostTake = () => hostQueue.splice(0);
+(self as any).__hostDone = (id: number, result: unknown) => {
+  hostWaiting.get(id)?.(result);
+  hostWaiting.delete(id);
+};
+
 const world: World = {
   name: 'chrome',
+  host(action) {
+    const id = hostNext++;
+    hostQueue.push({ id, action });
+    return new Promise((resolve) => hostWaiting.set(id, resolve));
+  },
   async settle() {
     await sleep(25);
     const deadline = Date.now() + 3000;
@@ -46,7 +75,7 @@ const world: World = {
   worker: () => instance,
   async installed() {
     await installedReady;
-    return installed;
+    return installed ?? installedAtStart;
   },
   async openPage() {
     const w = (await chrome.windows.create({ url: chrome.runtime.getURL('page.html') }))!;

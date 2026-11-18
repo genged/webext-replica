@@ -22,7 +22,8 @@ export const behaviors = {
   "action.getBadgeText": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "declarativeNetRequest/feedback"
     ]
   },
   "action.getBadgeTextColor": {
@@ -46,7 +47,8 @@ export const behaviors = {
   "action.getUserSettings": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/user-settings"
     ]
   },
   "action.isEnabled": {
@@ -56,12 +58,16 @@ export const behaviors = {
     ]
   },
   "action.onClicked": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "commands/press"
+    ]
   },
   "action.onUserSettingsChanged": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "action/user-settings"
+    ]
   },
   "action.openPopup": {
     "status": "verified",
@@ -144,7 +150,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "alarms/create-get-clear",
-      "alarms/fire"
+      "alarms/fire",
+      "runtime/disable-enable"
     ]
   },
   "alarms.onAlarm": {
@@ -202,8 +209,10 @@ export const behaviors = {
     ]
   },
   "bookmarks.onChildrenReordered": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "bookmarks/sort"
+    ]
   },
   "bookmarks.onCreated": {
     "status": "verified",
@@ -262,18 +271,23 @@ export const behaviors = {
     ]
   },
   "commands.onCommand": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "commands/press"
+    ]
   },
   "contextMenus.create": {
     "status": "verified",
     "cases": [
+      "contextMenus/click",
       "contextMenus/items"
     ]
   },
   "contextMenus.onClicked": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "contextMenus/click"
+    ]
   },
   "contextMenus.remove": {
     "status": "verified",
@@ -312,8 +326,10 @@ export const behaviors = {
     ]
   },
   "cookies.getPartitionKey": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "cookies/partition-key"
+    ]
   },
   "cookies.onChanged": {
     "status": "verified",
@@ -336,12 +352,15 @@ export const behaviors = {
   "declarativeNetRequest.getAvailableStaticRuleCount": {
     "status": "verified",
     "cases": [
-      "declarativeNetRequest/rules"
+      "declarativeNetRequest/rules",
+      "declarativeNetRequest/static"
     ]
   },
   "declarativeNetRequest.getDisabledRuleIds": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/static"
+    ]
   },
   "declarativeNetRequest.getDynamicRules": {
     "status": "verified",
@@ -352,17 +371,21 @@ export const behaviors = {
   "declarativeNetRequest.getEnabledRulesets": {
     "status": "verified",
     "cases": [
-      "declarativeNetRequest/rules"
+      "declarativeNetRequest/rules",
+      "declarativeNetRequest/static"
     ]
   },
   "declarativeNetRequest.getMatchedRules": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/feedback"
+    ]
   },
   "declarativeNetRequest.getSessionRules": {
     "status": "verified",
     "cases": [
-      "declarativeNetRequest/rules"
+      "declarativeNetRequest/rules",
+      "runtime/disable-enable"
     ]
   },
   "declarativeNetRequest.isRegexSupported": {
@@ -372,17 +395,22 @@ export const behaviors = {
     ]
   },
   "declarativeNetRequest.onRuleMatchedDebug": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/feedback"
+    ]
   },
   "declarativeNetRequest.setExtensionActionOptions": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/feedback"
+    ]
   },
   "declarativeNetRequest.testMatchOutcome": {
     "status": "verified",
     "cases": [
-      "declarativeNetRequest/rules"
+      "declarativeNetRequest/rules",
+      "declarativeNetRequest/static"
     ]
   },
   "declarativeNetRequest.updateDynamicRules": {
@@ -392,22 +420,29 @@ export const behaviors = {
     ]
   },
   "declarativeNetRequest.updateEnabledRulesets": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/static"
+    ]
   },
   "declarativeNetRequest.updateSessionRules": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/feedback",
       "declarativeNetRequest/rules"
     ]
   },
   "declarativeNetRequest.updateStaticRules": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "declarativeNetRequest/static"
+    ]
   },
   "downloads.acceptDanger": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "downloads/extras"
+    ]
   },
   "downloads.cancel": {
     "status": "verified",
@@ -418,7 +453,8 @@ export const behaviors = {
   "downloads.download": {
     "status": "verified",
     "cases": [
-      "downloads/basics"
+      "downloads/basics",
+      "downloads/extras"
     ]
   },
   "downloads.erase": {
@@ -428,8 +464,10 @@ export const behaviors = {
     ]
   },
   "downloads.getFileIcon": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "downloads/extras"
+    ]
   },
   "downloads.onChanged": {
     "status": "verified",
@@ -444,18 +482,23 @@ export const behaviors = {
     ]
   },
   "downloads.onDeterminingFilename": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "downloads/extras"
+    ]
   },
   "downloads.onErased": {
     "status": "verified",
     "cases": [
-      "downloads/basics"
+      "downloads/basics",
+      "downloads/extras"
     ]
   },
   "downloads.open": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "downloads/extras"
+    ]
   },
   "downloads.pause": {
     "status": "verified",
@@ -466,7 +509,8 @@ export const behaviors = {
   "downloads.removeFile": {
     "status": "verified",
     "cases": [
-      "downloads/basics"
+      "downloads/basics",
+      "downloads/extras"
     ]
   },
   "downloads.resume": {
@@ -482,20 +526,58 @@ export const behaviors = {
     ]
   },
   "downloads.setShelfEnabled": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "downloads/extras"
+    ]
   },
   "downloads.setUiOptions": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "downloads/extras"
+    ]
   },
   "downloads.show": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "downloads/show"
+    ]
   },
   "downloads.showDefaultFolder": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "downloads/show"
+    ]
+  },
+  "extension.getBackgroundPage": {
+    "status": "verified",
+    "cases": [
+      "runtime/page-only"
+    ]
+  },
+  "extension.getViews": {
+    "status": "verified",
+    "cases": [
+      "runtime/page-only"
+    ]
+  },
+  "extension.isAllowedFileSchemeAccess": {
+    "status": "verified",
+    "cases": [
+      "runtime/extension"
+    ]
+  },
+  "extension.isAllowedIncognitoAccess": {
+    "status": "verified",
+    "cases": [
+      "runtime/extension"
+    ]
+  },
+  "extension.setUpdateUrlData": {
+    "status": "verified",
+    "cases": [
+      "runtime/extension"
+    ]
   },
   "history.addUrl": {
     "status": "verified",
@@ -574,8 +656,10 @@ export const behaviors = {
     ]
   },
   "identity.getAccounts": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "identity/accounts"
+    ]
   },
   "identity.getAuthToken": {
     "status": "verified",
@@ -611,41 +695,44 @@ export const behaviors = {
       "identity/basics"
     ]
   },
-  "idle.getAutoLockDelay": {
-    "status": "unsupported",
-    "cases": []
-  },
   "idle.onStateChanged": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "idle/goes-idle"
+    ]
   },
   "idle.queryState": {
     "status": "verified",
     "cases": [
-      "idle/basics"
+      "idle/basics",
+      "idle/goes-idle"
     ]
   },
   "idle.setDetectionInterval": {
     "status": "verified",
     "cases": [
-      "idle/basics"
+      "idle/basics",
+      "idle/goes-idle"
     ]
   },
   "notifications.clear": {
     "status": "verified",
     "cases": [
+      "notifications/click",
       "notifications/lifecycle"
     ]
   },
   "notifications.create": {
     "status": "verified",
     "cases": [
+      "notifications/click",
       "notifications/lifecycle"
     ]
   },
   "notifications.getAll": {
     "status": "verified",
     "cases": [
+      "notifications/click",
       "notifications/lifecycle"
     ]
   },
@@ -656,16 +743,21 @@ export const behaviors = {
     ]
   },
   "notifications.onButtonClicked": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/click"
+    ]
   },
   "notifications.onClicked": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/click"
+    ]
   },
   "notifications.onClosed": {
     "status": "verified",
     "cases": [
+      "notifications/click",
       "notifications/lifecycle"
     ]
   },
@@ -710,27 +802,34 @@ export const behaviors = {
   "permissions.contains": {
     "status": "verified",
     "cases": [
-      "permissions/basics"
+      "permissions/basics",
+      "permissions/user-grant"
     ]
   },
   "permissions.getAll": {
     "status": "verified",
     "cases": [
-      "permissions/basics"
+      "permissions/basics",
+      "permissions/user-grant"
     ]
   },
   "permissions.onAdded": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "permissions/user-grant"
+    ]
   },
   "permissions.onRemoved": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "permissions/user-grant"
+    ]
   },
   "permissions.remove": {
     "status": "verified",
     "cases": [
-      "permissions/basics"
+      "permissions/basics",
+      "permissions/user-grant"
     ]
   },
   "permissions.removeHostAccessRequest": {
@@ -761,8 +860,10 @@ export const behaviors = {
     ]
   },
   "runtime.getBackgroundPage": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/page-only"
+    ]
   },
   "runtime.getContexts": {
     "status": "verified",
@@ -777,8 +878,10 @@ export const behaviors = {
     ]
   },
   "runtime.getPackageDirectoryEntry": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/page-only"
+    ]
   },
   "runtime.getPlatformInfo": {
     "status": "verified",
@@ -799,10 +902,6 @@ export const behaviors = {
       "runtime/misc"
     ]
   },
-  "runtime.markListenerRegistrationComplete": {
-    "status": "unsupported",
-    "cases": []
-  },
   "runtime.onBrowserUpdateAvailable": {
     "status": "unsupported",
     "cases": []
@@ -816,20 +915,26 @@ export const behaviors = {
     ]
   },
   "runtime.onConnectExternal": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/external"
+    ]
   },
   "runtime.onConnectNative": {
     "status": "unsupported",
     "cases": []
   },
   "runtime.onEnabled": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/disable-enable"
+    ]
   },
   "runtime.onExtensionLoaded": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/disable-enable"
+    ]
   },
   "runtime.onInstalled": {
     "status": "verified",
@@ -848,8 +953,10 @@ export const behaviors = {
     ]
   },
   "runtime.onMessageExternal": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/external"
+    ]
   },
   "runtime.onRestartRequired": {
     "status": "unsupported",
@@ -872,12 +979,16 @@ export const behaviors = {
     "cases": []
   },
   "runtime.onUserScriptConnect": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "userScripts/execute"
+    ]
   },
   "runtime.onUserScriptMessage": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "userScripts/execute"
+    ]
   },
   "runtime.openOptionsPage": {
     "status": "verified",
@@ -1033,8 +1144,11 @@ export const behaviors = {
     ]
   },
   "sidePanel.close": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "sidePanel/close",
+      "sidePanel/open-close"
+    ]
   },
   "sidePanel.getLayout": {
     "status": "verified",
@@ -1055,12 +1169,16 @@ export const behaviors = {
     ]
   },
   "sidePanel.onClosed": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "sidePanel/open-close"
+    ]
   },
   "sidePanel.onOpened": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "sidePanel/open-close"
+    ]
   },
   "sidePanel.open": {
     "status": "verified",
@@ -1091,6 +1209,7 @@ export const behaviors = {
   "storage.local.get": {
     "status": "verified",
     "cases": [
+      "runtime/disable-enable",
       "storage/areas",
       "storage/edge-values",
       "storage/get-keys",
@@ -1166,7 +1285,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "storage/areas",
-      "storage/edge-values"
+      "storage/edge-values",
+      "storage/managed-policy"
     ]
   },
   "storage.managed.getBytesInUse": {
@@ -1182,8 +1302,10 @@ export const behaviors = {
     ]
   },
   "storage.managed.onChanged": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "storage/managed-policy"
+    ]
   },
   "storage.managed.remove": {
     "status": "verified",
@@ -1206,6 +1328,7 @@ export const behaviors = {
   "storage.onChanged": {
     "status": "verified",
     "cases": [
+      "storage/managed-policy",
       "storage/on-changed"
     ]
   },
@@ -1218,6 +1341,7 @@ export const behaviors = {
   "storage.session.get": {
     "status": "verified",
     "cases": [
+      "runtime/disable-enable",
       "storage/areas",
       "worker/restart-state"
     ]
@@ -1384,6 +1508,7 @@ export const behaviors = {
   "tabs.create": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/feedback",
       "declarativeNetRequest/rules",
       "generated/tabs-seq-1",
       "generated/tabs-seq-10",
@@ -1410,14 +1535,18 @@ export const behaviors = {
       "tabs/default-urls",
       "tabs/on-updated-load",
       "tabs/pin-events",
+      "tabs/split",
       "tabs/validation",
       "webNavigation/events",
+      "webRequest/auth",
       "webRequest/events"
     ]
   },
   "tabs.createSplit": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/split"
+    ]
   },
   "tabs.detectLanguage": {
     "status": "verified",
@@ -1454,10 +1583,6 @@ export const behaviors = {
       "tabs/duplicate"
     ]
   },
-  "tabs.executeScript": {
-    "status": "unsupported",
-    "cases": []
-  },
   "tabs.get": {
     "status": "verified",
     "cases": [
@@ -1469,22 +1594,16 @@ export const behaviors = {
       "tabs/on-updated-load",
       "tabs/update-url",
       "tabs/validation",
-      "webNavigation/events"
+      "webNavigation/events",
+      "webNavigation/page-script",
+      "webRequest/auth"
     ]
-  },
-  "tabs.getAllInWindow": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.getCurrent": {
     "status": "verified",
     "cases": [
       "runtime/manifest"
     ]
-  },
-  "tabs.getSelected": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.getZoom": {
     "status": "verified",
@@ -1539,10 +1658,6 @@ export const behaviors = {
       "tabs/highlight-update",
       "tabs/validation"
     ]
-  },
-  "tabs.insertCSS": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.move": {
     "status": "verified",
@@ -1605,10 +1720,6 @@ export const behaviors = {
       "tabs/update-active"
     ]
   },
-  "tabs.onActiveChanged": {
-    "status": "unsupported",
-    "cases": []
-  },
   "tabs.onAttached": {
     "status": "verified",
     "cases": [
@@ -1659,10 +1770,6 @@ export const behaviors = {
       "generated/windows-seq-6",
       "tabs/move-to-window"
     ]
-  },
-  "tabs.onHighlightChanged": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.onHighlighted": {
     "status": "verified",
@@ -1754,10 +1861,6 @@ export const behaviors = {
     "cases": [
       "tabs/discard-history-zoom"
     ]
-  },
-  "tabs.onSelectionChanged": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.onUpdated": {
     "status": "verified",
@@ -1857,10 +1960,6 @@ export const behaviors = {
       "tabs/validation"
     ]
   },
-  "tabs.removeCSS": {
-    "status": "unsupported",
-    "cases": []
-  },
   "tabs.sendMessage": {
     "status": "verified",
     "cases": [
@@ -1869,10 +1968,6 @@ export const behaviors = {
       "ports/content-script",
       "scripting/registered"
     ]
-  },
-  "tabs.sendRequest": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.setZoom": {
     "status": "verified",
@@ -1893,8 +1988,10 @@ export const behaviors = {
     ]
   },
   "tabs.unsplit": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "tabs/split"
+    ]
   },
   "tabs.update": {
     "status": "verified",
@@ -1937,12 +2034,15 @@ export const behaviors = {
   "userScripts.configureWorld": {
     "status": "verified",
     "cases": [
+      "userScripts/execute",
       "userScripts/register"
     ]
   },
   "userScripts.execute": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "userScripts/execute"
+    ]
   },
   "userScripts.getScripts": {
     "status": "verified",
@@ -1995,24 +2095,29 @@ export const behaviors = {
   "webNavigation.onBeforeNavigate": {
     "status": "verified",
     "cases": [
-      "webNavigation/events"
+      "webNavigation/events",
+      "webNavigation/page-script"
     ]
   },
   "webNavigation.onCommitted": {
     "status": "verified",
     "cases": [
-      "webNavigation/events"
+      "webNavigation/events",
+      "webNavigation/page-script"
     ]
   },
   "webNavigation.onCompleted": {
     "status": "verified",
     "cases": [
-      "webNavigation/events"
+      "webNavigation/events",
+      "webNavigation/page-script"
     ]
   },
   "webNavigation.onCreatedNavigationTarget": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "webNavigation/page-script"
+    ]
   },
   "webNavigation.onDOMContentLoaded": {
     "status": "verified",
@@ -2027,12 +2132,16 @@ export const behaviors = {
     ]
   },
   "webNavigation.onHistoryStateUpdated": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "webNavigation/page-script"
+    ]
   },
   "webNavigation.onReferenceFragmentUpdated": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "webNavigation/page-script"
+    ]
   },
   "webNavigation.onTabReplaced": {
     "status": "unsupported",
@@ -2049,8 +2158,10 @@ export const behaviors = {
     "cases": []
   },
   "webRequest.onAuthRequired": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "webRequest/auth"
+    ]
   },
   "webRequest.onBeforeRedirect": {
     "status": "verified",
@@ -2074,6 +2185,7 @@ export const behaviors = {
   "webRequest.onCompleted": {
     "status": "verified",
     "cases": [
+      "webRequest/auth",
       "webRequest/events"
     ]
   },

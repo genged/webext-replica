@@ -1,0 +1,87 @@
+{
+  "case": "tabs/split",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "active": false,
+          "url": "http://right.test/",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabs.create",
+      "result": {
+        "active": false,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": false,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pendingUrl": "http://right.test/",
+        "pinned": false,
+        "selected": false,
+        "splitViewId": -1,
+        "status": "loading",
+        "title": "",
+        "url": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        [
+          "$tab2",
+          "$tab1"
+        ]
+      ],
+      "call": "tabs.createSplit",
+      "result": "$split1"
+    },
+    {
+      "note": "split view ids",
+      "value": [
+        "set",
+        "set"
+      ]
+    },
+    {
+      "args": [
+        "$split1"
+      ],
+      "call": "tabs.unsplit",
+      "result": null
+    },
+    {
+      "note": "after unsplit",
+      "value": [
+        -1,
+        -1
+      ]
+    },
+    {
+      "args": [
+        [
+          "$tab2"
+        ]
+      ],
+      "call": "tabs.createSplit",
+      "error": "Error in invocation of tabs.createSplit(array tabIds, optional function callback): Error at parameter 'tabIds': Array must have at least 2 items; found 1.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$split2"
+      ],
+      "call": "tabs.unsplit",
+      "error": "No split view with id: $split2."
+    }
+  ]
+}

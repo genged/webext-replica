@@ -98,7 +98,7 @@ export class TabStrip {
       width: TAB_WIDTH,
       windowId: t.windowId,
     } as chrome.tabs.Tab;
-    (out as any).splitViewId = -1;
+    (out as any).splitViewId = t.splitViewId ?? -1;
     if (t.pendingUrl !== undefined) out.pendingUrl = t.pendingUrl;
     if (t.openerTabId !== undefined) out.openerTabId = t.openerTabId;
     if (t.favIconUrl !== undefined) out.favIconUrl = t.favIconUrl;
@@ -537,7 +537,7 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
         if (q.status !== undefined && t.status !== q.status) return;
         if (q.index !== undefined && index !== q.index) return;
         if (q.groupId !== undefined && (t.groupId ?? -1) !== q.groupId) return;
-        if ((q as any).splitViewId !== undefined && (q as any).splitViewId !== -1) return;
+        if ((q as any).splitViewId !== undefined && (t.splitViewId ?? -1) !== (q as any).splitViewId) return;
         if (q.title !== undefined) {
           if (!strip.canSeeUrl(t) || !globMatch(q.title, t.title)) return;
         }
@@ -770,6 +770,19 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       return format === 'png' ? `data:image/png;base64,${PNG_1X1}` : `data:image/jpeg;base64,${JPEG_1X1}`;
     }),
 
+    // tabs/split: two tabs share a split view; unsplit puts both back to -1.
+    createSplit: b.apiOr('tabs', 'createSplit', (tabIds: number[]) => {
+      const tabs = tabIds.map((id) => strip.tab(id));
+      const id = b.id();
+      for (const t of tabs) t.splitViewId = id;
+      return id;
+    }),
+    unsplit: b.apiOr('tabs', 'unsplit', (splitViewId: number) => {
+      const tabs = [...b.tabs.values()].filter((t) => t.splitViewId === splitViewId);
+      if (!tabs.length) throw new Error(`No split view with id: ${splitViewId}.`);
+      for (const t of tabs) t.splitViewId = -1;
+      return undefined;
+    }),
     detectLanguage: api('tabs', 'detectLanguage', (tabId?: number) => activeOr(tabId).language ?? 'und'),
 
     sendMessage: api('tabs', 'sendMessage', (tabId: number, message: unknown, options?: { frameId?: number; documentId?: string }) => {

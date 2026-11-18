@@ -73,4 +73,5 @@ export function advanceClock(b: Browser, s: AlarmState, ms: number) {
     fireDue(b, s);
   }
   b.now = end;
+  for (const hook of b.clockHooks) hook();
 }

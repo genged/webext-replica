@@ -7,6 +7,8 @@
  * and class instances keep only own enumerable properties; -0 becomes 0; typed arrays
  * and ArrayBuffers make set() reject.
  */
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Browser } from './browser.js';
 
 type Area = 'local' | 'sync' | 'session' | 'managed';
@@ -244,4 +246,60 @@ export function createStorageApi(b: Browser, state: StorageState) {
     onChanged: b.event('storage.onChanged'),
     AccessLevel: { TRUSTED_CONTEXTS: 'TRUSTED_CONTEXTS', TRUSTED_AND_UNTRUSTED_CONTEXTS: 'TRUSTED_AND_UNTRUSTED_CONTEXTS' },
   };
+}
+
+type JsonSchema = { type?: string; properties?: Record<string, JsonSchema>; items?: JsonSchema; additionalProperties?: JsonSchema };
+
+/** A value against the manifest's managed_schema (Chrome's policy schema subset). */
+function fitsSchema(v: unknown, s: JsonSchema | undefined): boolean {
+  if (!s?.type) return true;
+  switch (s.type) {
+    case 'string':
+      return typeof v === 'string';
+    case 'integer':
+      return Number.isInteger(v);
+    case 'number':
+      return typeof v === 'number';
+    case 'boolean':
+      return typeof v === 'boolean';
+    case 'array':
+      return Array.isArray(v) && v.every((x) => fitsSchema(x, s.items));
+    case 'object':
+      return !!v && typeof v === 'object' && !Array.isArray(v) && Object.entries(v).every(([k, x]) => fitsSchema(x, s.properties?.[k] ?? s.additionalProperties));
+    default:
+      return true;
+  }
+}
+
+/**
+ * An administrator sets the extension's policy (storage/managed-policy): storage.managed
+ * becomes the values that fit the manifest's managed_schema (others are dropped), and
+ * onChanged reports the difference, the managed area's event first.
+ */
+export function setManagedPolicy(b: Browser, state: StorageState, values: Record<string, unknown> | null, schema?: JsonSchema) {
+  const props = schema?.properties ?? {};
+  const next = new Map<string, unknown>();
+  for (const [k, v] of Object.entries(values ?? {})) if (!schema || (k in props && fitsSchema(v, props[k]))) next.set(k, structuredClone(v));
+  const area = state.areas.managed;
+  const changes: Record<string, chrome.storage.StorageChange> = {};
+  for (const k of new Set([...area.keys(), ...next.keys()])) {
+    const had = area.has(k);
+    const has = next.has(k);
+    if (had && has && JSON.stringify(area.get(k)) === JSON.stringify(next.get(k))) continue;
+    changes[k] = { ...(had ? { oldValue: area.get(k) } : {}), ...(has ? { newValue: next.get(k) } : {}) };
+  }
+  area.clear();
+  for (const [k, v] of next) area.set(k, v);
+  if (!Object.keys(changes).length) return;
+  const sorted = Object.fromEntries(Object.keys(changes).sort().map((k) => [k, changes[k]]));
+  b.event('storage.managed.onChanged').dispatch(sorted);
+  b.event('storage.onChanged').dispatch(sorted, 'managed');
+}
+
+/** The manifest's storage.managed_schema, read from the extension's files. */
+export function managedSchema(b: Browser): JsonSchema | undefined {
+  const file = (b.manifest.storage as { managed_schema?: string } | undefined)?.managed_schema;
+  if (!file || !b.options.extensionRoot) return undefined;
+  const path = join(b.options.extensionRoot, file);
+  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as JsonSchema) : undefined;
 }

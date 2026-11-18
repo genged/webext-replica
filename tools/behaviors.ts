@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { Browser } from '../src/fake/browser.js';
 import { buildChrome, FIRED_EVENTS, IMPLEMENTED_NAMESPACES, UNSUPPORTED } from '../src/fake/chrome.js';
 import { schemas } from '../src/generated/schemas.js';
+import { manifestV2Members, pageOnlyMembers, recordedMembers } from '../src/generated/surface.js';
 import { recordingFiles } from './recordings-lib.js';
 import type { TraceEntry } from '../harness/case.js';
 import { cases } from '../cases/index.js';
@@ -23,7 +24,9 @@ export function inventory(): Behavior[] {
   const { chrome } = buildChrome(b);
   const out: Behavior[] = [];
   const seen = new Set<string>();
+  // MV2 APIs aren't behaviors to verify: the replica refuses them (ManifestV2Error).
   const add = (x: Behavior) => {
+    if (manifestV2Members.includes(x.name)) return;
     if (!seen.has(x.name)) (seen.add(x.name), out.push(x));
   };
   const walk = (obj: any, path: string) => {
@@ -39,10 +42,12 @@ export function inventory(): Behavior[] {
   // The runtime.Port object's own members (they live on a Port, not on a namespace).
   for (const f of ['postMessage', 'disconnect']) add({ name: `runtime.Port.${f}`, kind: 'function', implemented: true });
   for (const e of ['onMessage', 'onDisconnect']) add({ name: `runtime.Port.${e}`, kind: 'event', implemented: true });
-  // Schema entries the fake has no object for at all.
+  // Schema entries the fake has no object for at all, unless Chrome on this platform doesn't
+  // expose them either (runtime/namespaces*: idle.getAutoLockDelay is ChromeOS only).
+  const exposed = (ns: string, m: string) => !recordedMembers[ns] || recordedMembers[ns].includes(m) || (pageOnlyMembers[ns] ?? []).includes(m);
   for (const ns of IMPLEMENTED_NAMESPACES) {
-    for (const f of schemas[ns].functions ?? []) add({ name: `${ns}.${f.name}`, kind: 'function', implemented: false });
-    for (const e of schemas[ns].events ?? []) add({ name: `${ns}.${e.name}`, kind: 'event', implemented: false });
+    for (const f of schemas[ns].functions ?? []) if (exposed(ns, f.name)) add({ name: `${ns}.${f.name}`, kind: 'function', implemented: false });
+    for (const e of schemas[ns].events ?? []) if (exposed(ns, e.name)) add({ name: `${ns}.${e.name}`, kind: 'event', implemented: false });
   }
   return out.sort((a, b) => a.name.localeCompare(b.name));
 }

@@ -34,6 +34,7 @@ the data it changes is not observable behavior:
 - Extension IDs become `$ext`. Random UUIDs (generated notification IDs) become `$uuid1`, …,
   and document IDs (`documentId` and `parentDocumentId`, 32 hex digits, new for every
   document) become `$doc1`, …
+- Split view IDs (`tabs.createSplit`, `splitViewId`) become `$split1`, … like tab IDs (`tabs/split`).
 - Bookmark IDs and session IDs (numeric strings that keep counting up across runs in one
   profile) become `$bm1`, `$session1`, … (`bookmarks/tree`, `sessions/recently-closed`).
   An ID of `0` is kept: it is never a real ID, and Chrome reports closed tabs with
@@ -201,6 +202,28 @@ same top-level worker script (`harness/worker-script.ts`).
 `src/generated/schemas.ts`). Messages match Chrome's bindings, including enum lists sorted
 alphabetically and `null` treated as absent for optional properties (`tabs/validation`).
 
+## Manifest V3 only
+
+Manifest V2 is deprecated, and the replica refuses it with `ManifestV2Error`:
+
+- A manifest with `"manifest_version"` other than 3, or with an MV2-only key
+  (`browser_action`, `page_action`, `background.scripts`/`page`/`persistent`), fails
+  `createReplica` and the test-runner setup.
+- Using an MV2 API throws on access, naming its MV3 replacement. `in` and `Object.keys`
+  don't see these APIs, as in Chrome, so code that only checks for them keeps working.
+
+The MV2 APIs are the ones `@types/chrome` marks "MV2 only" that no MV3 context exposes in
+Chrome (`runtime/namespaces` records the worker, `runtime/namespaces-page` an extension
+page): the `browserAction`, `pageAction` and `declarativeWebRequest` namespaces;
+`tabs.executeScript`, `insertCSS`, `removeCSS`, `getSelected`, `getAllInWindow`,
+`sendRequest`, `onSelectionChanged`, `onActiveChanged` and `onHighlightChanged`; and
+`extension.getURL`, `sendRequest`, `getExtensionTabs`, `onRequest`, `onRequestExternal` and
+`lastError`. The list is generated (`tools/gen-surface.ts`), so it follows Chrome.
+
+Some members exist on MV3 extension pages but not in the worker (`extension.getViews`,
+`extension.getBackgroundPage`, `runtime.getBackgroundPage`,
+`runtime.getPackageDirectoryEntry`): the replica shows them only in page contexts.
+
 ## Known limits of the evidence
 
 - **Window focus needs a display.** In headless Chrome, focus flips to `WINDOW_ID_NONE`
@@ -212,15 +235,20 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
   needs a window manager is not verified: which window gets focus after the focused one
   closes, and minimize or maximize (Xvfb has no window manager, so `state` changes are
   ignored).
-- **User-triggered events can't be recorded:** `action.onClicked`, `notifications.onClicked`
-  and `notifications.onButtonClicked`, `contextMenus.onClicked`, `commands.onCommand`, `permissions.onAdded` and `permissions.onRemoved`
-  (they need a prompt), `runtime.onMessageExternal` (it needs a second extension), and
-  `storage.managed.onChanged` (it needs an administrator's policy change).
-  They stay unverified. `replica.user.*` fires them.
+- **What a person does is recorded through Chrome's own input and pages:** real key presses
+  and clicks go through the X server's XTEST extension (`recorder/xinput.ts`: shortcuts, the
+  context menu, notification popups), and chrome://extensions, chrome://bookmarks and
+  chrome://policy actions through the private APIs behind their buttons. Positions are
+  Chrome 157's layout: the toolbar button is clicked through its shortcut, a menu item is
+  chosen by its first letter, and a notification button by its place in the popup's
+  bottom row (`notifications/click` checks each).
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
-- **User scripts** given as `code` are stored but never run (no page); `file` sources run
-  the content script loader registered for that path.
+- **User scripts**: `userScripts.execute` runs `code` strings with a user-script `chrome`
+  (`runtime.sendMessage`/`connect` when the world was configured with messaging before it
+  was created), but there is no DOM, so code that touches the page fails. Registered user
+  scripts' `code` is not run on page loads; `file` sources run the content script loader
+  registered for that path.
 - **Content scripts** run in frame 0 only, and the replica has no DOM: the script's logic
   runs, but `document` is whatever your test environment provides (e.g. jsdom).
 
@@ -230,21 +258,21 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### action
 
-16 verified · 1 unverified · 1 unsupported
+18 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `action.disable` | verified | action/badge-title-popup |  |
 | `action.enable` | verified | action/badge-title-popup |  |
 | `action.getBadgeBackgroundColor` | verified | action/badge-title-popup |  |
-| `action.getBadgeText` | verified | action/badge-title-popup |  |
+| `action.getBadgeText` | verified | action/badge-title-popup, declarativeNetRequest/feedback |  |
 | `action.getBadgeTextColor` | verified | action/badge-title-popup |  |
 | `action.getPopup` | verified | action/badge-title-popup |  |
 | `action.getTitle` | verified | action/badge-title-popup |  |
-| `action.getUserSettings` | verified | action/badge-title-popup |  |
+| `action.getUserSettings` | verified | action/badge-title-popup, action/user-settings |  |
 | `action.isEnabled` | verified | action/badge-title-popup |  |
-| `action.onClicked` | unverified | — |  |
-| `action.onUserSettingsChanged` | unsupported | — |  |
+| `action.onClicked` | verified | commands/press |  |
+| `action.onUserSettingsChanged` | verified | action/user-settings |  |
 | `action.openPopup` | verified | action/icon-popup |  |
 | `action.setBadgeBackgroundColor` | verified | action/badge-title-popup |  |
 | `action.setBadgeText` | verified | action/badge-title-popup |  |
@@ -263,12 +291,12 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `alarms.clearAll` | verified | alarms/create-get-clear, alarms/validation, worker/restart-state |  |
 | `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/validation, worker/restart-state |  |
 | `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/validation, worker/restart-state |  |
-| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire |  |
+| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/disable-enable |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
 ### bookmarks
 
-15 verified · 0 unverified · 3 unsupported
+16 verified · 0 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -280,10 +308,10 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `bookmarks.getTree` | verified | bookmarks/tree |  |
 | `bookmarks.move` | verified | bookmarks/tree |  |
 | `bookmarks.onChanged` | verified | bookmarks/tree |  |
-| `bookmarks.onChildrenReordered` | unsupported | — | Fires when the user sorts a folder in the bookmark manager. |
+| `bookmarks.onChildrenReordered` | verified | bookmarks/sort | Fires when the user sorts a folder in the bookmark manager. |
 | `bookmarks.onCreated` | verified | bookmarks/tree |  |
-| `bookmarks.onImportBegan` | unsupported | — | Fires during a user-started bookmark import. |
-| `bookmarks.onImportEnded` | unsupported | — | Fires during a user-started bookmark import. |
+| `bookmarks.onImportBegan` | unsupported | — | Fires during a bookmark import the user starts from a file dialog. |
+| `bookmarks.onImportEnded` | unsupported | — | Fires during a bookmark import the user starts from a file dialog. |
 | `bookmarks.onMoved` | verified | bookmarks/tree |  |
 | `bookmarks.onRemoved` | verified | bookmarks/tree |  |
 | `bookmarks.remove` | verified | bookmarks/tree |  |
@@ -293,84 +321,96 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### commands
 
-1 verified · 1 unverified · 0 unsupported
+2 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `commands.getAll` | verified | commands/get-all |  |
-| `commands.onCommand` | unverified | — | Fired by `replica.user.pressCommand`. |
+| `commands.onCommand` | verified | commands/press | Fired by `replica.user.pressCommand`. |
 
 ### contextMenus
 
-4 verified · 1 unverified · 0 unsupported
+5 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `contextMenus.create` | verified | contextMenus/items |  |
-| `contextMenus.onClicked` | unverified | — | Fired by `replica.user.clickMenuItem`. |
+| `contextMenus.create` | verified | contextMenus/click, contextMenus/items |  |
+| `contextMenus.onClicked` | verified | contextMenus/click | Fired by `replica.user.clickMenuItem`. |
 | `contextMenus.remove` | verified | contextMenus/items |  |
 | `contextMenus.removeAll` | verified | contextMenus/items |  |
 | `contextMenus.update` | verified | contextMenus/items |  |
 
 ### cookies
 
-6 verified · 0 unverified · 1 unsupported
+7 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `cookies.get` | verified | cookies/basics |  |
 | `cookies.getAll` | verified | cookies/basics |  |
 | `cookies.getAllCookieStores` | verified | cookies/basics |  |
-| `cookies.getPartitionKey` | unsupported | — | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
+| `cookies.getPartitionKey` | verified | cookies/partition-key | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
 | `cookies.onChanged` | verified | cookies/basics |  |
 | `cookies.remove` | verified | cookies/basics |  |
 | `cookies.set` | verified | cookies/basics |  |
 
 ### declarativeNetRequest
 
-8 verified · 0 unverified · 6 unsupported
+14 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `declarativeNetRequest.getAvailableStaticRuleCount` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.getDisabledRuleIds` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.getAvailableStaticRuleCount` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
+| `declarativeNetRequest.getDisabledRuleIds` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
 | `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.getMatchedRules` | unsupported | — | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
-| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
+| `declarativeNetRequest.getMatchedRules` | verified | declarativeNetRequest/feedback | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
+| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/rules, runtime/disable-enable |  |
 | `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.onRuleMatchedDebug` | unsupported | — | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
-| `declarativeNetRequest.setExtensionActionOptions` | unsupported | — | Changes the toolbar badge; not recorded yet. |
-| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.onRuleMatchedDebug` | verified | declarativeNetRequest/feedback | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
+| `declarativeNetRequest.setExtensionActionOptions` | verified | declarativeNetRequest/feedback | Changes the toolbar badge; not recorded yet. |
+| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
 | `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.updateEnabledRulesets` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
-| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.updateStaticRules` | unsupported | — | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.updateEnabledRulesets` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules |  |
+| `declarativeNetRequest.updateStaticRules` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
 
 ### downloads
 
-10 verified · 0 unverified · 8 unsupported
+18 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `downloads.acceptDanger` | unsupported | — | Needs a dangerous download and a user prompt. |
+| `downloads.acceptDanger` | verified | downloads/extras | Needs a dangerous download and a user prompt. |
 | `downloads.cancel` | verified | downloads/basics |  |
-| `downloads.download` | verified | downloads/basics |  |
+| `downloads.download` | verified | downloads/basics, downloads/extras |  |
 | `downloads.erase` | verified | downloads/basics |  |
-| `downloads.getFileIcon` | unsupported | — | Returns an OS icon image. |
+| `downloads.getFileIcon` | verified | downloads/extras | Returns an OS icon image. |
 | `downloads.onChanged` | verified | downloads/basics |  |
 | `downloads.onCreated` | verified | downloads/basics |  |
-| `downloads.onDeterminingFilename` | unsupported | — | Not recorded yet. |
-| `downloads.onErased` | verified | downloads/basics |  |
-| `downloads.open` | unsupported | — | Opens the file in the OS (needs a user gesture). |
+| `downloads.onDeterminingFilename` | verified | downloads/extras | Not recorded yet. |
+| `downloads.onErased` | verified | downloads/basics, downloads/extras |  |
+| `downloads.open` | verified | downloads/extras | Opens the file in the OS (needs a user gesture). |
 | `downloads.pause` | verified | downloads/basics |  |
-| `downloads.removeFile` | verified | downloads/basics |  |
+| `downloads.removeFile` | verified | downloads/basics, downloads/extras |  |
 | `downloads.resume` | verified | downloads/basics |  |
 | `downloads.search` | verified | downloads/basics |  |
-| `downloads.setShelfEnabled` | unsupported | — | Deprecated; the download shelf is gone. |
-| `downloads.setUiOptions` | unsupported | — | Changes browser UI; not recorded yet. |
-| `downloads.show` | unsupported | — | Opens the OS file manager. |
-| `downloads.showDefaultFolder` | unsupported | — | Opens the OS file manager. |
+| `downloads.setShelfEnabled` | verified | downloads/extras | Deprecated; the download shelf is gone. |
+| `downloads.setUiOptions` | verified | downloads/extras | Changes browser UI; not recorded yet. |
+| `downloads.show` | verified | downloads/show | Opens the OS file manager. |
+| `downloads.showDefaultFolder` | verified | downloads/show | Opens the OS file manager. |
+
+### extension
+
+5 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `extension.getBackgroundPage` | verified | runtime/page-only |  |
+| `extension.getViews` | verified | runtime/page-only |  |
+| `extension.isAllowedFileSchemeAccess` | verified | runtime/extension |  |
+| `extension.isAllowedIncognitoAccess` | verified | runtime/extension |  |
+| `extension.setUpdateUrlData` | verified | runtime/extension |  |
 
 ### history
 
@@ -393,19 +433,19 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `i18n.detectLanguage` | unsupported | — | Runs Chrome's language-detection model on the text. |
+| `i18n.detectLanguage` | unsupported | — | Runs Chrome's language-detection model on the text; the replica can't reproduce the model's answers. |
 | `i18n.getAcceptLanguages` | verified | i18n/messages |  |
 | `i18n.getMessage` | verified | i18n/messages |  |
 | `i18n.getUILanguage` | verified | i18n/messages |  |
 
 ### identity
 
-6 verified · 0 unverified · 2 unsupported
+7 verified · 0 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `identity.clearAllCachedAuthTokens` | verified | identity/basics |  |
-| `identity.getAccounts` | unsupported | — | Needs signed-in accounts (and is behind a flag). |
+| `identity.getAccounts` | verified | identity/accounts | Needs signed-in accounts (and is behind a flag). |
 | `identity.getAuthToken` | verified | identity/basics |  |
 | `identity.getProfileUserInfo` | verified | identity/basics |  |
 | `identity.getRedirectURL` | verified | identity/basics |  |
@@ -415,30 +455,29 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### idle
 
-2 verified · 1 unverified · 1 unsupported
+3 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `idle.getAutoLockDelay` | unsupported | — | ChromeOS only. |
-| `idle.onStateChanged` | unverified | — | Fired by `replica.user.setIdleState`; Chrome needs a real idle user. |
-| `idle.queryState` | verified | idle/basics |  |
-| `idle.setDetectionInterval` | verified | idle/basics |  |
+| `idle.onStateChanged` | verified | idle/goes-idle | Fired by `replica.user.setIdleState`; Chrome needs a real idle user. |
+| `idle.queryState` | verified | idle/basics, idle/goes-idle |  |
+| `idle.setDetectionInterval` | verified | idle/basics, idle/goes-idle |  |
 
 ### notifications
 
-6 verified · 2 unverified · 2 unsupported
+8 verified · 0 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `notifications.clear` | verified | notifications/lifecycle |  |
-| `notifications.create` | verified | notifications/lifecycle |  |
-| `notifications.getAll` | verified | notifications/lifecycle |  |
+| `notifications.clear` | verified | notifications/click, notifications/lifecycle |  |
+| `notifications.create` | verified | notifications/click, notifications/lifecycle |  |
+| `notifications.getAll` | verified | notifications/click, notifications/lifecycle |  |
 | `notifications.getPermissionLevel` | verified | notifications/lifecycle |  |
-| `notifications.onButtonClicked` | unverified | — |  |
-| `notifications.onClicked` | unverified | — |  |
-| `notifications.onClosed` | verified | notifications/lifecycle |  |
-| `notifications.onPermissionLevelChanged` | unsupported | — |  |
-| `notifications.onShowSettings` | unsupported | — |  |
+| `notifications.onButtonClicked` | verified | notifications/click |  |
+| `notifications.onClicked` | verified | notifications/click |  |
+| `notifications.onClosed` | verified | notifications/click, notifications/lifecycle |  |
+| `notifications.onPermissionLevelChanged` | unsupported | — | Fires when the user changes the extension's notification permission in Chrome's settings. |
+| `notifications.onShowSettings` | unsupported | — | Fires when the user clicks a notification's settings button (needs OS-level input). |
 | `notifications.update` | verified | notifications/lifecycle |  |
 
 ### offscreen
@@ -453,57 +492,56 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### permissions
 
-6 verified · 2 unverified · 0 unsupported
+8 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `permissions.addHostAccessRequest` | verified | permissions/host-access |  |
-| `permissions.contains` | verified | permissions/basics |  |
-| `permissions.getAll` | verified | permissions/basics |  |
-| `permissions.onAdded` | unverified | — |  |
-| `permissions.onRemoved` | unverified | — |  |
-| `permissions.remove` | verified | permissions/basics |  |
+| `permissions.contains` | verified | permissions/basics, permissions/user-grant |  |
+| `permissions.getAll` | verified | permissions/basics, permissions/user-grant |  |
+| `permissions.onAdded` | verified | permissions/user-grant |  |
+| `permissions.onRemoved` | verified | permissions/user-grant |  |
+| `permissions.remove` | verified | permissions/basics, permissions/user-grant |  |
 | `permissions.removeHostAccessRequest` | verified | permissions/host-access |  |
 | `permissions.request` | verified | permissions/basics |  |
 
 ### runtime
 
-21 verified · 1 unverified · 16 unsupported
+29 verified · 0 unverified · 8 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `runtime.connect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.connectNative` | verified | runtime/misc |  |
-| `runtime.getBackgroundPage` | unsupported | — |  |
+| `runtime.getBackgroundPage` | verified | runtime/page-only |  |
 | `runtime.getContexts` | verified | runtime/misc |  |
 | `runtime.getManifest` | verified | runtime/manifest |  |
-| `runtime.getPackageDirectoryEntry` | unsupported | — |  |
+| `runtime.getPackageDirectoryEntry` | verified | runtime/page-only |  |
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
 | `runtime.getURL` | verified | runtime/manifest, tabs/validation |  |
 | `runtime.getVersion` | verified | runtime/misc |  |
-| `runtime.markListenerRegistrationComplete` | unsupported | — |  |
-| `runtime.onBrowserUpdateAvailable` | unsupported | — |  |
+| `runtime.onBrowserUpdateAvailable` | unsupported | — | Deprecated; fires when a Chrome update is pending. |
 | `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.onConnectExternal` | unsupported | — |  |
-| `runtime.onConnectNative` | unsupported | — |  |
-| `runtime.onEnabled` | unsupported | — |  |
-| `runtime.onExtensionLoaded` | unsupported | — |  |
+| `runtime.onConnectExternal` | verified | runtime/external |  |
+| `runtime.onConnectNative` | unsupported | — | Fires when a native application connects to the extension (ChromeOS). |
+| `runtime.onEnabled` | verified | runtime/disable-enable |  |
+| `runtime.onExtensionLoaded` | verified | runtime/disable-enable |  |
 | `runtime.onInstalled` | verified | runtime/on-installed |  |
 | `runtime.onMessage` | verified | content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
-| `runtime.onMessageExternal` | unverified | — |  |
-| `runtime.onRestartRequired` | unsupported | — |  |
-| `runtime.onStartup` | unsupported | — |  |
-| `runtime.onSuspend` | unsupported | — |  |
-| `runtime.onSuspendCanceled` | unsupported | — |  |
-| `runtime.onUpdateAvailable` | unsupported | — |  |
-| `runtime.onUserScriptConnect` | unsupported | — |  |
-| `runtime.onUserScriptMessage` | unsupported | — |  |
+| `runtime.onMessageExternal` | verified | runtime/external |  |
+| `runtime.onRestartRequired` | unsupported | — | ChromeOS kiosk apps only. |
+| `runtime.onStartup` | unsupported | — | Needs a browser restart with the same profile; the recorder uses a fresh profile per run. |
+| `runtime.onSuspend` | unsupported | — | Fires before an idle worker is unloaded; the recorder keeps a DevTools session on the worker, which keeps it alive. |
+| `runtime.onSuspendCanceled` | unsupported | — | See runtime.onSuspend. |
+| `runtime.onUpdateAvailable` | unsupported | — | Needs a packed, signed extension and an update server. |
+| `runtime.onUserScriptConnect` | verified | userScripts/execute |  |
+| `runtime.onUserScriptMessage` | verified | userScripts/execute |  |
 | `runtime.openOptionsPage` | verified | runtime/misc |  |
 | `runtime.Port.disconnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
 | `runtime.Port.onMessage` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.Port.postMessage` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.reload` | unsupported | — |  |
+| `runtime.reload` | unsupported | — | Not recordable: Chrome leaves an extension loaded with --load-extension (how the recorder installs it) disabled after it reloads itself. |
 | `runtime.requestUpdateCheck` | verified | runtime/misc |  |
 | `runtime.restart` | verified | runtime/misc |  |
 | `runtime.restartAfterDelay` | verified | runtime/misc |  |
@@ -538,28 +576,28 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### sidePanel
 
-6 verified · 0 unverified · 3 unsupported
+9 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `sidePanel.close` | unsupported | — | Not recorded yet. |
+| `sidePanel.close` | verified | sidePanel/close, sidePanel/open-close | Not recorded yet. |
 | `sidePanel.getLayout` | verified | sidePanel/options |  |
 | `sidePanel.getOptions` | verified | sidePanel/options |  |
 | `sidePanel.getPanelBehavior` | verified | sidePanel/options |  |
-| `sidePanel.onClosed` | unsupported | — | Fires when the user closes the panel; open() itself needs a user gesture. |
-| `sidePanel.onOpened` | unsupported | — | Fires when the panel opens; open() needs a user gesture. |
+| `sidePanel.onClosed` | verified | sidePanel/open-close | Fires when the user closes the panel; open() itself needs a user gesture. |
+| `sidePanel.onOpened` | verified | sidePanel/open-close | Fires when the panel opens; open() needs a user gesture. |
 | `sidePanel.open` | verified | sidePanel/options |  |
 | `sidePanel.setOptions` | verified | sidePanel/options |  |
 | `sidePanel.setPanelBehavior` | verified | sidePanel/options |  |
 
 ### storage
 
-32 verified · 1 unverified · 0 unsupported
+33 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `storage.local.clear` | verified | storage/areas, storage/on-changed, storage/remove-clear |  |
-| `storage.local.get` | verified | storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
+| `storage.local.get` | verified | runtime/disable-enable, storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
 | `storage.local.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/edge-values |  |
 | `storage.local.getKeys` | verified | storage/areas, storage/get-keys |  |
 | `storage.local.onChanged` | verified | storage/areas, storage/edge-values, storage/on-changed |  |
@@ -567,16 +605,16 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `storage.local.set` | verified | storage/areas, storage/bytes-in-use, storage/edge-values, storage/get-keys, storage/on-changed, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/restart-state |  |
 | `storage.local.setAccessLevel` | verified | storage/areas, storage/edge-values |  |
 | `storage.managed.clear` | verified | storage/areas |  |
-| `storage.managed.get` | verified | storage/areas, storage/edge-values |  |
+| `storage.managed.get` | verified | storage/areas, storage/edge-values, storage/managed-policy |  |
 | `storage.managed.getBytesInUse` | verified | storage/areas |  |
 | `storage.managed.getKeys` | verified | storage/areas |  |
-| `storage.managed.onChanged` | unverified | — |  |
+| `storage.managed.onChanged` | verified | storage/managed-policy |  |
 | `storage.managed.remove` | verified | storage/areas |  |
 | `storage.managed.set` | verified | storage/edge-values |  |
 | `storage.managed.setAccessLevel` | verified | storage/areas |  |
-| `storage.onChanged` | verified | storage/on-changed |  |
+| `storage.onChanged` | verified | storage/managed-policy, storage/on-changed |  |
 | `storage.session.clear` | verified | storage/areas |  |
-| `storage.session.get` | verified | storage/areas, worker/restart-state |  |
+| `storage.session.get` | verified | runtime/disable-enable, storage/areas, worker/restart-state |  |
 | `storage.session.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/session-bytes |  |
 | `storage.session.getKeys` | verified | storage/areas, storage/edge-values |  |
 | `storage.session.onChanged` | verified | storage/areas, storage/on-changed |  |
@@ -609,63 +647,54 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### tabs
 
-33 verified · 0 unverified · 11 unsupported
+35 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
-| `tabs.create` | verified | declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events, webRequest/events |  |
-| `tabs.createSplit` | unsupported | — |  |
+| `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/split, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
+| `tabs.createSplit` | verified | tabs/split |  |
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
-| `tabs.executeScript` | unsupported | — |  |
-| `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events |  |
-| `tabs.getAllInWindow` | unsupported | — |  |
+| `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events, webNavigation/page-script, webRequest/auth |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
-| `tabs.getSelected` | unsupported | — |  |
 | `tabs.getZoom` | verified | tabs/discard-history-zoom |  |
 | `tabs.getZoomSettings` | verified | tabs/discard-history-zoom |  |
 | `tabs.goBack` | verified | tabs/discard-history-zoom |  |
 | `tabs.goForward` | verified | tabs/discard-history-zoom |  |
 | `tabs.group` | verified | tabGroups/basics |  |
 | `tabs.highlight` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-6, tabs/highlight, tabs/highlight-update, tabs/validation |  |
-| `tabs.insertCSS` | unsupported | — |  |
 | `tabs.move` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-errors, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/pin-events, tabs/update-pinned, tabs/validation |  |
 | `tabs.onActivated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active |  |
-| `tabs.onActiveChanged` | unsupported | — |  |
 | `tabs.onAttached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
 | `tabs.onCreated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, runtime/misc, tabs/create, tabs/create-events, tabs/duplicate |  |
 | `tabs.onDetached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
-| `tabs.onHighlightChanged` | unsupported | — |  |
 | `tabs.onHighlighted` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active |  |
 | `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
 | `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
 | `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
-| `tabs.onSelectionChanged` | unsupported | — |  |
 | `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom |  |
 | `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
-| `tabs.removeCSS` | unsupported | — |  |
 | `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/registered |  |
-| `tabs.sendRequest` | unsupported | — |  |
 | `tabs.setZoom` | verified | tabs/discard-history-zoom |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom |  |
 | `tabs.ungroup` | verified | tabGroups/basics |  |
-| `tabs.unsplit` | unsupported | — |  |
+| `tabs.unsplit` | verified | tabs/split |  |
 | `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events |  |
 
 ### userScripts
 
-7 verified · 0 unverified · 1 unsupported
+8 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `userScripts.configureWorld` | verified | userScripts/register |  |
-| `userScripts.execute` | unsupported | — | Runs code strings in a page; the replica has no page to run them in. |
+| `userScripts.configureWorld` | verified | userScripts/execute, userScripts/register |  |
+| `userScripts.execute` | verified | userScripts/execute | Runs code strings in a page; the replica has no page to run them in. |
 | `userScripts.getScripts` | verified | userScripts/register |  |
 | `userScripts.getWorldConfigurations` | verified | userScripts/register |  |
 | `userScripts.register` | verified | userScripts/register |  |
@@ -675,35 +704,35 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### webNavigation
 
-7 verified · 0 unverified · 4 unsupported
+10 verified · 0 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `webNavigation.getAllFrames` | verified | webNavigation/events |  |
 | `webNavigation.getFrame` | verified | webNavigation/events |  |
-| `webNavigation.onBeforeNavigate` | verified | webNavigation/events |  |
-| `webNavigation.onCommitted` | verified | webNavigation/events |  |
-| `webNavigation.onCompleted` | verified | webNavigation/events |  |
-| `webNavigation.onCreatedNavigationTarget` | unsupported | — | Needs a page opening a window (window.open, target=_blank); the fake has no page scripts. |
+| `webNavigation.onBeforeNavigate` | verified | webNavigation/events, webNavigation/page-script |  |
+| `webNavigation.onCommitted` | verified | webNavigation/events, webNavigation/page-script |  |
+| `webNavigation.onCompleted` | verified | webNavigation/events, webNavigation/page-script |  |
+| `webNavigation.onCreatedNavigationTarget` | verified | webNavigation/page-script | Needs a page opening a window (window.open, target=_blank); the fake has no page scripts. |
 | `webNavigation.onDOMContentLoaded` | verified | webNavigation/events |  |
 | `webNavigation.onErrorOccurred` | verified | webNavigation/events |  |
-| `webNavigation.onHistoryStateUpdated` | unsupported | — | Needs page script (history.pushState); the fake has no page scripts. |
-| `webNavigation.onReferenceFragmentUpdated` | unsupported | — | Needs in-page fragment navigation; not modeled. |
-| `webNavigation.onTabReplaced` | unsupported | — | Fires on prerender/instant tab swaps; not modeled. |
+| `webNavigation.onHistoryStateUpdated` | verified | webNavigation/page-script | Needs page script (history.pushState); the fake has no page scripts. |
+| `webNavigation.onReferenceFragmentUpdated` | verified | webNavigation/page-script | Needs in-page fragment navigation; not modeled. |
+| `webNavigation.onTabReplaced` | unsupported | — | Fires when a prerendered page replaces a tab; not modeled. |
 
 ### webRequest
 
-9 verified · 0 unverified · 2 unsupported
+10 verified · 0 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `webRequest.handlerBehaviorChanged` | verified | webRequest/events |  |
-| `webRequest.onActionIgnored` | unsupported | — | Fires when another extension's change wins; needs a second extension. |
-| `webRequest.onAuthRequired` | unsupported | — | Needs a server asking for HTTP authentication; not recorded yet. |
+| `webRequest.onActionIgnored` | unsupported | — | Fires when another extension's change to the same request wins; needs two extensions with webRequest. |
+| `webRequest.onAuthRequired` | verified | webRequest/auth | Needs a server asking for HTTP authentication; not recorded yet. |
 | `webRequest.onBeforeRedirect` | verified | declarativeNetRequest/rules |  |
 | `webRequest.onBeforeRequest` | verified | declarativeNetRequest/rules, webRequest/events |  |
 | `webRequest.onBeforeSendHeaders` | verified | webRequest/events |  |
-| `webRequest.onCompleted` | verified | webRequest/events |  |
+| `webRequest.onCompleted` | verified | webRequest/auth, webRequest/events |  |
 | `webRequest.onErrorOccurred` | verified | webRequest/events |  |
 | `webRequest.onHeadersReceived` | verified | webRequest/events |  |
 | `webRequest.onResponseStarted` | verified | webRequest/events |  |
@@ -733,4 +762,4 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`
+`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

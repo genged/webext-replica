@@ -68,6 +68,8 @@ jobs:
         run: |
           VERSION=$(node -p "JSON.parse(require('fs').readFileSync('recordings/chrome-version.json','utf8')).chrome")
           npx playwright install-deps chromium
+          # cases/storage/managed-policy writes the extension's policy where Chrome for Testing reads it.
+          sudo mkdir -p /etc/opt/chrome_for_testing/policies/managed && sudo chmod 777 /etc/opt/chrome_for_testing/policies/managed
           npx --yes @puppeteer/browsers install "chrome@$VERSION" --path "$RUNNER_TEMP/cft"
           echo "CHROME_PATH=$(ls -d $RUNNER_TEMP/cft/chrome/*/chrome-linux64/chrome)" >> "$GITHUB_ENV"
       - name: Re-record and compare

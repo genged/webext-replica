@@ -107,15 +107,15 @@ export function fireDisconnect(b: Browser, port: FakePort, lastError: string | n
  * Open a port from `from` to the onConnect listeners whose context passes `to`.
  * `sender` is what the receiving ends see as port.sender.
  */
-export function openPort(b: Browser, from: string, name: string, to: (context: string) => boolean, sender: chrome.runtime.MessageSender): FakePort {
+export function openPort(b: Browser, from: string, name: string, to: (context: string) => boolean, sender: chrome.runtime.MessageSender, eventName = 'runtime.onConnect'): FakePort {
   const opener = new FakePort(b, name, from);
   opener.queued = [];
   // Opening goes through the same ordered task queue as messages and disconnects, so the
   // far end sees them in the order they were sent (ports/worker-to-page).
   b.network(() =>
     b.track((async () => {
-      if (from !== WORKER && to(WORKER)) await b.worker.readyFor('runtime.onConnect');
-      const ev = b.event('runtime.onConnect');
+      if (from !== WORKER && to(WORKER)) await b.worker.readyFor(eventName);
+      const ev = b.event(eventName);
       const contexts = [...new Set(ev.listenersIn(to).map((r) => r.context))];
       const queued = opener.queued ?? [];
       opener.queued = null;

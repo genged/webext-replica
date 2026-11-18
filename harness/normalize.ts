@@ -11,7 +11,7 @@
  */
 import type { Json, TraceEntry } from './case.js';
 
-type Kind = 'tab' | 'win' | 'group' | 'ext' | 'bm' | 'session' | 'req' | 'dl' | 'none';
+type Kind = 'tab' | 'win' | 'group' | 'split' | 'ext' | 'bm' | 'session' | 'req' | 'dl' | 'none';
 
 /** Kinds whose IDs Chrome gives as numeric strings (bookmark '5', session '572367447'). */
 const STRING_KINDS = new Set<Kind>(['bm', 'session', 'req']);
@@ -28,17 +28,19 @@ export const VOLATILE_WINDOW_FIELDS = ['left', 'top', 'width', 'height'] as cons
 const KEY_KINDS: Record<string, Kind> = {
   tabId: 'tab',
   openerTabId: 'tab',
+  sourceTabId: 'tab',
   addedTabId: 'tab',
   removedTabId: 'tab',
   tabIds: 'tab',
   windowId: 'win',
   groupId: 'group',
+  splitViewId: 'split',
   oldWindowId: 'win',
   newWindowId: 'win',
 };
 
 /** Calls whose result is a bare ID. */
-const RESULT_KINDS: Record<string, Kind> = { 'tabs.group': 'group', 'downloads.download': 'dl', 'downloads.erase': 'dl' };
+const RESULT_KINDS: Record<string, Kind> = { 'tabs.group': 'group', 'tabs.createSplit': 'split', 'downloads.download': 'dl', 'downloads.erase': 'dl' };
 
 /** Positional argument kinds for calls and events that take bare IDs. */
 const POSITIONAL: Record<string, Kind[]> = {
@@ -68,7 +70,10 @@ const POSITIONAL: Record<string, Kind[]> = {
   'bookmarks.onChanged': ['bm'],
   'bookmarks.onMoved': ['bm'],
   'bookmarks.onRemoved': ['bm'],
+  'bookmarks.onChildrenReordered': ['bm'],
   'sessions.restore': ['session'],
+  'tabs.createSplit': ['tab'],
+  'tabs.unsplit': ['split'],
   'downloads.pause': ['dl'],
   'downloads.resume': ['dl'],
   'downloads.cancel': ['dl'],
@@ -173,10 +178,11 @@ export class IdMap {
 
 /** Keys that hold an ID of a kind only inside one namespace's calls and events. */
 const NAMESPACE_KEY_KINDS: Record<string, Record<string, Kind>> = {
-  bookmarks: { id: 'bm', parentId: 'bm', oldParentId: 'bm' },
+  bookmarks: { id: 'bm', parentId: 'bm', oldParentId: 'bm', childIds: 'bm' },
   sessions: { sessionId: 'session' },
   // Browser-wide counters that keep going across runs (webRequest/events, downloads/basics).
   webRequest: { requestId: 'req' },
+  declarativeNetRequest: { requestId: 'req' },
   downloads: { id: 'dl' },
 };
 
@@ -205,7 +211,7 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
     if (tab && (VOLATILE_TAB_FIELDS as readonly string[]).includes(k)) continue;
     if (win && (VOLATILE_WINDOW_FIELDS as readonly string[]).includes(k)) continue;
     // webNavigation and webRequest details carry a wall-clock time and a renderer process ID.
-    if ((k === 'timeStamp' || k === 'processId') && typeof x === 'number') {
+    if ((k === 'timeStamp' || k === 'processId' || k === 'sourceProcessId') && typeof x === 'number') {
       out[k] = k === 'timeStamp' ? '$time' : '$process';
       continue;
     }

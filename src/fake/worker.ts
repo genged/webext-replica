@@ -91,3 +91,22 @@ export class WorkerHost {
     if (this.state === 'stopped' && this.wakeEvents.has(event)) await this.start(`event ${event}`);
   }
 }
+
+/**
+ * The user turns the extension off (runtime/disable-enable): its worker stops and session
+ * storage is cleared; local storage, alarms and session DNR rules stay.
+ */
+export function disableExtension(b: import('./browser.js').Browser, session: Map<string, unknown>) {
+  b.worker.stop();
+  session.clear();
+  b.disabled = true;
+}
+
+/** ...and on again: a new worker instance gets runtime.onEnabled, then onExtensionLoaded({ reason: 'enable' }). */
+export async function enableExtension(b: import('./browser.js').Browser) {
+  b.disabled = false;
+  await b.worker.start('enabled');
+  b.event('runtime.onEnabled').dispatch();
+  b.event('runtime.onExtensionLoaded').dispatch({ reason: 'enable' });
+  await b.settle();
+}

@@ -12,7 +12,7 @@ const manifest = {
 };
 
 test('context menu clicks reach onClicked with the item and the tab', async () => {
-  const r = createReplica({ manifest, allowUnverified: ['contextMenus.onClicked'] });
+  const r = createReplica({ manifest, });
   const win = await r.seed.window([{ url: 'https://a.test/' }]);
   const clicks: unknown[] = [];
   r.chrome.contextMenus.onClicked.addListener((info, tab) => void clicks.push([info, tab?.id]));
@@ -21,8 +21,8 @@ test('context menu clicks reach onClicked with the item and the tab', async () =
   await r.user.clickMenuItem('save', { selectionText: 'hi' });
   await r.user.clickMenuItem('on');
   expect(clicks).toEqual([
-    [{ editable: false, frameId: 0, menuItemId: 'save', pageUrl: 'https://a.test/', selectionText: 'hi' }, win.tabs[0].id],
-    [{ checked: true, editable: false, frameId: 0, menuItemId: 'on', pageUrl: 'https://a.test/', wasChecked: false }, win.tabs[0].id],
+    [{ editable: false, frameId: 0, frameUrl: 'https://a.test/', menuItemId: 'save', pageUrl: 'https://a.test/', selectionText: 'hi' }, win.tabs[0].id],
+    [{ checked: true, editable: false, frameId: 0, frameUrl: 'https://a.test/', menuItemId: 'on', pageUrl: 'https://a.test/', wasChecked: false }, win.tabs[0].id],
   ]);
 });
 

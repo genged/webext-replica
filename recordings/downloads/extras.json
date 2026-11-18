@@ -1,0 +1,135 @@
+{
+  "case": "downloads/extras",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "url": "http://dl.test/doc.html"
+        }
+      ],
+      "call": "downloads.download",
+      "result": "$dl1"
+    },
+    {
+      "note": "determining",
+      "value": {
+        "filename": "doc.html",
+        "mime": "text/html",
+        "url": "http://dl.test/doc.html"
+      }
+    },
+    {
+      "note": "saved as",
+      "value": {
+        "name": "renamed.html",
+        "state": "complete"
+      }
+    },
+    {
+      "args": [
+        {
+          "enabled": false
+        }
+      ],
+      "call": "downloads.setUiOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "enabled": true
+        }
+      ],
+      "call": "downloads.setUiOptions",
+      "result": null
+    },
+    {
+      "note": "after setUiOptions",
+      "value": 1
+    },
+    {
+      "args": [
+        false
+      ],
+      "call": "downloads.setShelfEnabled",
+      "result": null
+    },
+    {
+      "note": "after setShelfEnabled",
+      "value": 1
+    },
+    {
+      "args": [
+        "$dl1"
+      ],
+      "call": "downloads.open",
+      "error": "User gesture required"
+    },
+    {
+      "args": [
+        "$dl1"
+      ],
+      "call": "downloads.acceptDanger",
+      "events": [
+        {
+          "args": [
+            "$dl1"
+          ],
+          "event": "downloads.onErased"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after acceptDanger",
+      "value": 0
+    },
+    {
+      "note": "icon",
+      "value": "data:image/png;base64,"
+    },
+    {
+      "args": [
+        "$dl2",
+        {
+          "size": 16
+        }
+      ],
+      "call": "downloads.getFileIcon",
+      "error": "Invalid downloadId"
+    },
+    {
+      "args": [
+        "$dl3",
+        {
+          "size": 20
+        }
+      ],
+      "call": "downloads.getFileIcon",
+      "error": "Invalid `size`. Must be either `16` or `32`."
+    },
+    {
+      "args": [
+        "$dl3"
+      ],
+      "call": "downloads.removeFile",
+      "result": null
+    },
+    {
+      "args": [
+        "$dl3"
+      ],
+      "call": "downloads.removeFile",
+      "error": "Download file already deleted",
+      "events": [
+        {
+          "args": [
+            "$dl3"
+          ],
+          "event": "downloads.onErased"
+        }
+      ]
+    }
+  ]
+}

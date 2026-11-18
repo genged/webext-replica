@@ -1,0 +1,99 @@
+{
+  "case": "runtime/external",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "message",
+      "value": {
+        "m": {
+          "answer": true,
+          "value": 1
+        },
+        "sender": {
+          "id": "other",
+          "keys": [
+            "id",
+            "url"
+          ],
+          "origin": null,
+          "url": "chrome-extension://$other/sw.js"
+        }
+      }
+    },
+    {
+      "note": "answered",
+      "value": {
+        "response": {
+          "got": 1
+        }
+      }
+    },
+    {
+      "note": "message",
+      "value": {
+        "m": {
+          "answer": false
+        },
+        "sender": {
+          "id": "other",
+          "keys": [
+            "id",
+            "url"
+          ],
+          "origin": null,
+          "url": "chrome-extension://$other/sw.js"
+        }
+      }
+    },
+    {
+      "note": "unanswered",
+      "value": {
+        "response": null
+      }
+    },
+    {
+      "note": "nobody listening",
+      "value": {
+        "error": "Could not establish connection. Receiving end does not exist."
+      }
+    },
+    {
+      "note": "connect",
+      "value": {
+        "name": "ext",
+        "sender": {
+          "id": "other",
+          "keys": [
+            "id",
+            "url"
+          ],
+          "origin": null,
+          "url": "chrome-extension://$other/sw.js"
+        }
+      }
+    },
+    {
+      "note": "port",
+      "value": [
+        {
+          "message": {
+            "echo": 1
+          }
+        },
+        {
+          "message": {
+            "echo": "two"
+          }
+        }
+      ]
+    },
+    {
+      "note": "port, nobody listening",
+      "value": [
+        {
+          "disconnected": "Could not establish connection. Receiving end does not exist."
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,7 @@
 import { expect, test } from 'vitest';
+import { Browser } from '../../src/fake/browser.js';
+import { buildChrome } from '../../src/fake/chrome.js';
+import { statusOf } from '../../src/status.js';
 import { UnsupportedError, UnverifiedError, createReplica, replica } from '../../src/index.js';
 
 test('unsupported APIs fail loudly with a pointer to SPEC.md', async () => {
@@ -8,13 +11,17 @@ test('unsupported APIs fail loudly with a pointer to SPEC.md', async () => {
 });
 
 test('unverified behaviors fail unless allowed', async () => {
-  const manifest = { manifest_version: 3, name: 'x', version: '1', action: {} };
-  const strict = createReplica({ manifest });
-  // action.onClicked can't be recorded in Chrome (nothing but a user clicks the toolbar button).
-  expect(() => strict.chrome.action.onClicked.addListener(() => {})).toThrow(UnverifiedError);
-  expect(() => strict.chrome.action.onClicked.addListener(() => {})).toThrow(/Allow with: replica\(\{ allowUnverified: \['action.onClicked'\] \}\)/);
-  const lenient = createReplica({ manifest, allowUnverified: ['action.onClicked'] });
-  expect(() => lenient.chrome.action.onClicked.addListener(() => {})).not.toThrow();
+  // Every recordable behavior is verified today, so one is made to read as unverified: the
+  // status table is what a future Chrome version would change.
+  const status = (b: string) => (b === 'notifications.onClicked' ? 'unverified' : statusOf(b));
+  const manifest = { manifest_version: 3, name: 'x', version: '1', permissions: ['notifications'] };
+  const strict = buildChrome(new Browser({ manifest, statusOf: status })).chrome;
+  expect(() => strict.notifications.onClicked.addListener(() => {})).toThrow(UnverifiedError);
+  expect(() => strict.notifications.onClicked.addListener(() => {})).toThrow(/Allow with: replica\(\{ allowUnverified: \['notifications.onClicked'\] \}\)/);
+  const lenient = buildChrome(new Browser({ manifest, statusOf: status, allowUnverified: ['notifications.onClicked'] })).chrome;
+  expect(() => lenient.notifications.onClicked.addListener(() => {})).not.toThrow();
+  // And without the override, it is verified: no opt-in needed.
+  expect(() => createReplica({ manifest }).chrome.notifications.onClicked.addListener(() => {})).not.toThrow();
 });
 
 test('alarms are verified: no opt-in needed', async () => {

@@ -1,0 +1,25 @@
+{
+  "case": "downloads/show",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "$dl1"
+      ],
+      "call": "downloads.show",
+      "result": null
+    },
+    {
+      "args": [
+        "$dl2"
+      ],
+      "call": "downloads.show",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "downloads.showDefaultFolder",
+      "result": null
+    }
+  ]
+}

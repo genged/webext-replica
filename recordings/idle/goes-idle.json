@@ -1,0 +1,36 @@
+{
+  "case": "idle/goes-idle",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        15
+      ],
+      "call": "idle.setDetectionInterval",
+      "events": [
+        {
+          "args": [
+            "idle"
+          ],
+          "event": "idle.onStateChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        15
+      ],
+      "call": "idle.queryState",
+      "events": [
+        {
+          "args": [
+            "active"
+          ],
+          "event": "idle.onStateChanged"
+        }
+      ],
+      "result": "idle"
+    }
+  ]
+}

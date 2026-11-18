@@ -19,7 +19,8 @@ import { dirname, join } from 'node:path';
 import { chromium, type Worker } from 'playwright';
 import { recordingFile } from '../harness/normalize.js';
 import { cases } from '../cases/index.js';
-import { phaseCount } from '../harness/case.js';
+import { phaseCount, type LifecycleWake } from '../harness/case.js';
+import { XInput } from './xinput.js';
 import { VERSION_FILE, versionFileFor } from '../tools/recordings-lib.js';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -46,15 +47,29 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   cpSync(join(extension, manifest), join(out, 'manifest.json'));
   cpSync(join(extension, 'page.html'), join(out, 'page.html'));
   for (const f of ['options.html', 'panel.html']) cpSync(join(extension, f), join(out, f));
-  if (name === 'full') cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
+  if (name === 'full') {
+    cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
+    cpSync(join(extension, 'rules'), join(out, 'rules'), { recursive: true });
+    cpSync(join(extension, 'managed_schema.json'), join(out, 'managed_schema.json'));
+  }
 }
 const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
 
+let authChallenged = false;
 // Every http:// request goes through this proxy and gets an empty page.
 const server = createServer((req, res) => {
   // cases/webNavigation/*: a host whose requests fail, for navigation errors.
   if ((req.headers.host ?? req.url ?? '').includes('fail.test')) {
     req.socket.destroy();
+    return;
+  }
+  // cases/webRequest/auth: a host that asks for HTTP authentication until it gets some.
+  // Each run's first request is challenged even with credentials: Chrome caches them and
+  // sends them up front on later runs, which would skip onAuthRequired.
+  if ((req.headers.host ?? '').startsWith('auth.test') && (!authChallenged || !req.headers.authorization)) {
+    authChallenged = true;
+    res.writeHead(401, { 'www-authenticate': 'Basic realm="replica"', 'content-type': 'text/html', 'cache-control': 'no-store' });
+    res.end('<!doctype html>');
     return;
   }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
@@ -117,6 +132,12 @@ for (const w of ctx.serviceWorkers()) {
   for (const n of await w.evaluate(() => (self as any).__caseNames() as string[])) owner.set(n, extensionName);
 }
 
+/** The onInstalled details each extension's first worker got (handed to later instances). */
+const installDetails = new Map<string, unknown>();
+for (const w of ctx.serviceWorkers()) {
+  installDetails.set(await w.evaluate(() => (self as any).__extension), await w.evaluate(() => (self as any).__installedDetails()));
+}
+
 /** Each extension's current service worker handle: the launch handle until a restart. */
 const current = new Map<string, Worker>();
 for (const w of ctx.serviceWorkers()) {
@@ -129,14 +150,25 @@ async function workerOf(extensionName: string): Promise<Worker> {
 }
 
 /** Stop the extension's service worker, then wake it with an event and return the new instance. */
-async function restartWorker(extensionName: string, wake: 'tab'): Promise<Worker> {
+async function restartWorker(extensionName: string, wake: LifecycleWake): Promise<Worker> {
   const origin = origins.get(extensionName)!;
   const instanceId = await current.get(extensionName)!.evaluate(() => (self as any).__instanceId as string);
-  for (const t of await swTargets(origin)) await cdp.send('Target.closeTarget', { targetId: t.targetId });
-  for (let i = 0; i < 40 && (await swTargets(origin)).length; i++) await new Promise((r) => setTimeout(r, 25));
-  const page = await ctx.newPage(); // wake: tabs.onCreated reaches the worker's top-level listener
-  await new Promise((r) => setTimeout(r, 300));
-  await page.close();
+  if (wake === 'disableEnable') {
+    const page = await ctx.newPage();
+    await page.goto('chrome://extensions');
+    const id = new URL(origin).host;
+    await page.evaluate((extId) => (chrome as any).management.setEnabled(extId, false), id);
+    await new Promise((r) => setTimeout(r, 500));
+    await page.evaluate((extId) => (chrome as any).management.setEnabled(extId, true), id);
+    await new Promise((r) => setTimeout(r, 1000));
+    await page.close();
+  } else {
+    for (const t of await swTargets(origin)) await cdp.send('Target.closeTarget', { targetId: t.targetId });
+    for (let i = 0; i < 40 && (await swTargets(origin)).length; i++) await new Promise((r) => setTimeout(r, 25));
+    const page = await ctx.newPage(); // wake: tabs.onCreated reaches the worker's top-level listener
+    await new Promise((r) => setTimeout(r, 300));
+    await page.close();
+  }
   // Playwright keeps a stale handle for the stopped instance, so look the new one up
   // through a fresh connection, and make sure it really is a new instance.
   for (let i = 0; i < 100; i++) {
@@ -170,6 +202,159 @@ async function setUserScripts(extensionName: string, allowed: boolean) {
   await new Promise((r) => setTimeout(r, 300));
 }
 
+/**
+ * World.host: what a person does in Chrome's own UI, done from Chrome's pages, whose
+ * private APIs (developerPrivate, bookmarkManagerPrivate) back those buttons.
+ */
+let xinput: XInput | undefined;
+/** The focused Chrome window's bounds on screen, as the case's extension sees them. */
+async function focusedWindow(extensionName: string) {
+  const worker = await workerOf(extensionName);
+  return worker.evaluate(() => chrome.windows.getLastFocused().then((w) => ({ left: w.left!, top: w.top!, width: w.width!, height: w.height! })));
+}
+
+async function hostAction(extensionName: string, action: { op: string; [k: string]: unknown }) {
+  const id = new URL(origins.get(extensionName)!).host;
+  if (action.op === 'keys') {
+    xinput ??= await XInput.open();
+    // No window manager under Xvfb: the keyboard goes to the window under the pointer.
+    const w = await focusedWindow(extensionName);
+    await xinput.move(w.left + w.width / 2, w.top + w.height / 2);
+    await xinput.press(action.keys as string);
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
+  if (action.op === 'clickNotification') {
+    xinput ??= await XInput.open();
+    // Without a notification service, Chrome draws each notification as its own popup: an
+    // override-redirect window in the bottom-right corner of the screen. Take the lowest one.
+    const popups = (await xinput.windows()).filter((w) => w.overrideRedirect && w.x + w.width > xinput!.width / 2 && w.y > xinput!.height / 2);
+    const popup = popups.sort((a, b) => b.y - a.y)[0];
+    if (!popup) throw new Error('clickNotification: no notification popup on screen');
+    const at = action.at as 'body' | { button: number };
+    // The body is above the action buttons; the buttons sit left to right in the bottom row,
+    // about 90 px apart (Chrome 157's notification view; cases/notifications/click checks each).
+    const [x, y] = at === 'body' ? [popup.x + popup.width / 2, popup.y + 40] : [popup.x + 40 + at.button * 90, popup.y + popup.height - 18];
+    await xinput.click(x, y);
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
+  if (action.op === 'contextMenu') {
+    xinput ??= await XInput.open();
+    const w = await focusedWindow(extensionName);
+    // The middle of the page area (below the toolbar): a right-click there is a "page" context.
+    await xinput.click(w.left + w.width / 2, w.top + w.height * 0.6, 3);
+    await new Promise((r) => setTimeout(r, 500));
+    for (const k of action.keys as string[]) {
+      await xinput.press(k);
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
+  if (action.op === 'setPolicy') {
+    // An administrator's policy for the extension (chrome.storage.managed). Chrome for
+    // Testing reads this directory; chrome://policy's "Reload policies" applies it now.
+    const dir = '/etc/opt/chrome_for_testing/policies/managed';
+    const file = join(dir, 'webext-replica.json');
+    if (action.values === null) rmSync(file, { force: true });
+    else {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(file, JSON.stringify({ '3rdparty': { extensions: { [id]: action.values } } }));
+    }
+    const page = await ctx.newPage();
+    await page.goto('chrome://policy');
+    await page.click('#reload-policies');
+    await new Promise((r) => setTimeout(r, 1000));
+    await page.close();
+    return null;
+  }
+  if (action.op === 'pageScript') {
+    // The page's own script (its main world), run through the extension.
+    const worker = await workerOf(extensionName);
+    // (The page function is built from source in the worker: tsx's helpers don't exist there.)
+    const body = `if (a === 'pushState') history.pushState({}, '', u);
+      else if (a === 'replaceState') history.replaceState({}, '', u);
+      else if (a === 'hash') location.hash = u;
+      else if (a === 'open') window.open(u, '_blank');`;
+    await worker.evaluate(
+      ([tabId, act, url, src]) => chrome.scripting.executeScript({ target: { tabId }, world: 'MAIN', args: [act, url], func: new Function('a', 'u', src) as (a: string, u: string) => void }),
+      [action.tabId as number, action.action as string, action.url as string, body] as const,
+    );
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
+  if (action.op === 'externalMessage' || action.op === 'externalConnect') {
+    // The recorder's other extension is the other party.
+    const other = await workerOf(extensionName === 'full' ? 'minimal' : 'full');
+    if (action.op === 'externalMessage') {
+      return other.evaluate(
+        ([target, message]) => chrome.runtime.sendMessage(target, message).then((response) => ({ response: response ?? null }), (e: Error) => ({ error: e.message })),
+        [id, action.message] as const,
+      );
+    }
+    return other.evaluate(
+      ([target, name, messages]) =>
+        new Promise((resolve) => {
+          const log: unknown[] = [];
+          const port = chrome.runtime.connect(target, { name });
+          port.onMessage.addListener((m) => log.push({ message: m }));
+          port.onDisconnect.addListener(() => log.push({ disconnected: chrome.runtime.lastError?.message ?? null }));
+          for (const m of messages) port.postMessage(m);
+          setTimeout(() => {
+            port.disconnect();
+            resolve(log);
+          }, 500);
+        }),
+      [id, action.name as string, action.messages as unknown[]] as const,
+    );
+  }
+  const page = await ctx.newPage();
+  try {
+    if (action.op === 'gesture') {
+      // A real click on the extension's own page: the page makes the call with user activation.
+      await page.goto(`${origins.get(extensionName)}/page.html`);
+      await page.evaluate((c) => ((window as any).__gestureCall = c), { call: action.call as string, args: action.args as unknown[] });
+      await page.click('#gesture');
+      await page.waitForFunction(() => (window as any).__gestureResult !== null);
+      return await page.evaluate(() => (window as any).__gestureResult);
+    } else if (action.op === 'sortBookmarks') {
+      await page.goto('chrome://bookmarks');
+      await page.evaluate((folderId) => (chrome as any).bookmarkManagerPrivate.sortChildren(folderId), action.folderId as string);
+    } else {
+      await page.goto('chrome://extensions');
+      if (action.op === 'siteAccess') await page.evaluate(([extensionId, hostAccess]) => (chrome as any).developerPrivate.updateExtensionConfiguration({ extensionId, hostAccess }), [id, action.access as string] as const);
+      else if (action.op === 'grantHost') await page.evaluate(([extensionId, host]) => (chrome as any).developerPrivate.addHostPermission(extensionId, host), [id, action.origin as string] as const);
+      else if (action.op === 'pinAction') await page.evaluate(([extensionId, pinned]) => (chrome as any).developerPrivate.updateExtensionConfiguration({ extensionId, pinnedToToolbar: pinned }), [id, action.pinned as boolean] as const);
+      else throw new Error(`unknown host action ${action.op}`);
+    }
+  } finally {
+    await page.close();
+  }
+  return null;
+}
+
+/** Run `work` while answering the case's World.host requests from `worker`. */
+async function servingHost<T>(extensionName: string, worker: Worker, work: Promise<T>): Promise<T> {
+  let done = false;
+  const serve = (async () => {
+    while (!done) {
+      const asks: Array<{ id: number; action: { op: string } }> = await worker.evaluate(() => (self as any).__hostTake()).catch(() => []);
+      for (const a of asks) {
+        const result = await hostAction(extensionName, a.action);
+        await worker.evaluate(([id, r]) => (self as any).__hostDone(id, r), [a.id, result] as const);
+      }
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  })();
+  try {
+    return await work;
+  } finally {
+    done = true;
+    await serve;
+  }
+}
+
 const names = [...owner.keys()].sort();
 const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
 mkdirSync(recordings, { recursive: true });
@@ -184,8 +369,10 @@ for (const name of selected) {
     const phases = phaseCount(def);
     let windows: number[] = [];
     const trace: unknown[] = [];
+    authChallenged = false;
     if (def.options.userScripts) await setUserScripts(ext, true);
     let worker = await workerOf(ext);
+    await worker.evaluate((d) => (self as any).__rememberInstall(d), installDetails.get(ext));
     await ownDownloads();
     for (let phase = 0; phase < phases; phase++) {
       if (phase > 0) {
@@ -193,7 +380,7 @@ for (const name of selected) {
         await ownDownloads();
         trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
       }
-      const r = await worker.evaluate(([n, p, last, open]) => (self as any).__runCase(n, p, last, open), [name, phase, phase === phases - 1, windows] as const);
+      const r = await servingHost(ext, worker, worker.evaluate(([n, p, last, open]) => (self as any).__runCase(n, p, last, open), [name, phase, phase === phases - 1, windows] as const));
       trace.push(...r.trace);
       windows = r.windows;
     }
@@ -228,6 +415,7 @@ for (const name of selected) {
 }
 
 await cdpBrowser.close().catch(() => {});
+xinput?.close();
 await ctx.close();
 server.close();
 

@@ -24,6 +24,13 @@ export function workerTopLevel(c: typeof chrome): WorkerInstance {
   c.runtime.onStartup.addListener(() => {
     inst.boot.push({ event: 'runtime.onStartup' });
   });
+  // cases/runtime/reload, runtime/disable-enable: why this instance started.
+  (c.runtime as any).onEnabled?.addListener(() => {
+    inst.boot.push({ event: 'runtime.onEnabled' });
+  });
+  (c.runtime as any).onExtensionLoaded?.addListener((details: unknown) => {
+    inst.boot.push({ event: 'runtime.onExtensionLoaded', details });
+  });
   c.runtime.onMessage.addListener((msg: any, sender, sendResponse) => {
     if (msg?.op === 'whoami') {
       // cases/content/*: report the sender a content script's message arrives with.
