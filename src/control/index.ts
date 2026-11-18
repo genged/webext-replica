@@ -360,11 +360,12 @@ export class Replica {
       this.browser.sortBookmarks!(folderId);
       await this.settle();
     },
-    /** The user goes idle, locks the screen, or comes back (idle.onStateChanged). Unverified. */
+    /**
+     * The user comes back ('active'), goes idle, or locks the screen (idle.onStateChanged).
+     * Without it the user is idle once the detection interval has passed since the browser started.
+     */
     setIdleState: async (state: 'active' | 'idle' | 'locked') => {
-      if (this.browser.idleState === state) return;
-      this.browser.idleState = state;
-      this.browser.event('idle.onStateChanged').dispatch(state);
+      this.browser.idle?.set(state);
       await this.settle();
     },
     /** Run code as if the user just clicked something (permissions.request needs this). */

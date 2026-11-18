@@ -453,13 +453,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### idle
 
-2 verified · 1 unverified · 0 unsupported
+3 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `idle.onStateChanged` | unverified | — | Fired by `replica.user.setIdleState`; Chrome needs a real idle user. |
-| `idle.queryState` | verified | idle/basics |  |
-| `idle.setDetectionInterval` | verified | idle/basics |  |
+| `idle.onStateChanged` | verified | idle/goes-idle | Fired by `replica.user.setIdleState`; Chrome needs a real idle user. |
+| `idle.queryState` | verified | idle/basics, idle/goes-idle |  |
+| `idle.setDetectionInterval` | verified | idle/basics, idle/goes-idle |  |
 
 ### notifications
 

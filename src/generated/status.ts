@@ -687,19 +687,23 @@ export const behaviors = {
     ]
   },
   "idle.onStateChanged": {
-    "status": "unverified",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "idle/goes-idle"
+    ]
   },
   "idle.queryState": {
     "status": "verified",
     "cases": [
-      "idle/basics"
+      "idle/basics",
+      "idle/goes-idle"
     ]
   },
   "idle.setDetectionInterval": {
     "status": "verified",
     "cases": [
-      "idle/basics"
+      "idle/basics",
+      "idle/goes-idle"
     ]
   },
   "notifications.clear": {

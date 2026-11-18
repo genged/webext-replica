@@ -160,8 +160,10 @@ export class Browser {
   rules?: import('./network.js').RuleState;
   /** The bookmark manager's "Sort by name" for a folder (bookmarks.ts installs it). */
   sortBookmarks?: (folderId: string) => void;
-  /** What chrome.idle.queryState reports (replica.user.setIdleState changes it). */
-  idleState: 'active' | 'idle' | 'locked' = 'active';
+  /** Idle detection (src/fake/profile.ts IdleMonitor); replica.user.setIdleState drives it. */
+  idle?: import('./profile.js').IdleMonitor;
+  /** Called after virtual time moves (advanceClock). */
+  readonly clockHooks: Array<() => void> = [];
   readonly commitHooks: Array<(t: TabState) => void> = [];
   /** Called when a tab is closed on its own, not with its window (sessions). */
   readonly closeHooks: Array<(t: TabState, windowId: number, index: number) => void> = [];

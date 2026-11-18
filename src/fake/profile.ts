@@ -503,13 +503,47 @@ export function createIdentityApi(b: Browser) {
   };
 }
 
+/**
+ * idle/goes-idle: the user is idle once their last input is at least the detection interval
+ * (default 60 s) ago; onStateChanged fires on changes only, as Chrome remembers the last state.
+ * Tests do nothing physical, so the last input is when the browser started, unless
+ * replica.user.setIdleState says otherwise.
+ */
+export class IdleMonitor {
+  lastInput: number;
+  locked = false;
+  interval = 60;
+  reported: 'active' | 'idle' | 'locked' = 'active';
+  constructor(private b: Browser) {
+    this.lastInput = b.now;
+    b.clockHooks.push(() => this.check());
+  }
+  state(thresholdSeconds: number): 'active' | 'idle' | 'locked' {
+    if (this.locked) return 'locked';
+    return this.b.now - this.lastInput >= thresholdSeconds * 1000 ? 'idle' : 'active';
+  }
+  check() {
+    const s = this.state(this.interval);
+    if (s === this.reported) return;
+    this.reported = s;
+    this.b.event('idle.onStateChanged').dispatch(s);
+  }
+  /** The user comes back, goes idle, or locks the screen. */
+  set(state: 'active' | 'idle' | 'locked') {
+    this.locked = state === 'locked';
+    if (state === 'active') this.lastInput = this.b.now;
+    if (state === 'idle') this.lastInput = Math.min(this.lastInput, this.b.now - this.interval * 1000);
+    this.check();
+  }
+}
+
 export function createIdleApi(b: Browser) {
-  let interval = 60;
+  const m = (b.idle = new IdleMonitor(b));
   return {
-    queryState: b.api('idle', 'queryState', () => b.idleState),
+    queryState: b.api('idle', 'queryState', (threshold: number) => m.state(threshold)),
     setDetectionInterval: b.api('idle', 'setDetectionInterval', (s: number) => {
-      interval = s;
-      void interval;
+      m.interval = s;
+      m.check();
       return undefined;
     }),
     onStateChanged: b.event('idle.onStateChanged'),
