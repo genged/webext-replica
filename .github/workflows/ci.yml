@@ -75,3 +75,11 @@ jobs:
         run: |
           npm run record
           git diff --exit-code -- recordings
+      - name: Keep the raw runs of unstable or changed cases
+        if: failure() && steps.changed.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: recorder-raw
+          path: .recorder-raw/
+          include-hidden-files: true
+          retention-days: 14
