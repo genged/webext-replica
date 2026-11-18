@@ -289,7 +289,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `alarms.clearAll` | verified | alarms/create-get-clear, alarms/validation, worker/restart-state |  |
 | `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/validation, worker/restart-state |  |
 | `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/validation, worker/restart-state |  |
-| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire |  |
+| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/disable-enable |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
 ### bookmarks
@@ -308,8 +308,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `bookmarks.onChanged` | verified | bookmarks/tree |  |
 | `bookmarks.onChildrenReordered` | verified | bookmarks/sort | Fires when the user sorts a folder in the bookmark manager. |
 | `bookmarks.onCreated` | verified | bookmarks/tree |  |
-| `bookmarks.onImportBegan` | unsupported | — | Fires during a user-started bookmark import. |
-| `bookmarks.onImportEnded` | unsupported | — | Fires during a user-started bookmark import. |
+| `bookmarks.onImportBegan` | unsupported | — | Fires during a bookmark import the user starts from a file dialog. |
+| `bookmarks.onImportEnded` | unsupported | — | Fires during a bookmark import the user starts from a file dialog. |
 | `bookmarks.onMoved` | verified | bookmarks/tree |  |
 | `bookmarks.onRemoved` | verified | bookmarks/tree |  |
 | `bookmarks.remove` | verified | bookmarks/tree |  |
@@ -363,7 +363,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/rules |  |
 | `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
 | `declarativeNetRequest.getMatchedRules` | verified | declarativeNetRequest/feedback | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
-| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/rules, runtime/disable-enable |  |
 | `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/rules |  |
 | `declarativeNetRequest.onRuleMatchedDebug` | verified | declarativeNetRequest/feedback | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
 | `declarativeNetRequest.setExtensionActionOptions` | verified | declarativeNetRequest/feedback | Changes the toolbar badge; not recorded yet. |
@@ -431,7 +431,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `i18n.detectLanguage` | unsupported | — | Runs Chrome's language-detection model on the text. |
+| `i18n.detectLanguage` | unsupported | — | Runs Chrome's language-detection model on the text; the replica can't reproduce the model's answers. |
 | `i18n.getAcceptLanguages` | verified | i18n/messages |  |
 | `i18n.getMessage` | verified | i18n/messages |  |
 | `i18n.getUILanguage` | verified | i18n/messages |  |
@@ -474,8 +474,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `notifications.onButtonClicked` | unverified | — |  |
 | `notifications.onClicked` | unverified | — |  |
 | `notifications.onClosed` | verified | notifications/lifecycle |  |
-| `notifications.onPermissionLevelChanged` | unsupported | — |  |
-| `notifications.onShowSettings` | unsupported | — |  |
+| `notifications.onPermissionLevelChanged` | unsupported | — | Fires when the user changes the extension's notification permission in Chrome's settings. |
+| `notifications.onShowSettings` | unsupported | — | Fires when the user clicks a notification's settings button (needs OS-level input). |
 | `notifications.update` | verified | notifications/lifecycle |  |
 
 ### offscreen
@@ -505,7 +505,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### runtime
 
-27 verified · 0 unverified · 10 unsupported
+29 verified · 0 unverified · 8 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -518,20 +518,20 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
 | `runtime.getURL` | verified | runtime/manifest, tabs/validation |  |
 | `runtime.getVersion` | verified | runtime/misc |  |
-| `runtime.onBrowserUpdateAvailable` | unsupported | — |  |
+| `runtime.onBrowserUpdateAvailable` | unsupported | — | Deprecated; fires when a Chrome update is pending. |
 | `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.onConnectExternal` | verified | runtime/external |  |
-| `runtime.onConnectNative` | unsupported | — |  |
-| `runtime.onEnabled` | unsupported | — |  |
-| `runtime.onExtensionLoaded` | unsupported | — |  |
+| `runtime.onConnectNative` | unsupported | — | Fires when a native application connects to the extension (ChromeOS). |
+| `runtime.onEnabled` | verified | runtime/disable-enable |  |
+| `runtime.onExtensionLoaded` | verified | runtime/disable-enable |  |
 | `runtime.onInstalled` | verified | runtime/on-installed |  |
 | `runtime.onMessage` | verified | content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
 | `runtime.onMessageExternal` | verified | runtime/external |  |
-| `runtime.onRestartRequired` | unsupported | — |  |
-| `runtime.onStartup` | unsupported | — |  |
-| `runtime.onSuspend` | unsupported | — |  |
-| `runtime.onSuspendCanceled` | unsupported | — |  |
-| `runtime.onUpdateAvailable` | unsupported | — |  |
+| `runtime.onRestartRequired` | unsupported | — | ChromeOS kiosk apps only. |
+| `runtime.onStartup` | unsupported | — | Needs a browser restart with the same profile; the recorder uses a fresh profile per run. |
+| `runtime.onSuspend` | unsupported | — | Fires before an idle worker is unloaded; the recorder keeps a DevTools session on the worker, which keeps it alive. |
+| `runtime.onSuspendCanceled` | unsupported | — | See runtime.onSuspend. |
+| `runtime.onUpdateAvailable` | unsupported | — | Needs a packed, signed extension and an update server. |
 | `runtime.onUserScriptConnect` | verified | userScripts/execute |  |
 | `runtime.onUserScriptMessage` | verified | userScripts/execute |  |
 | `runtime.openOptionsPage` | verified | runtime/misc |  |
@@ -539,7 +539,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
 | `runtime.Port.onMessage` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.Port.postMessage` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.reload` | unsupported | — |  |
+| `runtime.reload` | unsupported | — | Not recordable: Chrome leaves an extension loaded with --load-extension (how the recorder installs it) disabled after it reloads itself. |
 | `runtime.requestUpdateCheck` | verified | runtime/misc |  |
 | `runtime.restart` | verified | runtime/misc |  |
 | `runtime.restartAfterDelay` | verified | runtime/misc |  |
@@ -595,7 +595,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `storage.local.clear` | verified | storage/areas, storage/on-changed, storage/remove-clear |  |
-| `storage.local.get` | verified | storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
+| `storage.local.get` | verified | runtime/disable-enable, storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
 | `storage.local.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/edge-values |  |
 | `storage.local.getKeys` | verified | storage/areas, storage/get-keys |  |
 | `storage.local.onChanged` | verified | storage/areas, storage/edge-values, storage/on-changed |  |
@@ -612,7 +612,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `storage.managed.setAccessLevel` | verified | storage/areas |  |
 | `storage.onChanged` | verified | storage/managed-policy, storage/on-changed |  |
 | `storage.session.clear` | verified | storage/areas |  |
-| `storage.session.get` | verified | storage/areas, worker/restart-state |  |
+| `storage.session.get` | verified | runtime/disable-enable, storage/areas, worker/restart-state |  |
 | `storage.session.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/session-bytes |  |
 | `storage.session.getKeys` | verified | storage/areas, storage/edge-values |  |
 | `storage.session.onChanged` | verified | storage/areas, storage/on-changed |  |
@@ -716,7 +716,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `webNavigation.onErrorOccurred` | verified | webNavigation/events |  |
 | `webNavigation.onHistoryStateUpdated` | verified | webNavigation/page-script | Needs page script (history.pushState); the fake has no page scripts. |
 | `webNavigation.onReferenceFragmentUpdated` | verified | webNavigation/page-script | Needs in-page fragment navigation; not modeled. |
-| `webNavigation.onTabReplaced` | unsupported | — | Fires on prerender/instant tab swaps; not modeled. |
+| `webNavigation.onTabReplaced` | unsupported | — | Fires when a prerendered page replaces a tab; not modeled. |
 
 ### webRequest
 
@@ -725,7 +725,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `webRequest.handlerBehaviorChanged` | verified | webRequest/events |  |
-| `webRequest.onActionIgnored` | unsupported | — | Fires when another extension's change wins; needs a second extension. |
+| `webRequest.onActionIgnored` | unsupported | — | Fires when another extension's change to the same request wins; needs two extensions with webRequest. |
 | `webRequest.onAuthRequired` | verified | webRequest/auth | Needs a server asking for HTTP authentication; not recorded yet. |
 | `webRequest.onBeforeRedirect` | verified | declarativeNetRequest/rules |  |
 | `webRequest.onBeforeRequest` | verified | declarativeNetRequest/rules, webRequest/events |  |

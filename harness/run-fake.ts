@@ -9,6 +9,7 @@ import { phaseCount, runCase, type CaseDef, type TraceEntry, type World } from '
 import { workerTopLevel, type WorkerInstance } from './worker-script.js';
 import { installContentScript } from './content-script.js';
 import { recordingFile } from './normalize.js';
+import { disableExtension, enableExtension } from '../src/fake/worker.js';
 import { grant, setSiteAccess } from '../src/fake/permissions.js';
 import { managedSchema, setManagedPolicy } from '../src/fake/storage.js';
 import { pinAction } from '../src/fake/ui.js';
@@ -122,7 +123,12 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
   // The recorder extension runs cases in its service worker.
   const trace: TraceEntry[] = [];
   for (let phase = 0; phase < phaseCount(def); phase++) {
-    if (phase > 0) {
+    if (phase > 0 && def.options.lifecycle!.wake === 'disableEnable') {
+      disableExtension(b, parts.storage.areas.session);
+      installedDetails = null; // the new instance gets no onInstalled
+      await enableExtension(b);
+      trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
+    } else if (phase > 0) {
       // As the recorder does: stop the worker, then wake it with a new tab.
       b.worker.stop();
       const tab = await b.runIn('browser', () => chrome.tabs.create({ url: 'about:blank' }));

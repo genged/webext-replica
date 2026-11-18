@@ -9,6 +9,7 @@ import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
 import { pinAction } from '../fake/ui.js';
+import { disableExtension, enableExtension } from '../fake/worker.js';
 import { managedSchema, setManagedPolicy } from '../fake/storage.js';
 import { connectExternal, sendExternalMessage } from '../fake/external.js';
 import { fragment, historyState, openFromPage } from '../fake/pagescript.js';
@@ -345,6 +346,15 @@ export class Replica {
       const t = this.browser.tabs.get(w.activeTabId!);
       this.browser.contexts.withGesture(() => this.browser.event('commands.onCommand').dispatch(name, t && this.strip.toTab(t)));
       await this.settle();
+    },
+    /** Turn the extension off on chrome://extensions: the worker stops, session storage is cleared. */
+    disableExtension: async () => {
+      disableExtension(this.browser, this.parts.storage.areas.session);
+      await this.settle();
+    },
+    /** ...and on: a new worker instance gets runtime.onEnabled and onExtensionLoaded({ reason: 'enable' }). */
+    enableExtension: async () => {
+      await enableExtension(this.browser);
     },
     /** Grant the extension a site on chrome://extensions (permissions.onAdded). */
     grantSite: async (origin: string) => {

@@ -19,7 +19,7 @@ import { dirname, join } from 'node:path';
 import { chromium, type Worker } from 'playwright';
 import { recordingFile } from '../harness/normalize.js';
 import { cases } from '../cases/index.js';
-import { phaseCount } from '../harness/case.js';
+import { phaseCount, type LifecycleWake } from '../harness/case.js';
 import { VERSION_FILE, versionFileFor } from '../tools/recordings-lib.js';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -143,14 +143,25 @@ async function workerOf(extensionName: string): Promise<Worker> {
 }
 
 /** Stop the extension's service worker, then wake it with an event and return the new instance. */
-async function restartWorker(extensionName: string, wake: 'tab'): Promise<Worker> {
+async function restartWorker(extensionName: string, wake: LifecycleWake): Promise<Worker> {
   const origin = origins.get(extensionName)!;
   const instanceId = await current.get(extensionName)!.evaluate(() => (self as any).__instanceId as string);
-  for (const t of await swTargets(origin)) await cdp.send('Target.closeTarget', { targetId: t.targetId });
-  for (let i = 0; i < 40 && (await swTargets(origin)).length; i++) await new Promise((r) => setTimeout(r, 25));
-  const page = await ctx.newPage(); // wake: tabs.onCreated reaches the worker's top-level listener
-  await new Promise((r) => setTimeout(r, 300));
-  await page.close();
+  if (wake === 'disableEnable') {
+    const page = await ctx.newPage();
+    await page.goto('chrome://extensions');
+    const id = new URL(origin).host;
+    await page.evaluate((extId) => (chrome as any).management.setEnabled(extId, false), id);
+    await new Promise((r) => setTimeout(r, 500));
+    await page.evaluate((extId) => (chrome as any).management.setEnabled(extId, true), id);
+    await new Promise((r) => setTimeout(r, 1000));
+    await page.close();
+  } else {
+    for (const t of await swTargets(origin)) await cdp.send('Target.closeTarget', { targetId: t.targetId });
+    for (let i = 0; i < 40 && (await swTargets(origin)).length; i++) await new Promise((r) => setTimeout(r, 25));
+    const page = await ctx.newPage(); // wake: tabs.onCreated reaches the worker's top-level listener
+    await new Promise((r) => setTimeout(r, 300));
+    await page.close();
+  }
   // Playwright keeps a stale handle for the stopped instance, so look the new one up
   // through a fresh connection, and make sure it really is a new instance.
   for (let i = 0; i < 100; i++) {

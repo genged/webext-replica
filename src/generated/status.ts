@@ -148,7 +148,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "alarms/create-get-clear",
-      "alarms/fire"
+      "alarms/fire",
+      "runtime/disable-enable"
     ]
   },
   "alarms.onAlarm": {
@@ -376,7 +377,8 @@ export const behaviors = {
   "declarativeNetRequest.getSessionRules": {
     "status": "verified",
     "cases": [
-      "declarativeNetRequest/rules"
+      "declarativeNetRequest/rules",
+      "runtime/disable-enable"
     ]
   },
   "declarativeNetRequest.isRegexSupported": {
@@ -908,12 +910,16 @@ export const behaviors = {
     "cases": []
   },
   "runtime.onEnabled": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/disable-enable"
+    ]
   },
   "runtime.onExtensionLoaded": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/disable-enable"
+    ]
   },
   "runtime.onInstalled": {
     "status": "verified",
@@ -1188,6 +1194,7 @@ export const behaviors = {
   "storage.local.get": {
     "status": "verified",
     "cases": [
+      "runtime/disable-enable",
       "storage/areas",
       "storage/edge-values",
       "storage/get-keys",
@@ -1319,6 +1326,7 @@ export const behaviors = {
   "storage.session.get": {
     "status": "verified",
     "cases": [
+      "runtime/disable-enable",
       "storage/areas",
       "worker/restart-state"
     ]

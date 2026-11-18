@@ -162,6 +162,8 @@ export class Browser {
   sortBookmarks?: (folderId: string) => void;
   /** Idle detection (src/fake/profile.ts IdleMonitor); replica.user.setIdleState drives it. */
   idle?: import('./profile.js').IdleMonitor;
+  /** The user turned the extension off (replica.user.disableExtension). */
+  disabled = false;
   /** Called after virtual time moves (advanceClock). */
   readonly clockHooks: Array<() => void> = [];
   readonly commitHooks: Array<(t: TabState) => void> = [];

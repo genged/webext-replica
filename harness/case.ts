@@ -48,7 +48,7 @@ export interface CaseOptions {
    * stopped, `wake` wakes it (a new tab: its top-level tabs.onCreated listener), and the
    * phase runs in the new worker instance.
    */
-  lifecycle?: { wake: 'tab'; phases: CaseFn[] };
+  lifecycle?: { wake: LifecycleWake; phases: CaseFn[] };
   /**
    * Orderings the case does NOT guarantee. Events listed in `perTab` keep their order
    * within each tab, but events for different tabs may interleave (parallel page loads),
@@ -91,6 +91,14 @@ export interface World {
  * case that uses one must not listen to tab or window events. Key presses can't be done this
  * way: CDP input reaches the page, not Chrome's shortcuts (an experiment with Ctrl+T).
  */
+/**
+ * How a lifecycle case gets from one phase to the next: 'tab' stops the worker and wakes it
+ * with a new tab; 'disableEnable' turns the extension off and on again, as the user does on
+ * chrome://extensions. (runtime.reload() can't be recorded: Chrome leaves an extension loaded
+ * with --load-extension disabled after it reloads itself.)
+ */
+export type LifecycleWake = 'tab' | 'disableEnable';
+
 export type HostAction =
   | { op: 'siteAccess'; access: 'ON_CLICK' | 'ON_ALL_SITES' } // chrome://extensions: "Site access"
   | { op: 'grantHost'; origin: string } // chrome://extensions: allow one site (with site access "on click")
