@@ -68,6 +68,18 @@ const binary = executablePath ?? chromium.executablePath();
 const versionLine = execFileSync(binary, ['--version']).toString().trim();
 const chromeVersion = versionLine.match(/(\d+\.\d+\.\d+\.\d+)/)?.[1] ?? versionLine;
 console.log(`recorder: ${versionLine}`);
+// Recording a few cases with a different Chrome than the rest would mix versions in
+// recordings/. Only a full run (the chrome-update workflow) may change the version.
+const recorded = existsSync(join(recordings, VERSION_FILE)) ? JSON.parse(readFileSync(join(recordings, VERSION_FILE), 'utf8')).chrome : chromeVersion;
+if (filters.length && recorded !== chromeVersion) {
+  console.error(
+    `recorder: recordings/ is recorded with Chrome ${recorded}, but this Chrome is ${chromeVersion}.\n` +
+      `  Install it:  npx @puppeteer/browsers install chrome@${recorded} --path ~/.cache/cft\n` +
+      `  then:        CHROME_PATH=<path to that chrome> npm run record -- ${filters.join(' ')}\n` +
+      `  (A full run without case filters re-records everything with this Chrome.)`,
+  );
+  process.exit(1);
+}
 
 const ctx = await chromium.launchPersistentContext('', {
   channel: executablePath ? undefined : 'chromium',
@@ -176,6 +188,15 @@ for (const name of selected) {
   } else {
     unstable++;
     console.log(`  UNSTABLE ${name} (runs disagree; see .recorder-raw/${name}.run*.json)`);
+    // Show where the runs part, so a disagreement on a CI machine can be read from its log.
+    const other = outputs.findIndex((o) => o !== outputs[0]);
+    const [x, y] = [outputs[0].split('\n'), outputs[other].split('\n')];
+    let at = 0;
+    while (at < x.length && x[at] === y[at]) at++;
+    for (let k = Math.max(0, at - 3); k < Math.min(Math.max(x.length, y.length), at + 6); k++) {
+      if (x[k] === y[k]) console.log(`      ${x[k]}`);
+      else console.log(`    0:${x[k] ?? ''}\n    ${other}:${y[k] ?? ''}`);
+    }
     for (let i = 0; i < RUNS; i++) writeFileSync(join(raw, `${name}.norm${i}.json`), outputs[i]);
   }
 }

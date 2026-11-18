@@ -8,6 +8,7 @@
  */
 import { Browser } from './browser.js';
 import { schemas } from '../generated/schemas.js';
+import { namespaceSurface } from '../generated/type-data.js';
 import { TabStrip, createTabsApi, createWindowsApi } from './tabs.js';
 import { StorageState, createStorageApi } from './storage.js';
 import { createRuntimeApi } from './runtime.js';
@@ -23,13 +24,49 @@ export interface FakeParts {
   prompt: PermissionPrompt;
 }
 
-/** Namespaces that exist only with a permission (or manifest key). */
-const REQUIRES: Record<string, (b: Browser) => boolean> = {
-  storage: (b) => b.hasPermission('storage'),
-  alarms: (b) => b.hasPermission('alarms'),
-  notifications: (b) => b.hasPermission('notifications'),
-  action: (b) => !b.options.manifest || !!b.manifest.action,
-};
+/**
+ * Which chrome.* keys an extension sees (runtime/namespaces, runtime/namespaces-minimal):
+ * a fixed set always; action, commands and omnibox with their manifest key; MV2-only and
+ * devtools-page APIs never in a worker; every other namespace with its permission.
+ */
+const ALWAYS = new Set(['csi', 'dom', 'extension', 'i18n', 'loadTimes', 'management', 'permissions', 'runtime', 'tabs', 'windows']);
+const MANIFEST_KEY: Record<string, string> = { action: 'action', commands: 'commands', omnibox: 'omnibox' };
+const NEVER_IN_WORKER = new Set(['browserAction', 'pageAction', 'devtools']);
+
+function namespaceVisible(b: Browser, key: string): boolean {
+  if (ALWAYS.has(key)) return true;
+  if (NEVER_IN_WORKER.has(key)) return false;
+  if (!b.options.manifest) return true; // no manifest: every permission
+  if (MANIFEST_KEY[key]) return b.manifest[MANIFEST_KEY[key]] !== undefined;
+  for (const p of b.granted) if (p === key || p.startsWith(key + '.')) return true;
+  return false;
+}
+
+/** A namespace the replica doesn't implement: it exists, and using any part of it fails loudly. */
+function unsupportedNamespace(b: Browser, ns: string, surface: { functions: string[]; events: string[]; objects: string[] }) {
+  const out: Record<string, unknown> = {};
+  for (const f of surface.functions) {
+    const stub = b.plain(`${ns}.${f}`, () => {
+      throw b.unsupported(`${ns}.${f}`);
+    });
+    (stub as any)[UNSUPPORTED] = true;
+    out[f] = stub;
+  }
+  for (const e of surface.events) out[e] = b.event(`${ns}.${e}`);
+  for (const o of surface.objects) {
+    out[o] = new Proxy(
+      {},
+      {
+        get: (_t, k) => {
+          if (typeof k === 'symbol' || k === 'then') return undefined;
+          throw b.unsupported(`${ns}.${o}.${k}`);
+        },
+      },
+    );
+  }
+  return out;
+}
+
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
 export const UNSUPPORTED = Symbol.for('webext-replica.unsupported');
@@ -100,9 +137,29 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.action = fillFromSchema(b, 'action', createActionApi(b, ui, strip));
   c.permissions = fillFromSchema(b, 'permissions', createPermissionsApi(b, prompt));
 
+  // Every other namespace @types/chrome declares exists, unimplemented (UnsupportedError).
+  for (const [typedName, surface] of Object.entries(namespaceSurface)) {
+    const ns = typedName === '_debugger' ? 'debugger' : typedName; // `debugger` is reserved in TypeScript
+    const [top, ...rest] = ns.split('.');
+    if (!rest.length) {
+      if (!(top in c)) c[top] = unsupportedNamespace(b, ns, surface);
+      continue;
+    }
+    const parent = (c[top] ??= {}) as Record<string, unknown>;
+    if (!(rest[0] in parent)) parent[rest[0]] = unsupportedNamespace(b, ns, surface);
+  }
+  // Legacy page-timing functions Chrome still puts on chrome.* (runtime/namespaces).
+  for (const f of ['csi', 'loadTimes']) {
+    const stub = () => {
+      throw b.unsupported(f);
+    };
+    (stub as any)[UNSUPPORTED] = true;
+    c[f] = stub;
+  }
+
   // Namespaces appear and disappear with permissions, as in Chrome
   // (tabs/no-tabs-permission: chrome.alarms is undefined without "alarms").
-  const visible = (k: string | symbol) => typeof k !== 'string' || !REQUIRES[k] || REQUIRES[k](b);
+  const visible = (k: string | symbol) => typeof k !== 'string' || namespaceVisible(b, k);
   b.chrome = new Proxy(c, {
     get: (t, k) => (visible(k) ? Reflect.get(t, k) : undefined),
     has: (t, k) => visible(k) && Reflect.has(t, k),

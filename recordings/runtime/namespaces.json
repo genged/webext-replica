@@ -1,0 +1,34 @@
+{
+  "case": "runtime/namespaces",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "chrome keys",
+      "value": [
+        "action",
+        "alarms",
+        "csi",
+        "dom",
+        "extension",
+        "i18n",
+        "loadTimes",
+        "management",
+        "notifications",
+        "permissions",
+        "runtime",
+        "storage",
+        "tabs",
+        "windows"
+      ]
+    },
+    {
+      "note": "nested",
+      "value": {
+        "devtools": "undefined",
+        "dom": "object",
+        "extension": "object",
+        "i18n": "object"
+      }
+    }
+  ]
+}
