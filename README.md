@@ -101,7 +101,10 @@ features.
 | Namespace | Does |
 | --- | --- |
 | `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`. Starting state, no events fired. |
-| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture` |
+| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture`, `setIdleState`, `grantSite`, `pinAction`, `sortBookmarks`, `disableExtension`, `enableExtension` |
+| `replica.inPage(tabId)` | `pushState`, `replaceState`, `setHash`, `open`: what the page's own script does (webNavigation events). |
+| `replica.external` | `sendMessage`, `connect`: another extension messaging yours. |
+| `replica.admin` | `setPolicy(values)`: an enterprise policy (`chrome.storage.managed`), checked against your managed schema. |
 | `replica.worker` | `start`, `idle`, `crash`, `wake`, `state`, `run`. Controls the MV3 service worker. |
 | `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time for alarms. |
 | `replica.permissions` | `grant`, `revoke`, `answerPrompt`, `requests`, `has` |
@@ -180,9 +183,13 @@ Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a recording from
 Chrome version), **unverified** (implemented, not yet verified), or **unsupported**. A test that
 touches anything but verified behavior fails with a pointer to its SPEC.md entry, unless
 you opt in. `allowUnverified` takes names (`'action.onClicked'`), namespaces (`'action'`) or
-`'*'`. Today the only unverified behaviors are events that only a user, an administrator or
-another extension can trigger (a toolbar or context-menu click, a keyboard shortcut, a
-managed-policy change), which the recorder can't produce in Chrome. `replica.user.*` fires them.
+`'*'`. Today the only unverified behaviors are five events that need OS-level input: a click on
+the toolbar button, a context menu or a notification, and a keyboard shortcut. The recorder
+can't produce those in Chrome. `replica.user.*` fires them.
+
+The recorder does produce what a person does in Chrome's own pages: site access and pinning on
+chrome://extensions, sorting in the bookmark manager, clicks that give an extension page a user
+gesture, policies, another extension's messages, and a page's own script.
 
 To list every API your extension calls and its status:
 
