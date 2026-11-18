@@ -113,7 +113,7 @@ function conformToRecorded(b: Browser, c: Record<string, unknown>) {
   for (const [ns, members] of Object.entries(recordedMembers)) {
     const obj = c[ns] as Record<string, unknown> | undefined;
     if (!obj || typeof obj !== 'object') continue;
-    const keep = new Set(members);
+    const keep = new Set([...members, ...(pageOnlyMembers[ns] ?? [])]);
     for (const k of Object.keys(obj)) if (!keep.has(k)) delete obj[k];
     for (const k of members) {
       if (k in obj) continue;
@@ -192,7 +192,7 @@ function unsupportedNamespace(b: Browser, ns: string, surface: { functions: stri
 export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
-  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts',
+  'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts', 'extension',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -209,7 +209,7 @@ export const FIRED_EVENTS = new Set([
   'alarms.onAlarm', 'notifications.onClicked', 'notifications.onClosed', 'notifications.onButtonClicked',
   'action.onClicked', 'permissions.onAdded', 'permissions.onRemoved',
   'webNavigation.onBeforeNavigate', 'webNavigation.onCommitted', 'webNavigation.onDOMContentLoaded', 'webNavigation.onCompleted', 'webNavigation.onErrorOccurred',
-  'contextMenus.onClicked', 'commands.onCommand',
+  'contextMenus.onClicked', 'commands.onCommand', 'action.onUserSettingsChanged', 'bookmarks.onChildrenReordered',
   'cookies.onChanged', 'bookmarks.onCreated', 'bookmarks.onChanged', 'bookmarks.onMoved', 'bookmarks.onRemoved',
   'webRequest.onBeforeRequest', 'webRequest.onBeforeSendHeaders', 'webRequest.onSendHeaders', 'webRequest.onHeadersReceived',
   'webRequest.onResponseStarted', 'webRequest.onBeforeRedirect', 'webRequest.onCompleted', 'webRequest.onErrorOccurred', 'webRequest.onAuthRequired',
@@ -249,6 +249,20 @@ function enums(ns: string): Record<string, Record<string, string>> {
   return out;
 }
 
+/** chrome.extension, MV3's remains (cases/runtime/extension, runtime/page-only). */
+function createExtensionApi(b: Browser) {
+  return {
+    inIncognitoContext: false,
+    // runtime/extension: true for the recorder's unpacked extension (the user can turn it off).
+    isAllowedFileSchemeAccess: b.api('extension', 'isAllowedFileSchemeAccess', () => b.options.fileSchemeAccess ?? true),
+    isAllowedIncognitoAccess: b.api('extension', 'isAllowedIncognitoAccess', () => false),
+    setUpdateUrlData: b.api('extension', 'setUpdateUrlData', () => undefined, { sync: true }),
+    // One realm here, so each open extension page's window is globalThis.
+    getViews: b.api('extension', 'getViews', () => [...b.pageTabs.values()].filter((info) => b.tabs.has(info.tabId)).map(() => globalThis), { sync: true }),
+    getBackgroundPage: b.api('extension', 'getBackgroundPage', () => null, { sync: true }),
+  };
+}
+
 /** Merge objects keeping getters live (spread would read them once). */
 function merge(...parts: Record<string, unknown>[]): Record<string, unknown> {
   const out = {};
@@ -280,6 +294,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.i18n = fillFromSchema(b, 'i18n', createI18nApi(b));
   c.contextMenus = fillFromSchema(b, 'contextMenus', merge(enums('contextMenus'), createContextMenusApi(b, menus)));
   c.commands = fillFromSchema(b, 'commands', createCommandsApi(b));
+  c.extension = fillFromSchema(b, 'extension', merge(enums('extension'), createExtensionApi(b)));
   b.rules = new RuleState();
   loadStaticRulesets(b, b.rules);
   c.declarativeNetRequest = fillFromSchema(b, 'declarativeNetRequest', merge(enums('declarativeNetRequest'), createDnrApi(b, b.rules)));

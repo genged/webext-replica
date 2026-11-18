@@ -1,0 +1,33 @@
+{
+  "case": "bookmarks/sort",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "$bm1",
+        {
+          "childIds": [
+            "$bm2",
+            "$bm3",
+            "$bm4",
+            "$bm5",
+            "$bm6",
+            "$bm7"
+          ]
+        }
+      ],
+      "event": "bookmarks.onChildrenReordered"
+    },
+    {
+      "note": "order",
+      "value": [
+        "Alpha folder",
+        "zeta folder",
+        "apple",
+        "Apple",
+        "banana",
+        "cherry"
+      ]
+    }
+  ]
+}

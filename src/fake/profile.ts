@@ -138,6 +138,15 @@ export function createCookiesApi(b: Browser) {
       // cookies/basics: removing a missing cookie still answers with the details.
       return { name: d.name, storeId: '0', url: d.url };
     }),
+    // cookies/partition-key: a top frame's key is its own site, with no cross-site ancestor.
+    getPartitionKey: b.api('cookies', 'getPartitionKey', (d: { tabId?: number; frameId?: number; documentId?: string }) => {
+      if (d.tabId === undefined && d.documentId === undefined) throw new Error('Either `documentId` or `tabId` must be specified.');
+      const t = d.tabId !== undefined ? b.tabs.get(d.tabId) : [...b.tabs.values()].find((x) => x.documentId === d.documentId);
+      if (!t) throw new Error(d.tabId !== undefined ? 'Invalid `tabId`.' : 'Invalid `documentId`.');
+      if ((d.frameId ?? 0) !== 0) throw new Error('Invalid `frameId`.');
+      const u = parseUrl(t.url);
+      return { partitionKey: { hasCrossSiteAncestor: false, topLevelSite: u ? `${u.protocol}//${u.hostname.split('.').slice(-2).join('.')}` : '' } };
+    }),
     getAllCookieStores: b.api('cookies', 'getAllCookieStores', () => [{ id: '0', tabIds: [...b.windows.values()].flatMap((w) => w.tabs) }]),
     onChanged: b.event('cookies.onChanged'),
   };
@@ -217,6 +226,23 @@ export function createBookmarksApi(b: Browser) {
   };
   return {
     getTree: b.api('bookmarks', 'getTree', () => [view(nodes.get('0')!, { children: true })]),
+    ...(() => {
+      // bookmarks/sort: Chromium's SortComparator puts folders first, then orders titles with
+      // the locale's collator.
+      b.sortBookmarks = (folderId: string) => {
+        const folder = find(folderId);
+        if (!folder.children) throw new Error(`replica.user.sortBookmarks: ${folderId} is not a folder`);
+        const collator = new Intl.Collator(b.uiLocale);
+        folder.children.sort((x, y) => {
+          const a = nodes.get(x)!;
+          const c = nodes.get(y)!;
+          if (!!a.children !== !!c.children) return a.children ? -1 : 1;
+          return collator.compare(a.title, c.title);
+        });
+        b.event('bookmarks.onChildrenReordered').dispatch(folder.id, { childIds: [...folder.children] });
+      };
+      return {};
+    })(),
     getSubTree: b.api('bookmarks', 'getSubTree', (id: string) => [view(find(id), { children: true })]),
     get: b.api('bookmarks', 'get', (ids: string | string[]) => (Array.isArray(ids) ? ids : [ids]).map((id) => view(find(id)))),
     getChildren: b.api('bookmarks', 'getChildren', (id: string) => (find(id).children ?? []).map((c) => view(nodes.get(c)!))),
@@ -457,6 +483,7 @@ export function createIdentityApi(b: Browser) {
   return {
     getRedirectURL: b.api('identity', 'getRedirectURL', (path?: string) => `https://${b.extensionId}.chromiumapp.org/${path ?? ''}`, { sync: true }),
     getProfileUserInfo: b.api('identity', 'getProfileUserInfo', () => ({ email: '', id: '' })),
+    getAccounts: b.api('identity', 'getAccounts', () => []), // identity/accounts: nobody signed in
     getAuthToken: b.api('identity', 'getAuthToken', () => {
       // identity/basics: no oauth2 key (and no signed-in account).
       if (!b.manifest.oauth2) throw new Error('Invalid OAuth2 Client ID.');

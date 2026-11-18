@@ -56,6 +56,21 @@ export function installResponder(c: typeof chrome) {
         sendResponse({ keys: Object.keys(c).sort(), members });
         return;
       }
+      case 'pageOnly': {
+        // Members only extension pages have (cases/runtime/page-only).
+        const out: Record<string, unknown> = {};
+        const settle = (k: string, p: Promise<unknown>) => p.then((v) => (out[k] = v === undefined ? 'undefined' : v), (e: Error) => (out[k] = { error: e.message }));
+        Promise.all([
+          settle('runtime.getBackgroundPage', (c.runtime as any).getBackgroundPage()),
+          settle('runtime.getPackageDirectoryEntry', new Promise((resolve, reject) => (c.runtime as any).getPackageDirectoryEntry((d: any) => (c.runtime.lastError ? reject(new Error(c.runtime.lastError.message)) : resolve({ isDirectory: d.isDirectory, name: d.name, fullPath: d.fullPath }))))),
+        ]).then(() => {
+          const views = (c.extension as any).getViews();
+          out['extension.getViews'] = { count: views.length, self: views.includes(globalThis) };
+          out['extension.getBackgroundPage'] = (c.extension as any).getBackgroundPage() ?? null;
+          sendResponse(out);
+        });
+        return true;
+      }
       case 'none':
       default:
         return;

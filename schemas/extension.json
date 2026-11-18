@@ -1,0 +1,236 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "extension",
+   "properties": {
+    "lastError": {
+     "type": "object",
+     "optional": true,
+     "deprecated": "Please use $(ref:runtime.lastError).",
+     "properties": {
+      "message": {
+       "type": "string"
+      }
+     }
+    },
+    "inIncognitoContext": {
+     "type": "boolean",
+     "optional": true
+    }
+   },
+   "types": [
+    {
+     "id": "ViewType",
+     "type": "string",
+     "enum": [
+      "tab",
+      "popup"
+     ]
+    }
+   ],
+   "functions": [
+    {
+     "name": "sendRequest",
+     "deprecated": "Please use $(ref:runtime.sendMessage).",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "extensionId",
+       "optional": true
+      },
+      {
+       "type": "any",
+       "name": "request"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "response",
+        "type": "any"
+       }
+      ]
+     }
+    },
+    {
+     "name": "getURL",
+     "deprecated": "Please use $(ref:runtime.getURL).",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "path"
+      }
+     ],
+     "returns": {
+      "type": "string"
+     }
+    },
+    {
+     "name": "getViews",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "object",
+       "name": "fetchProperties",
+       "optional": true,
+       "properties": {
+        "type": {
+         "$ref": "ViewType",
+         "optional": true
+        },
+        "windowId": {
+         "type": "integer",
+         "optional": true
+        },
+        "tabId": {
+         "type": "integer",
+         "optional": true
+        }
+       }
+      }
+     ],
+     "returns": {
+      "type": "array",
+      "items": {
+       "name": "viewGlobals",
+       "type": "object",
+       "isInstanceOf": "Window",
+       "additionalProperties": {
+        "type": "any"
+       }
+      }
+     }
+    },
+    {
+     "name": "getBackgroundPage",
+     "type": "function",
+     "parameters": [],
+     "returns": {
+      "type": "object",
+      "optional": true,
+      "name": "backgroundPageGlobal",
+      "isInstanceOf": "Window",
+      "additionalProperties": {
+       "type": "any"
+      }
+     }
+    },
+    {
+     "name": "getExtensionTabs",
+     "deprecated": "Please use $(ref:extension.getViews) <code>{type: \"tab\"}</code>.",
+     "type": "function",
+     "maximumManifestVersion": 1,
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "windowId",
+       "optional": true
+      }
+     ],
+     "returns": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "name": "tabGlobals",
+       "isInstanceOf": "Window",
+       "additionalProperties": {
+        "type": "any"
+       }
+      }
+     }
+    },
+    {
+     "name": "isAllowedIncognitoAccess",
+     "type": "function",
+     "min_version": "12.0.706.0",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "isAllowedAccess",
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    {
+     "name": "isAllowedFileSchemeAccess",
+     "type": "function",
+     "min_version": "12.0.706.0",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "isAllowedAccess",
+        "type": "boolean"
+       }
+      ]
+     }
+    },
+    {
+     "name": "setUpdateUrlData",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "data",
+       "maxLength": 1024
+      }
+     ]
+    }
+   ],
+   "events": [
+    {
+     "name": "onRequest",
+     "deprecated": "Please use $(ref:runtime.onMessage).",
+     "type": "function",
+     "options": {
+      "unmanaged": true
+     },
+     "parameters": [
+      {
+       "name": "request",
+       "type": "any",
+       "optional": true
+      },
+      {
+       "name": "sender",
+       "$ref": "runtime.MessageSender"
+      },
+      {
+       "name": "sendResponse",
+       "type": "function"
+      }
+     ]
+    },
+    {
+     "name": "onRequestExternal",
+     "deprecated": "Please use $(ref:runtime.onMessageExternal).",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "request",
+       "type": "any",
+       "optional": true
+      },
+      {
+       "name": "sender",
+       "$ref": "runtime.MessageSender"
+      },
+      {
+       "name": "sendResponse",
+       "type": "function"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

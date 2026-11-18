@@ -93,7 +93,11 @@ export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
     remove: api('permissions', 'remove', (req: chrome.permissions.Permissions) => {
       check(req);
       const required = new Set(b.manifest.permissions ?? []);
-      if ((req.permissions ?? []).some((p) => required.has(p))) throw new Error('You cannot remove required permissions.');
+      const requiredHosts = new Set((b.manifest.host_permissions as string[] | undefined) ?? []);
+      // permissions/user-grant: a host the manifest requires can't be removed either.
+      if ((req.permissions ?? []).some((p) => required.has(p)) || (req.origins ?? []).some((o) => requiredHosts.has(o))) {
+        throw new Error('You cannot remove required permissions.');
+      }
       declared(req);
       revoke(b, req);
       return true;
@@ -115,4 +119,15 @@ export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
     onAdded: b.event('permissions.onAdded'),
     onRemoved: b.event('permissions.onRemoved'),
   };
+}
+
+/**
+ * The user sets the extension's "Site access" on chrome://extensions (permissions/user-grant):
+ * "On click" withholds the manifest's host permissions (onRemoved); "On all sites" grants
+ * back the ones still withheld (onAdded; none if the user already allowed them one by one).
+ */
+export function setSiteAccess(b: Browser, access: 'ON_CLICK' | 'ON_ALL_SITES') {
+  const hosts = (b.manifest.host_permissions as string[] | undefined) ?? [];
+  if (access === 'ON_CLICK') revoke(b, { origins: hosts.filter((o) => b.grantedOrigins.has(o)) });
+  else grant(b, { origins: hosts.filter((o) => !b.grantedOrigins.has(o)) });
 }

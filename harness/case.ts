@@ -78,7 +78,20 @@ export interface World {
   installed(): Promise<unknown>;
   /** The current service worker instance (harness/worker-script.ts). */
   worker(): import('./worker-script.js').WorkerInstance;
+  /**
+   * Do what a person does in the browser's own UI. The recorder does it from Chrome's pages
+   * (chrome://extensions, chrome://bookmarks) through Playwright; the fake through
+   * replica.user. See HostAction.
+   */
+  host(action: HostAction): Promise<unknown>;
 }
+
+/** Browser-UI actions a case can ask for (World.host). */
+export type HostAction =
+  | { op: 'siteAccess'; access: 'ON_CLICK' | 'ON_ALL_SITES' } // chrome://extensions: "Site access"
+  | { op: 'grantHost'; origin: string } // chrome://extensions: allow one site (with site access "on click")
+  | { op: 'pinAction'; pinned: boolean } // pin or unpin the toolbar button
+  | { op: 'sortBookmarks'; folderId: string }; // the bookmark manager's "Sort by name"
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */
@@ -105,6 +118,8 @@ export interface CaseContext {
   attempt(fn: () => unknown): Promise<void>;
   /** The current service worker instance: see harness/worker-script.ts. */
   worker(): import('./worker-script.js').WorkerInstance;
+  /** Do what a person does in the browser's UI (World.host). Not recorded; events it causes are. */
+  host(action: HostAction): Promise<unknown>;
   /** See World.now / World.wait / World.installed. */
   now(): number;
   installed(): Promise<unknown>;
@@ -330,6 +345,11 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
     now: () => world.now(),
     installed: () => world.installed(),
     worker: () => world.worker(),
+    async host(action) {
+      const r = await world.host(action);
+      await world.settle();
+      return r;
+    },
     async wait(ms) {
       await world.wait(ms);
       await world.settle();

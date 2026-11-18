@@ -133,6 +133,14 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
       return undefined;
     }),
     getLayout: b.apiOr('sidePanel', 'getLayout', () => ({ side: 'right' })),
+    // sidePanel/close: closing a window's panel succeeds even when none is open; a tab's needs
+    // a tab-specific panel that is open (open() needs a user gesture, so none ever is).
+    close: b.api('sidePanel', 'close', (o: { tabId?: number; windowId?: number }) => {
+      if (o.tabId === undefined && o.windowId === undefined) throw new Error('At least one of `tabId` and `windowId` must be provided');
+      if (o.windowId !== undefined && !b.windows.has(o.windowId)) throw new Error(`No window with id: ${o.windowId}.`);
+      if (o.tabId !== undefined) throw new Error(`No active tab-specific side panel for tabId: ${o.tabId}`);
+      return undefined;
+    }),
     onOpened: b.event('sidePanel.onOpened'),
     onClosed: b.event('sidePanel.onClosed'),
   };

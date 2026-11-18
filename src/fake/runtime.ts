@@ -127,6 +127,12 @@ export function createRuntimeApi(b: Browser) {
       if (m.default_locale) m.current_locale = b.uiLocale.replace('-', '_');
       return m;
     }),
+    // runtime/page-only: on an MV3 page there is no background page, and the package
+    // directory is a DirectoryEntry named crxfs.
+    getBackgroundPage: b.apiOr('runtime', 'getBackgroundPage', () => {
+      throw new Error('You do not have a background page.');
+    }),
+    getPackageDirectoryEntry: b.apiOr('runtime', 'getPackageDirectoryEntry', () => ({ isDirectory: true, isFile: false, name: 'crxfs', fullPath: '/crxfs' })),
     getPlatformInfo: api('runtime', 'getPlatformInfo', () => ({ os: 'linux', arch: 'x86-64', nacl_arch: 'x86-64' })),
     sendMessage: api('runtime', 'sendMessage', (extensionId: string | undefined, message: unknown) => {
       const from = b.currentContext();

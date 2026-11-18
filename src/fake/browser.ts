@@ -42,6 +42,8 @@ export interface TabState {
   groupId?: number;
   /** The current document's ID (a new one per navigation). */
   documentId?: string;
+  /** The split view the tab is in (tabs.createSplit), or -1. */
+  splitViewId?: number;
   /** The network error of the last load, if it failed. */
   navError?: string;
   /** Language tabs.detectLanguage reports ('und' when the page has no text). */
@@ -86,6 +88,8 @@ export interface BrowserOptions {
   authHosts?: Record<string, { realm: string; scheme?: string; username?: string; password?: string }>;
   /** Static DNR rules by ruleset id, when the extension's files aren't on disk. */
   staticRules?: Record<string, unknown[]>;
+  /** Whether the user allowed the extension file:// URLs (extension.isAllowedFileSchemeAccess). Default true, as for an unpacked extension. */
+  fileSchemeAccess?: boolean;
   /** Where chrome.downloads saves files. Default '/home/user/Downloads'. */
   downloadsDir?: string;
   /** Bodies the fake's server sends for downloads, by URL (default: a small HTML page). */
@@ -154,6 +158,8 @@ export class Browser {
   /** Called when a tab's navigation commits (history visits). */
   /** declarativeNetRequest rules, consulted by page loads. */
   rules?: import('./network.js').RuleState;
+  /** The bookmark manager's "Sort by name" for a folder (bookmarks.ts installs it). */
+  sortBookmarks?: (folderId: string) => void;
   /** What chrome.idle.queryState reports (replica.user.setIdleState changes it). */
   idleState: 'active' | 'idle' | 'locked' = 'active';
   readonly commitHooks: Array<(t: TabState) => void> = [];

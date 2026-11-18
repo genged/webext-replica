@@ -1,0 +1,46 @@
+{
+  "case": "runtime/extension",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "inIncognitoContext",
+      "value": false
+    },
+    {
+      "note": "ViewType",
+      "value": {
+        "POPUP": "popup",
+        "TAB": "tab"
+      }
+    },
+    {
+      "args": [],
+      "call": "extension.isAllowedFileSchemeAccess",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "extension.isAllowedIncognitoAccess",
+      "result": false
+    },
+    {
+      "args": [
+        "replica"
+      ],
+      "call": "extension.setUpdateUrlData",
+      "result": null
+    },
+    {
+      "note": "setUpdateUrlData",
+      "value": null
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "extension.setUpdateUrlData",
+      "error": "Error in invocation of extension.setUpdateUrlData(string data): No matching signature.",
+      "sync": true
+    }
+  ]
+}

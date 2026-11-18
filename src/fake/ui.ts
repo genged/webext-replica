@@ -17,6 +17,8 @@ export class UiState {
   title = new Map<Scope, string>();
   popup = new Map<Scope, string>();
   enabled = new Map<Scope, boolean>();
+  /** Whether the user pinned the toolbar button (action.getUserSettings). */
+  onToolbar = false;
   /** The popup action.openPopup() opened, if any. */
   popupOpen?: string;
 }
@@ -65,6 +67,13 @@ export function createNotificationsApi(b: Browser, s: UiState) {
     onClosed: b.event('notifications.onClosed'),
     onButtonClicked: b.event('notifications.onButtonClicked'),
   };
+}
+
+/** The user pins or unpins the toolbar button (action/user-settings). */
+export function pinAction(b: Browser, s: UiState, pinned: boolean) {
+  if (s.onToolbar === pinned) return;
+  s.onToolbar = pinned;
+  b.event('action.onUserSettingsChanged').dispatch({ isOnToolbar: pinned });
 }
 
 /** Badge colors: '#rgb', '#rrggbb', 'rgb()/rgba()' strings, or [r, g, b, a]. */
@@ -134,7 +143,7 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     enable: api('action', 'enable', (tabId?: number) => void s.enabled.set(scope(tabId), true)),
     disable: api('action', 'disable', (tabId?: number) => void s.enabled.set(scope(tabId), false)),
     isEnabled: api('action', 'isEnabled', (tabId?: number) => read(s.enabled, { tabId }, () => true)),
-    getUserSettings: api('action', 'getUserSettings', () => ({ isOnToolbar: false })),
+    getUserSettings: api('action', 'getUserSettings', () => ({ isOnToolbar: s.onToolbar })),
     setIcon: Object.assign(
       (details: { path?: unknown; imageData?: unknown; tabId?: number }, ...rest: unknown[]) => {
         // action/icon-popup: neither path nor imageData is a synchronous error.

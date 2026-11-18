@@ -4,7 +4,7 @@
  * The recorder drives it over CDP with `self.__runCase(name)`.
  */
 import { cases } from '../../../cases/index.js';
-import { runCase, type World } from '../../../harness/case.js';
+import { runCase, type HostAction, type World } from '../../../harness/case.js';
 import { workerTopLevel } from '../../../harness/worker-script.js';
 
 // Top-level code first, as in a real extension: these listeners wake the worker.
@@ -30,8 +30,24 @@ const installedReady = new Promise<void>((resolve) => {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+// World.host: the recorder (Node) polls this queue during a case, does the action in
+// Chrome's own pages, and answers through __hostDone.
+const hostQueue: Array<{ id: number; action: HostAction }> = [];
+const hostWaiting = new Map<number, (r: unknown) => void>();
+let hostNext = 1;
+(self as any).__hostTake = () => hostQueue.splice(0);
+(self as any).__hostDone = (id: number, result: unknown) => {
+  hostWaiting.get(id)?.(result);
+  hostWaiting.delete(id);
+};
+
 const world: World = {
   name: 'chrome',
+  host(action) {
+    const id = hostNext++;
+    hostQueue.push({ id, action });
+    return new Promise((resolve) => hostWaiting.set(id, resolve));
+  },
   async settle() {
     await sleep(25);
     const deadline = Date.now() + 3000;

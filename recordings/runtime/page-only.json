@@ -1,0 +1,24 @@
+{
+  "case": "runtime/page-only",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "from the page",
+      "value": {
+        "extension.getBackgroundPage": null,
+        "extension.getViews": {
+          "count": 1,
+          "self": true
+        },
+        "runtime.getBackgroundPage": {
+          "error": "You do not have a background page."
+        },
+        "runtime.getPackageDirectoryEntry": {
+          "fullPath": "/crxfs",
+          "isDirectory": true,
+          "name": "crxfs"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "case": "action/user-settings",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "action.getUserSettings",
+      "events": [
+        {
+          "args": [
+            {
+              "isOnToolbar": true
+            }
+          ],
+          "event": "action.onUserSettingsChanged"
+        }
+      ],
+      "result": {
+        "isOnToolbar": false
+      }
+    },
+    {
+      "args": [],
+      "call": "action.getUserSettings",
+      "events": [
+        {
+          "args": [
+            {
+              "isOnToolbar": false
+            }
+          ],
+          "event": "action.onUserSettingsChanged"
+        }
+      ],
+      "result": {
+        "isOnToolbar": true
+      }
+    },
+    {
+      "args": [],
+      "call": "action.getUserSettings",
+      "result": {
+        "isOnToolbar": false
+      }
+    }
+  ]
+}

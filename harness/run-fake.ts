@@ -9,6 +9,8 @@ import { phaseCount, runCase, type CaseDef, type TraceEntry, type World } from '
 import { workerTopLevel, type WorkerInstance } from './worker-script.js';
 import { installContentScript } from './content-script.js';
 import { recordingFile } from './normalize.js';
+import { grant, setSiteAccess } from '../src/fake/permissions.js';
+import { pinAction } from '../src/fake/ui.js';
 
 const root = new URL('..', import.meta.url).pathname;
 export const extensionManifests = {
@@ -56,6 +58,15 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
     },
     async installed() {
       return installedDetails;
+    },
+    // The same actions through the replica's controls (HostAction).
+    async host(action) {
+      if (action.op === 'siteAccess') setSiteAccess(b, action.access);
+      else if (action.op === 'grantHost') grant(b, { origins: [action.origin] });
+      else if (action.op === 'pinAction') pinAction(b, parts.ui, action.pinned);
+      else if (action.op === 'sortBookmarks') b.sortBookmarks!(action.folderId);
+      await b.settle();
+      return null;
     },
     async openPage() {
       const win = (await chrome.windows.create({ url: chrome.runtime.getURL('page.html') }))!;

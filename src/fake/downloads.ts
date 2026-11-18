@@ -195,6 +195,9 @@ export function createDownloadsApi(b: Browser) {
     onCreated: b.event('downloads.onCreated'),
     onChanged: b.event('downloads.onChanged'),
     setUiOptions: b.api('downloads', 'setUiOptions', () => undefined),
+    // downloads/show: these open the OS file manager; even an unknown id answers undefined.
+    show: b.api('downloads', 'show', () => undefined),
+    showDefaultFolder: b.api('downloads', 'showDefaultFolder', () => undefined),
     setShelfEnabled: b.api('downloads', 'setShelfEnabled', () => undefined),
     // downloads/extras: opening a file needs a user gesture.
     open: b.api('downloads', 'open', (id: number) => {

@@ -183,6 +183,51 @@ async function setUserScripts(extensionName: string, allowed: boolean) {
   await new Promise((r) => setTimeout(r, 300));
 }
 
+/**
+ * World.host: what a person does in Chrome's own UI, done from Chrome's pages, whose
+ * private APIs (developerPrivate, bookmarkManagerPrivate) back those buttons.
+ */
+async function hostAction(extensionName: string, action: { op: string; [k: string]: unknown }) {
+  const id = new URL(origins.get(extensionName)!).host;
+  const page = await ctx.newPage();
+  try {
+    if (action.op === 'sortBookmarks') {
+      await page.goto('chrome://bookmarks');
+      await page.evaluate((folderId) => (chrome as any).bookmarkManagerPrivate.sortChildren(folderId), action.folderId as string);
+    } else {
+      await page.goto('chrome://extensions');
+      if (action.op === 'siteAccess') await page.evaluate(([extensionId, hostAccess]) => (chrome as any).developerPrivate.updateExtensionConfiguration({ extensionId, hostAccess }), [id, action.access as string] as const);
+      else if (action.op === 'grantHost') await page.evaluate(([extensionId, host]) => (chrome as any).developerPrivate.addHostPermission(extensionId, host), [id, action.origin as string] as const);
+      else if (action.op === 'pinAction') await page.evaluate(([extensionId, pinned]) => (chrome as any).developerPrivate.updateExtensionConfiguration({ extensionId, pinnedToToolbar: pinned }), [id, action.pinned as boolean] as const);
+      else throw new Error(`unknown host action ${action.op}`);
+    }
+  } finally {
+    await page.close();
+  }
+  return null;
+}
+
+/** Run `work` while answering the case's World.host requests from `worker`. */
+async function servingHost<T>(extensionName: string, worker: Worker, work: Promise<T>): Promise<T> {
+  let done = false;
+  const serve = (async () => {
+    while (!done) {
+      const asks: Array<{ id: number; action: { op: string } }> = await worker.evaluate(() => (self as any).__hostTake()).catch(() => []);
+      for (const a of asks) {
+        const result = await hostAction(extensionName, a.action);
+        await worker.evaluate(([id, r]) => (self as any).__hostDone(id, r), [a.id, result] as const);
+      }
+      await new Promise((r) => setTimeout(r, 50));
+    }
+  })();
+  try {
+    return await work;
+  } finally {
+    done = true;
+    await serve;
+  }
+}
+
 const names = [...owner.keys()].sort();
 const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
 mkdirSync(recordings, { recursive: true });
@@ -207,7 +252,7 @@ for (const name of selected) {
         await ownDownloads();
         trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
       }
-      const r = await worker.evaluate(([n, p, last, open]) => (self as any).__runCase(n, p, last, open), [name, phase, phase === phases - 1, windows] as const);
+      const r = await servingHost(ext, worker, worker.evaluate(([n, p, last, open]) => (self as any).__runCase(n, p, last, open), [name, phase, phase === phases - 1, windows] as const));
       trace.push(...r.trace);
       windows = r.windows;
     }

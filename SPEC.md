@@ -34,6 +34,7 @@ the data it changes is not observable behavior:
 - Extension IDs become `$ext`. Random UUIDs (generated notification IDs) become `$uuid1`, …,
   and document IDs (`documentId` and `parentDocumentId`, 32 hex digits, new for every
   document) become `$doc1`, …
+- Split view IDs (`tabs.createSplit`, `splitViewId`) become `$split1`, … like tab IDs (`tabs/split`).
 - Bookmark IDs and session IDs (numeric strings that keep counting up across runs in one
   profile) become `$bm1`, `$session1`, … (`bookmarks/tree`, `sessions/recently-closed`).
   An ID of `0` is kept: it is never a real ID, and Chrome reports closed tabs with
@@ -252,7 +253,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### action
 
-16 verified · 1 unverified · 1 unsupported
+17 verified · 1 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -263,10 +264,10 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.getBadgeTextColor` | verified | action/badge-title-popup |  |
 | `action.getPopup` | verified | action/badge-title-popup |  |
 | `action.getTitle` | verified | action/badge-title-popup |  |
-| `action.getUserSettings` | verified | action/badge-title-popup |  |
+| `action.getUserSettings` | verified | action/badge-title-popup, action/user-settings |  |
 | `action.isEnabled` | verified | action/badge-title-popup |  |
 | `action.onClicked` | unverified | — |  |
-| `action.onUserSettingsChanged` | unsupported | — |  |
+| `action.onUserSettingsChanged` | verified | action/user-settings |  |
 | `action.openPopup` | verified | action/icon-popup |  |
 | `action.setBadgeBackgroundColor` | verified | action/badge-title-popup |  |
 | `action.setBadgeText` | verified | action/badge-title-popup |  |
@@ -290,7 +291,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### bookmarks
 
-15 verified · 0 unverified · 3 unsupported
+16 verified · 0 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -302,7 +303,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `bookmarks.getTree` | verified | bookmarks/tree |  |
 | `bookmarks.move` | verified | bookmarks/tree |  |
 | `bookmarks.onChanged` | verified | bookmarks/tree |  |
-| `bookmarks.onChildrenReordered` | unsupported | — | Fires when the user sorts a folder in the bookmark manager. |
+| `bookmarks.onChildrenReordered` | verified | bookmarks/sort | Fires when the user sorts a folder in the bookmark manager. |
 | `bookmarks.onCreated` | verified | bookmarks/tree |  |
 | `bookmarks.onImportBegan` | unsupported | — | Fires during a user-started bookmark import. |
 | `bookmarks.onImportEnded` | unsupported | — | Fires during a user-started bookmark import. |
@@ -336,14 +337,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### cookies
 
-6 verified · 0 unverified · 1 unsupported
+7 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `cookies.get` | verified | cookies/basics |  |
 | `cookies.getAll` | verified | cookies/basics |  |
 | `cookies.getAllCookieStores` | verified | cookies/basics |  |
-| `cookies.getPartitionKey` | unsupported | — | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
+| `cookies.getPartitionKey` | verified | cookies/partition-key | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
 | `cookies.onChanged` | verified | cookies/basics |  |
 | `cookies.remove` | verified | cookies/basics |  |
 | `cookies.set` | verified | cookies/basics |  |
@@ -371,7 +372,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### downloads
 
-16 verified · 0 unverified · 2 unsupported
+18 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -391,8 +392,20 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `downloads.search` | verified | downloads/basics |  |
 | `downloads.setShelfEnabled` | verified | downloads/extras | Deprecated; the download shelf is gone. |
 | `downloads.setUiOptions` | verified | downloads/extras | Changes browser UI; not recorded yet. |
-| `downloads.show` | unsupported | — | Opens the OS file manager. |
-| `downloads.showDefaultFolder` | unsupported | — | Opens the OS file manager. |
+| `downloads.show` | verified | downloads/show | Opens the OS file manager. |
+| `downloads.showDefaultFolder` | verified | downloads/show | Opens the OS file manager. |
+
+### extension
+
+5 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `extension.getBackgroundPage` | verified | runtime/page-only |  |
+| `extension.getViews` | verified | runtime/page-only |  |
+| `extension.isAllowedFileSchemeAccess` | verified | runtime/extension |  |
+| `extension.isAllowedIncognitoAccess` | verified | runtime/extension |  |
+| `extension.setUpdateUrlData` | verified | runtime/extension |  |
 
 ### history
 
@@ -422,12 +435,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### identity
 
-6 verified · 0 unverified · 2 unsupported
+7 verified · 0 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `identity.clearAllCachedAuthTokens` | verified | identity/basics |  |
-| `identity.getAccounts` | unsupported | — | Needs signed-in accounts (and is behind a flag). |
+| `identity.getAccounts` | verified | identity/accounts | Needs signed-in accounts (and is behind a flag). |
 | `identity.getAuthToken` | verified | identity/basics |  |
 | `identity.getProfileUserInfo` | verified | identity/basics |  |
 | `identity.getRedirectURL` | verified | identity/basics |  |
@@ -437,11 +450,10 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### idle
 
-2 verified · 1 unverified · 1 unsupported
+2 verified · 1 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `idle.getAutoLockDelay` | unsupported | — | ChromeOS only. |
 | `idle.onStateChanged` | unverified | — | Fired by `replica.user.setIdleState`; Chrome needs a real idle user. |
 | `idle.queryState` | verified | idle/basics |  |
 | `idle.setDetectionInterval` | verified | idle/basics |  |
@@ -475,35 +487,34 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### permissions
 
-6 verified · 2 unverified · 0 unsupported
+8 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `permissions.addHostAccessRequest` | verified | permissions/host-access |  |
-| `permissions.contains` | verified | permissions/basics |  |
-| `permissions.getAll` | verified | permissions/basics |  |
-| `permissions.onAdded` | unverified | — |  |
-| `permissions.onRemoved` | unverified | — |  |
-| `permissions.remove` | verified | permissions/basics |  |
+| `permissions.contains` | verified | permissions/basics, permissions/user-grant |  |
+| `permissions.getAll` | verified | permissions/basics, permissions/user-grant |  |
+| `permissions.onAdded` | verified | permissions/user-grant |  |
+| `permissions.onRemoved` | verified | permissions/user-grant |  |
+| `permissions.remove` | verified | permissions/basics, permissions/user-grant |  |
 | `permissions.removeHostAccessRequest` | verified | permissions/host-access |  |
 | `permissions.request` | verified | permissions/basics |  |
 
 ### runtime
 
-21 verified · 1 unverified · 16 unsupported
+23 verified · 1 unverified · 13 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `runtime.connect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.connectNative` | verified | runtime/misc |  |
-| `runtime.getBackgroundPage` | unsupported | — |  |
+| `runtime.getBackgroundPage` | verified | runtime/page-only |  |
 | `runtime.getContexts` | verified | runtime/misc |  |
 | `runtime.getManifest` | verified | runtime/manifest |  |
-| `runtime.getPackageDirectoryEntry` | unsupported | — |  |
+| `runtime.getPackageDirectoryEntry` | verified | runtime/page-only |  |
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
 | `runtime.getURL` | verified | runtime/manifest, tabs/validation |  |
 | `runtime.getVersion` | verified | runtime/misc |  |
-| `runtime.markListenerRegistrationComplete` | unsupported | — |  |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — |  |
 | `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.onConnectExternal` | unsupported | — |  |
@@ -560,11 +571,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### sidePanel
 
-6 verified · 0 unverified · 3 unsupported
+7 verified · 0 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `sidePanel.close` | unsupported | — | Not recorded yet. |
+| `sidePanel.close` | verified | sidePanel/close | Not recorded yet. |
 | `sidePanel.getLayout` | verified | sidePanel/options |  |
 | `sidePanel.getOptions` | verified | sidePanel/options |  |
 | `sidePanel.getPanelBehavior` | verified | sidePanel/options |  |
@@ -631,14 +642,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### tabs
 
-33 verified · 0 unverified · 2 unsupported
+35 verified · 0 unverified · 0 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
-| `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
-| `tabs.createSplit` | unsupported | — |  |
+| `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/split, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
+| `tabs.createSplit` | verified | tabs/split |  |
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
@@ -668,7 +679,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.setZoom` | verified | tabs/discard-history-zoom |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom |  |
 | `tabs.ungroup` | verified | tabGroups/basics |  |
-| `tabs.unsplit` | unsupported | — |  |
+| `tabs.unsplit` | verified | tabs/split |  |
 | `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events |  |
 
 ### userScripts
@@ -746,4 +757,4 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `extension`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`
+`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

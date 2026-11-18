@@ -8,6 +8,7 @@ import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
 import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
+import { pinAction } from '../fake/ui.js';
 import { WORKER, pageContext } from '../fake/context.js';
 import type { WorkerLoader, WorkerState } from '../fake/worker.js';
 import type { ContentLoader } from '../fake/content.js';
@@ -340,6 +341,21 @@ export class Replica {
       const w = this.strip.resolveWindow(undefined);
       const t = this.browser.tabs.get(w.activeTabId!);
       this.browser.contexts.withGesture(() => this.browser.event('commands.onCommand').dispatch(name, t && this.strip.toTab(t)));
+      await this.settle();
+    },
+    /** Grant the extension a site on chrome://extensions (permissions.onAdded). */
+    grantSite: async (origin: string) => {
+      grant(this.browser, { origins: [origin] });
+      await this.settle();
+    },
+    /** Pin or unpin the toolbar button (action.onUserSettingsChanged). */
+    pinAction: async (pinned: boolean) => {
+      pinAction(this.browser, this.parts.ui, pinned);
+      await this.settle();
+    },
+    /** "Sort by name" in the bookmark manager (bookmarks.onChildrenReordered). */
+    sortBookmarks: async (folderId: string) => {
+      this.browser.sortBookmarks!(folderId);
       await this.settle();
     },
     /** The user goes idle, locks the screen, or comes back (idle.onStateChanged). Unverified. */

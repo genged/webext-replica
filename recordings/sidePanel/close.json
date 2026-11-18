@@ -1,0 +1,40 @@
+{
+  "case": "sidePanel/close",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No active tab-specific side panel for tabId: $tab1"
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "sidePanel.close",
+      "error": "At least one of `tabId` and `windowId` must be provided"
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No window with id: $win2."
+    }
+  ]
+}
