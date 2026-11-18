@@ -159,6 +159,15 @@ replica({ manifest: './manifest.json', pages: { 'offscreen.html': './src/offscre
 `chrome.i18n` reads `_locales` next to the manifest (or `extensionRoot`), in the UI
 locale `en-US` unless `uiLocale` says otherwise.
 
+## Manifest V3 only
+
+An MV2 manifest, or an MV2 API, fails the test with what to use instead:
+
+```
+ManifestV2Error: chrome.tabs.executeScript is a Manifest V2 API. Chrome removed it in Manifest V3, and webext-replica supports MV3 only.
+  Use chrome.scripting.executeScript instead.
+```
+
 ## Unverified behavior fails loudly
 
 ```

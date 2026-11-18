@@ -201,6 +201,28 @@ same top-level worker script (`harness/worker-script.ts`).
 `src/generated/schemas.ts`). Messages match Chrome's bindings, including enum lists sorted
 alphabetically and `null` treated as absent for optional properties (`tabs/validation`).
 
+## Manifest V3 only
+
+Manifest V2 is deprecated, and the replica refuses it with `ManifestV2Error`:
+
+- A manifest with `"manifest_version"` other than 3, or with an MV2-only key
+  (`browser_action`, `page_action`, `background.scripts`/`page`/`persistent`), fails
+  `createReplica` and the test-runner setup.
+- Using an MV2 API throws on access, naming its MV3 replacement. `in` and `Object.keys`
+  don't see these APIs, as in Chrome, so code that only checks for them keeps working.
+
+The MV2 APIs are the ones `@types/chrome` marks "MV2 only" that no MV3 context exposes in
+Chrome (`runtime/namespaces` records the worker, `runtime/namespaces-page` an extension
+page): the `browserAction`, `pageAction` and `declarativeWebRequest` namespaces;
+`tabs.executeScript`, `insertCSS`, `removeCSS`, `getSelected`, `getAllInWindow`,
+`sendRequest`, `onSelectionChanged`, `onActiveChanged` and `onHighlightChanged`; and
+`extension.getURL`, `sendRequest`, `getExtensionTabs`, `onRequest`, `onRequestExternal` and
+`lastError`. The list is generated (`tools/gen-surface.ts`), so it follows Chrome.
+
+Some members exist on MV3 extension pages but not in the worker (`extension.getViews`,
+`extension.getBackgroundPage`, `runtime.getBackgroundPage`,
+`runtime.getPackageDirectoryEntry`): the replica shows them only in page contexts.
+
 ## Known limits of the evidence
 
 - **Window focus needs a display.** In headless Chrome, focus flips to `WINDOW_ID_NONE`
@@ -609,7 +631,7 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 
 ### tabs
 
-33 verified · 0 unverified · 11 unsupported
+33 verified · 0 unverified · 2 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -620,38 +642,29 @@ alphabetically and `null` treated as absent for optional properties (`tabs/valid
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
-| `tabs.executeScript` | unsupported | — |  |
 | `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events |  |
-| `tabs.getAllInWindow` | unsupported | — |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
-| `tabs.getSelected` | unsupported | — |  |
 | `tabs.getZoom` | verified | tabs/discard-history-zoom |  |
 | `tabs.getZoomSettings` | verified | tabs/discard-history-zoom |  |
 | `tabs.goBack` | verified | tabs/discard-history-zoom |  |
 | `tabs.goForward` | verified | tabs/discard-history-zoom |  |
 | `tabs.group` | verified | tabGroups/basics |  |
 | `tabs.highlight` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-6, tabs/highlight, tabs/highlight-update, tabs/validation |  |
-| `tabs.insertCSS` | unsupported | — |  |
 | `tabs.move` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-errors, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/pin-events, tabs/update-pinned, tabs/validation |  |
 | `tabs.onActivated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active |  |
-| `tabs.onActiveChanged` | unsupported | — |  |
 | `tabs.onAttached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
 | `tabs.onCreated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, runtime/misc, tabs/create, tabs/create-events, tabs/duplicate |  |
 | `tabs.onDetached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
-| `tabs.onHighlightChanged` | unsupported | — |  |
 | `tabs.onHighlighted` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active |  |
 | `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
 | `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
 | `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
-| `tabs.onSelectionChanged` | unsupported | — |  |
 | `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom |  |
 | `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
-| `tabs.removeCSS` | unsupported | — |  |
 | `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/registered |  |
-| `tabs.sendRequest` | unsupported | — |  |
 | `tabs.setZoom` | verified | tabs/discard-history-zoom |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom |  |
 | `tabs.ungroup` | verified | tabGroups/basics |  |

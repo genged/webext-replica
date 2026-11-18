@@ -92,6 +92,6 @@ export function uninstallChrome() {
 export { Replica, createReplica };
 export type { ReplicaOptions, SeedTab, SeedWindowOptions, SeededTab, SeededWindow, PageContext } from './control/index.js';
 export { parseDuration } from './control/index.js';
-export { UnverifiedError, UnsupportedError } from './errors.js';
+export { ManifestV2Error, UnverifiedError, UnsupportedError } from './errors.js';
 export { allBehaviors, statusOf, chromeVersion, type BehaviorStatus } from './status.js';
 export type { Manifest } from './manifest.js';

@@ -1454,10 +1454,6 @@ export const behaviors = {
       "tabs/duplicate"
     ]
   },
-  "tabs.executeScript": {
-    "status": "unsupported",
-    "cases": []
-  },
   "tabs.get": {
     "status": "verified",
     "cases": [
@@ -1472,19 +1468,11 @@ export const behaviors = {
       "webNavigation/events"
     ]
   },
-  "tabs.getAllInWindow": {
-    "status": "unsupported",
-    "cases": []
-  },
   "tabs.getCurrent": {
     "status": "verified",
     "cases": [
       "runtime/manifest"
     ]
-  },
-  "tabs.getSelected": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.getZoom": {
     "status": "verified",
@@ -1539,10 +1527,6 @@ export const behaviors = {
       "tabs/highlight-update",
       "tabs/validation"
     ]
-  },
-  "tabs.insertCSS": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.move": {
     "status": "verified",
@@ -1605,10 +1589,6 @@ export const behaviors = {
       "tabs/update-active"
     ]
   },
-  "tabs.onActiveChanged": {
-    "status": "unsupported",
-    "cases": []
-  },
   "tabs.onAttached": {
     "status": "verified",
     "cases": [
@@ -1659,10 +1639,6 @@ export const behaviors = {
       "generated/windows-seq-6",
       "tabs/move-to-window"
     ]
-  },
-  "tabs.onHighlightChanged": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.onHighlighted": {
     "status": "verified",
@@ -1754,10 +1730,6 @@ export const behaviors = {
     "cases": [
       "tabs/discard-history-zoom"
     ]
-  },
-  "tabs.onSelectionChanged": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.onUpdated": {
     "status": "verified",
@@ -1857,10 +1829,6 @@ export const behaviors = {
       "tabs/validation"
     ]
   },
-  "tabs.removeCSS": {
-    "status": "unsupported",
-    "cases": []
-  },
   "tabs.sendMessage": {
     "status": "verified",
     "cases": [
@@ -1869,10 +1837,6 @@ export const behaviors = {
       "ports/content-script",
       "scripting/registered"
     ]
-  },
-  "tabs.sendRequest": {
-    "status": "unsupported",
-    "cases": []
   },
   "tabs.setZoom": {
     "status": "verified",

@@ -9,7 +9,8 @@
 import { Browser } from './browser.js';
 import { schemas } from '../generated/schemas.js';
 import { namespaceSurface } from '../generated/type-data.js';
-import { permissionGatedMembers, recordedMembers } from '../generated/surface.js';
+import { manifestV2Members, manifestV2Namespaces, pageOnlyMembers, permissionGatedMembers, recordedMembers } from '../generated/surface.js';
+import { ManifestV2Error } from '../errors.js';
 import { TabStrip, createTabsApi, createWindowsApi } from './tabs.js';
 import { StorageState, createStorageApi } from './storage.js';
 import { createRuntimeApi } from './runtime.js';
@@ -57,6 +58,51 @@ function namespaceVisible(b: Browser, key: string): boolean {
   return false;
 }
 
+/** What replaces each MV2 API in MV3 (Chrome's migration guide). */
+const MV3_REPLACEMENT: Record<string, string> = {
+  browserAction: 'chrome.action',
+  pageAction: 'chrome.action',
+  declarativeWebRequest: 'chrome.declarativeNetRequest',
+  'tabs.executeScript': 'chrome.scripting.executeScript',
+  'tabs.insertCSS': 'chrome.scripting.insertCSS',
+  'tabs.removeCSS': 'chrome.scripting.removeCSS',
+  'tabs.getSelected': 'chrome.tabs.query({ active: true, currentWindow: true })',
+  'tabs.getAllInWindow': 'chrome.tabs.query({ windowId })',
+  'tabs.sendRequest': 'chrome.tabs.sendMessage',
+  'tabs.onSelectionChanged': 'chrome.tabs.onActivated',
+  'tabs.onActiveChanged': 'chrome.tabs.onActivated',
+  'tabs.onHighlightChanged': 'chrome.tabs.onHighlighted',
+  'extension.sendRequest': 'chrome.runtime.sendMessage',
+  'extension.onRequest': 'chrome.runtime.onMessage',
+  'extension.onRequestExternal': 'chrome.runtime.onMessageExternal',
+  'extension.getURL': 'chrome.runtime.getURL',
+  'extension.lastError': 'chrome.runtime.lastError',
+  'extension.getExtensionTabs': 'chrome.runtime.getContexts({ contextTypes: ["TAB"] })',
+};
+
+const mv2Error = (name: string) => new ManifestV2Error(`chrome.${name}`, MV3_REPLACEMENT[name]);
+
+/** Manifest keys that only Manifest V2 has, and their MV3 replacement. */
+const MV2_MANIFEST_KEYS: Record<string, string> = {
+  browser_action: '"action"',
+  page_action: '"action"',
+  'background.scripts': '"background": { "service_worker": "…" }',
+  'background.page': '"background": { "service_worker": "…" }',
+  'background.persistent': '"background": { "service_worker": "…" } (service workers are never persistent)',
+};
+
+/** webext-replica runs Manifest V3 extensions only: refuse an MV2 manifest up front. */
+function checkManifest(m: Record<string, any> | undefined) {
+  if (!m) return;
+  if (m.manifest_version !== undefined && m.manifest_version !== 3) {
+    throw new ManifestV2Error(`"manifest_version": ${JSON.stringify(m.manifest_version)}`, '"manifest_version": 3');
+  }
+  for (const [key, replacement] of Object.entries(MV2_MANIFEST_KEYS)) {
+    const [top, sub] = key.split('.');
+    if (sub ? m[top] && typeof m[top] === 'object' && sub in m[top] : top in m) throw new ManifestV2Error(`The manifest key "${key}"`, replacement);
+  }
+}
+
 /**
  * Make each namespace show exactly the members Chrome shows a service worker
  * (runtime/namespaces, src/generated/surface.ts): drop the rest (MV2-only members such as
@@ -87,16 +133,32 @@ function conformToRecorded(b: Browser, c: Record<string, unknown>) {
         obj[k] = stub;
       }
     }
-    const gated = Object.entries(permissionGatedMembers).filter(([name]) => name.startsWith(ns + '.'));
-    if (gated.length) {
-      const hidden = (k: string | symbol) => gated.some(([name, perm]) => name === `${ns}.${String(k)}` && !b.hasPermission(perm) && !!b.options.manifest);
-      c[ns] = new Proxy(obj, {
-        get: (t, k) => (hidden(k) ? undefined : Reflect.get(t, k)),
-        has: (t, k) => !hidden(k) && Reflect.has(t, k),
-        ownKeys: (t) => Reflect.ownKeys(t).filter((k) => !hidden(k)),
-        getOwnPropertyDescriptor: (t, k) => (hidden(k) ? undefined : Reflect.getOwnPropertyDescriptor(t, k)),
+    // runtime/namespaces-page: some members exist only on extension pages, not in the worker.
+    const pageOnly = new Set(pageOnlyMembers[ns] ?? []);
+    for (const k of pageOnly) {
+      if (k in obj) continue;
+      const stub = b.plain(`${ns}.${k}`, () => {
+        throw b.unsupported(`${ns}.${k}`);
       });
+      (stub as any)[UNSUPPORTED] = true;
+      obj[k] = stub;
     }
+    const mv2 = new Set(manifestV2Members.filter((n) => n.startsWith(ns + '.')).map((n) => n.slice(ns.length + 1)));
+    const gated = Object.entries(permissionGatedMembers).filter(([name]) => name.startsWith(ns + '.'));
+    const hidden = (k: string | symbol) =>
+      (typeof k === 'string' && pageOnly.has(k) && !b.currentContext().startsWith('page:')) ||
+      gated.some(([name, perm]) => name === `${ns}.${String(k)}` && !b.hasPermission(perm) && !!b.options.manifest);
+    c[ns] = new Proxy(obj, {
+      get: (t, k) => {
+        // An MV2 API is absent, as in Chrome ('in' and Object.keys don't see it), but using
+        // it fails the test with what to use instead.
+        if (typeof k === 'string' && mv2.has(k)) throw mv2Error(`${ns}.${k}`);
+        return hidden(k) ? undefined : Reflect.get(t, k);
+      },
+      has: (t, k) => !hidden(k) && Reflect.has(t, k),
+      ownKeys: (t) => Reflect.ownKeys(t).filter((k) => !hidden(k)),
+      getOwnPropertyDescriptor: (t, k) => (hidden(k) ? undefined : Reflect.getOwnPropertyDescriptor(t, k)),
+    });
   }
 }
 
@@ -194,6 +256,7 @@ function merge(...parts: Record<string, unknown>[]): Record<string, unknown> {
 }
 
 export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakeParts } {
+  checkManifest(b.options.manifest as Record<string, any> | undefined);
   const strip = new TabStrip(b);
   b.strip = strip;
   const storage = new StorageState();
@@ -236,6 +299,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   for (const [typedName, surface] of Object.entries(namespaceSurface)) {
     const ns = typedName === '_debugger' ? 'debugger' : typedName; // `debugger` is reserved in TypeScript
     const [top, ...rest] = ns.split('.');
+    if (manifestV2Namespaces.includes(top)) continue;
     if (!rest.length) {
       if (!(top in c)) c[top] = unsupportedNamespace(b, ns, surface);
       continue;
@@ -258,7 +322,10 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   // (tabs/no-tabs-permission: chrome.alarms is undefined without "alarms").
   const visible = (k: string | symbol) => typeof k !== 'string' || namespaceVisible(b, k);
   b.chrome = new Proxy(c, {
-    get: (t, k) => (visible(k) ? Reflect.get(t, k) : undefined),
+    get: (t, k) => {
+      if (typeof k === 'string' && manifestV2Namespaces.includes(k)) throw mv2Error(k);
+      return visible(k) ? Reflect.get(t, k) : undefined;
+    },
     has: (t, k) => visible(k) && Reflect.has(t, k),
     ownKeys: (t) => Reflect.ownKeys(t).filter(visible),
     getOwnPropertyDescriptor: (t, k) => (visible(k) ? Reflect.getOwnPropertyDescriptor(t, k) : undefined),

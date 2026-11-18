@@ -46,6 +46,16 @@ export function installResponder(c: typeof chrome) {
         connectFromHere(c, 'page', portLog, msg.name, msg.messages ?? []);
         sendResponse('connecting');
         return;
+      case 'surface': {
+        // What this extension page sees on chrome (cases/runtime/namespaces-page).
+        const members: Record<string, string[]> = {};
+        for (const ns of Object.keys(c).sort()) {
+          const v = (c as any)[ns];
+          if (v && typeof v === 'object') members[ns] = Object.keys(v).sort();
+        }
+        sendResponse({ keys: Object.keys(c).sort(), members });
+        return;
+      }
       case 'none':
       default:
         return;

@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { Browser } from '../src/fake/browser.js';
 import { buildChrome, FIRED_EVENTS, IMPLEMENTED_NAMESPACES, UNSUPPORTED } from '../src/fake/chrome.js';
 import { schemas } from '../src/generated/schemas.js';
+import { manifestV2Members } from '../src/generated/surface.js';
 import { recordingFiles } from './recordings-lib.js';
 import type { TraceEntry } from '../harness/case.js';
 import { cases } from '../cases/index.js';
@@ -23,7 +24,9 @@ export function inventory(): Behavior[] {
   const { chrome } = buildChrome(b);
   const out: Behavior[] = [];
   const seen = new Set<string>();
+  // MV2 APIs aren't behaviors to verify: the replica refuses them (ManifestV2Error).
   const add = (x: Behavior) => {
+    if (manifestV2Members.includes(x.name)) return;
     if (!seen.has(x.name)) (seen.add(x.name), out.push(x));
   };
   const walk = (obj: any, path: string) => {
