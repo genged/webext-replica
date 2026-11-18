@@ -8,7 +8,7 @@ import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
 import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
-import { clickNotification, pinAction, pressShortcut } from '../fake/ui.js';
+import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../fake/ui.js';
 import { disableExtension, enableExtension } from '../fake/worker.js';
 import { clickMenuItem, contextMenuKeys, type MenuClickOptions } from '../fake/menus.js';
 import { managedSchema, setManagedPolicy } from '../fake/storage.js';
@@ -310,6 +310,11 @@ export class Replica {
       this.browser.contexts.withGesture(() => this.browser.event('action.onClicked').dispatch(tab));
       await this.settle();
       return undefined;
+    },
+    /** Block (or unblock) the extension's notifications from a popup's settings (onPermissionLevelChanged). */
+    blockNotifications: async (blocked = true) => {
+      setNotificationsBlocked(this.browser, this.parts.ui, blocked);
+      await this.settle();
     },
     clickNotification: async (id: string, buttonIndex?: number) => {
       clickNotification(this.browser, id, buttonIndex);

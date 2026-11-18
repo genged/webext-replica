@@ -44,6 +44,11 @@ export interface CaseOptions {
    */
   userScripts?: boolean;
   /**
+   * Run on a new browser profile each time (and leave a new one after): for cases that change
+   * something the extension can't change back, like blocking its notifications.
+   */
+  freshProfile?: boolean;
+  /**
    * A lifecycle case: `fn` is phase 0, then for each later phase the service worker is
    * stopped, `wake` wakes it (a new tab: its top-level tabs.onCreated listener), and the
    * phase runs in the new worker instance.
@@ -95,8 +100,10 @@ export interface World {
 /**
  * How a lifecycle case gets from one phase to the next: 'tab' stops the worker and wakes it
  * with a new tab; 'disableEnable' turns the extension off and on again, as the user does on
- * chrome://extensions. (runtime.reload() can't be recorded: Chrome leaves an extension loaded
- * with --load-extension disabled after it reloads itself.)
+ * chrome://extensions. (runtime.reload() and a browser restart can't be recorded faithfully:
+ * Chrome disables a --load-extension extension that reloads itself and reinstalls it at every
+ * launch, and an extension installed through CDP's Extensions.loadUnpacked doesn't survive a
+ * restart. Both need a real install, e.g. force-installed by policy from an update server.)
  */
 export type LifecycleWake = 'tab' | 'disableEnable';
 
@@ -112,7 +119,8 @@ export type HostAction =
   | { op: 'setPolicy'; values: Record<string, unknown> | null } // an administrator sets the extension's policy (storage.managed); null removes it
   | { op: 'keys'; keys: string } // real key presses (XTEST) in the focused window: 'Control+Shift+y'
   | { op: 'contextMenu'; keys: string[] } // a real right-click in the focused window's page, then keys in the menu
-  | { op: 'clickNotification'; at: 'body' | { button: number } }; // a real click on the notification popup
+  | { op: 'clickNotification'; at: 'body' | { button: number } } // a real click on the notification popup
+  | { op: 'notificationSettings'; choices: Array<'block' | 'allow'> }; // the popup's gear, then its inline settings, then Done
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */

@@ -719,27 +719,31 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "notifications/click",
-      "notifications/lifecycle"
+      "notifications/lifecycle",
+      "notifications/settings"
     ]
   },
   "notifications.create": {
     "status": "verified",
     "cases": [
       "notifications/click",
-      "notifications/lifecycle"
+      "notifications/lifecycle",
+      "notifications/settings"
     ]
   },
   "notifications.getAll": {
     "status": "verified",
     "cases": [
       "notifications/click",
-      "notifications/lifecycle"
+      "notifications/lifecycle",
+      "notifications/settings"
     ]
   },
   "notifications.getPermissionLevel": {
     "status": "verified",
     "cases": [
-      "notifications/lifecycle"
+      "notifications/lifecycle",
+      "notifications/settings"
     ]
   },
   "notifications.onButtonClicked": {
@@ -758,12 +762,15 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "notifications/click",
-      "notifications/lifecycle"
+      "notifications/lifecycle",
+      "notifications/settings"
     ]
   },
   "notifications.onPermissionLevelChanged": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "notifications/settings"
+    ]
   },
   "notifications.onShowSettings": {
     "status": "unsupported",

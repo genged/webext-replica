@@ -11,6 +11,18 @@
  */
 import { readFileSync } from 'node:fs';
 import { connect, type Socket } from 'node:net';
+import { deflateSync } from 'node:zlib';
+
+const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+const crc32 = (b: Buffer) => {
+  let c = 0xffffffff;
+  for (const x of b) c = CRC_TABLE[(c ^ x) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+};
 
 const KEY_PRESS = 2;
 const KEY_RELEASE = 3;
@@ -249,6 +261,50 @@ export class XInput {
       out.push({ id, x: g.readInt16LE(12), y: g.readInt16LE(14), width: g.readUInt16LE(16), height: g.readUInt16LE(18), overrideRedirect: attrs[27] === 1 });
     }
     return out;
+  }
+
+  /**
+   * A screenshot of part of the screen as a PNG (GetImage = 73, ZPixmap, from the root), for
+   * finding Chrome's UI when writing cases. Assumes the 24/32-bit TrueColor visual Xvfb uses.
+   */
+  async screenshot(x: number, y: number, width: number, height: number): Promise<Buffer> {
+    const r = Buffer.alloc(20);
+    r.writeUInt8(73, 0);
+    r.writeUInt8(2, 1); // ZPixmap
+    r.writeUInt16LE(5, 2);
+    r.writeUInt32LE(this.root, 4);
+    r.writeInt16LE(x, 8);
+    r.writeInt16LE(y, 10);
+    r.writeUInt16LE(width, 12);
+    r.writeUInt16LE(height, 14);
+    r.writeUInt32LE(0xffffffff, 16); // all planes
+    const reply = await this.request(r);
+    const pixels = reply.subarray(32);
+    // PNG: RGB rows, each prefixed by filter byte 0; BGRX in, RGB out.
+    const raw = Buffer.alloc((width * 3 + 1) * height);
+    for (let row = 0; row < height; row++) {
+      for (let col = 0; col < width; col++) {
+        const i = (row * width + col) * 4;
+        const o = row * (width * 3 + 1) + 1 + col * 3;
+        raw[o] = pixels[i + 2];
+        raw[o + 1] = pixels[i + 1];
+        raw[o + 2] = pixels[i];
+      }
+    }
+    const chunk = (type: string, data: Buffer) => {
+      const len = Buffer.alloc(4);
+      len.writeUInt32BE(data.length);
+      const td = Buffer.concat([Buffer.from(type), data]);
+      const crc = Buffer.alloc(4);
+      crc.writeUInt32BE(crc32(td));
+      return Buffer.concat([len, td, crc]);
+    };
+    const ihdr = Buffer.alloc(13);
+    ihdr.writeUInt32BE(width, 0);
+    ihdr.writeUInt32BE(height, 4);
+    ihdr[8] = 8; // bit depth
+    ihdr[9] = 2; // RGB
+    return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
   }
 
   close() {
