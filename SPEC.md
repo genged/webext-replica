@@ -465,19 +465,19 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### notifications
 
-8 verified · 0 unverified · 2 unsupported
+9 verified · 0 unverified · 1 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `notifications.clear` | verified | notifications/click, notifications/lifecycle |  |
-| `notifications.create` | verified | notifications/click, notifications/lifecycle |  |
-| `notifications.getAll` | verified | notifications/click, notifications/lifecycle |  |
-| `notifications.getPermissionLevel` | verified | notifications/lifecycle |  |
+| `notifications.clear` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
+| `notifications.create` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
+| `notifications.getAll` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
+| `notifications.getPermissionLevel` | verified | notifications/lifecycle, notifications/settings |  |
 | `notifications.onButtonClicked` | verified | notifications/click |  |
 | `notifications.onClicked` | verified | notifications/click |  |
-| `notifications.onClosed` | verified | notifications/click, notifications/lifecycle |  |
-| `notifications.onPermissionLevelChanged` | unsupported | — | Fires when the user changes the extension's notification permission in Chrome's settings. |
-| `notifications.onShowSettings` | unsupported | — | Fires when the user clicks a notification's settings button (needs OS-level input). |
+| `notifications.onClosed` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
+| `notifications.onPermissionLevelChanged` | verified | notifications/settings | Fires when the user changes the extension's notification permission in Chrome's settings. |
+| `notifications.onShowSettings` | unsupported | — | Chrome 157 doesn't fire it: the popup's gear opens inline settings instead (notifications/settings records that path). |
 | `notifications.update` | verified | notifications/lifecycle |  |
 
 ### offscreen
@@ -530,7 +530,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.onMessage` | verified | content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
 | `runtime.onMessageExternal` | verified | runtime/external |  |
 | `runtime.onRestartRequired` | unsupported | — | ChromeOS kiosk apps only. |
-| `runtime.onStartup` | unsupported | — | Needs a browser restart with the same profile; the recorder uses a fresh profile per run. |
+| `runtime.onStartup` | unsupported | — | Needs a real install: Chrome reinstalls a --load-extension extension at every launch (a restart gives onExtensionLoaded 'install', not onStartup), and one installed through CDP's Extensions.loadUnpacked doesn't survive a restart (both checked). |
 | `runtime.onSuspend` | unsupported | — | Fires before an idle worker is unloaded; the recorder keeps a DevTools session on the worker, which keeps it alive. |
 | `runtime.onSuspendCanceled` | unsupported | — | See runtime.onSuspend. |
 | `runtime.onUpdateAvailable` | unsupported | — | Needs a packed, signed extension and an update server. |

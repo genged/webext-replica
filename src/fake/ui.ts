@@ -17,6 +17,8 @@ export class UiState {
   title = new Map<Scope, string>();
   popup = new Map<Scope, string>();
   enabled = new Map<Scope, boolean>();
+  /** The user blocked the extension's notifications (notifications/settings). */
+  notificationsBlocked = false;
   /** Whether the user pinned the toolbar button (action.getUserSettings). */
   onToolbar = false;
   /** The popup action.openPopup() opened, if any. */
@@ -40,6 +42,8 @@ export function createNotificationsApi(b: Browser, s: UiState) {
   const api = b.api.bind(b);
   return {
     create: api('notifications', 'create', (id: string | undefined, options: chrome.notifications.NotificationOptions) => {
+      // notifications/settings: while blocked, create quietly shows nothing and gives no ID.
+      if (s.notificationsBlocked) return undefined;
       // notifications/lifecycle: a generated ID is a random UUID; reusing an ID replaces the notification.
       const nid = id || crypto.randomUUID();
       const o = structuredClone(options);
@@ -56,13 +60,17 @@ export function createNotificationsApi(b: Browser, s: UiState) {
       return true;
     }),
     clear: api('notifications', 'clear', (id: string) => {
+      if (s.notificationsBlocked) throw new Error('Unknown error.');
       if (!s.notifications.delete(id)) return false;
       // notifications/lifecycle: clearing fires onClosed with byUser false.
       b.event('notifications.onClosed').dispatch(id, false);
       return true;
     }),
-    getAll: api('notifications', 'getAll', () => Object.fromEntries([...s.notifications.keys()].map((k) => [k, true]))),
-    getPermissionLevel: api('notifications', 'getPermissionLevel', () => 'granted'),
+    getAll: api('notifications', 'getAll', () => {
+      if (s.notificationsBlocked) throw new Error('Unknown error.');
+      return Object.fromEntries([...s.notifications.keys()].map((k) => [k, true]));
+    }),
+    getPermissionLevel: api('notifications', 'getPermissionLevel', () => (s.notificationsBlocked ? 'denied' : 'granted')),
     onClicked: b.event('notifications.onClicked'),
     onClosed: b.event('notifications.onClosed'),
     onButtonClicked: b.event('notifications.onButtonClicked'),
@@ -85,6 +93,23 @@ export function clickNotification(b: Browser, id: string, buttonIndex?: number) 
     if (buttonIndex === undefined) b.event('notifications.onClicked').dispatch(id);
     else b.event('notifications.onButtonClicked').dispatch(id, buttonIndex);
   });
+}
+
+/**
+ * The user blocks or unblocks the extension's notifications (the popup gear's inline
+ * settings, notifications/settings): onPermissionLevelChanged, then blocking closes every
+ * open notification (onClosed, byUser false). Unblocking isn't recorded: in Chrome a blocked
+ * extension shows no popup to unblock from.
+ */
+export function setNotificationsBlocked(b: Browser, s: UiState, blocked: boolean) {
+  if (s.notificationsBlocked === blocked) return;
+  s.notificationsBlocked = blocked;
+  b.event('notifications.onPermissionLevelChanged').dispatch(blocked ? 'denied' : 'granted');
+  if (!blocked) return;
+  for (const id of [...s.notifications.keys()]) {
+    s.notifications.delete(id);
+    b.event('notifications.onClosed').dispatch(id, false);
+  }
 }
 
 /** Badge colors: '#rgb', '#rrggbb', 'rgb()/rgba()' strings, or [r, g, b, a]. */

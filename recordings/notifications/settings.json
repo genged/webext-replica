@@ -1,0 +1,70 @@
+{
+  "case": "notifications/settings",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "notifications.getPermissionLevel",
+      "result": "granted"
+    },
+    {
+      "args": [
+        "s1",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+          "message": "Settings",
+          "requireInteraction": true,
+          "title": "Replica",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "events": [
+        {
+          "args": [
+            "denied"
+          ],
+          "event": "notifications.onPermissionLevelChanged"
+        },
+        {
+          "args": [
+            "s1",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": "s1"
+    },
+    {
+      "args": [],
+      "call": "notifications.getPermissionLevel",
+      "result": "denied"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "error": "Unknown error."
+    },
+    {
+      "args": [
+        "s2",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+          "message": "While blocked",
+          "title": "Replica",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [
+        "s1"
+      ],
+      "call": "notifications.clear",
+      "error": "Unknown error."
+    }
+  ]
+}

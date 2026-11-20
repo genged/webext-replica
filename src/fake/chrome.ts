@@ -211,7 +211,7 @@ export const FIRED_EVENTS = new Set([
   'action.onClicked', 'permissions.onAdded', 'permissions.onRemoved',
   'webNavigation.onHistoryStateUpdated', 'webNavigation.onReferenceFragmentUpdated', 'webNavigation.onCreatedNavigationTarget',
   'webNavigation.onBeforeNavigate', 'webNavigation.onCommitted', 'webNavigation.onDOMContentLoaded', 'webNavigation.onCompleted', 'webNavigation.onErrorOccurred',
-  'contextMenus.onClicked', 'commands.onCommand', 'action.onUserSettingsChanged', 'bookmarks.onChildrenReordered', 'sidePanel.onOpened', 'sidePanel.onClosed',
+  'contextMenus.onClicked', 'commands.onCommand', 'action.onUserSettingsChanged', 'bookmarks.onChildrenReordered', 'sidePanel.onOpened', 'sidePanel.onClosed', 'notifications.onPermissionLevelChanged',
   'cookies.onChanged', 'bookmarks.onCreated', 'bookmarks.onChanged', 'bookmarks.onMoved', 'bookmarks.onRemoved',
   'webRequest.onBeforeRequest', 'webRequest.onBeforeSendHeaders', 'webRequest.onSendHeaders', 'webRequest.onHeadersReceived',
   'webRequest.onResponseStarted', 'webRequest.onBeforeRedirect', 'webRequest.onCompleted', 'webRequest.onErrorOccurred', 'webRequest.onAuthRequired',

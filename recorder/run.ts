@@ -12,11 +12,12 @@
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
-import { chromium, type Worker } from 'playwright';
+import { chromium, type Browser, type BrowserContext, type CDPSession, type Worker } from 'playwright';
+import { tmpdir } from 'node:os';
 import { recordingFile } from '../harness/normalize.js';
 import { cases } from '../cases/index.js';
 import { phaseCount, type LifecycleWake } from '../harness/case.js';
@@ -103,21 +104,39 @@ if (filters.length && recorded !== chromeVersion) {
   process.exit(1);
 }
 
-const ctx = await chromium.launchPersistentContext('', {
-  channel: executablePath ? undefined : 'chromium',
-  executablePath,
-  // Headed, under Xvfb on Linux (see tools/run-recorder.mjs): headless Chrome's window focus
-  // model differs from a desktop's, and everything else records identically.
-  headless: process.env.HEADLESS === '1',
-  proxy: { server: `http://127.0.0.1:${port}` },
-  args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`, `--remote-debugging-port=${debugPort}`],
-});
-while (ctx.serviceWorkers().length < Object.keys(EXTENSIONS).length) await ctx.waitForEvent('serviceworker');
+/**
+ * Chrome and the connections to it. A case can ask for a fresh profile (option
+ * freshProfile), so these are replaced by launch(). Extension IDs come from their folder
+ * paths and survive.
+ */
+let ctx!: BrowserContext;
+let cdpBrowser!: Browser;
+let cdp!: CDPSession;
 
-// A browser-level CDP connection: it can stop a service worker (Target.closeTarget) and
-// sees the new worker instance when an event wakes it, which the launch handle does not.
-const cdpBrowser = await chromium.connectOverCDP(`http://127.0.0.1:${debugPort}`);
-const cdp = await cdpBrowser.newBrowserCDPSession();
+async function launch(dir: string) {
+  ctx = await chromium.launchPersistentContext(dir, {
+    channel: executablePath ? undefined : 'chromium',
+    executablePath,
+    // Headed, under Xvfb on Linux (see tools/run-recorder.mjs): headless Chrome's window focus
+    // model differs from a desktop's, and everything else records identically.
+    headless: process.env.HEADLESS === '1',
+    proxy: { server: `http://127.0.0.1:${port}` },
+    args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`, `--remote-debugging-port=${debugPort}`],
+  });
+  while (ctx.serviceWorkers().length < Object.keys(EXTENSIONS).length) await ctx.waitForEvent('serviceworker');
+  // A browser-level CDP connection: it can stop a service worker (Target.closeTarget) and
+  // sees the new worker instance when an event wakes it, which the launch handle does not.
+  cdpBrowser = await chromium.connectOverCDP(`http://127.0.0.1:${debugPort}`);
+  cdp = await cdpBrowser.newBrowserCDPSession();
+}
+
+async function shutdown() {
+  await cdpBrowser.close().catch(() => {});
+  await ctx.close();
+}
+
+const freshDir = () => mkdtempSync(join(tmpdir(), 'webext-replica-profile-'));
+await launch(freshDir());
 const swTargets = async (origin: string) =>
   (await cdp.send('Target.getTargets')).targetInfos.filter((t) => t.type === 'service_worker' && t.url.startsWith(origin));
 
@@ -140,9 +159,20 @@ for (const w of ctx.serviceWorkers()) {
 
 /** Each extension's current service worker handle: the launch handle until a restart. */
 const current = new Map<string, Worker>();
-for (const w of ctx.serviceWorkers()) {
-  const match = [...origins].find(([, o]) => w.url().startsWith(o));
-  if (match) current.set(match[0], w);
+const adoptWorkers = () => {
+  for (const w of ctx.serviceWorkers()) {
+    const match = [...origins].find(([, o]) => w.url().startsWith(o));
+    if (match) current.set(match[0], w);
+  }
+};
+adoptWorkers();
+
+/** Quit Chrome and start it again, on the same profile or a new one. */
+async function relaunch(dir: string) {
+  await shutdown();
+  await launch(dir);
+  current.clear();
+  adoptWorkers();
 }
 
 async function workerOf(extensionName: string): Promise<Worker> {
@@ -231,12 +261,39 @@ async function hostAction(extensionName: string, action: { op: string; [k: strin
     const popups = (await xinput.windows()).filter((w) => w.overrideRedirect && w.x + w.width > xinput!.width / 2 && w.y > xinput!.height / 2);
     const popup = popups.sort((a, b) => b.y - a.y)[0];
     if (!popup) throw new Error('clickNotification: no notification popup on screen');
+    if (process.env.SHOT_DIR) {
+      // Writing a case: capture the popup to see where its controls are (recorder/xinput.ts).
+      await xinput.move(popup.x + popup.width / 2, popup.y + 30);
+      await new Promise((r) => setTimeout(r, 800));
+      writeFileSync(join(process.env.SHOT_DIR, 'notification.png'), await xinput.screenshot(popup.x, popup.y, popup.width, popup.height));
+    }
     const at = action.at as 'body' | { button: number };
     // The body is above the action buttons; the buttons sit left to right in the bottom row,
     // about 90 px apart (Chrome 157's notification view; cases/notifications/click checks each).
     const [x, y] = at === 'body' ? [popup.x + popup.width / 2, popup.y + 40] : [popup.x + 40 + at.button * 90, popup.y + popup.height - 18];
     await xinput.click(x, y);
     await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
+  if (action.op === 'notificationSettings') {
+    // The gear opens inline settings in the popup (Chrome 157): "Block all notifications from
+    // this app" / "Don't block" radios and a Done button (cases/notifications/settings).
+    xinput ??= await XInput.open();
+    const popupNow = async () => (await xinput!.windows()).filter((w) => w.overrideRedirect && w.y > xinput!.height / 2).sort((a, b) => b.y - a.y)[0];
+    let p = await popupNow();
+    if (!p) throw new Error('notificationSettings: no notification popup on screen');
+    await xinput.move(p.x + p.width / 2, p.y + 30);
+    await new Promise((r) => setTimeout(r, 400));
+    await xinput.click(p.x + p.width - 32, p.y + 12);
+    await new Promise((r) => setTimeout(r, 600));
+    p = await popupNow();
+    for (const choice of action.choices as string[]) {
+      await xinput.click(p.x + 30, p.y + (choice === 'block' ? 64 : 113));
+      await new Promise((r) => setTimeout(r, 600));
+    }
+    if (process.env.SHOT_DIR) writeFileSync(join(process.env.SHOT_DIR, 'settings-chosen.png'), await xinput.screenshot(p.x, p.y, p.width, p.height));
+    await xinput.click(p.x + p.width - 40, p.y + p.height - 27); // Done
+    await new Promise((r) => setTimeout(r, 600));
     return null;
   }
   if (action.op === 'contextMenu') {
@@ -370,6 +427,8 @@ for (const name of selected) {
     let windows: number[] = [];
     const trace: unknown[] = [];
     authChallenged = false;
+    // A case that changes what the extension can't change back gets a new profile per run.
+    if (def.options.freshProfile) await relaunch(freshDir());
     if (def.options.userScripts) await setUserScripts(ext, true);
     let worker = await workerOf(ext);
     await worker.evaluate((d) => (self as any).__rememberInstall(d), installDetails.get(ext));
@@ -391,6 +450,7 @@ for (const name of selected) {
     mkdirSync(dirname(rawFile), { recursive: true });
     writeFileSync(rawFile, JSON.stringify(trace, null, 2));
   }
+  if (cases.find((c) => c.name === name)!.options.freshProfile) await relaunch(freshDir()); // leave a clean profile for the next case
   const stable = outputs.every((o) => o === outputs[0]);
   const file = join(recordings, `${name}.json`);
   if (stable) {
@@ -414,9 +474,8 @@ for (const name of selected) {
   }
 }
 
-await cdpBrowser.close().catch(() => {});
 xinput?.close();
-await ctx.close();
+await shutdown();
 server.close();
 
 // Drop recordings whose case no longer exists, then rewrite chrome-version.json.
