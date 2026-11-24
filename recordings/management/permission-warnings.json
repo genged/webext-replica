@@ -1573,6 +1573,60 @@
     },
     {
       "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.co.uk/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.uk/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.github.io/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all github.io sites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.a.co.uk/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all a.co.uk sites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.alice.github.io/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all alice.github.io sites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.co.uk/*\",\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
         "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":{\"a\":1}}"
       ],
       "call": "management.getPermissionWarningsByManifest",

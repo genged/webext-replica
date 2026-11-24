@@ -1,0 +1,68 @@
+{
+  "case": "browsingData/public-suffix",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "origins": [
+            "http://sub.a.co.uk"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "after removing http://sub.a.co.uk",
+      "value": [
+        "alice.github.io",
+        "b.co.uk",
+        "bob.github.io",
+        "x.alice.github.io"
+      ]
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://x.alice.github.io"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "after removing http://x.alice.github.io",
+      "value": [
+        "b.co.uk",
+        "bob.github.io"
+      ]
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bob.github.io"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "after removing all but http://bob.github.io",
+      "value": [
+        "bob.github.io"
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    }
+  ]
+}

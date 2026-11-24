@@ -1,0 +1,401 @@
+{
+  "case": "cookies/public-suffix",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "domain": "co.uk",
+          "name": "ps",
+          "url": "http://a.co.uk/",
+          "value": "co.uk"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"ps\"."
+    },
+    {
+      "args": [
+        {
+          "domain": "a.co.uk",
+          "name": "ps",
+          "url": "http://a.co.uk/",
+          "value": "a.co.uk"
+        }
+      ],
+      "call": "cookies.set",
+      "result": {
+        "domain": ".a.co.uk",
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "ps",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "a.co.uk"
+      }
+    },
+    {
+      "args": [
+        {
+          "domain": "a.co.uk",
+          "name": "ps",
+          "url": "http://sub.a.co.uk/",
+          "value": "a.co.uk"
+        }
+      ],
+      "call": "cookies.set",
+      "result": {
+        "domain": ".a.co.uk",
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "ps",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "a.co.uk"
+      }
+    },
+    {
+      "args": [
+        {
+          "domain": "github.io",
+          "name": "ps",
+          "url": "http://alice.github.io/",
+          "value": "github.io"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"ps\"."
+    },
+    {
+      "args": [
+        {
+          "domain": "alice.github.io",
+          "name": "ps",
+          "url": "http://alice.github.io/",
+          "value": "alice.github.io"
+        }
+      ],
+      "call": "cookies.set",
+      "result": {
+        "domain": ".alice.github.io",
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "ps",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "alice.github.io"
+      }
+    },
+    {
+      "args": [
+        {
+          "domain": "alice.github.io",
+          "name": "ps",
+          "url": "http://x.alice.github.io/",
+          "value": "alice.github.io"
+        }
+      ],
+      "call": "cookies.set",
+      "result": {
+        "domain": ".alice.github.io",
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "ps",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "alice.github.io"
+      }
+    },
+    {
+      "args": [
+        {
+          "domain": "test",
+          "name": "ps",
+          "url": "http://sub.bd1.test/",
+          "value": "test"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"ps\"."
+    },
+    {
+      "args": [
+        {
+          "domain": "bd1.test",
+          "name": "ps",
+          "url": "http://sub.bd1.test/",
+          "value": "bd1.test"
+        }
+      ],
+      "call": "cookies.set",
+      "result": {
+        "domain": ".bd1.test",
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "ps",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "bd1.test"
+      }
+    },
+    {
+      "note": "tab",
+      "value": {
+        "host": "sub.a.co.uk",
+        "status": "complete",
+        "title": "sub.a.co.uk",
+        "url": "http://sub.a.co.uk/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "note": "tab",
+      "value": {
+        "host": "x.alice.github.io",
+        "status": "complete",
+        "title": "x.alice.github.io",
+        "url": "http://x.alice.github.io/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "note": "tab",
+      "value": {
+        "host": "deep.sub.bd1.test",
+        "status": "complete",
+        "title": "deep.sub.bd1.test",
+        "url": "http://deep.sub.bd1.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab3"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "result": {
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "http://bd1.test"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab3"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "result": {
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "http://bd1.test"
+        }
+      }
+    },
+    {
+      "note": "tab",
+      "value": {
+        "host": "co.uk",
+        "status": "complete",
+        "title": "co.uk",
+        "url": "http://co.uk/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab4"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab4"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "note": "tab",
+      "value": {
+        "host": "example.com",
+        "status": "complete",
+        "title": "example.com",
+        "url": "http://example.com/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab5"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab5"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "note": "tab",
+      "value": {
+        "host": "www.example.com",
+        "status": "complete",
+        "title": "example.com",
+        "url": "http://www.example.com/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab6"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab6"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "note": "tab",
+      "value": {
+        "host": "a.b.example.org",
+        "status": "complete",
+        "title": "a.b.example.org",
+        "url": "http://a.b.example.org/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab7"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab7"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "error": "PartitionKey requested is not serializable."
+    },
+    {
+      "note": "tab",
+      "value": {
+        "host": "localhost",
+        "status": "complete",
+        "title": "localhost",
+        "url": "http://localhost/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab8"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "result": {
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "http://localhost"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab8"
+        }
+      ],
+      "call": "cookies.getPartitionKey",
+      "result": {
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "http://localhost"
+        }
+      }
+    }
+  ]
+}

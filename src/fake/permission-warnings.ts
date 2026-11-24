@@ -5,6 +5,8 @@
  * every warning (which fixes their order), and how host permissions are listed.
  */
 
+import { isIcannSuffix } from './sites.js';
+
 const ALL_HOSTS = 'Read and change all your data on all websites';
 
 /** Permissions that grant access to every page, and so carry the all-hosts warning. */
@@ -44,9 +46,9 @@ function promptHost(pattern: string): string | undefined {
   const host = m[2].toLowerCase().replace(/:\d+$/, '');
   if (host === '*') return '*';
   if (host.startsWith('*.')) {
-    // *.com is every .com site: Chrome warns as for all hosts. (Measured with *.com only; a
-    // wildcard over a multi-label public suffix such as *.co.uk is not.)
-    return host.includes('.', 2) ? host : '*';
+    // A wildcard over an ICANN public suffix (*.com, *.co.uk, *.uk) is every website; over a
+    // private one (*.github.io) it is that suffix's sites (management/permission-warnings).
+    return isIcannSuffix(host.slice(2)) ? '*' : host;
   }
   return host.includes('*') ? undefined : host;
 }

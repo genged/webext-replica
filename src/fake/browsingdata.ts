@@ -4,6 +4,7 @@
  * service workers, …) have nothing to remove here and just succeed.
  */
 import type { Browser } from './browser.js';
+import { siteOf } from './sites.js';
 
 interface RemovalOptions {
   since?: number;
@@ -17,12 +18,12 @@ type DataTypeSet = Record<string, boolean | undefined>;
 const FILTERABLE = new Set(['cookies', 'cache', 'cacheStorage', 'fileSystems', 'indexedDB', 'localStorage', 'serviceWorkers', 'webSQL']);
 
 /**
- * The registrable domain an origin's cookies are removed by: http://sub.bd1.test/ removes the
- * cookies of bd1.test and all its subdomains, whatever the scheme (browsingData/basics).
- * Approximated as the last two labels; the replica has no public suffix list, so for a
- * multi-label suffix (a.co.uk) this is too broad.
+ * The site an origin's cookies are removed by: http://sub.bd1.test/ removes the cookies of
+ * bd1.test and all its subdomains, whatever the scheme (browsingData/basics). Sites follow the
+ * Public Suffix List, private section included: sub.a.co.uk covers a.co.uk but not b.co.uk,
+ * x.alice.github.io covers alice.github.io but not bob.github.io (browsingData/public-suffix).
  */
-const site = (host: string) => (/^[\d.]+$/.test(host) ? host : host.split('.').slice(-2).join('.'));
+const site = siteOf;
 
 function originHost(origin: string): string | undefined {
   try {

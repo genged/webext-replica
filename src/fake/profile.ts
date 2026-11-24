@@ -6,6 +6,7 @@
  */
 import type { Browser, TabState } from './browser.js';
 import type { TabStrip } from './tabs.js';
+import { hasListedSuffix, isCookieSuffix, siteOf } from './sites.js';
 
 const parseUrl = (s: string): URL | undefined => {
   try {
@@ -103,7 +104,8 @@ export function createCookiesApi(b: Browser) {
       let hostOnly = true;
       if (d.domain !== undefined) {
         const dom = d.domain.replace(/^\./, '');
-        if (u.hostname !== dom && !u.hostname.endsWith('.' + dom)) throw new Error(`Failed to parse or set cookie named "${name}".`);
+        // cookies/public-suffix: not on a public suffix (co.uk, github.io, an unlisted TLD).
+        if ((u.hostname !== dom && !u.hostname.endsWith('.' + dom)) || isCookieSuffix(dom)) throw new Error(`Failed to parse or set cookie named "${name}".`);
         domain = '.' + dom;
         hostOnly = false;
       }
@@ -162,7 +164,12 @@ export function createCookiesApi(b: Browser) {
       if (!t) throw new Error(d.tabId !== undefined ? 'Invalid `tabId`.' : 'Invalid `documentId`.');
       if ((d.frameId ?? 0) !== 0) throw new Error('Invalid `frameId`.');
       const u = parseUrl(t.url);
-      return { partitionKey: { hasCrossSiteAncestor: false, topLevelSite: u ? `${u.protocol}//${u.hostname.split('.').slice(-2).join('.')}` : '' } };
+      // cookies/public-suffix: an http:// page under a listed suffix (example.com, a.co.uk,
+      // alice.github.io) has no serializable key in Chrome; localhost and unlisted TLDs (.test)
+      // do. https:// can't be recorded (the recorder's server is plain HTTP), so there the key
+      // is the site, as for http://bd1.test, which is not measured.
+      if (u && u.protocol === 'http:' && hasListedSuffix(u.hostname)) throw new Error('PartitionKey requested is not serializable.');
+      return { partitionKey: { hasCrossSiteAncestor: false, topLevelSite: u ? `${u.protocol}//${siteOf(u.hostname)}` : '' } };
     }),
     getAllCookieStores: b.api('cookies', 'getAllCookieStores', () => [{ id: '0', tabIds: [...b.windows.values()].flatMap((w) => w.tabs) }]),
     onChanged: b.event('cookies.onChanged'),

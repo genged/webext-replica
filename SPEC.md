@@ -168,8 +168,9 @@ same top-level worker script (`harness/worker-script.ts`).
   the default), history (whatever `originTypes` say) and downloads, created or visited at or
   after `since`. An origin in `origins`/`excludeOrigins` covers its whole registrable domain
   and any scheme: `http://sub.bd1.test/` removes `bd1.test`'s cookies and its subdomains'.
-  The replica approximates the registrable domain as the last two labels (it has no public
-  suffix list), so for `a.co.uk` it removes every `co.uk` site's cookies. A cookie
+  Sites follow the Public Suffix List, private section included: `sub.a.co.uk` covers
+  `a.co.uk` but not `b.co.uk`, and `x.alice.github.io` covers `alice.github.io` but not
+  `bob.github.io` (`browsingData/public-suffix`). A cookie
   overwritten with a new value is created anew; with the same value it keeps its creation
   time. `since` is in the replica's clock (`replica.clock.now()`, starting 2026-01-01), not
   `Date.now()`. Whether a cookie's `onChanged` or `history.onVisitRemoved` comes first in
@@ -221,6 +222,19 @@ same top-level worker script (`harness/worker-script.ts`).
   parse manifest.`, and a manifest missing `name`, `version` or `manifest_version` (or with
   non-array `permissions`) with `Failed to create extension from manifest.`
   (`management/permission-warnings`).
+
+**Public suffixes**
+- The replica uses the Public Suffix List (the `tldts` package). Chrome uses it three ways:
+  a site (browsingData's origin filters, partition keys) counts the list's private section,
+  so `alice.github.io` is a site of its own; a domain cookie can't be set on any suffix,
+  ICANN, private, or an unlisted TLD like `test`; and in permission warnings only an ICANN
+  suffix makes a wildcard mean every website (`*.co.uk` does, `*.github.io` doesn't)
+  (`cookies/public-suffix`, `browsingData/public-suffix`, `management/permission-warnings`).
+- `cookies.getPartitionKey` on an `http://` page under a listed suffix (`example.com`,
+  `a.co.uk`) fails with `PartitionKey requested is not serializable.`; `localhost` and
+  unlisted TLDs (`.test`) give the site. `https://` pages can't be recorded (the recorder's
+  server is plain HTTP); the replica gives the site for them, which is not measured.
+- A page without a `<title>` shows its URL without a leading `www.` (`cookies/public-suffix`).
 
 **Ports (`runtime.connect`, `tabs.connect`)**
 - `connect()` returns the port at once. Messages posted before the far end exists are
@@ -385,11 +399,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `browsingData.remove` | verified | browsingData/basics | Removes cookies, history and downloads; other types succeed with nothing to remove. An origin covers its registrable domain, approximated as the last two labels (no public suffix list). |
+| `browsingData.remove` | verified | browsingData/basics | Removes cookies, history and downloads; other types succeed with nothing to remove. An origin covers its site (registrable domain, from the Public Suffix List with its private section). |
 | `browsingData.removeAppcache` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
 | `browsingData.removeCache` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
 | `browsingData.removeCacheStorage` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeCookies` | verified | browsingData/basics | Only with `originTypes.unprotectedWeb` (the default). Each cookie: `onChanged` with `cause: "explicit"`, in creation order. |
+| `browsingData.removeCookies` | verified | browsingData/basics, browsingData/public-suffix | Only with `originTypes.unprotectedWeb` (the default). Each cookie: `onChanged` with `cause: "explicit"`, in creation order. |
 | `browsingData.removeDownloads` | verified | browsingData/basics | Erases downloads started since `since` (`downloads.onErased`). |
 | `browsingData.removeFileSystems` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
 | `browsingData.removeFormData` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
@@ -503,10 +517,10 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `cookies.get` | verified | cookies/basics |  |
 | `cookies.getAll` | verified | cookies/basics |  |
 | `cookies.getAllCookieStores` | verified | cookies/basics |  |
-| `cookies.getPartitionKey` | verified | cookies/partition-key | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
+| `cookies.getPartitionKey` | verified | cookies/partition-key, cookies/public-suffix | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
 | `cookies.onChanged` | verified | browsingData/basics, cookies/basics |  |
 | `cookies.remove` | verified | cookies/basics |  |
-| `cookies.set` | verified | cookies/basics |  |
+| `cookies.set` | verified | cookies/basics, cookies/public-suffix |  |
 
 ### declarativeNetRequest
 
