@@ -210,6 +210,14 @@ export class Replica {
       return this.seededTab(t);
     },
 
+    /**
+     * The user's most visited sites, as chrome.topSites.get() returns them (most visited
+     * first). Without this, the list is Chrome's prepopulated one (the Web Store).
+     */
+    topSites: (sites: Array<{ url: string; title?: string }>) => {
+      this.browser.topSites = sites.map((s) => ({ url: s.url, title: s.title ?? s.url }));
+    },
+
     /** Put items into storage without firing onChanged. */
     storage: async (items: Partial<Record<'local' | 'sync' | 'session' | 'managed', Record<string, unknown>>>) => {
       for (const [area, values] of Object.entries(items)) {

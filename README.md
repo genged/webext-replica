@@ -100,7 +100,7 @@ features.
 
 | Namespace | Does |
 | --- | --- |
-| `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`. Starting state, no events fired. |
+| `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`, `topSites(sites)`. Starting state, no events fired. |
 | `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture`, `setIdleState`, `grantSite`, `pinAction`, `sortBookmarks`, `disableExtension`, `enableExtension` |
 | `replica.inPage(tabId)` | `pushState`, `replaceState`, `setHash`, `open`: what the page's own script does (webNavigation events). |
 | `replica.external` | `sendMessage`, `connect`: another extension messaging yours. |
@@ -225,6 +225,7 @@ Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
   real user click.
 - **management**: getSelf, other installed extensions (`ReplicaOptions.extensions`),
   enabling and disabling them, and the install prompt's permission warnings for any manifest.
+- **topSites**: Chrome's prepopulated list, or the sites a test seeds.
 
 Everything else Chrome exposes exists too, under the same permission rules as Chrome, so
 feature detection works: every other namespace (`omnibox`, `tts`, …). Calling any of it throws

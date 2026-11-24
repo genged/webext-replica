@@ -112,7 +112,8 @@
           "downloads.ui",
           "downloads.shelf",
           "downloads.open",
-          "management"
+          "management",
+          "topSites"
         ],
         "side_panel": {
           "default_path": "panel.html"

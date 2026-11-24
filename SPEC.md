@@ -735,6 +735,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.unsplit` | verified | tabs/split |  |
 | `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events |  |
 
+### topSites
+
+1 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `topSites.get` | verified | topSites/basics | Without `replica.seed.topSites`, Chrome's prepopulated list (the Web Store). Chrome recomputes top sites from history on its own schedule (not within two minutes in a probe), so the replica doesn't derive them from visits. |
+
 ### userScripts
 
 8 verified · 0 unverified · 0 unsupported
@@ -810,4 +818,4 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`
+`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

@@ -32,6 +32,7 @@
         "storage",
         "tabGroups",
         "tabs",
+        "topSites",
         "webNavigation",
         "webRequest",
         "windows"
@@ -422,6 +423,9 @@
           "ungroup",
           "unsplit",
           "update"
+        ],
+        "topSites": [
+          "get"
         ],
         "webNavigation": [
           "TransitionQualifier",

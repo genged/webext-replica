@@ -37,7 +37,7 @@ const known = new Set(knownPermissions);
  */
 const ID_ORDER = [
   'alarms', 'bookmarks', 'contextMenus', 'cookies', 'downloads', 'downloads.open', 'downloads.shelf', 'history', 'identity',
-  'idle', 'management', 'nativeMessaging', 'notifications', 'sessions', 'storage', 'tabs', 'webNavigation', 'webRequest',
+  'idle', 'management', 'nativeMessaging', 'notifications', 'sessions', 'storage', 'tabs', 'topSites', 'webNavigation', 'webRequest',
   'declarativeNetRequest', 'declarativeNetRequestFeedback', 'tabGroups', 'scripting', 'offscreen', 'sidePanel',
   'downloads.ui', 'webRequestAuthProvider', 'userScripts',
 ];

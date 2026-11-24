@@ -27,6 +27,7 @@
           "sessions",
           "storage",
           "tabs",
+          "topSites",
           "webNavigation",
           "webRequest",
           "declarativeNetRequest",

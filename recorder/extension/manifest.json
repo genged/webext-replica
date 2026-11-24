@@ -34,7 +34,8 @@
     "downloads.ui",
     "downloads.shelf",
     "downloads.open",
-    "management"
+    "management",
+    "topSites"
   ],
   "action": {
     "default_title": "recorder"

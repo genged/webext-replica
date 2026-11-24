@@ -1,0 +1,34 @@
+{
+  "case": "topSites/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "topSites.get",
+      "result": [
+        {
+          "title": "Web Store",
+          "url": "https://chrome.google.com/webstore?hl=en"
+        }
+      ]
+    },
+    {
+      "args": [],
+      "call": "topSites.get",
+      "result": [
+        {
+          "title": "Web Store",
+          "url": "https://chrome.google.com/webstore?hl=en"
+        }
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "call": "topSites.get",
+      "error": "Error in invocation of topSites.get(optional function callback): No matching signature.",
+      "sync": true
+    }
+  ]
+}
