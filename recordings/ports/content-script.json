@@ -134,9 +134,9 @@
             "documentId": null,
             "frameId": null,
             "id": "$self",
-            "origin": "chrome-extension://$ext",
+            "origin": "chrome-extension://$ext1",
             "tabId": null,
-            "url": "chrome-extension://$ext/sw.js"
+            "url": "chrome-extension://$ext1/sw.js"
           },
           "who": "content"
         },

@@ -111,6 +111,8 @@ if (filters.length && recorded !== chromeVersion) {
  */
 let ctx!: BrowserContext;
 let cdpBrowser!: Browser;
+/** The CDP connection each extension's current worker handle came from (findWorker). */
+const workerConnections = new Map<string, Browser>();
 let cdp!: CDPSession;
 
 async function launch(dir: string) {
@@ -194,13 +196,19 @@ async function findWorker(extensionName: string, staleId: string | null): Promis
     const fresh = await chromium.connectOverCDP(`http://127.0.0.1:${debugPort}`);
     for (const w of fresh.contexts()[0]?.serviceWorkers() ?? []) {
       if (!w.url().startsWith(origin)) continue;
-      const id = await w.evaluate(() => (self as any).__instanceId as string).catch(() => staleId);
-      if (id !== staleId && id !== null) {
+      // A live instance has run harness/worker-script.ts, which sets its __instanceId.
+      const id = await w.evaluate(() => (self as any).__instanceId as string | undefined).catch(() => undefined);
+      if (typeof id === 'string' && id !== staleId) {
         await new Promise((r) => setTimeout(r, 200));
         current.set(extensionName, w);
+        // Keep this connection for the worker's handle; drop the one the old handle came from.
+        const previous = workerConnections.get(extensionName);
+        workerConnections.set(extensionName, fresh);
+        if (previous && ![...workerConnections.values()].includes(previous)) await previous.close();
         return w;
       }
     }
+    await fresh.close(); // disconnects; the browser keeps running
     if (i === 20 && staleId === null) await (await ctx.newPage()).close(); // not running: wake it (tabs.onCreated)
     await new Promise((r) => setTimeout(r, 100));
   }

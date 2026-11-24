@@ -146,8 +146,8 @@
           "frameId": null,
           "hasTab": false,
           "id": "$self",
-          "origin": "chrome-extension://$ext",
-          "url": "chrome-extension://$ext/sw.js"
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
         }
       }
     },

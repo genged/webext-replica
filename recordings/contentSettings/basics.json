@@ -639,6 +639,115 @@
       ],
       "call": "contentSettings.images.set",
       "result": null
+    },
+    {
+      "args": [
+        {
+          "setting": "nope"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Error in invocation of contentSettings.ContentSetting.set(object details, optional function callback): Error at parameter 'details': Missing required property 'primaryPattern'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "bogus": 1,
+          "primaryPattern": "https://a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Error in invocation of contentSettings.ContentSetting.set(object details, optional function callback): Error at parameter 'details': Unexpected property: 'bogus'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "bogus": 1,
+          "primaryPattern": "https://a.test/*",
+          "setting": "nope"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Error in invocation of contentSettings.ContentSetting.set(object details, optional function callback): Error at parameter 'details': Unexpected property: 'bogus'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": null
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Error in invocation of contentSettings.ContentSetting.set(object details, optional function callback): Error at parameter 'details': Missing required property 'setting'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "not a pattern",
+          "setting": "nope"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid invocation: Error at property 'setting': Value must be one of allow, block.",
+      "sync": true
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.images.get",
+      "error": "Error in invocation of contentSettings.ContentSetting.get(object details, optional function callback): Error at parameter 'details': Missing required property 'primaryUrl'.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "contentSettings.images.clear",
+      "error": "Error in invocation of contentSettings.ContentSetting.clear(object details, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "not a pattern",
+          "setting": "allow"
+        }
+      ],
+      "call": "contentSettings.fullscreen.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "nope"
+        }
+      ],
+      "call": "contentSettings.fullscreen.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "not a url"
+        }
+      ],
+      "call": "contentSettings.fullscreen.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "incognito": true,
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.fullscreen.get",
+      "result": null
     }
   ]
 }

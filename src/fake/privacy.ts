@@ -45,6 +45,7 @@ const DEFAULTS: Record<string, Record<string, unknown>> = {
 const PRIVACY_SANDBOX = new Set(['topicsEnabled', 'fledgeEnabled', 'adMeasurementEnabled']);
 const NO_INCOGNITO = 'You do not have permission to access incognito preferences.';
 const INCOGNITO_SCOPES = new Set(['incognito_persistent', 'incognito_session_only']);
+const SCOPES = new Set(['regular', 'regular_only', ...INCOGNITO_SCOPES]);
 
 /** Does `v` fit the setting's schema? (The binding only says "Invalid invocation".) */
 function fits(spec: any, v: unknown): boolean {
@@ -57,8 +58,11 @@ function fits(spec: any, v: unknown): boolean {
   if (spec.type === 'string') return typeof v === 'string';
   if (spec.type === 'array') return Array.isArray(v) && v.every((x) => fits(spec.items, x));
   if (spec.type === 'object') {
+    // privacy/basics: autofillSettings entries need every property and no others.
     if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
-    return Object.entries(v).every(([k, x]) => spec.properties?.[k] && fits(spec.properties[k], x));
+    const props: Record<string, any> = spec.properties ?? {};
+    if (Object.entries(props).some(([k, p]) => !p.optional && !(k in v))) return false;
+    return Object.entries(v).every(([k, x]) => props[k] && fits(props[k], x));
   }
   return true;
 }
@@ -93,7 +97,8 @@ export function createPrivacyApi(b: Browser) {
       const s: SettingState = { group, name, controlled: false };
       states.set(`${group}.${name}`, s);
       const spec = prop.value[1];
-      const api = (fn: string, impl: (...a: any[]) => unknown) => b.api('types', fn, impl, { owner: 'ChromeSetting', behavior: `privacy.${group}.${name}.${fn}` });
+      // privacy/basics: argument errors name the type: "types.ChromeSetting.get(object details, …)".
+      const api = (fn: string, impl: (...a: any[]) => unknown) => b.api('types', fn, impl, { owner: 'ChromeSetting', displayOwner: true, behavior: `privacy.${group}.${name}.${fn}` });
       const setImpl = api('set', (d: { value: unknown; scope?: string }) => {
         if (d.scope && INCOGNITO_SCOPES.has(d.scope)) throw new Error(NO_INCOGNITO);
         if (PRIVACY_SANDBOX.has(name) && d.value === true) throw new Error('Extensions aren’t allowed to enable Privacy Sandbox APIs.');
@@ -110,8 +115,14 @@ export function createPrivacyApi(b: Browser) {
         }),
         // privacy/basics: the ChromeSetting binding checks the value before the call goes out.
         set: function (this: unknown, ...args: unknown[]) {
-          const d = args[0] as { value?: unknown } | undefined;
-          if (!d || typeof d !== 'object' || !('value' in d) || !fits(spec, d.value)) {
+          // Anything malformed (a missing or ill-typed value, an unknown scope, another
+          // property) is the same bare "Invalid invocation" (privacy/basics).
+          const d = args[0] as { value?: unknown; scope?: unknown } | undefined;
+          const ok =
+            !!d && typeof d === 'object' && 'value' in d && fits(spec, d.value) &&
+            Object.keys(d).every((k) => k === 'value' || k === 'scope') &&
+            (d.scope === undefined || (typeof d.scope === 'string' && SCOPES.has(d.scope)));
+          if (!ok) {
             b.gate(`privacy.${group}.${name}.set`);
             throw new Error('Invalid invocation');
           }

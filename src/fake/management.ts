@@ -20,10 +20,20 @@ const isHost = (p: string) => p === '<all_urls>' || p.includes('://');
 export class ExtensionRegistry {
   readonly others = new Map<string, Installed>();
   constructor(private b: Browser) {
-    for (const e of b.options.extensions ?? []) this.others.set(e.id, { id: e.id, manifest: e.manifest, enabled: e.enabled ?? true });
+    for (const e of b.options.extensions ?? []) {
+      const where = `ReplicaOptions.extensions: "${e.id}"`;
+      if (typeof e.id !== 'string' || !/^[a-p]{32}$/.test(e.id)) throw new Error(`${where} is not an extension ID (32 letters a-p)`);
+      if (e.id === b.extensionId) throw new Error(`${where} is this extension's own ID`);
+      if (this.others.has(e.id)) throw new Error(`${where} is listed twice`);
+      this.others.set(e.id, { id: e.id, manifest: e.manifest, enabled: e.enabled ?? true });
+    }
   }
 
-  /** Every extension: enabled ones by ID, then disabled ones by ID (management/others). */
+  /**
+   * Every extension, in ID order (management/others, with all of them enabled). Disabled ones
+   * come after the enabled ones: that follows Chromium's code, it isn't measured (the case
+   * can't tell the two orders apart with two extensions).
+   */
   all(): Installed[] {
     const self: Installed = { id: this.b.extensionId, manifest: this.b.manifest, enabled: true };
     const list = [self, ...this.others.values()];
@@ -52,7 +62,10 @@ export class ExtensionRegistry {
     const base = `chrome-extension://${e.id}/`;
     const optionsPage = m.options_ui?.page ?? m.options_page;
     const apiPermissions = e.id === this.b.extensionId ? [...this.b.granted] : (m.permissions ?? []).filter((p: string) => !isHost(p));
-    const hostPermissions = e.id === this.b.extensionId ? [...this.b.grantedOrigins] : (m.host_permissions ?? []);
+    // Explicit host permissions only, not content-script matches (management/self). A Manifest
+    // V2 extension lists them among its permissions.
+    const hostPermissions =
+      e.id === this.b.extensionId ? [...this.b.grantedOrigins] : m.manifest_version === 2 ? (m.permissions ?? []).filter(isHost) : (m.host_permissions ?? []);
     const info: Record<string, unknown> = {
       description: m.description ?? '',
       enabled: e.enabled,
@@ -117,9 +130,10 @@ export function createManagementApi(b: Browser) {
     }),
     setEnabled: api('setEnabled', (id: string, enabled: boolean) => {
       const e = reg.find(id);
-      // An extension disabling itself isn't recorded (it would end the recorder's case).
-      if (id === b.extensionId) throw b.unsupported('management.setEnabled');
+      // Setting the current state does nothing (management/others). An extension disabling
+      // itself isn't recorded (it would end the recorder's case).
       if (e.enabled === enabled) return undefined;
+      if (id === b.extensionId) throw b.unsupported('management.setEnabled');
       reg.others.get(id)!.enabled = enabled;
       b.event(enabled ? 'management.onEnabled' : 'management.onDisabled').dispatch(reg.info(reg.others.get(id)!));
       return undefined;

@@ -54,19 +54,14 @@ export function createReadingListApi(b: Browser) {
       return undefined;
     }),
     query: b.api('readingList', 'query', (q: { url?: string; title?: string; hasBeenRead?: boolean }) => {
-      let url: string | undefined;
-      if (q.url !== undefined) {
-        try {
-          url = new URL(q.url).href;
-        } catch {
-          return [];
-        }
-      }
+      // readingList/basics: a query URL must be valid and http(s), like an entry's.
+      const url = q.url !== undefined ? parse(q.url) : undefined;
       return rl.list().filter((e) => (url === undefined || e.url === url) && (q.title === undefined || e.title === q.title) && (q.hasBeenRead === undefined || e.hasBeenRead === q.hasBeenRead));
     }),
     updateEntry: b.api('readingList', 'updateEntry', (o: { url: string; title?: string; hasBeenRead?: boolean }) => {
-      const e = find(o.url);
+      // readingList/basics: this check comes before the URL's.
       if (o.title === undefined && o.hasBeenRead === undefined) throw new Error('At least one of `title` or `hasBeenRead` must be provided.');
+      const e = find(o.url);
       let changed = false;
       if (o.title !== undefined && o.title !== e.title) (e.title = o.title), (changed = true);
       if (o.hasBeenRead !== undefined && o.hasBeenRead !== e.hasBeenRead) {

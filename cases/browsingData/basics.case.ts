@@ -7,7 +7,12 @@ export default defineCase('browsingData/basics', async (chrome, t) => {
     await chrome.browsingData.remove({}, { cookies: true, history: true, downloads: true });
     await chrome.downloads.erase({});
   });
-  for (const ev of [chrome.cookies.onChanged, chrome.history.onVisitRemoved, chrome.downloads.onErased]) t.listen(ev);
+  for (const ev of [chrome.cookies.onChanged, chrome.downloads.onErased]) t.listen(ev);
+  // One remove() clears cookies and history independently: whether a cookie's onChanged comes
+  // before or after history.onVisitRemoved varies between runs, so history events are
+  // collected on their own and recorded with each state snapshot.
+  let historyEvents: unknown[] = [];
+  chrome.history.onVisitRemoved.addListener((d) => void historyEvents.push(d));
   const settings = await chrome.browsingData.settings();
   t.record('settings since, minutes before now', Math.round((t.now() - settings.options.since!) / 60000));
   const seed = () =>
@@ -16,11 +21,15 @@ export default defineCase('browsingData/basics', async (chrome, t) => {
       await chrome.history.addUrl({ url: t.url('bd1.test') });
       await chrome.history.addUrl({ url: t.url('bd2.test') });
     });
-  const state = async (label: string) =>
+  const state = async (label: string) => {
+    await t.wait(300);
     t.record(label, await t.quiet(async () => ({
       cookies: (await chrome.cookies.getAll({})).map((c) => c.domain).sort(),
       history: (await chrome.history.search({ text: '', startTime: 0 })).map((h) => h.url).sort(),
+      'history.onVisitRemoved': historyEvents,
     })));
+    historyEvents = [];
+  };
 
   await seed();
   await chrome.browsingData.removeCookies({});
@@ -65,6 +74,21 @@ export default defineCase('browsingData/basics', async (chrome, t) => {
   await state('after removeCookies for http://sub.bd1.test/');
   await chrome.browsingData.removeCookies({ origins: ['https://bd2.test'] });
   await state('after removeCookies for https://bd2.test');
+  await chrome.browsingData.remove({}, { cookies: true });
+
+  // A cookie's creation time when it is overwritten: with a new value, and with the same one.
+  await t.quiet(async () => {
+    for (const name of ['changed', 'same', 'untouched']) await chrome.cookies.set({ url: t.url('bd1.test'), name, value: 'v1' });
+  });
+  await t.wait(1500);
+  const mid = t.now();
+  await t.wait(1500);
+  await t.quiet(async () => {
+    await chrome.cookies.set({ url: t.url('bd1.test'), name: 'changed', value: 'v2' });
+    await chrome.cookies.set({ url: t.url('bd1.test'), name: 'same', value: 'v1' });
+  });
+  await chrome.browsingData.removeCookies({ since: mid });
+  t.record('cookies left after removing those created since before the overwrites', (await t.quiet(() => chrome.cookies.getAll({ domain: 'bd1.test' }))).map((c) => c.name).sort());
   await chrome.browsingData.remove({}, { cookies: true });
 
   const id = await t.quiet(() => chrome.downloads.download({ url: t.url('bd.test', '/f.txt'), filename: 'replica-bd.txt', conflictAction: 'overwrite' as any }));

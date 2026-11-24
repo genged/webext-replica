@@ -78,6 +78,60 @@
     {
       "args": [
         {
+          "description": "a < b"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : StartTag: invalid element name\n<fragment>a < b</fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "&foo;"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : Entity 'foo' not defined\n<fragment>&foo;</fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "<dim x=\">\">y</dim>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "description": "<url>a</match>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : Opening and ending tag mismatch: url line 1 and match\n<fragment><url>a</match></fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "<match>a</match></dim>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : Opening and ending tag mismatch: fragment line 1 and dim\n<fragment><match>a</match></dim></fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "a &lt; b &#65; &#x42;"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
           "content": "y",
           "description": "x"
         }

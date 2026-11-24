@@ -47,6 +47,8 @@ export function createBrowsingDataApi(b: Browser) {
     if ((only || except) && Object.entries(types).some(([k, v]) => v && !FILTERABLE.has(k))) {
       throw new Error("At least one data type doesn't support filtering by origin.");
     }
+    // `since` is compared with the replica's clock (replica.clock), which starts at
+    // 2026-01-01, not with the real one: use replica.clock.now() rather than Date.now().
     const since = o.since ?? 0;
     const matches = (domain: string) => (only ? only.includes(site(domain)) : except ? !except.includes(site(domain)) : true);
     // Cookies are web data: only originTypes.unprotectedWeb (the default) removes them.

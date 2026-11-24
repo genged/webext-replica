@@ -7,18 +7,18 @@
         "/a/b.html"
       ],
       "call": "runtime.getURL",
-      "result": "chrome-extension://$ext/a/b.html"
+      "result": "chrome-extension://$ext1/a/b.html"
     },
     {
       "args": [
         "c.html"
       ],
       "call": "runtime.getURL",
-      "result": "chrome-extension://$ext/c.html"
+      "result": "chrome-extension://$ext1/c.html"
     },
     {
       "note": "id",
-      "value": "$ext"
+      "value": "$ext1"
     },
     {
       "note": "platformInfo keys",

@@ -1573,6 +1573,66 @@
     },
     {
       "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":{\"a\":1}}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":\"x\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[{\"matches\":\"https://cs.test/*\",\"js\":[\"a.js\"]}]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[{\"js\":[\"a.js\"]}]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":2,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"https://a.test/*\",\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":2,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"https://a.test/*\",\"https://b.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test and b.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
         "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[{\"matches\":[\"https://cs.test/*\"],\"js\":[\"a.js\"]}]}"
       ],
       "call": "management.getPermissionWarningsByManifest",

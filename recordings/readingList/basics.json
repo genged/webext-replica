@@ -518,6 +518,52 @@
     },
     {
       "args": [
+        {
+          "url": "https://missing.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "error": "At least one of `title` or `hasBeenRead` must be provided."
+    },
+    {
+      "args": [
+        {
+          "url": "not a url"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "error": "At least one of `title` or `hasBeenRead` must be provided."
+    },
+    {
+      "args": [
+        {
+          "title": "x",
+          "url": "chrome://settings"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "error": "URL is not supported."
+    },
+    {
+      "args": [
+        {
+          "url": "not a url"
+        }
+      ],
+      "call": "readingList.query",
+      "error": "URL is not valid."
+    },
+    {
+      "args": [
+        {
+          "url": "chrome://settings"
+        }
+      ],
+      "call": "readingList.query",
+      "error": "URL is not supported."
+    },
+    {
+      "args": [
         {}
       ],
       "call": "readingList.query",

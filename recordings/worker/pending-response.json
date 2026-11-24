@@ -16,7 +16,7 @@
       "value": [
         {
           "event": "tabs.onCreated",
-          "url": "chrome-extension://$ext/page.html"
+          "url": "chrome-extension://$ext1/page.html"
         },
         {
           "event": "runtime.onMessage",

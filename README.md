@@ -106,7 +106,7 @@ features.
 | `replica.external` | `sendMessage`, `connect`: another extension messaging yours. |
 | `replica.admin` | `setPolicy(values)`: an enterprise policy (`chrome.storage.managed`), checked against your managed schema. |
 | `replica.worker` | `start`, `idle`, `crash`, `wake`, `state`, `run`. Controls the MV3 service worker. |
-| `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time for alarms. |
+| `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time (from 2026-01-01) for alarms, history, cookies and the like. Times you pass to `chrome` (`browsingData`'s `since`, `history.search`'s `startTime`) are in this clock: use `replica.clock.now()`, not `Date.now()`. |
 | `replica.permissions` | `grant`, `revoke`, `answerPrompt`, `requests`, `has` |
 | `replica.notifications` | `shown()`, `active()`. What the user would see. |
 | `replica.page(name)` | Run code as an extension page (`popup`, `options`). |

@@ -72,7 +72,7 @@
       "call": "downloads.search",
       "result": [
         {
-          "byExtensionId": "$ext",
+          "byExtensionId": "$ext1",
           "byExtensionName": "webext-replica recorder",
           "bytesReceived": 15,
           "canResume": false,
@@ -105,7 +105,7 @@
       "call": "downloads.search",
       "result": [
         {
-          "byExtensionId": "$ext",
+          "byExtensionId": "$ext1",
           "byExtensionName": "webext-replica recorder",
           "bytesReceived": 15,
           "canResume": false,
@@ -183,7 +183,7 @@
       "call": "downloads.search",
       "result": [
         {
-          "byExtensionId": "$ext",
+          "byExtensionId": "$ext1",
           "byExtensionName": "webext-replica recorder",
           "bytesReceived": 15,
           "canResume": false,

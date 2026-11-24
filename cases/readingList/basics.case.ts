@@ -49,6 +49,11 @@ export default defineCase('readingList/basics', async (chrome, t) => {
   await rl.removeEntry({ url: 'https://a.test/' });
   await t.attempt(() => rl.removeEntry({ url: 'https://a.test/' }));
   await t.attempt(() => rl.removeEntry({ url: 'not a url' }));
+  await t.attempt(() => rl.updateEntry({ url: 'https://missing.test/' }));
+  await t.attempt(() => rl.updateEntry({ url: 'not a url' }));
+  await t.attempt(() => rl.updateEntry({ url: 'chrome://settings', title: 'x' }));
+  await t.attempt(() => rl.query({ url: 'not a url' }));
+  await t.attempt(() => rl.query({ url: 'chrome://settings' }));
   await rl.query({});
   const [entry] = await t.quiet(() => rl.query({ url: 'https://b.test/page?q=1#frag' }));
   t.record('times', entry ? { creationIsUpdate: entry.creationTime === entry.lastUpdateTime, recent: Math.abs(t.now() - entry.creationTime) < 60_000 } : null);
