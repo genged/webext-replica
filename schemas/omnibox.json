@@ -1,0 +1,239 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "omnibox",
+   "types": [
+    {
+     "id": "DescriptionStyleType",
+     "type": "string",
+     "enum": [
+      "url",
+      "match",
+      "dim"
+     ]
+    },
+    {
+     "id": "OnInputEnteredDisposition",
+     "type": "string",
+     "enum": [
+      "currentTab",
+      "newForegroundTab",
+      "newBackgroundTab"
+     ]
+    },
+    {
+     "id": "MatchClassification",
+     "type": "object",
+     "properties": {
+      "offset": {
+       "type": "integer"
+      },
+      "type": {
+       "$ref": "DescriptionStyleType"
+      },
+      "length": {
+       "type": "integer",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "Action",
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "label": {
+       "type": "string",
+       "minLength": 1
+      },
+      "tooltipText": {
+       "type": "string",
+       "minLength": 1
+      },
+      "icon": {
+       "optional": true,
+       "type": "object",
+       "additionalProperties": {
+        "type": "any"
+       }
+      }
+     }
+    },
+    {
+     "id": "SuggestResult",
+     "type": "object",
+     "properties": {
+      "content": {
+       "type": "string",
+       "minLength": 1
+      },
+      "description": {
+       "type": "string",
+       "minLength": 1
+      },
+      "deletable": {
+       "type": "boolean",
+       "optional": true
+      },
+      "descriptionStyles": {
+       "optional": true,
+       "type": "array",
+       "items": {
+        "name": "matchClassification",
+        "$ref": "MatchClassification"
+       }
+      },
+      "actions": {
+       "optional": true,
+       "type": "array",
+       "items": {
+        "$ref": "Action"
+       }
+      },
+      "iconUrl": {
+       "optional": true,
+       "type": "string"
+      }
+     }
+    },
+    {
+     "id": "DefaultSuggestResult",
+     "type": "object",
+     "properties": {
+      "description": {
+       "type": "string",
+       "minLength": 1
+      },
+      "descriptionStyles": {
+       "optional": true,
+       "type": "array",
+       "items": {
+        "name": "matchClassification",
+        "$ref": "MatchClassification"
+       }
+      }
+     }
+    },
+    {
+     "id": "ActionExecution",
+     "type": "object",
+     "properties": {
+      "actionName": {
+       "type": "string"
+      },
+      "content": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "sendSuggestions",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "integer",
+       "name": "requestId"
+      },
+      {
+       "name": "suggestResults",
+       "type": "array",
+       "items": {
+        "$ref": "SuggestResult"
+       }
+      }
+     ]
+    },
+    {
+     "name": "setDefaultSuggestion",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "suggestion",
+       "$ref": "DefaultSuggestResult"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onInputStarted",
+     "type": "function",
+     "parameters": []
+    },
+    {
+     "name": "onInputChanged",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "text"
+      },
+      {
+       "name": "suggest",
+       "type": "function",
+       "parameters": [
+        {
+         "name": "suggestResults",
+         "type": "array",
+         "items": {
+          "$ref": "SuggestResult"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "onInputEntered",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "text"
+      },
+      {
+       "name": "disposition",
+       "$ref": "OnInputEnteredDisposition"
+      }
+     ]
+    },
+    {
+     "name": "onInputCancelled",
+     "type": "function",
+     "parameters": []
+    },
+    {
+     "name": "onDeleteSuggestion",
+     "type": "function",
+     "parameters": [
+      {
+       "type": "string",
+       "name": "text"
+      }
+     ]
+    },
+    {
+     "name": "onActionExecuted",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "actionExecution",
+       "$ref": "ActionExecution"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

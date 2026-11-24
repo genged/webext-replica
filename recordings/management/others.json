@@ -1,0 +1,531 @@
+{
+  "case": "management/others",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "getAll",
+      "value": {
+        "byName": [
+          {
+            "description": "Runs webext-replica cases in real Chrome. Never published.",
+            "enabled": true,
+            "homepageUrl": "",
+            "hostPermissions": [
+              "<all_urls>"
+            ],
+            "id": "$ext",
+            "installType": "development",
+            "isApp": false,
+            "mayDisable": true,
+            "name": "webext-replica recorder",
+            "offlineEnabled": false,
+            "optionsUrl": "chrome-extension://$ext/options.html",
+            "permissions": [
+              "alarms",
+              "bookmarks",
+              "contextMenus",
+              "cookies",
+              "declarativeNetRequest",
+              "declarativeNetRequestFeedback",
+              "downloads",
+              "downloads.open",
+              "downloads.shelf",
+              "downloads.ui",
+              "history",
+              "identity",
+              "idle",
+              "management",
+              "nativeMessaging",
+              "notifications",
+              "offscreen",
+              "scripting",
+              "sessions",
+              "sidePanel",
+              "storage",
+              "tabGroups",
+              "tabs",
+              "userScripts",
+              "webNavigation",
+              "webRequest",
+              "webRequestAuthProvider"
+            ],
+            "shortName": "webext-replica recorder",
+            "type": "extension",
+            "version": "0.1.0",
+            "versionName": ""
+          },
+          {
+            "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+            "enabled": true,
+            "homepageUrl": "https://home.test/",
+            "hostPermissions": [
+              "http://a.test/*"
+            ],
+            "icons": [
+              {
+                "size": 16,
+                "url": "chrome://extension-icon/$ext/16/0"
+              },
+              {
+                "size": 48,
+                "url": "chrome://extension-icon/$ext/48/0"
+              }
+            ],
+            "id": "$ext",
+            "installType": "development",
+            "isApp": false,
+            "mayDisable": true,
+            "name": "webext-replica recorder (minimal)",
+            "offlineEnabled": false,
+            "optionsUrl": "chrome-extension://$ext/options.html",
+            "permissions": [
+              "storage"
+            ],
+            "shortName": "minimal",
+            "type": "extension",
+            "version": "0.1.0",
+            "versionName": "0.1 beta"
+          }
+        ],
+        "idOrder": true
+      }
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.get",
+      "result": {
+        "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+        "enabled": true,
+        "homepageUrl": "https://home.test/",
+        "hostPermissions": [
+          "http://a.test/*"
+        ],
+        "icons": [
+          {
+            "size": 16,
+            "url": "chrome://extension-icon/$ext/16/0"
+          },
+          {
+            "size": 48,
+            "url": "chrome://extension-icon/$ext/48/0"
+          }
+        ],
+        "id": "$ext",
+        "installType": "development",
+        "isApp": false,
+        "mayDisable": true,
+        "name": "webext-replica recorder (minimal)",
+        "offlineEnabled": false,
+        "optionsUrl": "chrome-extension://$ext/options.html",
+        "permissions": [
+          "storage"
+        ],
+        "shortName": "minimal",
+        "type": "extension",
+        "version": "0.1.0",
+        "versionName": "0.1 beta"
+      }
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.get",
+      "error": "Failed to find extension with id $ext."
+    },
+    {
+      "args": [
+        "nope"
+      ],
+      "call": "management.get",
+      "error": "Failed to find extension with id nope."
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.getPermissionWarningsById",
+      "result": [
+        "Read and change your data on a.test"
+      ]
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.getPermissionWarningsById",
+      "error": "Failed to find extension with id $ext."
+    },
+    {
+      "args": [
+        "$ext",
+        false
+      ],
+      "call": "management.setEnabled",
+      "events": [
+        {
+          "args": [
+            {
+              "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+              "disabledReason": "unknown",
+              "enabled": false,
+              "homepageUrl": "https://home.test/",
+              "hostPermissions": [
+                "http://a.test/*"
+              ],
+              "icons": [
+                {
+                  "size": 16,
+                  "url": "chrome://extension-icon/$ext/16/0"
+                },
+                {
+                  "size": 48,
+                  "url": "chrome://extension-icon/$ext/48/0"
+                }
+              ],
+              "id": "$ext",
+              "installType": "development",
+              "isApp": false,
+              "mayDisable": true,
+              "mayEnable": true,
+              "name": "webext-replica recorder (minimal)",
+              "offlineEnabled": false,
+              "optionsUrl": "chrome-extension://$ext/options.html",
+              "permissions": [
+                "storage"
+              ],
+              "shortName": "minimal",
+              "type": "extension",
+              "version": "0.1.0",
+              "versionName": "0.1 beta"
+            }
+          ],
+          "event": "management.onDisabled"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.get",
+      "result": {
+        "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+        "disabledReason": "unknown",
+        "enabled": false,
+        "homepageUrl": "https://home.test/",
+        "hostPermissions": [
+          "http://a.test/*"
+        ],
+        "icons": [
+          {
+            "size": 16,
+            "url": "chrome://extension-icon/$ext/16/0"
+          },
+          {
+            "size": 48,
+            "url": "chrome://extension-icon/$ext/48/0"
+          }
+        ],
+        "id": "$ext",
+        "installType": "development",
+        "isApp": false,
+        "mayDisable": true,
+        "mayEnable": true,
+        "name": "webext-replica recorder (minimal)",
+        "offlineEnabled": false,
+        "optionsUrl": "chrome-extension://$ext/options.html",
+        "permissions": [
+          "storage"
+        ],
+        "shortName": "minimal",
+        "type": "extension",
+        "version": "0.1.0",
+        "versionName": "0.1 beta"
+      }
+    },
+    {
+      "note": "getAll, one disabled",
+      "value": {
+        "byName": [
+          {
+            "description": "Runs webext-replica cases in real Chrome. Never published.",
+            "enabled": true,
+            "homepageUrl": "",
+            "hostPermissions": [
+              "<all_urls>"
+            ],
+            "id": "$ext",
+            "installType": "development",
+            "isApp": false,
+            "mayDisable": true,
+            "name": "webext-replica recorder",
+            "offlineEnabled": false,
+            "optionsUrl": "chrome-extension://$ext/options.html",
+            "permissions": [
+              "alarms",
+              "bookmarks",
+              "contextMenus",
+              "cookies",
+              "declarativeNetRequest",
+              "declarativeNetRequestFeedback",
+              "downloads",
+              "downloads.open",
+              "downloads.shelf",
+              "downloads.ui",
+              "history",
+              "identity",
+              "idle",
+              "management",
+              "nativeMessaging",
+              "notifications",
+              "offscreen",
+              "scripting",
+              "sessions",
+              "sidePanel",
+              "storage",
+              "tabGroups",
+              "tabs",
+              "userScripts",
+              "webNavigation",
+              "webRequest",
+              "webRequestAuthProvider"
+            ],
+            "shortName": "webext-replica recorder",
+            "type": "extension",
+            "version": "0.1.0",
+            "versionName": ""
+          },
+          {
+            "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+            "disabledReason": "unknown",
+            "enabled": false,
+            "homepageUrl": "https://home.test/",
+            "hostPermissions": [
+              "http://a.test/*"
+            ],
+            "icons": [
+              {
+                "size": 16,
+                "url": "chrome://extension-icon/$ext/16/0"
+              },
+              {
+                "size": 48,
+                "url": "chrome://extension-icon/$ext/48/0"
+              }
+            ],
+            "id": "$ext",
+            "installType": "development",
+            "isApp": false,
+            "mayDisable": true,
+            "mayEnable": true,
+            "name": "webext-replica recorder (minimal)",
+            "offlineEnabled": false,
+            "optionsUrl": "chrome-extension://$ext/options.html",
+            "permissions": [
+              "storage"
+            ],
+            "shortName": "minimal",
+            "type": "extension",
+            "version": "0.1.0",
+            "versionName": "0.1 beta"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        "$ext",
+        false
+      ],
+      "call": "management.setEnabled",
+      "result": null
+    },
+    {
+      "args": [
+        "$ext",
+        true
+      ],
+      "call": "management.setEnabled",
+      "events": [
+        {
+          "args": [
+            {
+              "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+              "enabled": true,
+              "homepageUrl": "https://home.test/",
+              "hostPermissions": [
+                "http://a.test/*"
+              ],
+              "icons": [
+                {
+                  "size": 16,
+                  "url": "chrome://extension-icon/$ext/16/0"
+                },
+                {
+                  "size": 48,
+                  "url": "chrome://extension-icon/$ext/48/0"
+                }
+              ],
+              "id": "$ext",
+              "installType": "development",
+              "isApp": false,
+              "mayDisable": true,
+              "name": "webext-replica recorder (minimal)",
+              "offlineEnabled": false,
+              "optionsUrl": "chrome-extension://$ext/options.html",
+              "permissions": [
+                "storage"
+              ],
+              "shortName": "minimal",
+              "type": "extension",
+              "version": "0.1.0",
+              "versionName": "0.1 beta"
+            }
+          ],
+          "event": "management.onEnabled"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.get",
+      "result": {
+        "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+        "enabled": true,
+        "homepageUrl": "https://home.test/",
+        "hostPermissions": [
+          "http://a.test/*"
+        ],
+        "icons": [
+          {
+            "size": 16,
+            "url": "chrome://extension-icon/$ext/16/0"
+          },
+          {
+            "size": 48,
+            "url": "chrome://extension-icon/$ext/48/0"
+          }
+        ],
+        "id": "$ext",
+        "installType": "development",
+        "isApp": false,
+        "mayDisable": true,
+        "name": "webext-replica recorder (minimal)",
+        "offlineEnabled": false,
+        "optionsUrl": "chrome-extension://$ext/options.html",
+        "permissions": [
+          "storage"
+        ],
+        "shortName": "minimal",
+        "type": "extension",
+        "version": "0.1.0",
+        "versionName": "0.1 beta"
+      }
+    },
+    {
+      "args": [
+        "$ext",
+        true
+      ],
+      "call": "management.setEnabled",
+      "error": "Failed to find extension with id $ext."
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.uninstall",
+      "error": "Failed to find extension with id $ext."
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.launchApp",
+      "error": "Extension $ext is not an App."
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.launchApp",
+      "error": "Failed to find extension with id $ext."
+    },
+    {
+      "args": [
+        "$ext",
+        "OPEN_AS_REGULAR_TAB"
+      ],
+      "call": "management.setLaunchType",
+      "error": "chrome.management.setLaunchType requires a user gesture."
+    },
+    {
+      "args": [
+        "$ext"
+      ],
+      "call": "management.createAppShortcut",
+      "error": "chrome.management.createAppShortcut requires a user gesture."
+    },
+    {
+      "note": "setLaunchType, gesture",
+      "value": {
+        "error": "Extension $ext is not an App."
+      }
+    },
+    {
+      "note": "setLaunchType missing, gesture",
+      "value": {
+        "error": "Failed to find extension with id $ext."
+      }
+    },
+    {
+      "note": "createAppShortcut, gesture",
+      "value": {
+        "error": "Extension $ext is not an App."
+      }
+    },
+    {
+      "note": "createAppShortcut missing, gesture",
+      "value": {
+        "error": "Failed to find extension with id $ext."
+      }
+    },
+    {
+      "note": "enums",
+      "value": {
+        "ExtensionDisabledReason": {
+          "PERMISSIONS_INCREASE": "permissions_increase",
+          "UNKNOWN": "unknown"
+        },
+        "ExtensionInstallType": {
+          "ADMIN": "admin",
+          "DEVELOPMENT": "development",
+          "NORMAL": "normal",
+          "OTHER": "other",
+          "SIDELOAD": "sideload"
+        },
+        "ExtensionType": {
+          "EXTENSION": "extension",
+          "HOSTED_APP": "hosted_app",
+          "LEGACY_PACKAGED_APP": "legacy_packaged_app",
+          "LOGIN_SCREEN_EXTENSION": "login_screen_extension",
+          "PACKAGED_APP": "packaged_app",
+          "THEME": "theme"
+        },
+        "LaunchType": {
+          "OPEN_AS_PINNED_TAB": "OPEN_AS_PINNED_TAB",
+          "OPEN_AS_REGULAR_TAB": "OPEN_AS_REGULAR_TAB",
+          "OPEN_AS_WINDOW": "OPEN_AS_WINDOW",
+          "OPEN_FULL_SCREEN": "OPEN_FULL_SCREEN"
+        }
+      }
+    }
+  ]
+}

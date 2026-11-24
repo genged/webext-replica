@@ -1,0 +1,384 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "browsingData",
+   "types": [
+    {
+     "id": "RemovalOptions",
+     "type": "object",
+     "properties": {
+      "since": {
+       "type": "number",
+       "optional": true
+      },
+      "originTypes": {
+       "type": "object",
+       "optional": true,
+       "properties": {
+        "unprotectedWeb": {
+         "type": "boolean",
+         "optional": true
+        },
+        "protectedWeb": {
+         "type": "boolean",
+         "optional": true
+        },
+        "extension": {
+         "type": "boolean",
+         "optional": true
+        }
+       }
+      },
+      "origins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "optional": true,
+       "minItems": 1
+      },
+      "excludeOrigins": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "DataTypeSet",
+     "type": "object",
+     "properties": {
+      "appcache": {
+       "type": "boolean",
+       "optional": true,
+       "deprecated": "Support for appcache has been removed. This data type will be ignored."
+      },
+      "cache": {
+       "type": "boolean",
+       "optional": true
+      },
+      "cacheStorage": {
+       "type": "boolean",
+       "optional": true
+      },
+      "cookies": {
+       "type": "boolean",
+       "optional": true
+      },
+      "downloads": {
+       "type": "boolean",
+       "optional": true
+      },
+      "fileSystems": {
+       "type": "boolean",
+       "optional": true
+      },
+      "formData": {
+       "type": "boolean",
+       "optional": true
+      },
+      "history": {
+       "type": "boolean",
+       "optional": true
+      },
+      "indexedDB": {
+       "type": "boolean",
+       "optional": true
+      },
+      "localStorage": {
+       "type": "boolean",
+       "optional": true
+      },
+      "serverBoundCertificates": {
+       "type": "boolean",
+       "optional": true,
+       "deprecated": "Support for server-bound certificates has been removed. This data type will be ignored."
+      },
+      "passwords": {
+       "type": "boolean",
+       "optional": true,
+       "deprecated": "Support for password deletion through extensions has been removed. This data type will be ignored."
+      },
+      "pluginData": {
+       "type": "boolean",
+       "optional": true,
+       "deprecated": "Support for Flash has been removed. This data type will be ignored."
+      },
+      "serviceWorkers": {
+       "type": "boolean",
+       "optional": true
+      },
+      "webSQL": {
+       "type": "boolean",
+       "optional": true,
+       "deprecated": "Support for WebSQL has been removed. This data type will be ignored."
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "settings",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "name": "result",
+        "type": "object",
+        "properties": {
+         "options": {
+          "$ref": "RemovalOptions"
+         },
+         "dataToRemove": {
+          "$ref": "DataTypeSet"
+         },
+         "dataRemovalPermitted": {
+          "$ref": "DataTypeSet"
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "remove",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      },
+      {
+       "name": "dataToRemove",
+       "$ref": "DataTypeSet"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeAppcache",
+     "deprecated": "Support for appcache has been removed. This function has no effect.",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeCache",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeCacheStorage",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeCookies",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeDownloads",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeFileSystems",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeFormData",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeHistory",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeIndexedDB",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeLocalStorage",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removePluginData",
+     "deprecated": "Support for Flash has been removed. This function has no effect.",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removePasswords",
+     "deprecated": "Support for password deletion through extensions has been removed. This function has no effect.",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeServiceWorkers",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "removeWebSQL",
+     "deprecated": "Support for WebSQL has been removed. This function has no effect.",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemovalOptions",
+       "name": "options"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    }
+   ]
+  }
+ ]
+}

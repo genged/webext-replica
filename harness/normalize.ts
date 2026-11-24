@@ -259,7 +259,9 @@ function normEntry(e: TraceEntry, ids: IdMap): TraceEntry {
   if (e.error !== undefined) out.error = e.error
       .replace(/(id: )(\d+)/g, (m, p, n) => p + (ids.known(Number(n)) ?? n))
       // IDs elsewhere in a message ("No frame with id 7 in tab with id 614079604"): long numbers we know.
-      .replace(/\b\d{6,}\b/g, (n) => ids.known(Number(n)) ?? n);
+      .replace(/\b\d{6,}\b/g, (n) => ids.known(Number(n)) ?? n)
+      // Extension IDs, as in values ("Extension <id> is not an App.": management/others).
+      .replace(EXT_ID, '$ext');
   if (e.sync) out.sync = true;
   if ('value' in e) out.value = normValue(e.value ?? null, ids);
   if (e.events) out.events = e.events.map((x) => normEntry(x, ids));

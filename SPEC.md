@@ -31,7 +31,7 @@ the data it changes is not observable behavior:
 
 - Tab, window and tab group IDs become `$tab1`, `$win1`, `$group1`, … in order of first appearance. Negative
   sentinels (`-1`, `-2`) are kept. IDs inside error messages are mapped the same way.
-- Extension IDs become `$ext`. Random UUIDs (generated notification IDs) become `$uuid1`, …,
+- Extension IDs become `$ext`, in values and in error messages (`management/others`). Random UUIDs (generated notification IDs) become `$uuid1`, …,
   and document IDs (`documentId` and `parentDocumentId`, 32 hex digits, new for every
   document) become `$doc1`, …
 - Split view IDs (`tabs.createSplit`, `splitViewId`) become `$split1`, … like tab IDs (`tabs/split`).
@@ -161,6 +161,31 @@ same top-level worker script (`harness/worker-script.ts`).
   injects a fresh one (`content/sender-and-navigation`).
 - Content-script match patterns appear in `permissions.getAll().origins`
   (`permissions/basics`).
+
+**Management**
+- Without the `management` permission a worker sees only `getSelf`,
+  `getPermissionWarningsByManifest`, `uninstallSelf` and the enums (`management/self-minimal`).
+- `ExtensionInfo` comes from the manifest: `shortName` falls back to `name`, `versionName` and
+  `homepageUrl` to `''`, `optionsUrl` follows `options_ui.page` or `options_page`, and `icons`
+  are `chrome://extension-icon/<id>/<size>/0` sorted by size. `permissions` are sorted;
+  `hostPermissions` are the explicit host permissions, without content-script matches. A
+  disabled extension adds `disabledReason: 'unknown'` and `mayEnable: true`
+  (`management/self`, `management/others`).
+- `setEnabled` to the current state fires nothing; otherwise `onDisabled`/`onEnabled` get the
+  new `ExtensionInfo` (`management/others`).
+- Permission warnings follow one fixed order and absorb each other: `history` absorbs `tabs`,
+  `sessions`, `webNavigation`, `topSites` and `favicon`; all-hosts access (`<all_urls>`, `*`
+  hosts, `*.com`, or `debugger`, `pageCapture`, `tabCapture`, `proxy`,
+  `webAuthenticationProxy`) absorbs everything that reads history except `history`. Only
+  `tabs` with `sessions` reads history "on all your signed-in devices". Hosts (from
+  `host_permissions` and content-script matches; `file://` and `chrome://` don't count) are
+  listed up to three, `*.x` first as "all x sites"; four or more are "a number of websites"
+  (`management/permission-warnings`).
+- `getPermissionWarningsByManifest` reports JSON errors with serde_json's messages and
+  positions (`EOF while parsing an object at line 1 column 1`), a non-object with `Failed to
+  parse manifest.`, and a manifest missing `name`, `version` or `manifest_version` (or with
+  non-array `permissions`) with `Failed to create extension from manifest.`
+  (`management/permission-warnings`).
 
 **Ports (`runtime.connect`, `tabs.connect`)**
 - `connect()` returns the port at once. Messages posted before the far end exists are
@@ -463,6 +488,29 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `idle.queryState` | verified | idle/basics, idle/goes-idle |  |
 | `idle.setDetectionInterval` | verified | idle/basics, idle/goes-idle |  |
 
+### management
+
+12 verified · 0 unverified · 4 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `management.createAppShortcut` | verified | management/others | Needs a user gesture; the recorder's extensions aren't apps, so it fails with "is not an App". |
+| `management.generateAppForLink` | unsupported | — | Creates a web app; not recorded. |
+| `management.get` | verified | management/others |  |
+| `management.getAll` | verified | management/others | Enabled extensions by ID, then disabled ones by ID. Recorded: ID order with all enabled; the disabled-last part is Chromium's code, not a measurement. Other extensions come from `ReplicaOptions.extensions`. |
+| `management.getPermissionWarningsById` | verified | management/others, management/self |  |
+| `management.getPermissionWarningsByManifest` | verified | management/permission-warnings, management/self-minimal |  |
+| `management.getSelf` | verified | management/self, management/self-minimal |  |
+| `management.launchApp` | verified | management/others | Only for apps; extensions fail with "is not an App". |
+| `management.onDisabled` | verified | management/others |  |
+| `management.onEnabled` | verified | management/others |  |
+| `management.onInstalled` | unsupported | — | Needs another extension installed during the case. |
+| `management.onUninstalled` | unsupported | — | Needs another extension uninstalled during the case. |
+| `management.setEnabled` | verified | management/others | Enables or disables another extension. Disabling itself is not recorded (it would end the case) and throws UnsupportedError. |
+| `management.setLaunchType` | verified | management/others | Needs a user gesture; extensions fail with "is not an App". |
+| `management.uninstall` | verified | management/others | Only the missing-ID error is recorded; uninstalling an installed extension throws UnsupportedError. |
+| `management.uninstallSelf` | unsupported | — | Uninstalls the recorder; not recorded. |
+
 ### notifications
 
 9 verified · 0 unverified · 1 unsupported
@@ -762,4 +810,4 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `management`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`
+`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `topSites`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

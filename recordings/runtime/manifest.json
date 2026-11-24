@@ -111,7 +111,8 @@
           "webRequestAuthProvider",
           "downloads.ui",
           "downloads.shelf",
-          "downloads.open"
+          "downloads.open",
+          "management"
         ],
         "side_panel": {
           "default_path": "panel.html"

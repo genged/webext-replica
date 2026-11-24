@@ -715,6 +715,97 @@ export const behaviors = {
       "idle/goes-idle"
     ]
   },
+  "management.createAppShortcut": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.generateAppForLink": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "management.get": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.getAll": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.getPermissionWarningsById": {
+    "status": "verified",
+    "cases": [
+      "management/others",
+      "management/self"
+    ]
+  },
+  "management.getPermissionWarningsByManifest": {
+    "status": "verified",
+    "cases": [
+      "management/permission-warnings",
+      "management/self-minimal"
+    ]
+  },
+  "management.getSelf": {
+    "status": "verified",
+    "cases": [
+      "management/self",
+      "management/self-minimal"
+    ]
+  },
+  "management.launchApp": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.onDisabled": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.onEnabled": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.onInstalled": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "management.onUninstalled": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "management.setEnabled": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.setLaunchType": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.uninstall": {
+    "status": "verified",
+    "cases": [
+      "management/others"
+    ]
+  },
+  "management.uninstallSelf": {
+    "status": "unsupported",
+    "cases": []
+  },
   "notifications.clear": {
     "status": "verified",
     "cases": [
