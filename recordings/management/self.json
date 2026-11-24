@@ -43,6 +43,7 @@
           "storage",
           "tabGroups",
           "tabs",
+          "topSites",
           "userScripts",
           "webNavigation",
           "webRequest",

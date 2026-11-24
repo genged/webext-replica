@@ -2129,6 +2129,12 @@ export const behaviors = {
       "webRequest/events"
     ]
   },
+  "topSites.get": {
+    "status": "verified",
+    "cases": [
+      "topSites/basics"
+    ]
+  },
   "userScripts.configureWorld": {
     "status": "verified",
     "cases": [
