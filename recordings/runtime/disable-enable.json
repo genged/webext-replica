@@ -1,6 +1,6 @@
 {
   "case": "runtime/disable-enable",
-  "chrome": "157.0.8103.78",
+  "chrome": "158.0.8127.88",
   "trace": [
     {
       "note": "service worker stopped and woken",
@@ -14,6 +14,7 @@
         },
         {
           "details": {
+            "previousVersion": "0.1.0",
             "reason": "enable"
           },
           "event": "runtime.onExtensionLoaded"
