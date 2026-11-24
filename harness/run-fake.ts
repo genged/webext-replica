@@ -14,7 +14,7 @@ import { grant, setSiteAccess } from '../src/fake/permissions.js';
 import { managedSchema, setManagedPolicy } from '../src/fake/storage.js';
 import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../src/fake/ui.js';
 import { contextMenuKeys } from '../src/fake/menus.js';
-import { connectExternal, sendExternalMessage } from '../src/fake/external.js';
+import { OTHER_EXTENSION_ID, connectExternal, sendExternalMessage } from '../src/fake/external.js';
 import { fragment, historyState, openFromPage } from '../src/fake/pagescript.js';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -24,7 +24,7 @@ export const extensionManifests = {
 };
 
 export async function runInFake(def: CaseDef, chromeVersion: string): Promise<string> {
-  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*', extensionRoot: `${root}recorder/extension`, failingHosts: { 'fail.test': 'net::ERR_EMPTY_RESPONSE' }, authHosts: { 'auth.test': { realm: 'replica' } }, userScriptsEnabled: !!def.options.userScripts });
+  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*', extensionRoot: `${root}recorder/extension`, failingHosts: { 'fail.test': 'net::ERR_EMPTY_RESPONSE' }, authHosts: { 'auth.test': { realm: 'replica' } }, userScriptsEnabled: !!def.options.userScripts, extensions: [{ id: OTHER_EXTENSION_ID, manifest: extensionManifests[def.options.extension === 'minimal' ? 'full' : 'minimal'] }] });
   const { chrome, parts } = buildChrome(b);
   // The recorder's browser starts with Playwright's window holding one about:blank tab.
   const w = parts.strip.newWindow({ focused: true });

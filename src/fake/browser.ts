@@ -100,6 +100,8 @@ export interface BrowserOptions {
   userScriptsEnabled?: boolean;
   /** Extension ID. Default: a fixed 32-character ID. */
   extensionId?: string;
+  /** Other extensions installed in the browser (chrome.management). */
+  extensions?: Array<{ id: string; manifest: Manifest; enabled?: boolean }>;
 }
 
 /** Timers captured at load, so vi.useFakeTimers() in a test cannot freeze the fake. */
@@ -164,6 +166,7 @@ export class Browser {
   sortBookmarks?: (folderId: string) => void;
   /** Idle detection (src/fake/profile.ts IdleMonitor); replica.user.setIdleState drives it. */
   idle?: import('./profile.js').IdleMonitor;
+  management?: import('./management.js').ExtensionRegistry;
   /** The user turned the extension off (replica.user.disableExtension). */
   disabled = false;
   /** Called after virtual time moves (advanceClock). */

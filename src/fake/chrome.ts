@@ -27,6 +27,7 @@ import { createDownloadsApi } from './downloads.js';
 import { createUserScriptsApi } from './userscripts.js';
 import { createBookmarksApi, createCookiesApi, createHistoryApi, createIdentityApi, createIdleApi, createSessionsApi } from './profile.js';
 import { MenuState, createCommandsApi, createContextMenusApi, createSidePanelApi } from './menus.js';
+import { createManagementApi } from './management.js';
 
 export interface FakeParts {
   strip: TabStrip;
@@ -193,6 +194,7 @@ export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
   'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts', 'extension',
+  'management',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -219,6 +221,7 @@ export const FIRED_EVENTS = new Set([
   'downloads.onCreated', 'downloads.onChanged', 'downloads.onErased',
   'history.onVisited', 'history.onVisitRemoved', 'sessions.onChanged', 'idle.onStateChanged',
   'tabGroups.onCreated', 'tabGroups.onUpdated', 'tabGroups.onMoved', 'tabGroups.onRemoved',
+  'management.onEnabled', 'management.onDisabled',
 ]);
 
 function fillFromSchema(b: Browser, ns: string, impl: Record<string, unknown>) {
@@ -313,6 +316,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.webNavigation = fillFromSchema(b, 'webNavigation', merge(enums('webNavigation'), createWebNavigationApi(b)));
   c.offscreen = fillFromSchema(b, 'offscreen', merge(enums('offscreen'), createOffscreenApi(b)));
   c.sidePanel = fillFromSchema(b, 'sidePanel', merge(enums('sidePanel'), createSidePanelApi(b, strip)));
+  c.management = fillFromSchema(b, 'management', merge(enums('management'), createManagementApi(b)));
 
   // Every other namespace @types/chrome declares exists, unimplemented (UnsupportedError).
   for (const [typedName, surface] of Object.entries(namespaceSurface)) {

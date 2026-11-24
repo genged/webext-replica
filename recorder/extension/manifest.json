@@ -33,7 +33,8 @@
     "webRequestAuthProvider",
     "downloads.ui",
     "downloads.shelf",
-    "downloads.open"
+    "downloads.open",
+    "management"
   ],
   "action": {
     "default_title": "recorder"

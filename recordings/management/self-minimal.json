@@ -1,0 +1,135 @@
+{
+  "case": "management/self-minimal",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "management.getSelf",
+      "result": {
+        "description": "Runs webext-replica cases that need fewer permissions. Never published.",
+        "enabled": true,
+        "homepageUrl": "https://home.test/",
+        "hostPermissions": [
+          "http://a.test/*"
+        ],
+        "icons": [
+          {
+            "size": 16,
+            "url": "chrome://extension-icon/$ext/16/0"
+          },
+          {
+            "size": 48,
+            "url": "chrome://extension-icon/$ext/48/0"
+          }
+        ],
+        "id": "$ext",
+        "installType": "development",
+        "isApp": false,
+        "mayDisable": true,
+        "name": "webext-replica recorder (minimal)",
+        "offlineEnabled": false,
+        "optionsUrl": "chrome-extension://$ext/options.html",
+        "permissions": [
+          "storage"
+        ],
+        "shortName": "minimal",
+        "type": "extension",
+        "version": "0.1.0",
+        "versionName": "0.1 beta"
+      }
+    },
+    {
+      "note": "gated",
+      "value": [
+        "undefined",
+        "undefined",
+        "undefined",
+        "undefined",
+        "undefined"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"history\",\"bookmarks\",\"storage\",\"alarms\",\"management\",\"downloads\",\"topSites\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices",
+        "Read and change your bookmarks",
+        "Manage your downloads",
+        "Manage your apps, extensions, and themes"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"https://b.test/*\",\"https://*.c.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all c.test sites, a.test, and b.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"bogus\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"name\":\"x\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "not json"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "expected ident at line 1 column 2"
+    },
+    {
+      "args": [
+        "[]"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to parse manifest."
+    }
+  ]
+}

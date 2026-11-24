@@ -53,6 +53,12 @@ export interface ReplicaOptions {
   downloadsDir?: string;
   /** Bodies for downloaded URLs: { 'https://a.test/x.json': { body: '{}', mime: 'application/json' } }. */
   downloads?: Record<string, { body: string; mime: string }>;
+  /**
+   * Other extensions installed in the browser, for chrome.management:
+   * [{ id: 'aaaabbbbccccddddeeeeffffgggghhhh', manifest: { manifest_version: 3, name: 'Other', version: '1' } }].
+   * IDs are 32 letters a-p. All of them, and this extension, are unpacked ("development").
+   */
+  extensions?: BrowserOptions['extensions'];
 }
 
 export interface SeedTab {
@@ -126,6 +132,7 @@ export class Replica {
       authHosts: options.authHosts,
       userScriptsEnabled: options.userScriptsEnabled,
       downloads: options.downloads,
+      extensions: options.extensions,
     };
     this.browser = new Browser(bopts);
     const built = buildChrome(this.browser);

@@ -223,9 +223,11 @@ Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
   scripts), **i18n**, **contextMenus**, **commands**, **sidePanel**, **offscreen**.
 - **alarms**, **notifications**, **action**, **permissions**: everything that doesn't need a
   real user click.
+- **management**: getSelf, other installed extensions (`ReplicaOptions.extensions`),
+  enabling and disabling them, and the install prompt's permission warnings for any manifest.
 
 Everything else Chrome exposes exists too, under the same permission rules as Chrome, so
-feature detection works: every other namespace (`bookmarks`, `cookies`, …). Calling any of it throws
+feature detection works: every other namespace (`omnibox`, `tts`, …). Calling any of it throws
 `UnsupportedError` pointing at SPEC.md. See [SPEC.md](SPEC.md)
 for each behavior, the case that measured it, and what surprised us. For example,
 `storage.session.getBytesInUse({k: 'v'})` is `0`.

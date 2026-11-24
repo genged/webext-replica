@@ -21,6 +21,7 @@
           "history",
           "identity",
           "idle",
+          "management",
           "nativeMessaging",
           "notifications",
           "sessions",

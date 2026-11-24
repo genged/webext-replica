@@ -1,0 +1,439 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "management",
+   "types": [
+    {
+     "id": "IconInfo",
+     "type": "object",
+     "properties": {
+      "size": {
+       "type": "integer"
+      },
+      "url": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "id": "LaunchType",
+     "type": "string",
+     "enum": [
+      "OPEN_AS_REGULAR_TAB",
+      "OPEN_AS_PINNED_TAB",
+      "OPEN_AS_WINDOW",
+      "OPEN_FULL_SCREEN"
+     ]
+    },
+    {
+     "id": "ExtensionDisabledReason",
+     "type": "string",
+     "enum": [
+      "unknown",
+      "permissions_increase"
+     ]
+    },
+    {
+     "id": "ExtensionType",
+     "type": "string",
+     "enum": [
+      "extension",
+      "hosted_app",
+      "packaged_app",
+      "legacy_packaged_app",
+      "theme",
+      "login_screen_extension"
+     ]
+    },
+    {
+     "id": "ExtensionInstallType",
+     "type": "string",
+     "enum": [
+      "admin",
+      "development",
+      "normal",
+      "sideload",
+      "other"
+     ]
+    },
+    {
+     "id": "ExtensionInfo",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "name": {
+       "type": "string"
+      },
+      "shortName": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string"
+      },
+      "version": {
+       "type": "string"
+      },
+      "versionName": {
+       "type": "string",
+       "optional": true
+      },
+      "mayDisable": {
+       "type": "boolean"
+      },
+      "mayEnable": {
+       "type": "boolean",
+       "optional": true
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "disabledReason": {
+       "$ref": "ExtensionDisabledReason",
+       "optional": true
+      },
+      "isApp": {
+       "type": "boolean",
+       "deprecated": "Please use $(ref:management.ExtensionInfo.type)."
+      },
+      "type": {
+       "$ref": "ExtensionType"
+      },
+      "appLaunchUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "homepageUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "updateUrl": {
+       "type": "string",
+       "optional": true
+      },
+      "offlineEnabled": {
+       "type": "boolean"
+      },
+      "optionsUrl": {
+       "type": "string"
+      },
+      "icons": {
+       "type": "array",
+       "optional": true,
+       "items": {
+        "$ref": "IconInfo"
+       }
+      },
+      "permissions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "hostPermissions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "installType": {
+       "$ref": "ExtensionInstallType"
+      },
+      "launchType": {
+       "$ref": "LaunchType",
+       "optional": true
+      },
+      "availableLaunchTypes": {
+       "type": "array",
+       "optional": true,
+       "items": {
+        "$ref": "LaunchType"
+       }
+      }
+     }
+    },
+    {
+     "id": "UninstallOptions",
+     "type": "object",
+     "properties": {
+      "showConfirmDialog": {
+       "type": "boolean",
+       "optional": true
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "getAll",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "type": "array",
+        "name": "result",
+        "items": {
+         "$ref": "ExtensionInfo"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "get",
+     "parameters": [
+      {
+       "name": "id",
+       "type": "string"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "$ref": "ExtensionInfo"
+       }
+      ]
+     }
+    },
+    {
+     "name": "getSelf",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "$ref": "ExtensionInfo"
+       }
+      ]
+     }
+    },
+    {
+     "name": "getPermissionWarningsById",
+     "parameters": [
+      {
+       "name": "id",
+       "type": "string"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "permissionWarnings",
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "getPermissionWarningsByManifest",
+     "parameters": [
+      {
+       "name": "manifestStr",
+       "type": "string"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "permissionWarnings",
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "setEnabled",
+     "parameters": [
+      {
+       "name": "id",
+       "type": "string"
+      },
+      {
+       "name": "enabled",
+       "type": "boolean"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "uninstall",
+     "parameters": [
+      {
+       "name": "id",
+       "type": "string"
+      },
+      {
+       "name": "options",
+       "$ref": "UninstallOptions",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "uninstallSelf",
+     "parameters": [
+      {
+       "name": "options",
+       "$ref": "UninstallOptions",
+       "optional": true
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "launchApp",
+     "parameters": [
+      {
+       "name": "id",
+       "type": "string"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "createAppShortcut",
+     "parameters": [
+      {
+       "name": "id",
+       "type": "string"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "setLaunchType",
+     "parameters": [
+      {
+       "name": "id",
+       "type": "string"
+      },
+      {
+       "name": "launchType",
+       "$ref": "LaunchType"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "type": "function",
+      "optional": true,
+      "parameters": []
+     }
+    },
+    {
+     "name": "generateAppForLink",
+     "parameters": [
+      {
+       "name": "url",
+       "type": "string"
+      },
+      {
+       "name": "title",
+       "type": "string"
+      }
+     ],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": [
+       {
+        "name": "result",
+        "$ref": "ExtensionInfo"
+       }
+      ]
+     }
+    },
+    {
+     "name": "installReplacementWebApp",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "optional": true,
+      "parameters": []
+     }
+    }
+   ],
+   "events": [
+    {
+     "name": "onInstalled",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "info",
+       "$ref": "ExtensionInfo"
+      }
+     ]
+    },
+    {
+     "name": "onUninstalled",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "id",
+       "type": "string"
+      }
+     ]
+    },
+    {
+     "name": "onEnabled",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "info",
+       "$ref": "ExtensionInfo"
+      }
+     ]
+    },
+    {
+     "name": "onDisabled",
+     "type": "function",
+     "parameters": [
+      {
+       "name": "info",
+       "$ref": "ExtensionInfo"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
