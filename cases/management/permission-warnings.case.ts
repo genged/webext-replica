@@ -82,6 +82,15 @@ export default defineCase('management/permission-warnings', async (chrome, t) =>
   await warn({ host_permissions: ['https://*.a.test/*', 'https://b.test/*', 'https://c.test/*'] });
   await warn({ host_permissions: ['https://a.test/*', 'file:///*'] });
   await warn({ host_permissions: ['https://a.test/*'], permissions: ['tabs'], optional_permissions: ['history'] });
+  // Malformed content_scripts, and Manifest V2 hosts listed among permissions.
+  await warn({ content_scripts: { a: 1 } });
+  await warn({ content_scripts: 'x' });
+  await warn({ content_scripts: [{ matches: 'https://cs.test/*', js: ['a.js'] }] });
+  await warn({ content_scripts: [{ js: ['a.js'] }] });
+  await warn({ content_scripts: [] });
+  await t.attempt(() => chrome.management.getPermissionWarningsByManifest(JSON.stringify({ manifest_version: 2, name: 'x', version: '1', permissions: ['tabs', 'https://a.test/*', '<all_urls>'] })));
+  await t.attempt(() => chrome.management.getPermissionWarningsByManifest(JSON.stringify({ manifest_version: 2, name: 'x', version: '1', permissions: ['https://a.test/*', 'https://b.test/*'] })));
+  await t.attempt(() => chrome.management.getPermissionWarningsByManifest(JSON.stringify({ manifest_version: 3, name: 'x', version: '1', permissions: ['https://a.test/*'] })));
   await warn({ content_scripts: [{ matches: ['https://cs.test/*'], js: ['a.js'] }] });
   await warn({ content_scripts: [{ matches: ['https://cs.test/*'], js: ['a.js'] }], host_permissions: ['https://a.test/*'] });
   await warn({ optional_permissions: ['tabs'], optional_host_permissions: ['<all_urls>'] });

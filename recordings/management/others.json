@@ -13,13 +13,13 @@
             "hostPermissions": [
               "<all_urls>"
             ],
-            "id": "$ext",
+            "id": "$ext1",
             "installType": "development",
             "isApp": false,
             "mayDisable": true,
             "name": "webext-replica recorder",
             "offlineEnabled": false,
-            "optionsUrl": "chrome-extension://$ext/options.html",
+            "optionsUrl": "chrome-extension://$ext1/options.html",
             "permissions": [
               "alarms",
               "bookmarks",
@@ -69,20 +69,20 @@
             "icons": [
               {
                 "size": 16,
-                "url": "chrome://extension-icon/$ext/16/0"
+                "url": "chrome://extension-icon/$ext2/16/0"
               },
               {
                 "size": 48,
-                "url": "chrome://extension-icon/$ext/48/0"
+                "url": "chrome://extension-icon/$ext2/48/0"
               }
             ],
-            "id": "$ext",
+            "id": "$ext2",
             "installType": "development",
             "isApp": false,
             "mayDisable": true,
             "name": "webext-replica recorder (minimal)",
             "offlineEnabled": false,
-            "optionsUrl": "chrome-extension://$ext/options.html",
+            "optionsUrl": "chrome-extension://$ext2/options.html",
             "permissions": [
               "storage"
             ],
@@ -97,7 +97,7 @@
     },
     {
       "args": [
-        "$ext"
+        "$ext2"
       ],
       "call": "management.get",
       "result": {
@@ -110,20 +110,20 @@
         "icons": [
           {
             "size": 16,
-            "url": "chrome://extension-icon/$ext/16/0"
+            "url": "chrome://extension-icon/$ext2/16/0"
           },
           {
             "size": 48,
-            "url": "chrome://extension-icon/$ext/48/0"
+            "url": "chrome://extension-icon/$ext2/48/0"
           }
         ],
-        "id": "$ext",
+        "id": "$ext2",
         "installType": "development",
         "isApp": false,
         "mayDisable": true,
         "name": "webext-replica recorder (minimal)",
         "offlineEnabled": false,
-        "optionsUrl": "chrome-extension://$ext/options.html",
+        "optionsUrl": "chrome-extension://$ext2/options.html",
         "permissions": [
           "storage"
         ],
@@ -135,10 +135,10 @@
     },
     {
       "args": [
-        "$ext"
+        "$ext3"
       ],
       "call": "management.get",
-      "error": "Failed to find extension with id $ext."
+      "error": "Failed to find extension with id $ext3."
     },
     {
       "args": [
@@ -149,7 +149,7 @@
     },
     {
       "args": [
-        "$ext"
+        "$ext2"
       ],
       "call": "management.getPermissionWarningsById",
       "result": [
@@ -158,14 +158,14 @@
     },
     {
       "args": [
-        "$ext"
+        "$ext3"
       ],
       "call": "management.getPermissionWarningsById",
-      "error": "Failed to find extension with id $ext."
+      "error": "Failed to find extension with id $ext3."
     },
     {
       "args": [
-        "$ext",
+        "$ext2",
         false
       ],
       "call": "management.setEnabled",
@@ -183,21 +183,21 @@
               "icons": [
                 {
                   "size": 16,
-                  "url": "chrome://extension-icon/$ext/16/0"
+                  "url": "chrome://extension-icon/$ext2/16/0"
                 },
                 {
                   "size": 48,
-                  "url": "chrome://extension-icon/$ext/48/0"
+                  "url": "chrome://extension-icon/$ext2/48/0"
                 }
               ],
-              "id": "$ext",
+              "id": "$ext2",
               "installType": "development",
               "isApp": false,
               "mayDisable": true,
               "mayEnable": true,
               "name": "webext-replica recorder (minimal)",
               "offlineEnabled": false,
-              "optionsUrl": "chrome-extension://$ext/options.html",
+              "optionsUrl": "chrome-extension://$ext2/options.html",
               "permissions": [
                 "storage"
               ],
@@ -214,7 +214,7 @@
     },
     {
       "args": [
-        "$ext"
+        "$ext2"
       ],
       "call": "management.get",
       "result": {
@@ -228,21 +228,21 @@
         "icons": [
           {
             "size": 16,
-            "url": "chrome://extension-icon/$ext/16/0"
+            "url": "chrome://extension-icon/$ext2/16/0"
           },
           {
             "size": 48,
-            "url": "chrome://extension-icon/$ext/48/0"
+            "url": "chrome://extension-icon/$ext2/48/0"
           }
         ],
-        "id": "$ext",
+        "id": "$ext2",
         "installType": "development",
         "isApp": false,
         "mayDisable": true,
         "mayEnable": true,
         "name": "webext-replica recorder (minimal)",
         "offlineEnabled": false,
-        "optionsUrl": "chrome-extension://$ext/options.html",
+        "optionsUrl": "chrome-extension://$ext2/options.html",
         "permissions": [
           "storage"
         ],
@@ -263,13 +263,13 @@
             "hostPermissions": [
               "<all_urls>"
             ],
-            "id": "$ext",
+            "id": "$ext1",
             "installType": "development",
             "isApp": false,
             "mayDisable": true,
             "name": "webext-replica recorder",
             "offlineEnabled": false,
-            "optionsUrl": "chrome-extension://$ext/options.html",
+            "optionsUrl": "chrome-extension://$ext1/options.html",
             "permissions": [
               "alarms",
               "bookmarks",
@@ -320,21 +320,21 @@
             "icons": [
               {
                 "size": 16,
-                "url": "chrome://extension-icon/$ext/16/0"
+                "url": "chrome://extension-icon/$ext2/16/0"
               },
               {
                 "size": 48,
-                "url": "chrome://extension-icon/$ext/48/0"
+                "url": "chrome://extension-icon/$ext2/48/0"
               }
             ],
-            "id": "$ext",
+            "id": "$ext2",
             "installType": "development",
             "isApp": false,
             "mayDisable": true,
             "mayEnable": true,
             "name": "webext-replica recorder (minimal)",
             "offlineEnabled": false,
-            "optionsUrl": "chrome-extension://$ext/options.html",
+            "optionsUrl": "chrome-extension://$ext2/options.html",
             "permissions": [
               "storage"
             ],
@@ -348,7 +348,7 @@
     },
     {
       "args": [
-        "$ext",
+        "$ext2",
         false
       ],
       "call": "management.setEnabled",
@@ -356,7 +356,7 @@
     },
     {
       "args": [
-        "$ext",
+        "$ext2",
         true
       ],
       "call": "management.setEnabled",
@@ -373,20 +373,20 @@
               "icons": [
                 {
                   "size": 16,
-                  "url": "chrome://extension-icon/$ext/16/0"
+                  "url": "chrome://extension-icon/$ext2/16/0"
                 },
                 {
                   "size": 48,
-                  "url": "chrome://extension-icon/$ext/48/0"
+                  "url": "chrome://extension-icon/$ext2/48/0"
                 }
               ],
-              "id": "$ext",
+              "id": "$ext2",
               "installType": "development",
               "isApp": false,
               "mayDisable": true,
               "name": "webext-replica recorder (minimal)",
               "offlineEnabled": false,
-              "optionsUrl": "chrome-extension://$ext/options.html",
+              "optionsUrl": "chrome-extension://$ext2/options.html",
               "permissions": [
                 "storage"
               ],
@@ -403,7 +403,7 @@
     },
     {
       "args": [
-        "$ext"
+        "$ext2"
       ],
       "call": "management.get",
       "result": {
@@ -416,20 +416,20 @@
         "icons": [
           {
             "size": 16,
-            "url": "chrome://extension-icon/$ext/16/0"
+            "url": "chrome://extension-icon/$ext2/16/0"
           },
           {
             "size": 48,
-            "url": "chrome://extension-icon/$ext/48/0"
+            "url": "chrome://extension-icon/$ext2/48/0"
           }
         ],
-        "id": "$ext",
+        "id": "$ext2",
         "installType": "development",
         "isApp": false,
         "mayDisable": true,
         "name": "webext-replica recorder (minimal)",
         "offlineEnabled": false,
-        "optionsUrl": "chrome-extension://$ext/options.html",
+        "optionsUrl": "chrome-extension://$ext2/options.html",
         "permissions": [
           "storage"
         ],
@@ -441,36 +441,36 @@
     },
     {
       "args": [
-        "$ext",
+        "$ext3",
         true
       ],
       "call": "management.setEnabled",
-      "error": "Failed to find extension with id $ext."
+      "error": "Failed to find extension with id $ext3."
     },
     {
       "args": [
-        "$ext"
+        "$ext3"
       ],
       "call": "management.uninstall",
-      "error": "Failed to find extension with id $ext."
+      "error": "Failed to find extension with id $ext3."
     },
     {
       "args": [
-        "$ext"
+        "$ext2"
       ],
       "call": "management.launchApp",
-      "error": "Extension $ext is not an App."
+      "error": "Extension $ext2 is not an App."
     },
     {
       "args": [
-        "$ext"
+        "$ext3"
       ],
       "call": "management.launchApp",
-      "error": "Failed to find extension with id $ext."
+      "error": "Failed to find extension with id $ext3."
     },
     {
       "args": [
-        "$ext",
+        "$ext2",
         "OPEN_AS_REGULAR_TAB"
       ],
       "call": "management.setLaunchType",
@@ -478,7 +478,7 @@
     },
     {
       "args": [
-        "$ext"
+        "$ext2"
       ],
       "call": "management.createAppShortcut",
       "error": "chrome.management.createAppShortcut requires a user gesture."
@@ -486,25 +486,25 @@
     {
       "note": "setLaunchType, gesture",
       "value": {
-        "error": "Extension $ext is not an App."
+        "error": "Extension $ext2 is not an App."
       }
     },
     {
       "note": "setLaunchType missing, gesture",
       "value": {
-        "error": "Failed to find extension with id $ext."
+        "error": "Failed to find extension with id $ext3."
       }
     },
     {
       "note": "createAppShortcut, gesture",
       "value": {
-        "error": "Extension $ext is not an App."
+        "error": "Extension $ext2 is not an App."
       }
     },
     {
       "note": "createAppShortcut missing, gesture",
       "value": {
-        "error": "Failed to find extension with id $ext."
+        "error": "Failed to find extension with id $ext3."
       }
     },
     {

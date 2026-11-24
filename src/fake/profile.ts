@@ -31,7 +31,10 @@ interface Cookie {
   storeId: string;
   /** Creation order, for Chrome's getAll ordering. */
   seq: number;
-  /** Creation time (ms), for browsingData's `since`. An overwrite keeps it (RFC 6265 5.3). */
+  /**
+   * Creation time (ms), for browsingData's `since`. browsingData/basics: an overwrite with the
+   * same value keeps it; one with a new value gives the cookie a new creation time.
+   */
   created: number;
 }
 
@@ -131,7 +134,7 @@ export function createCookiesApi(b: Browser) {
         storeId: '0',
         value: d.value ?? '',
         seq: ++seq,
-        created: old?.created ?? b.now,
+        created: old && old.value === (d.value ?? '') ? old.created : b.now,
       };
       if (old) {
         cookies = cookies.filter((c) => c !== old);

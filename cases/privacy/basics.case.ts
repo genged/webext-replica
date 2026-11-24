@@ -43,6 +43,16 @@ export default defineCase('privacy/basics', async (chrome, t) => {
   await t.attempt(() => pred.clear({ scope: 'incognito_session_only' }));
   await t.attempt(() => p.network.webRTCIPHandlingPolicy.set({ value: 'nope' }));
   await t.attempt(() => p.services.autofillSettings.set({ value: 'x' }));
+  await t.attempt(() => p.services.autofillSettings.set({ value: [{}] }));
+  await t.attempt(() => p.services.autofillSettings.set({ value: [{ urlPattern: 'https://a.test/*' }] }));
+  await t.attempt(() => p.services.autofillSettings.set({ value: [{ urlPattern: 'https://a.test/*', blockedTypes: ['payments'], extra: 1 }] }));
+  await t.attempt(() => p.services.autofillSettings.clear({}));
+  await t.attempt(() => pred.get());
+  await t.attempt(() => pred.clear());
+  await t.attempt(() => pred.get({ bogus: 1 }));
+  await t.attempt(() => pred.set({ value: false, scope: 'nope' }));
+  await t.attempt(() => pred.set({ value: false, bogus: 1 }));
+  await t.attempt(() => pred.clear({ scope: 'nope' }));
   await t.attempt(() => p.websites.topicsEnabled.set({ value: true }));
   await t.attempt(() => p.websites.fledgeEnabled.set({ value: true }));
   // Setting a value equal to the default: only levelOfControl changes.

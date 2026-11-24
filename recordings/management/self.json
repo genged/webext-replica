@@ -12,13 +12,13 @@
         "hostPermissions": [
           "<all_urls>"
         ],
-        "id": "$ext",
+        "id": "$ext1",
         "installType": "development",
         "isApp": false,
         "mayDisable": true,
         "name": "webext-replica recorder",
         "offlineEnabled": false,
-        "optionsUrl": "chrome-extension://$ext/options.html",
+        "optionsUrl": "chrome-extension://$ext1/options.html",
         "permissions": [
           "alarms",
           "bookmarks",
@@ -61,7 +61,7 @@
     },
     {
       "args": [
-        "$ext"
+        "$ext1"
       ],
       "call": "management.getPermissionWarningsById",
       "result": [

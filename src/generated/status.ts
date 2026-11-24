@@ -1128,7 +1128,6 @@ export const behaviors = {
   "history.onVisitRemoved": {
     "status": "verified",
     "cases": [
-      "browsingData/basics",
       "history/basics"
     ]
   },
@@ -1415,24 +1414,28 @@ export const behaviors = {
   "omnibox.onInputCancelled": {
     "status": "verified",
     "cases": [
+      "omnibox/edges",
       "omnibox/input"
     ]
   },
   "omnibox.onInputChanged": {
     "status": "verified",
     "cases": [
+      "omnibox/edges",
       "omnibox/input"
     ]
   },
   "omnibox.onInputEntered": {
     "status": "verified",
     "cases": [
+      "omnibox/edges",
       "omnibox/input"
     ]
   },
   "omnibox.onInputStarted": {
     "status": "verified",
     "cases": [
+      "omnibox/edges",
       "omnibox/input"
     ]
   },

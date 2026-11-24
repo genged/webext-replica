@@ -114,14 +114,15 @@ export function manifestPermissions(m: Record<string, any>): { permissions: stri
   const permissions: string[] = [];
   const hosts: string[] = [];
   for (const p of m.permissions ?? []) {
-    // Manifest V2 lists hosts among permissions; V3 has host_permissions.
+    // Manifest V2 lists hosts among permissions; V3 has host_permissions and ignores hosts in
+    // permissions (management/permission-warnings).
     if (isHostPattern(p)) {
       if (m.manifest_version === 2) hosts.push(p);
     } else permissions.push(p);
   }
   if (m.manifest_version !== 2) hosts.push(...(m.host_permissions ?? []));
   // Content scripts' matches count as hosts (management/permission-warnings).
-  for (const cs of m.content_scripts ?? []) hosts.push(...(cs?.matches ?? []));
+  for (const cs of Array.isArray(m.content_scripts) ? m.content_scripts : []) if (Array.isArray(cs?.matches)) hosts.push(...cs.matches);
   return { permissions, hosts };
 }
 
@@ -134,6 +135,13 @@ export function manifestProblem(m: Record<string, any>): string | undefined {
   if (typeof m.manifest_version !== 'number' || m.manifest_version < 2) return bad;
   if (typeof m.name !== 'string' || !m.name.trim()) return bad;
   if (typeof m.version !== 'string' || !/^\d+(\.\d+){0,3}$/.test(m.version) || m.version.split('.').some((n: string) => Number(n) > 65535)) return bad;
+  // management/permission-warnings: content_scripts must be a list of entries with a matches list.
+  if (m.content_scripts !== undefined) {
+    if (!Array.isArray(m.content_scripts)) return bad;
+    for (const cs of m.content_scripts) {
+      if (!cs || typeof cs !== 'object' || !Array.isArray(cs.matches) || cs.matches.some((x: unknown) => typeof x !== 'string')) return bad;
+    }
+  }
   for (const key of ['permissions', 'host_permissions']) {
     if (m[key] === undefined) continue;
     if (!Array.isArray(m[key]) || m[key].some((x: unknown) => typeof x !== 'string')) return bad;

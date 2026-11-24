@@ -100,7 +100,10 @@ export interface BrowserOptions {
   userScriptsEnabled?: boolean;
   /** Extension ID. Default: a fixed 32-character ID. */
   extensionId?: string;
-  /** Other extensions installed in the browser (chrome.management). */
+  /**
+   * Other extensions installed in the browser (chrome.management): IDs are 32 letters a-p,
+   * distinct, and not this extension's. `enabled` defaults to true.
+   */
   extensions?: Array<{ id: string; manifest: Manifest; enabled?: boolean }>;
 }
 

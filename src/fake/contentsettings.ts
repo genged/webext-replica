@@ -3,7 +3,8 @@
  * contentSettings/basics, contentSettings/patterns and contentSettings/each-type.
  *
  * - Each type has a default (`get` with no matching rule). fullscreen, mouselock, plugins and
- *   unsandboxedPlugins are deprecated: `get` answers undefined and `set` accepts anything.
+ *   unsandboxedPlugins are deprecated: past the schema check, `get` answers undefined and `set`
+ *   accepts any pattern and value.
  * - The most specific matching rule wins, whatever order the rules were set in: host first
  *   (exact > *.longer.domain > *.domain > *), then an explicit port over none, then an explicit
  *   scheme over `*`. Identical patterns replace each other (`<all_urls>` is the same as `*://*` with any path).
@@ -13,7 +14,7 @@
  * - The replica keeps the rules; it doesn't apply them to pages, cookies or notifications.
  */
 import type { Browser } from './browser.js';
-import { foundType } from './schema.js';
+import { foundType, signature, validate } from './schema.js';
 import { schemas } from '../generated/schemas.js';
 
 /** Each type's answer without a rule (contentSettings/basics). undefined: deprecated. */
@@ -135,6 +136,8 @@ export function createContentSettingsApi(b: Browser) {
     const api = (fn: string, impl: (...a: any[]) => unknown) => b.api('contentSettings', fn, impl, { owner: 'ContentSetting', displayOwner: true, behavior: `contentSettings.${type}.${fn}` });
 
     const setImpl = api('set', (d: { primaryPattern: string; secondaryPattern?: string; setting: string; scope?: string }) => {
+      // contentSettings/basics: a deprecated type takes any pattern and value, and keeps nothing.
+      if (deprecated) return undefined;
       if (d.scope === 'incognito_session_only') throw new Error(NO_INCOGNITO);
       const primary = parsePattern(d.primaryPattern);
       const secondary = d.secondaryPattern !== undefined ? parsePattern(d.secondaryPattern) : undefined;
@@ -143,7 +146,6 @@ export function createContentSettingsApi(b: Browser) {
       if (type === 'autoVerify' && d.primaryPattern !== '<all_urls>') {
         throw new Error("Site-specific settings are not allowed for this type. The URL pattern must be '<all_urls>'.");
       }
-      if (deprecated) return undefined;
       const list = rules();
       const key = (r: { primary: Pattern; secondary?: Pattern }) => `${r.primary.key}|${r.secondary?.key ?? '*://*:*'}`;
       const rule: Rule = { primary, secondary, setting: d.setting };
@@ -152,11 +154,15 @@ export function createContentSettingsApi(b: Browser) {
       else list.push(rule);
       return undefined;
     });
-    // contentSettings/basics: the binding checks the value against the type's enum before the
-    // call goes out, so these errors are synchronous ("Invalid invocation: …").
+    // contentSettings/basics: after the schema check (missing or unexpected properties), the
+    // binding checks the value against the type's enum before the call goes out, so these
+    // errors are synchronous ("Invalid invocation: …") and come before pattern errors.
+    const setSig = signature('contentSettings', 'set', 'ContentSetting', true);
     const set = function (this: unknown, ...args: unknown[]) {
+      b.gate(`contentSettings.${type}.set`);
+      validate(setSig, [...args]);
       const d = args[0] as { setting?: unknown } | undefined;
-      if (!deprecated && d && typeof d === 'object' && 'setting' in d) {
+      if (!deprecated && d && typeof d === 'object' && d.setting !== undefined && d.setting !== null) {
         const v = d.setting;
         const where = "Invalid invocation: Error at property 'setting': ";
         if (typeof v !== 'string') throw new Error(`${where}Invalid type: expected contentSettings.${enumType}, found ${foundType(v)}.`);
@@ -167,10 +173,11 @@ export function createContentSettingsApi(b: Browser) {
 
     out[type] = {
       get: api('get', (d: { primaryUrl: string; secondaryUrl?: string; incognito?: boolean }) => {
+        // contentSettings/basics: a deprecated type answers undefined, whatever the arguments.
+        if (deprecated) return undefined;
         if (d.incognito) throw new Error(NO_INCOGNITO);
         const primary = parseUrl(d.primaryUrl);
         const secondary = d.secondaryUrl !== undefined ? parseUrl(d.secondaryUrl) : primary;
-        if (deprecated) return undefined;
         let best: Rule | undefined;
         for (const r of rules()) {
           if (!matches(r.primary, primary) || (r.secondary && !matches(r.secondary, secondary))) continue;

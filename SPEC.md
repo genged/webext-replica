@@ -31,7 +31,8 @@ the data it changes is not observable behavior:
 
 - Tab, window and tab group IDs become `$tab1`, `$win1`, `$group1`, … in order of first appearance. Negative
   sentinels (`-1`, `-2`) are kept. IDs inside error messages are mapped the same way.
-- Extension IDs become `$ext`, in values and in error messages (`management/others`). Random UUIDs (generated notification IDs) become `$uuid1`, …,
+- Extension IDs become `$ext1`, `$ext2`, … in order of first appearance, in values and in
+  error messages, so which extension is meant stays checkable (`management/others`). Random UUIDs (generated notification IDs) become `$uuid1`, …,
   and document IDs (`documentId` and `parentDocumentId`, 32 hex digits, new for every
   document) become `$doc1`, …
 - Split view IDs (`tabs.createSplit`, `splitViewId`) become `$split1`, … like tab IDs (`tabs/split`).
@@ -167,6 +168,12 @@ same top-level worker script (`harness/worker-script.ts`).
   the default), history (whatever `originTypes` say) and downloads, created or visited at or
   after `since`. An origin in `origins`/`excludeOrigins` covers its whole registrable domain
   and any scheme: `http://sub.bd1.test/` removes `bd1.test`'s cookies and its subdomains'.
+  The replica approximates the registrable domain as the last two labels (it has no public
+  suffix list), so for `a.co.uk` it removes every `co.uk` site's cookies. A cookie
+  overwritten with a new value is created anew; with the same value it keeps its creation
+  time. `since` is in the replica's clock (`replica.clock.now()`, starting 2026-01-01), not
+  `Date.now()`. Whether a cookie's `onChanged` or `history.onVisitRemoved` comes first in
+  one `remove()` varies between runs in Chrome.
   Filtering history by origin fails with `At least one data type doesn't support filtering by
   origin.`; both lists at once fail too (`browsingData/basics`).
 
@@ -571,7 +578,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `history.deleteUrl` | verified | history/basics |  |
 | `history.getVisits` | verified | history/basics |  |
 | `history.onVisited` | verified | history/basics |  |
-| `history.onVisitRemoved` | verified | browsingData/basics, history/basics |  |
+| `history.onVisitRemoved` | verified | history/basics |  |
 | `history.search` | verified | history/basics |  |
 
 ### i18n
@@ -668,10 +675,10 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `omnibox.onActionExecuted` | unsupported | — | Fires for a suggestion's action buttons; not recorded. |
 | `omnibox.onDeleteSuggestion` | verified | omnibox/input | Shift+Delete on a selected `deletable` suggestion; the text is its description without markup (`replica.user.omnibox.key`). |
-| `omnibox.onInputCancelled` | verified | omnibox/input | Escape, Down (moving to a suggestion ends the session), and Enter, which fires it just before `onInputEntered`. |
-| `omnibox.onInputChanged` | verified | omnibox/input | Each edit after "keyword ". The `suggest` callback's suggestions are what Down and Enter pick from. |
-| `omnibox.onInputEntered` | verified | omnibox/input | Enter: `currentTab`; Alt+Enter: `newForegroundTab`. After Down, the suggestion's `content`. |
-| `omnibox.onInputStarted` | verified | omnibox/input | With the first character after "keyword " (the keyword and space alone fire nothing), just before the first `onInputChanged`. |
+| `omnibox.onInputCancelled` | verified | omnibox/edges, omnibox/input | Escape (the text and keyword mode stay; typing on starts a new session), Down, Backspace out of keyword mode, and Enter, which fires it just before `onInputEntered`. |
+| `omnibox.onInputChanged` | verified | omnibox/edges, omnibox/input | Each edit after "keyword ". The `suggest` callback answers only that keystroke: the next one drops its suggestions, a stale callback is ignored, and a list with invalid XML is ignored. |
+| `omnibox.onInputEntered` | verified | omnibox/edges, omnibox/input | Enter: `currentTab`; Alt+Enter: `newForegroundTab`. After Down, the suggestion's `content`, or the typed text if there is none. Nothing on "keyword " alone. Enter takes focus away from the address bar. |
+| `omnibox.onInputStarted` | verified | omnibox/edges, omnibox/input | With the first character after "keyword " (the keyword and space alone fire nothing), just before the first `onInputChanged`. |
 | `omnibox.sendSuggestions` | unsupported | — | The internal call behind `onInputChanged`'s `suggest` callback. |
 | `omnibox.setDefaultSuggestion` | verified | omnibox/default-suggestion, omnibox/input | The description must be well-formed XML (a bare `&` or an unclosed element fails, with libxml2's message). |
 

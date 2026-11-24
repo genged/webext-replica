@@ -5,22 +5,22 @@
     {
       "args": [],
       "call": "identity.getRedirectURL",
-      "result": "https://$ext.chromiumapp.org/"
+      "result": "https://$ext1.chromiumapp.org/"
     },
     {
       "note": "redirect",
-      "value": "https://$ext.chromiumapp.org/"
+      "value": "https://$ext1.chromiumapp.org/"
     },
     {
       "args": [
         "cb"
       ],
       "call": "identity.getRedirectURL",
-      "result": "https://$ext.chromiumapp.org/cb"
+      "result": "https://$ext1.chromiumapp.org/cb"
     },
     {
       "note": "redirect path",
-      "value": "https://$ext.chromiumapp.org/cb"
+      "value": "https://$ext1.chromiumapp.org/cb"
     },
     {
       "args": [

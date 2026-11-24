@@ -1,0 +1,274 @@
+{
+  "case": "omnibox/edges",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx a",
+      "value": [
+        "started",
+        [
+          "changed",
+          "a"
+        ]
+      ]
+    },
+    {
+      "note": "escape",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "type b",
+      "value": [
+        "started",
+        [
+          "changed",
+          "ab"
+        ]
+      ]
+    },
+    {
+      "note": "escape",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "escape",
+      "value": []
+    },
+    {
+      "note": "escape",
+      "value": []
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx c",
+      "value": [
+        "started",
+        [
+          "changed",
+          "c"
+        ]
+      ]
+    },
+    {
+      "note": "enter",
+      "value": [
+        "cancelled",
+        [
+          "entered",
+          "c",
+          "currentTab"
+        ]
+      ]
+    },
+    {
+      "note": "enter again",
+      "value": []
+    },
+    {
+      "note": "type d",
+      "value": []
+    },
+    {
+      "note": "escape",
+      "value": []
+    },
+    {
+      "note": "escape",
+      "value": []
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx e",
+      "value": [
+        "started",
+        [
+          "changed",
+          "e"
+        ]
+      ]
+    },
+    {
+      "note": "backspace",
+      "value": [
+        [
+          "changed",
+          ""
+        ]
+      ]
+    },
+    {
+      "note": "backspace",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "backspace",
+      "value": []
+    },
+    {
+      "note": "type space",
+      "value": []
+    },
+    {
+      "note": "type f",
+      "value": [
+        "started",
+        [
+          "changed",
+          "f"
+        ]
+      ]
+    },
+    {
+      "note": "escape",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "escape",
+      "value": []
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx a",
+      "value": [
+        "started",
+        [
+          "changed",
+          "a"
+        ]
+      ]
+    },
+    {
+      "note": "type z",
+      "value": [
+        [
+          "changed",
+          "az"
+        ]
+      ]
+    },
+    {
+      "note": "down",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "enter",
+      "value": [
+        [
+          "entered",
+          "az",
+          "currentTab"
+        ]
+      ]
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx s",
+      "value": [
+        "started",
+        [
+          "changed",
+          "s"
+        ]
+      ]
+    },
+    {
+      "note": "type t",
+      "value": [
+        [
+          "changed",
+          "st"
+        ]
+      ]
+    },
+    {
+      "note": "down",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "enter",
+      "value": [
+        [
+          "entered",
+          "st",
+          "currentTab"
+        ]
+      ]
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx q",
+      "value": [
+        "started",
+        [
+          "changed",
+          "q"
+        ]
+      ]
+    },
+    {
+      "note": "down",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "enter",
+      "value": [
+        [
+          "entered",
+          "q",
+          "currentTab"
+        ]
+      ]
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx space",
+      "value": []
+    },
+    {
+      "note": "enter",
+      "value": []
+    },
+    {
+      "note": "tab",
+      "value": [
+        "http://omni.test/"
+      ]
+    }
+  ]
+}

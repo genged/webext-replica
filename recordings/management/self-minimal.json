@@ -15,20 +15,20 @@
         "icons": [
           {
             "size": 16,
-            "url": "chrome://extension-icon/$ext/16/0"
+            "url": "chrome://extension-icon/$ext1/16/0"
           },
           {
             "size": 48,
-            "url": "chrome://extension-icon/$ext/48/0"
+            "url": "chrome://extension-icon/$ext1/48/0"
           }
         ],
-        "id": "$ext",
+        "id": "$ext1",
         "installType": "development",
         "isApp": false,
         "mayDisable": true,
         "name": "webext-replica recorder (minimal)",
         "offlineEnabled": false,
-        "optionsUrl": "chrome-extension://$ext/options.html",
+        "optionsUrl": "chrome-extension://$ext1/options.html",
         "permissions": [
           "storage"
         ],

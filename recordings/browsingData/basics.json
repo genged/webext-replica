@@ -150,7 +150,8 @@
         "history": [
           "http://bd1.test/",
           "http://bd2.test/"
-        ]
+        ],
+        "history.onVisitRemoved": []
       }
     },
     {
@@ -159,15 +160,6 @@
       ],
       "call": "browsingData.removeHistory",
       "events": [
-        {
-          "args": [
-            {
-              "allHistory": true,
-              "urls": []
-            }
-          ],
-          "event": "history.onVisitRemoved"
-        },
         {
           "args": [
             {
@@ -217,7 +209,13 @@
       "note": "after removeHistory",
       "value": {
         "cookies": [],
-        "history": []
+        "history": [],
+        "history.onVisitRemoved": [
+          {
+            "allHistory": true,
+            "urls": []
+          }
+        ]
       }
     },
     {
@@ -263,7 +261,8 @@
         "history": [
           "http://bd1.test/",
           "http://bd2.test/"
-        ]
+        ],
+        "history.onVisitRemoved": []
       }
     },
     {
@@ -359,7 +358,8 @@
         "history": [
           "http://bd1.test/",
           "http://bd2.test/"
-        ]
+        ],
+        "history.onVisitRemoved": []
       }
     },
     {
@@ -385,7 +385,8 @@
         "history": [
           "http://bd1.test/",
           "http://bd2.test/"
-        ]
+        ],
+        "history.onVisitRemoved": []
       }
     },
     {
@@ -441,18 +442,6 @@
             }
           ],
           "event": "cookies.onChanged"
-        },
-        {
-          "args": [
-            {
-              "allHistory": false,
-              "urls": [
-                "http://bd1.test/",
-                "http://bd2.test/"
-              ]
-            }
-          ],
-          "event": "history.onVisitRemoved"
         }
       ],
       "result": null
@@ -461,7 +450,16 @@
       "note": "since an hour ago",
       "value": {
         "cookies": [],
-        "history": []
+        "history": [],
+        "history.onVisitRemoved": [
+          {
+            "allHistory": false,
+            "urls": [
+              "http://bd1.test/",
+              "http://bd2.test/"
+            ]
+          }
+        ]
       }
     },
     {
@@ -600,17 +598,6 @@
         }
       ],
       "call": "browsingData.remove",
-      "events": [
-        {
-          "args": [
-            {
-              "allHistory": true,
-              "urls": []
-            }
-          ],
-          "event": "history.onVisitRemoved"
-        }
-      ],
       "result": null
     },
     {
@@ -620,7 +607,13 @@
           "bd1.test",
           "bd2.test"
         ],
-        "history": []
+        "history": [],
+        "history.onVisitRemoved": [
+          {
+            "allHistory": true,
+            "urls": []
+          }
+        ]
       }
     },
     {
@@ -636,17 +629,6 @@
         }
       ],
       "call": "browsingData.remove",
-      "events": [
-        {
-          "args": [
-            {
-              "allHistory": true,
-              "urls": []
-            }
-          ],
-          "event": "history.onVisitRemoved"
-        }
-      ],
       "result": null
     },
     {
@@ -656,7 +638,13 @@
           "bd1.test",
           "bd2.test"
         ],
-        "history": []
+        "history": [],
+        "history.onVisitRemoved": [
+          {
+            "allHistory": true,
+            "urls": []
+          }
+        ]
       }
     },
     {
@@ -672,17 +660,6 @@
         }
       ],
       "call": "browsingData.remove",
-      "events": [
-        {
-          "args": [
-            {
-              "allHistory": true,
-              "urls": []
-            }
-          ],
-          "event": "history.onVisitRemoved"
-        }
-      ],
       "result": null
     },
     {
@@ -692,7 +669,13 @@
           "bd1.test",
           "bd2.test"
         ],
-        "history": []
+        "history": [],
+        "history.onVisitRemoved": [
+          {
+            "allHistory": true,
+            "urls": []
+          }
+        ]
       }
     },
     {
@@ -746,15 +729,6 @@
             }
           ],
           "event": "cookies.onChanged"
-        },
-        {
-          "args": [
-            {
-              "allHistory": true,
-              "urls": []
-            }
-          ],
-          "event": "history.onVisitRemoved"
         },
         {
           "args": [
@@ -967,7 +941,13 @@
         "cookies": [
           "bd2.test"
         ],
-        "history": []
+        "history": [],
+        "history.onVisitRemoved": [
+          {
+            "allHistory": true,
+            "urls": []
+          }
+        ]
       }
     },
     {
@@ -1008,7 +988,8 @@
       "note": "after removeCookies for https://bd2.test",
       "value": {
         "cookies": [],
-        "history": []
+        "history": [],
+        "history.onVisitRemoved": []
       }
     },
     {
@@ -1019,6 +1000,248 @@
         }
       ],
       "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "changed",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "same",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "untouched",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "changed",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "changed",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v2"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "same",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "same",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "changed",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v2"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "cookies left after removing those created since before the overwrites",
+      "value": [
+        "same",
+        "untouched"
+      ]
+    },
+    {
+      "args": [
+        {},
+        {
+          "cookies": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "untouched",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "same",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "v1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
       "result": null
     },
     {

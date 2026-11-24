@@ -255,7 +255,7 @@
             "id": "$self",
             "origin": null,
             "tabId": null,
-            "url": "chrome-extension://$ext/sw.js"
+            "url": "chrome-extension://$ext1/sw.js"
           },
           "who": "page"
         },
@@ -292,7 +292,7 @@
             "id": "$self",
             "origin": null,
             "tabId": null,
-            "url": "chrome-extension://$ext/sw.js"
+            "url": "chrome-extension://$ext1/sw.js"
           },
           "who": "page"
         },
@@ -305,7 +305,7 @@
             "id": "$self",
             "origin": null,
             "tabId": null,
-            "url": "chrome-extension://$ext/sw.js"
+            "url": "chrome-extension://$ext1/sw.js"
           },
           "who": "page"
         },
@@ -324,7 +324,7 @@
             "id": "$self",
             "origin": null,
             "tabId": null,
-            "url": "chrome-extension://$ext/sw.js"
+            "url": "chrome-extension://$ext1/sw.js"
           },
           "who": "page"
         },
@@ -354,7 +354,7 @@
             "id": "$self",
             "origin": null,
             "tabId": null,
-            "url": "chrome-extension://$ext/sw.js"
+            "url": "chrome-extension://$ext1/sw.js"
           },
           "who": "page"
         },

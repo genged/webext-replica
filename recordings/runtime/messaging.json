@@ -135,7 +135,7 @@
     },
     {
       "args": [
-        "$ext",
+        "$ext1",
         {
           "op": "echo",
           "value": "own id"

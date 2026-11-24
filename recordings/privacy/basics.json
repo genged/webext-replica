@@ -1807,6 +1807,111 @@
     {
       "args": [
         {
+          "value": [
+            {}
+          ]
+        }
+      ],
+      "call": "privacy.services.autofillSettings.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "value": [
+            {
+              "urlPattern": "https://a.test/*"
+            }
+          ]
+        }
+      ],
+      "call": "privacy.services.autofillSettings.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "value": [
+            {
+              "blockedTypes": [
+                "payments"
+              ],
+              "extra": 1,
+              "urlPattern": "https://a.test/*"
+            }
+          ]
+        }
+      ],
+      "call": "privacy.services.autofillSettings.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillSettings.clear",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "privacy.network.networkPredictionEnabled.get",
+      "error": "Error in invocation of types.ChromeSetting.get(object details, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "privacy.network.networkPredictionEnabled.clear",
+      "error": "Error in invocation of types.ChromeSetting.clear(object details, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "bogus": 1
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.get",
+      "error": "Error in invocation of types.ChromeSetting.get(object details, optional function callback): Error at parameter 'details': Unexpected property: 'bogus'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "scope": "nope",
+          "value": false
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "bogus": 1,
+          "value": false
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "scope": "nope"
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.clear",
+      "error": "Error in invocation of types.ChromeSetting.clear(object details, optional function callback): Error at parameter 'details': Error at property 'scope': Value must be one of incognito_persistent, incognito_session_only, regular, regular_only.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
           "value": true
         }
       ],

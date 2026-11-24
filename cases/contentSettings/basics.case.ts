@@ -60,6 +60,20 @@ export default defineCase('contentSettings/basics', async (chrome, t) => {
   await t.attempt(() => cs.images.clear({ scope: 'incognito_session_only' }));
   await t.attempt(() => cs.images.set({ primaryPattern: 'https://a.test/*', setting: 'block', resourceIdentifier: { id: 'x' } }));
 
+  // Which argument error comes first.
+  await t.attempt(() => cs.images.set({ setting: 'nope' }));
+  await t.attempt(() => cs.images.set({ primaryPattern: 'https://a.test/*', setting: 'block', bogus: 1 }));
+  await t.attempt(() => cs.images.set({ primaryPattern: 'https://a.test/*', setting: 'nope', bogus: 1 }));
+  await t.attempt(() => cs.images.set({ primaryPattern: 'https://a.test/*', setting: undefined }));
+  await t.attempt(() => cs.images.set({ primaryPattern: 'not a pattern', setting: 'nope' }));
+  await t.attempt(() => cs.images.get({}));
+  await t.attempt(() => cs.images.clear());
+  // Deprecated types with bad patterns and incognito.
+  await t.attempt(() => cs.fullscreen.set({ primaryPattern: 'not a pattern', setting: 'allow' }));
+  await t.attempt(() => cs.fullscreen.set({ primaryPattern: 'https://a.test/*', setting: 'nope' }));
+  await t.attempt(() => cs.fullscreen.get({ primaryUrl: 'not a url' }));
+  await t.attempt(() => cs.fullscreen.get({ primaryUrl: 'https://a.test/', incognito: true }));
+
   await t.quiet(async () => {
     for (const k of TYPES) await cs[k].clear({});
   });
