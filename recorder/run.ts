@@ -259,6 +259,17 @@ async function focusedWindow(extensionName: string) {
 
 async function hostAction(extensionName: string, action: { op: string; [k: string]: unknown }) {
   const id = new URL(origins.get(extensionName)!).host;
+  if (action.op === 'type') {
+    xinput ??= await XInput.open();
+    const w = await focusedWindow(extensionName);
+    await xinput.move(w.left + w.width / 2, w.top + w.height / 2);
+    for (const ch of action.text as string) {
+      await xinput.press(ch === ' ' ? 'space' : ch);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
   if (action.op === 'keys') {
     xinput ??= await XInput.open();
     // No window manager under Xvfb: the keyboard goes to the window under the pointer.

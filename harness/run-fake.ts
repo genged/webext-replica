@@ -84,7 +84,13 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
         contextMenuKeys(b, parts.menus, parts.strip, action.keys);
         await b.settle();
       } else if (action.op === 'keys') {
-        pressShortcut(b, parts.ui, parts.strip, action.keys);
+        // Ctrl+L focuses the address bar; keys then go to it (omnibox/input).
+        if (action.keys.toLowerCase() === 'control+l') b.omnibox!.focus();
+        else if (b.omnibox!.focused) b.omnibox!.key(action.keys);
+        else pressShortcut(b, parts.ui, parts.strip, action.keys);
+        await b.settle();
+      } else if (action.op === 'type') {
+        if (b.omnibox!.focused) b.omnibox!.type(action.text);
         await b.settle();
       } else if (action.op === 'setPolicy') {
         setManagedPolicy(b, parts.storage, action.values, managedSchema(b));

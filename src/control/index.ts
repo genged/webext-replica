@@ -389,6 +389,28 @@ export class Replica {
       this.browser.idle?.set(state);
       await this.settle();
     },
+    /**
+     * The user types into the address bar (chrome.omnibox), as recorded in omnibox/input:
+     * `type('rx hello')` focuses the bar, types the keyword, a space and the text. Then
+     * `key('Return')` enters it ('Alt+Return' in a new tab), `key('Escape')` cancels,
+     * `key('Down')` moves to the extension's next suggestion, `key('Shift+Delete')` deletes
+     * the selected deletable one, `key('BackSpace')` edits.
+     */
+    omnibox: {
+      type: async (text: string) => {
+        const box = this.browser.omnibox!;
+        if (!(this.browser.manifest.omnibox as { keyword?: string } | undefined)?.keyword) {
+          throw new Error('replica.user.omnibox: the manifest has no "omnibox": { "keyword": … }');
+        }
+        if (!box.focused) box.focus();
+        box.type(text);
+        await this.settle();
+      },
+      key: async (key: 'Return' | 'Alt+Return' | 'Escape' | 'Down' | 'Shift+Delete' | 'BackSpace') => {
+        this.browser.omnibox!.key(key);
+        await this.settle();
+      },
+    },
     /** Run code as if the user just clicked something (permissions.request needs this). */
     gesture: async <T>(fn: () => T | Promise<T>): Promise<T> => this.browser.contexts.withGesture(async () => await fn()),
     closeNotification: async (id: string) => {

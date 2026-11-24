@@ -6,7 +6,11 @@ const strip = (v: any): any => {
   if (Array.isArray(v)) return v.map(strip);
   if (v && typeof v === 'object') {
     const o: any = {};
-    for (const [k, x] of Object.entries(v)) if (k !== 'description' && k !== 'deprecated' && k !== 'source') o[k] = strip(x);
+    for (const [k, x] of Object.entries(v)) {
+      // Doc strings go; a property *named* description (omnibox's SuggestResult) stays.
+      if ((k === 'description' || k === 'deprecated') && typeof x !== 'object') continue;
+      if (k !== 'source') o[k] = strip(x);
+    }
     return o;
   }
   return v;

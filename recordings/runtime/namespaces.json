@@ -25,6 +25,7 @@
         "management",
         "notifications",
         "offscreen",
+        "omnibox",
         "permissions",
         "runtime",
         "scripting",
@@ -293,6 +294,18 @@
           "closeDocument",
           "createDocument",
           "hasDocument"
+        ],
+        "omnibox": [
+          "DescriptionStyleType",
+          "OnInputEnteredDisposition",
+          "onActionExecuted",
+          "onDeleteSuggestion",
+          "onInputCancelled",
+          "onInputChanged",
+          "onInputEntered",
+          "onInputStarted",
+          "sendSuggestions",
+          "setDefaultSuggestion"
         ],
         "permissions": [
           "addHostAccessRequest",

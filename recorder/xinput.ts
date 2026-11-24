@@ -44,6 +44,8 @@ const KEYSYMS: Record<string, number> = {
   left: 0xff51,
   right: 0xff53,
   space: 0x20,
+  backspace: 0xff08,
+  delete: 0xffff,
 };
 
 const pad4 = (n: number) => (4 - (n % 4)) % 4;

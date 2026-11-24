@@ -55,6 +55,9 @@
     "<all_urls>"
   ],
   "options_page": "options.html",
+  "omnibox": {
+    "keyword": "rx"
+  },
   "default_locale": "en",
   "side_panel": {
     "default_path": "panel.html"
