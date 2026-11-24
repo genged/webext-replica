@@ -372,6 +372,418 @@ export const behaviors = {
       "commands/press"
     ]
   },
+  "contentSettings.automaticDownloads.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.automaticDownloads.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.automaticDownloads.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.automaticDownloads.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.autoVerify.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.autoVerify.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.autoVerify.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.autoVerify.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.camera.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.camera.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.camera.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.camera.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.clipboard.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.clipboard.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.clipboard.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.clipboard.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.cookies.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.cookies.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.cookies.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.cookies.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.fullscreen.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.fullscreen.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.fullscreen.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.fullscreen.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.images.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.images.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type",
+      "contentSettings/patterns"
+    ]
+  },
+  "contentSettings.images.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.images.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type",
+      "contentSettings/patterns"
+    ]
+  },
+  "contentSettings.javascript.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.javascript.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.javascript.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.javascript.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.location.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.location.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.location.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.location.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.microphone.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.microphone.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.microphone.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.microphone.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.mouselock.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.mouselock.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.mouselock.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.mouselock.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.notifications.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.notifications.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.notifications.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.notifications.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.plugins.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.plugins.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.plugins.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.plugins.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.popups.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.popups.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.popups.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.popups.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.sound.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.sound.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.sound.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.sound.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.unsandboxedPlugins.clear": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.unsandboxedPlugins.get": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/basics",
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.unsandboxedPlugins.getResourceIdentifiers": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
+  "contentSettings.unsandboxedPlugins.set": {
+    "status": "verified",
+    "cases": [
+      "contentSettings/each-type"
+    ]
+  },
   "contextMenus.create": {
     "status": "verified",
     "cases": [
@@ -1084,6 +1496,528 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "permissions/basics"
+    ]
+  },
+  "privacy.network.networkPredictionEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.network.networkPredictionEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.network.networkPredictionEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.network.networkPredictionEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.network.webRTCIPHandlingPolicy.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.network.webRTCIPHandlingPolicy.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.network.webRTCIPHandlingPolicy.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.network.webRTCIPHandlingPolicy.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.alternateErrorPagesEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.alternateErrorPagesEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.alternateErrorPagesEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.alternateErrorPagesEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillAddressEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillAddressEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillAddressEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillAddressEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillCreditCardEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillCreditCardEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillCreditCardEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillCreditCardEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillSettings.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillSettings.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillSettings.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.autofillSettings.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.passwordSavingEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.passwordSavingEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.passwordSavingEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.passwordSavingEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.safeBrowsingEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.safeBrowsingEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.safeBrowsingEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.safeBrowsingEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.safeBrowsingExtendedReportingEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.safeBrowsingExtendedReportingEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.safeBrowsingExtendedReportingEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.safeBrowsingExtendedReportingEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.searchSuggestEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.searchSuggestEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.searchSuggestEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.searchSuggestEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.spellingServiceEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.spellingServiceEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.spellingServiceEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.spellingServiceEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.translationServiceEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.translationServiceEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.translationServiceEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.services.translationServiceEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.adMeasurementEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.adMeasurementEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.adMeasurementEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.adMeasurementEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.doNotTrackEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.doNotTrackEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.doNotTrackEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.doNotTrackEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.fledgeEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.fledgeEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.fledgeEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.fledgeEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.hyperlinkAuditingEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.hyperlinkAuditingEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.hyperlinkAuditingEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.hyperlinkAuditingEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.referrersEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.referrersEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.referrersEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.referrersEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.thirdPartyCookiesAllowed.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.thirdPartyCookiesAllowed.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.thirdPartyCookiesAllowed.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.thirdPartyCookiesAllowed.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.topicsEnabled.clear": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.topicsEnabled.get": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.topicsEnabled.onChange": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "privacy.websites.topicsEnabled.set": {
+    "status": "verified",
+    "cases": [
+      "privacy/basics"
+    ]
+  },
+  "readingList.addEntry": {
+    "status": "verified",
+    "cases": [
+      "readingList/basics"
+    ]
+  },
+  "readingList.onEntryAdded": {
+    "status": "verified",
+    "cases": [
+      "readingList/basics"
+    ]
+  },
+  "readingList.onEntryRemoved": {
+    "status": "verified",
+    "cases": [
+      "readingList/basics"
+    ]
+  },
+  "readingList.onEntryUpdated": {
+    "status": "verified",
+    "cases": [
+      "readingList/basics"
+    ]
+  },
+  "readingList.query": {
+    "status": "verified",
+    "cases": [
+      "readingList/basics"
+    ]
+  },
+  "readingList.removeEntry": {
+    "status": "verified",
+    "cases": [
+      "readingList/basics"
+    ]
+  },
+  "readingList.updateEntry": {
+    "status": "verified",
+    "cases": [
+      "readingList/basics"
     ]
   },
   "runtime.connect": {

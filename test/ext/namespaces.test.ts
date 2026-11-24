@@ -27,9 +27,9 @@ test('the chrome keys match what Chrome shows a minimal extension', () => {
 });
 
 test('nested namespaces and setting objects fail loudly too', () => {
-  const r = createReplica({ manifest: manifest(['system.cpu', 'privacy']) });
+  const r = createReplica({ manifest: manifest(['system.cpu', 'proxy']) });
   expect(() => r.chrome.system.cpu.getInfo()).toThrow(/chrome\.system\.cpu\.getInfo is not supported/);
-  expect(() => (r.chrome.privacy.network as any).webRTCIPHandlingPolicy).toThrow(/chrome\.privacy\.network\.webRTCIPHandlingPolicy is not supported/);
+  expect(() => (r.chrome.proxy.settings as any).get).toThrow(/chrome\.proxy\.settings\.get is not supported/);
 });
 
 test('i18n is always there (no permission needed); detectLanguage is not implemented', () => {

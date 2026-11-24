@@ -23,6 +23,7 @@
           "alarms",
           "bookmarks",
           "browsingData",
+          "contentSettings",
           "contextMenus",
           "cookies",
           "declarativeNetRequest",
@@ -38,6 +39,8 @@
           "nativeMessaging",
           "notifications",
           "offscreen",
+          "privacy",
+          "readingList",
           "scripting",
           "sessions",
           "sidePanel",
@@ -66,10 +69,13 @@
         "Read and change your browsing history on all your signed-in devices",
         "Display notifications",
         "Read and change your bookmarks",
+        "Read and change entries in the reading list",
         "Manage your downloads",
         "Open downloaded files",
+        "Change and grant access to features such as geolocation, microphone, camera, cookies, etc., for all your websites and extensions, including this extension.",
         "Manage your apps, extensions, and themes",
         "Communicate with cooperating native applications",
+        "Change your privacy-related settings",
         "View and manage your tab groups"
       ]
     }

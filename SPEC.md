@@ -51,8 +51,8 @@ the data it changes is not observable behavior:
   (the renderer's process ID, assigned by the OS) becomes `$process`
   (`webNavigation/events`).
 - `lastAccessed` is dropped from tabs (a timestamp). An alarm's `scheduledTime` becomes
-  `$time`, and so do the `when` passed to `alarms.create` and browsingData's `since`
-  (except `0`). Cases that care about times record them relative to `t.now()`.
+  `$time`, and so do the `when` passed to `alarms.create`, browsingData's `since`
+  (except `0`), and a reading list entry's `creationTime` and `lastUpdateTime`. Cases that care about times record them relative to `t.now()`.
 - Window `left/top/width/height` and tab `width/height` are dropped. They depend on the
   host display: headless Chrome reports 800×600 for a new window, then resizes it.
 - Strings over 200 characters are recorded as length plus FNV-1a hash.
@@ -169,6 +169,26 @@ same top-level worker script (`harness/worker-script.ts`).
   and any scheme: `http://sub.bd1.test/` removes `bd1.test`'s cookies and its subdomains'.
   Filtering history by origin fails with `At least one data type doesn't support filtering by
   origin.`; both lists at once fail too (`browsingData/basics`).
+
+**Reading list, content settings, privacy**
+- `readingList` keeps one entry per URL (http and https only), listed in URL-string order.
+  Adding an entry as read fires `onEntryAdded` with `hasBeenRead: false`, then
+  `onEntryUpdated` (`readingList/basics`).
+- `contentSettings`: the most specific matching rule wins, whatever order the rules were set
+  in. Host comes first (an exact host, then a longer `*.domain`, then a shorter one, then
+  `*`), then an explicit port over none, then an explicit scheme over `*`. `<all_urls>` and
+  `*://*/*` are the same rule. A wildcard scheme covers `file://` but not `chrome://`. Only
+  `cookies` takes a secondary pattern (`contentSettings/patterns`, `contentSettings/basics`).
+- A content setting value outside its type's enum, or a `privacy` value of the wrong type,
+  fails synchronously in the binding: `Invalid invocation: Error at property 'setting': …`
+  for content settings, a bare `Invalid invocation` for privacy.
+- `privacy` settings report `controllable_by_this_extension` until set, then
+  `controlled_by_this_extension`. `onChange` fires whenever the value *or* the level of
+  control changes, so setting the current value fires once and setting it again doesn't.
+  Without incognito access, `set` with an incognito scope and `get({incognito: true})`
+  fail, while `clear` with one succeeds, here and in `contentSettings` (`privacy/basics`).
+- The replica keeps content settings and privacy settings but doesn't apply them to pages,
+  cookies or notifications.
 
 **Management**
 - Without the `management` permission a worker sees only `getSelf`,
@@ -384,6 +404,77 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `commands.getAll` | verified | commands/get-all |  |
 | `commands.onCommand` | verified | commands/press | Fired by `replica.user.pressCommand`. |
 
+### contentSettings
+
+64 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `contentSettings.automaticDownloads.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.automaticDownloads.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.automaticDownloads.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.automaticDownloads.set` | verified | contentSettings/each-type |  |
+| `contentSettings.autoVerify.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.autoVerify.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.autoVerify.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.autoVerify.set` | verified | contentSettings/each-type | Only `<all_urls>`: a site pattern fails. |
+| `contentSettings.camera.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.camera.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.camera.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.camera.set` | verified | contentSettings/each-type |  |
+| `contentSettings.clipboard.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.clipboard.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.clipboard.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.clipboard.set` | verified | contentSettings/each-type |  |
+| `contentSettings.cookies.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.cookies.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.cookies.getResourceIdentifiers` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.cookies.set` | verified | contentSettings/basics, contentSettings/each-type | The only type that takes a `secondaryPattern`; `session_only` is cookies-only. |
+| `contentSettings.fullscreen.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.fullscreen.get` | verified | contentSettings/basics, contentSettings/each-type | Deprecated type: answers undefined. |
+| `contentSettings.fullscreen.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.fullscreen.set` | verified | contentSettings/basics, contentSettings/each-type | Deprecated type: accepts any value and keeps nothing. |
+| `contentSettings.images.clear` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.images.get` | verified | contentSettings/basics, contentSettings/each-type, contentSettings/patterns |  |
+| `contentSettings.images.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.images.set` | verified | contentSettings/basics, contentSettings/each-type, contentSettings/patterns |  |
+| `contentSettings.javascript.clear` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.javascript.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.javascript.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.javascript.set` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.location.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.location.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.location.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.location.set` | verified | contentSettings/each-type |  |
+| `contentSettings.microphone.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.microphone.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.microphone.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.microphone.set` | verified | contentSettings/each-type |  |
+| `contentSettings.mouselock.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.mouselock.get` | verified | contentSettings/basics, contentSettings/each-type | Deprecated type: answers undefined. |
+| `contentSettings.mouselock.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.mouselock.set` | verified | contentSettings/each-type | Deprecated type: accepts any value and keeps nothing. |
+| `contentSettings.notifications.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.notifications.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.notifications.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.notifications.set` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.plugins.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.plugins.get` | verified | contentSettings/basics, contentSettings/each-type | Deprecated type: answers undefined. |
+| `contentSettings.plugins.getResourceIdentifiers` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.plugins.set` | verified | contentSettings/basics, contentSettings/each-type | Deprecated type: accepts any value and keeps nothing. |
+| `contentSettings.popups.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.popups.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.popups.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.popups.set` | verified | contentSettings/each-type |  |
+| `contentSettings.sound.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.sound.get` | verified | contentSettings/basics, contentSettings/each-type |  |
+| `contentSettings.sound.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.sound.set` | verified | contentSettings/each-type |  |
+| `contentSettings.unsandboxedPlugins.clear` | verified | contentSettings/each-type |  |
+| `contentSettings.unsandboxedPlugins.get` | verified | contentSettings/basics, contentSettings/each-type | Deprecated type: answers undefined. |
+| `contentSettings.unsandboxedPlugins.getResourceIdentifiers` | verified | contentSettings/each-type |  |
+| `contentSettings.unsandboxedPlugins.set` | verified | contentSettings/each-type | Deprecated type: accepts any value and keeps nothing. |
+
 ### contextMenus
 
 5 verified · 0 unverified · 0 unsupported
@@ -598,6 +689,107 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `permissions.remove` | verified | permissions/basics, permissions/user-grant |  |
 | `permissions.removeHostAccessRequest` | verified | permissions/host-access |  |
 | `permissions.request` | verified | permissions/basics |  |
+
+### privacy
+
+80 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `privacy.network.networkPredictionEnabled.clear` | verified | privacy/basics |  |
+| `privacy.network.networkPredictionEnabled.get` | verified | privacy/basics |  |
+| `privacy.network.networkPredictionEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.network.networkPredictionEnabled.set` | verified | privacy/basics |  |
+| `privacy.network.webRTCIPHandlingPolicy.clear` | verified | privacy/basics |  |
+| `privacy.network.webRTCIPHandlingPolicy.get` | verified | privacy/basics |  |
+| `privacy.network.webRTCIPHandlingPolicy.onChange` | verified | privacy/basics |  |
+| `privacy.network.webRTCIPHandlingPolicy.set` | verified | privacy/basics |  |
+| `privacy.services.alternateErrorPagesEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.alternateErrorPagesEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.alternateErrorPagesEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.alternateErrorPagesEnabled.set` | verified | privacy/basics |  |
+| `privacy.services.autofillAddressEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.autofillAddressEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.autofillAddressEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.autofillAddressEnabled.set` | verified | privacy/basics |  |
+| `privacy.services.autofillCreditCardEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.autofillCreditCardEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.autofillCreditCardEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.autofillCreditCardEnabled.set` | verified | privacy/basics |  |
+| `privacy.services.autofillEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.autofillEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.autofillEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.autofillEnabled.set` | verified | privacy/basics | Also sets `autofillCreditCardEnabled` and `autofillAddressEnabled` (their `onChange` first); `clear` releases only `autofillEnabled`. |
+| `privacy.services.autofillSettings.clear` | verified | privacy/basics |  |
+| `privacy.services.autofillSettings.get` | verified | privacy/basics |  |
+| `privacy.services.autofillSettings.onChange` | verified | privacy/basics |  |
+| `privacy.services.autofillSettings.set` | verified | privacy/basics |  |
+| `privacy.services.passwordSavingEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.passwordSavingEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.passwordSavingEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.passwordSavingEnabled.set` | verified | privacy/basics |  |
+| `privacy.services.safeBrowsingEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.safeBrowsingEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.safeBrowsingEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.safeBrowsingEnabled.set` | verified | privacy/basics |  |
+| `privacy.services.safeBrowsingExtendedReportingEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.safeBrowsingExtendedReportingEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.safeBrowsingExtendedReportingEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.safeBrowsingExtendedReportingEnabled.set` | verified | privacy/basics |  |
+| `privacy.services.searchSuggestEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.searchSuggestEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.searchSuggestEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.searchSuggestEnabled.set` | verified | privacy/basics |  |
+| `privacy.services.spellingServiceEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.spellingServiceEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.spellingServiceEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.spellingServiceEnabled.set` | verified | privacy/basics |  |
+| `privacy.services.translationServiceEnabled.clear` | verified | privacy/basics |  |
+| `privacy.services.translationServiceEnabled.get` | verified | privacy/basics |  |
+| `privacy.services.translationServiceEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.services.translationServiceEnabled.set` | verified | privacy/basics |  |
+| `privacy.websites.adMeasurementEnabled.clear` | verified | privacy/basics |  |
+| `privacy.websites.adMeasurementEnabled.get` | verified | privacy/basics |  |
+| `privacy.websites.adMeasurementEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.websites.adMeasurementEnabled.set` | verified | privacy/basics | Privacy Sandbox: `true` fails ("Extensions aren’t allowed to enable Privacy Sandbox APIs."); `false` takes control. |
+| `privacy.websites.doNotTrackEnabled.clear` | verified | privacy/basics |  |
+| `privacy.websites.doNotTrackEnabled.get` | verified | privacy/basics |  |
+| `privacy.websites.doNotTrackEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.websites.doNotTrackEnabled.set` | verified | privacy/basics |  |
+| `privacy.websites.fledgeEnabled.clear` | verified | privacy/basics |  |
+| `privacy.websites.fledgeEnabled.get` | verified | privacy/basics |  |
+| `privacy.websites.fledgeEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.websites.fledgeEnabled.set` | verified | privacy/basics | Privacy Sandbox: `true` fails ("Extensions aren’t allowed to enable Privacy Sandbox APIs."); `false` takes control. |
+| `privacy.websites.hyperlinkAuditingEnabled.clear` | verified | privacy/basics |  |
+| `privacy.websites.hyperlinkAuditingEnabled.get` | verified | privacy/basics |  |
+| `privacy.websites.hyperlinkAuditingEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.websites.hyperlinkAuditingEnabled.set` | verified | privacy/basics |  |
+| `privacy.websites.referrersEnabled.clear` | verified | privacy/basics |  |
+| `privacy.websites.referrersEnabled.get` | verified | privacy/basics |  |
+| `privacy.websites.referrersEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.websites.referrersEnabled.set` | verified | privacy/basics |  |
+| `privacy.websites.thirdPartyCookiesAllowed.clear` | verified | privacy/basics |  |
+| `privacy.websites.thirdPartyCookiesAllowed.get` | verified | privacy/basics |  |
+| `privacy.websites.thirdPartyCookiesAllowed.onChange` | verified | privacy/basics |  |
+| `privacy.websites.thirdPartyCookiesAllowed.set` | verified | privacy/basics |  |
+| `privacy.websites.topicsEnabled.clear` | verified | privacy/basics |  |
+| `privacy.websites.topicsEnabled.get` | verified | privacy/basics |  |
+| `privacy.websites.topicsEnabled.onChange` | verified | privacy/basics |  |
+| `privacy.websites.topicsEnabled.set` | verified | privacy/basics | Privacy Sandbox: `true` fails ("Extensions aren’t allowed to enable Privacy Sandbox APIs."); `false` takes control. |
+
+### readingList
+
+7 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `readingList.addEntry` | verified | readingList/basics | http(s) URLs only. With `hasBeenRead: true`: `onEntryAdded` (unread), then `onEntryUpdated`. |
+| `readingList.onEntryAdded` | verified | readingList/basics |  |
+| `readingList.onEntryRemoved` | verified | readingList/basics |  |
+| `readingList.onEntryUpdated` | verified | readingList/basics |  |
+| `readingList.query` | verified | readingList/basics | Sorted by URL string. `url` matches the normalized URL exactly; `title` is case-sensitive. |
+| `readingList.removeEntry` | verified | readingList/basics |  |
+| `readingList.updateEntry` | verified | readingList/basics | Read state bumps `lastUpdateTime`; a title doesn't. No change: no event. |
 
 ### runtime
 
@@ -864,4 +1056,4 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`
+`accessibilityFeatures`, `audio`, `browserAction`, `certificateProvider`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `proxy`, `publicSuffix`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

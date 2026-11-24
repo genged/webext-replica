@@ -36,7 +36,10 @@
     "downloads.open",
     "management",
     "topSites",
-    "browsingData"
+    "browsingData",
+    "readingList",
+    "contentSettings",
+    "privacy"
   ],
   "action": {
     "default_title": "recorder"
