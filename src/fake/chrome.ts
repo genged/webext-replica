@@ -30,6 +30,7 @@ import { MenuState, createCommandsApi, createContextMenusApi, createSidePanelApi
 import { createManagementApi } from './management.js';
 import { createTopSitesApi } from './topsites.js';
 import { createBrowsingDataApi } from './browsingdata.js';
+import { createOmniboxApi } from './omnibox.js';
 
 export interface FakeParts {
   strip: TabStrip;
@@ -196,7 +197,7 @@ export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
   'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts', 'extension',
-  'management', 'topSites', 'browsingData',
+  'management', 'topSites', 'browsingData', 'omnibox',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -224,6 +225,7 @@ export const FIRED_EVENTS = new Set([
   'history.onVisited', 'history.onVisitRemoved', 'sessions.onChanged', 'idle.onStateChanged',
   'tabGroups.onCreated', 'tabGroups.onUpdated', 'tabGroups.onMoved', 'tabGroups.onRemoved',
   'management.onEnabled', 'management.onDisabled',
+  'omnibox.onInputStarted', 'omnibox.onInputChanged', 'omnibox.onInputEntered', 'omnibox.onInputCancelled', 'omnibox.onDeleteSuggestion',
 ]);
 
 function fillFromSchema(b: Browser, ns: string, impl: Record<string, unknown>) {
@@ -321,6 +323,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.management = fillFromSchema(b, 'management', merge(enums('management'), createManagementApi(b)));
   c.topSites = fillFromSchema(b, 'topSites', createTopSitesApi(b));
   c.browsingData = fillFromSchema(b, 'browsingData', createBrowsingDataApi(b));
+  c.omnibox = fillFromSchema(b, 'omnibox', merge(enums('omnibox'), createOmniboxApi(b)));
 
   // Every other namespace @types/chrome declares exists, unimplemented (UnsupportedError).
   for (const [typedName, surface] of Object.entries(namespaceSurface)) {

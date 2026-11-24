@@ -170,6 +170,7 @@ export class Browser {
   /** Hooks into profile data for chrome.browsingData (set by the cookies, history and downloads APIs). */
   cookieStore?: { removeWhere(pred: (c: { domain: string; created: number }) => boolean): void };
   historyStore?: { removeSince(since: number): void };
+  omnibox?: import('./omnibox.js').Omnibox;
   downloadStore?: { eraseSince(since: number): void };
   /** The most visited sites (replica.seed.topSites); unset: Chrome's prepopulated list. */
   topSites?: chrome.topSites.MostVisitedURL[];

@@ -140,6 +140,8 @@ function parse(ns: string, spec: Spec, v: unknown): unknown {
     }
     case 'string': {
       if (typeof v !== 'string') throw typeErr();
+      // omnibox/default-suggestion: an empty description fails the schema's minLength.
+      if (typeof s.minLength === 'number' && v.length < s.minLength) throw new ParseError(`String must have at least ${s.minLength} characters; found ${v.length}.`);
       if (s.enum) {
         const values: string[] = s.enum.map((e: any) => (typeof e === 'string' ? e : e.name));
         if (!values.includes(v)) throw new ParseError(`Value must be one of ${[...values].sort().join(', ')}.`);

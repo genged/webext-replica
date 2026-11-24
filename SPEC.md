@@ -569,6 +569,21 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `offscreen.createDocument` | verified | offscreen/document |  |
 | `offscreen.hasDocument` | verified | offscreen/document |  |
 
+### omnibox
+
+6 verified · 0 unverified · 2 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `omnibox.onActionExecuted` | unsupported | — | Fires for a suggestion's action buttons; not recorded. |
+| `omnibox.onDeleteSuggestion` | verified | omnibox/input | Shift+Delete on a selected `deletable` suggestion; the text is its description without markup (`replica.user.omnibox.key`). |
+| `omnibox.onInputCancelled` | verified | omnibox/input | Escape, Down (moving to a suggestion ends the session), and Enter, which fires it just before `onInputEntered`. |
+| `omnibox.onInputChanged` | verified | omnibox/input | Each edit after "keyword ". The `suggest` callback's suggestions are what Down and Enter pick from. |
+| `omnibox.onInputEntered` | verified | omnibox/input | Enter: `currentTab`; Alt+Enter: `newForegroundTab`. After Down, the suggestion's `content`. |
+| `omnibox.onInputStarted` | verified | omnibox/input | With the first character after "keyword " (the keyword and space alone fire nothing), just before the first `onInputChanged`. |
+| `omnibox.sendSuggestions` | unsupported | — | The internal call behind `onInputChanged`'s `suggest` callback. |
+| `omnibox.setDefaultSuggestion` | verified | omnibox/default-suggestion, omnibox/input | The description must be well-formed XML (a bare `&` or an unclosed element fails, with libxml2's message). |
+
 ### permissions
 
 8 verified · 0 unverified · 0 unsupported
@@ -849,4 +864,4 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`
+`accessibilityFeatures`, `audio`, `browserAction`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

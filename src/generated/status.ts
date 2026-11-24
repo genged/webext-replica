@@ -990,6 +990,51 @@ export const behaviors = {
       "offscreen/document"
     ]
   },
+  "omnibox.onActionExecuted": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "omnibox.onDeleteSuggestion": {
+    "status": "verified",
+    "cases": [
+      "omnibox/input"
+    ]
+  },
+  "omnibox.onInputCancelled": {
+    "status": "verified",
+    "cases": [
+      "omnibox/input"
+    ]
+  },
+  "omnibox.onInputChanged": {
+    "status": "verified",
+    "cases": [
+      "omnibox/input"
+    ]
+  },
+  "omnibox.onInputEntered": {
+    "status": "verified",
+    "cases": [
+      "omnibox/input"
+    ]
+  },
+  "omnibox.onInputStarted": {
+    "status": "verified",
+    "cases": [
+      "omnibox/input"
+    ]
+  },
+  "omnibox.sendSuggestions": {
+    "status": "unsupported",
+    "cases": []
+  },
+  "omnibox.setDefaultSuggestion": {
+    "status": "verified",
+    "cases": [
+      "omnibox/default-suggestion",
+      "omnibox/input"
+    ]
+  },
   "permissions.addHostAccessRequest": {
     "status": "verified",
     "cases": [
