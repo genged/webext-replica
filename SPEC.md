@@ -51,8 +51,8 @@ the data it changes is not observable behavior:
   (the renderer's process ID, assigned by the OS) becomes `$process`
   (`webNavigation/events`).
 - `lastAccessed` is dropped from tabs (a timestamp). An alarm's `scheduledTime` becomes
-  `$time`, and so does the `when` passed to `alarms.create`. Cases that care about
-  times record them relative to `t.now()`.
+  `$time`, and so do the `when` passed to `alarms.create` and browsingData's `since`
+  (except `0`). Cases that care about times record them relative to `t.now()`.
 - Window `left/top/width/height` and tab `width/height` are dropped. They depend on the
   host display: headless Chrome reports 800×600 for a new window, then resizes it.
 - Strings over 200 characters are recorded as length plus FNV-1a hash.
@@ -161,6 +161,14 @@ same top-level worker script (`harness/worker-script.ts`).
   injects a fresh one (`content/sender-and-navigation`).
 - Content-script match patterns appear in `permissions.getAll().origins`
   (`permissions/basics`).
+
+**Browsing data**
+- `browsingData.remove` and its shortcuts remove cookies (only with `originTypes.unprotectedWeb`,
+  the default), history (whatever `originTypes` say) and downloads, created or visited at or
+  after `since`. An origin in `origins`/`excludeOrigins` covers its whole registrable domain
+  and any scheme: `http://sub.bd1.test/` removes `bd1.test`'s cookies and its subdomains'.
+  Filtering history by origin fails with `At least one data type doesn't support filtering by
+  origin.`; both lists at once fail too (`browsingData/basics`).
 
 **Management**
 - Without the `management` permission a worker sees only `getSelf`,
@@ -344,6 +352,29 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `bookmarks.search` | verified | bookmarks/tree |  |
 | `bookmarks.update` | verified | bookmarks/tree |  |
 
+### browsingData
+
+16 verified · 0 unverified · 0 unsupported
+
+| Behavior | Status | Evidence (cases) | Notes |
+| --- | --- | --- | --- |
+| `browsingData.remove` | verified | browsingData/basics | Removes cookies, history and downloads; other types succeed with nothing to remove. An origin covers its registrable domain, approximated as the last two labels (no public suffix list). |
+| `browsingData.removeAppcache` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeCache` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeCacheStorage` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeCookies` | verified | browsingData/basics | Only with `originTypes.unprotectedWeb` (the default). Each cookie: `onChanged` with `cause: "explicit"`, in creation order. |
+| `browsingData.removeDownloads` | verified | browsingData/basics | Erases downloads started since `since` (`downloads.onErased`). |
+| `browsingData.removeFileSystems` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeFormData` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeHistory` | verified | browsingData/basics | Ignores `originTypes`. `since` 0: `onVisitRemoved {allHistory: true}`; otherwise the URLs left without visits, and no event if none. |
+| `browsingData.removeIndexedDB` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeLocalStorage` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removePasswords` | verified | browsingData/basics | Refused: "Requested data type is deprecated." |
+| `browsingData.removePluginData` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeServiceWorkers` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeWebSQL` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.settings` | verified | browsingData/basics | The Clear browsing data dialog's defaults: the last hour, form data, passwords and plugin data off. |
+
 ### commands
 
 2 verified · 0 unverified · 0 unsupported
@@ -375,7 +406,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `cookies.getAll` | verified | cookies/basics |  |
 | `cookies.getAllCookieStores` | verified | cookies/basics |  |
 | `cookies.getPartitionKey` | verified | cookies/partition-key | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
-| `cookies.onChanged` | verified | cookies/basics |  |
+| `cookies.onChanged` | verified | browsingData/basics, cookies/basics |  |
 | `cookies.remove` | verified | cookies/basics |  |
 | `cookies.set` | verified | cookies/basics |  |
 
@@ -414,7 +445,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `downloads.onChanged` | verified | downloads/basics |  |
 | `downloads.onCreated` | verified | downloads/basics |  |
 | `downloads.onDeterminingFilename` | verified | downloads/extras | Not recorded yet. |
-| `downloads.onErased` | verified | downloads/basics, downloads/extras |  |
+| `downloads.onErased` | verified | browsingData/basics, downloads/basics, downloads/extras |  |
 | `downloads.open` | verified | downloads/extras | Opens the file in the OS (needs a user gesture). |
 | `downloads.pause` | verified | downloads/basics |  |
 | `downloads.removeFile` | verified | downloads/basics, downloads/extras |  |
@@ -449,7 +480,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `history.deleteUrl` | verified | history/basics |  |
 | `history.getVisits` | verified | history/basics |  |
 | `history.onVisited` | verified | history/basics |  |
-| `history.onVisitRemoved` | verified | history/basics |  |
+| `history.onVisitRemoved` | verified | browsingData/basics, history/basics |  |
 | `history.search` | verified | history/basics |  |
 
 ### i18n
@@ -818,4 +849,4 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 These exist on `chrome` when the extension holds their permission (or manifest key), as in Chrome, so feature detection works. Calling any of their functions throws `UnsupportedError`; their events never fire.
 
-`accessibilityFeatures`, `audio`, `browserAction`, `browsingData`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`
+`accessibilityFeatures`, `audio`, `browserAction`, `certificateProvider`, `contentSettings`, `debugger`, `declarativeContent`, `declarativeWebRequest`, `desktopCapture`, `devtools.inspectedWindow`, `devtools.network`, `devtools.panels`, `devtools.performance`, `devtools.recorder`, `documentScan`, `dom`, `enterprise.deviceAttributes`, `enterprise.hardwarePlatform`, `enterprise.login`, `enterprise.networkingAttributes`, `enterprise.platformKeys`, `fileBrowserHandler`, `fileSystemProvider`, `fontSettings`, `gcm`, `input.ime`, `instanceID`, `loginState`, `mimeHandler`, `omnibox`, `pageAction`, `pageCapture`, `platformKeys`, `power`, `printerProvider`, `printing`, `printingMetrics`, `privacy`, `proxy`, `publicSuffix`, `readingList`, `search`, `system.cpu`, `system.display`, `system.memory`, `system.storage`, `systemLog`, `tabCapture`, `tts`, `ttsEngine`, `vpnProvider`, `wallpaper`, `webAuthenticationProxy`

@@ -9,6 +9,7 @@
           "action",
           "alarms",
           "bookmarks",
+          "browsingData",
           "commands",
           "contextMenus",
           "cookies",
@@ -91,6 +92,24 @@
             "removeTree",
             "search",
             "update"
+          ],
+          "browsingData": [
+            "remove",
+            "removeAppcache",
+            "removeCache",
+            "removeCacheStorage",
+            "removeCookies",
+            "removeDownloads",
+            "removeFileSystems",
+            "removeFormData",
+            "removeHistory",
+            "removeIndexedDB",
+            "removeLocalStorage",
+            "removePasswords",
+            "removePluginData",
+            "removeServiceWorkers",
+            "removeWebSQL",
+            "settings"
           ],
           "commands": [
             "getAll",

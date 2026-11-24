@@ -113,7 +113,8 @@
           "downloads.shelf",
           "downloads.open",
           "management",
-          "topSites"
+          "topSites",
+          "browsingData"
         ],
         "side_panel": {
           "default_path": "panel.html"
