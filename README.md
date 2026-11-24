@@ -100,7 +100,7 @@ features.
 
 | Namespace | Does |
 | --- | --- |
-| `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`, `topSites(sites)`. Starting state, no events fired. |
+| `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`, `topSites(sites)`, `readingList(entries)`. Starting state, no events fired. |
 | `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture`, `setIdleState`, `grantSite`, `pinAction`, `sortBookmarks`, `disableExtension`, `enableExtension`, `omnibox.type`, `omnibox.key` |
 | `replica.inPage(tabId)` | `pushState`, `replaceState`, `setHash`, `open`: what the page's own script does (webNavigation events). |
 | `replica.external` | `sendMessage`, `connect`: another extension messaging yours. |
@@ -228,9 +228,11 @@ Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
 - **topSites**: Chrome's prepopulated list, or the sites a test seeds.
 - **browsingData**: removing cookies, history and downloads, with their events.
 - **omnibox**: a keyword input session from typing in the address bar (`replica.user.omnibox`).
+- **readingList**, **contentSettings** (per-site rules and their precedence), **privacy** (every
+  setting, with `onChange`).
 
 Everything else Chrome exposes exists too, under the same permission rules as Chrome, so
-feature detection works: every other namespace (`omnibox`, `tts`, …). Calling any of it throws
+feature detection works: every other namespace (`tts`, `proxy`, …). Calling any of it throws
 `UnsupportedError` pointing at SPEC.md. See [SPEC.md](SPEC.md)
 for each behavior, the case that measured it, and what surprised us. For example,
 `storage.session.getBytesInUse({k: 'v'})` is `0`.

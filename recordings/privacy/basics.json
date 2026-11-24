@@ -1,0 +1,2000 @@
+{
+  "case": "privacy/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "settings",
+      "value": [
+        "network.networkPredictionEnabled",
+        "network.webRTCIPHandlingPolicy",
+        "services.alternateErrorPagesEnabled",
+        "services.autofillAddressEnabled",
+        "services.autofillCreditCardEnabled",
+        "services.autofillEnabled",
+        "services.autofillSettings",
+        "services.passwordSavingEnabled",
+        "services.safeBrowsingEnabled",
+        "services.safeBrowsingExtendedReportingEnabled",
+        "services.searchSuggestEnabled",
+        "services.spellingServiceEnabled",
+        "services.translationServiceEnabled",
+        "websites.adMeasurementEnabled",
+        "websites.doNotTrackEnabled",
+        "websites.fledgeEnabled",
+        "websites.hyperlinkAuditingEnabled",
+        "websites.referrersEnabled",
+        "websites.thirdPartyCookiesAllowed",
+        "websites.topicsEnabled"
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.networkPredictionEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.network.networkPredictionEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.networkPredictionEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.networkPredictionEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.network.networkPredictionEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.networkPredictionEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.networkPredictionEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.webRTCIPHandlingPolicy.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": "default"
+      }
+    },
+    {
+      "args": [
+        {
+          "value": "disable_non_proxied_udp"
+        }
+      ],
+      "call": "privacy.network.webRTCIPHandlingPolicy.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": "disable_non_proxied_udp"
+            }
+          ],
+          "event": "privacy.network.webRTCIPHandlingPolicy.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.webRTCIPHandlingPolicy.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": "disable_non_proxied_udp"
+      }
+    },
+    {
+      "args": [
+        {
+          "value": "disable_non_proxied_udp"
+        }
+      ],
+      "call": "privacy.network.webRTCIPHandlingPolicy.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.webRTCIPHandlingPolicy.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": "default"
+            }
+          ],
+          "event": "privacy.network.webRTCIPHandlingPolicy.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.webRTCIPHandlingPolicy.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": "default"
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.webRTCIPHandlingPolicy.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.alternateErrorPagesEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.alternateErrorPagesEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.alternateErrorPagesEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.alternateErrorPagesEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.alternateErrorPagesEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.alternateErrorPagesEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.alternateErrorPagesEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.alternateErrorPagesEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.alternateErrorPagesEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillAddressEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.autofillAddressEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.autofillAddressEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillAddressEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.autofillAddressEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillAddressEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.autofillAddressEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillAddressEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillAddressEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillCreditCardEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.autofillCreditCardEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.autofillCreditCardEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillCreditCardEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.autofillCreditCardEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillCreditCardEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.autofillCreditCardEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillCreditCardEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillCreditCardEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.autofillEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.autofillCreditCardEnabled.onChange"
+        },
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.autofillAddressEnabled.onChange"
+        },
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.autofillEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.autofillEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.autofillEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillSettings.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": []
+      }
+    },
+    {
+      "args": [
+        {
+          "value": [
+            {
+              "blockedTypes": [
+                "payments"
+              ],
+              "urlPattern": "https://a.test/*"
+            }
+          ]
+        }
+      ],
+      "call": "privacy.services.autofillSettings.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": [
+                {
+                  "blockedTypes": [
+                    "payments"
+                  ],
+                  "urlPattern": "https://a.test/*"
+                }
+              ]
+            }
+          ],
+          "event": "privacy.services.autofillSettings.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillSettings.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": [
+          {
+            "blockedTypes": [
+              "payments"
+            ],
+            "urlPattern": "https://a.test/*"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "value": [
+            {
+              "blockedTypes": [
+                "payments"
+              ],
+              "urlPattern": "https://a.test/*"
+            }
+          ]
+        }
+      ],
+      "call": "privacy.services.autofillSettings.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillSettings.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": []
+            }
+          ],
+          "event": "privacy.services.autofillSettings.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillSettings.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": []
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillSettings.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.passwordSavingEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.passwordSavingEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.passwordSavingEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.passwordSavingEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.passwordSavingEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.passwordSavingEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.passwordSavingEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.passwordSavingEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.passwordSavingEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.safeBrowsingEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.safeBrowsingEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.safeBrowsingEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.safeBrowsingEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingExtendedReportingEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.services.safeBrowsingExtendedReportingEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.safeBrowsingExtendedReportingEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingExtendedReportingEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.services.safeBrowsingExtendedReportingEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingExtendedReportingEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.safeBrowsingExtendedReportingEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingExtendedReportingEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.safeBrowsingExtendedReportingEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.searchSuggestEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.searchSuggestEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.searchSuggestEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.searchSuggestEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.searchSuggestEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.searchSuggestEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.searchSuggestEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.searchSuggestEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.searchSuggestEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.spellingServiceEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.services.spellingServiceEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.spellingServiceEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.spellingServiceEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.services.spellingServiceEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.spellingServiceEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.spellingServiceEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.spellingServiceEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.spellingServiceEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.translationServiceEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.translationServiceEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.services.translationServiceEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.translationServiceEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.services.translationServiceEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.translationServiceEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.translationServiceEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.translationServiceEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.translationServiceEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.set",
+      "error": "Extensions aren’t allowed to enable Privacy Sandbox APIs."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.set",
+      "error": "Extensions aren’t allowed to enable Privacy Sandbox APIs."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.doNotTrackEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.doNotTrackEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.websites.doNotTrackEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.doNotTrackEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.doNotTrackEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.doNotTrackEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.doNotTrackEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.doNotTrackEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.doNotTrackEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.fledgeEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.fledgeEnabled.set",
+      "error": "Extensions aren’t allowed to enable Privacy Sandbox APIs."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.fledgeEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.fledgeEnabled.set",
+      "error": "Extensions aren’t allowed to enable Privacy Sandbox APIs."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.fledgeEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.fledgeEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.fledgeEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.hyperlinkAuditingEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.hyperlinkAuditingEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.hyperlinkAuditingEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.hyperlinkAuditingEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.hyperlinkAuditingEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.hyperlinkAuditingEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.websites.hyperlinkAuditingEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.hyperlinkAuditingEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.hyperlinkAuditingEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.referrersEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.referrersEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.referrersEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.referrersEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.referrersEnabled.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.referrersEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.websites.referrersEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.referrersEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.referrersEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.thirdPartyCookiesAllowed.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.thirdPartyCookiesAllowed.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.thirdPartyCookiesAllowed.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.thirdPartyCookiesAllowed.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.thirdPartyCookiesAllowed.set",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.thirdPartyCookiesAllowed.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.websites.thirdPartyCookiesAllowed.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.thirdPartyCookiesAllowed.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": true
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.thirdPartyCookiesAllowed.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.topicsEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.topicsEnabled.set",
+      "error": "Extensions aren’t allowed to enable Privacy Sandbox APIs."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.topicsEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.topicsEnabled.set",
+      "error": "Extensions aren’t allowed to enable Privacy Sandbox APIs."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.topicsEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.topicsEnabled.get",
+      "result": {
+        "levelOfControl": "controllable_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.topicsEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "value": "yes"
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "scope": "incognito_persistent",
+          "value": false
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "error": "You do not have permission to access incognito preferences."
+    },
+    {
+      "args": [
+        {
+          "scope": "incognito_session_only",
+          "value": false
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "error": "You do not have permission to access incognito preferences."
+    },
+    {
+      "args": [
+        {
+          "scope": "regular_only",
+          "value": false
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.network.networkPredictionEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "incognito": true
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.get",
+      "error": "You do not have permission to access incognito preferences."
+    },
+    {
+      "args": [
+        {
+          "scope": "regular_only"
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.network.networkPredictionEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "scope": "incognito_session_only"
+        }
+      ],
+      "call": "privacy.network.networkPredictionEnabled.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "value": "nope"
+        }
+      ],
+      "call": "privacy.network.webRTCIPHandlingPolicy.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "value": "x"
+        }
+      ],
+      "call": "privacy.services.autofillSettings.set",
+      "error": "Invalid invocation",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.topicsEnabled.set",
+      "error": "Extensions aren’t allowed to enable Privacy Sandbox APIs."
+    },
+    {
+      "args": [
+        {
+          "value": true
+        }
+      ],
+      "call": "privacy.websites.fledgeEnabled.set",
+      "error": "Extensions aren’t allowed to enable Privacy Sandbox APIs."
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.topicsEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.topicsEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.topicsEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.topicsEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.topicsEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.fledgeEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.fledgeEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.fledgeEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.fledgeEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.fledgeEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "value": false
+        }
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.set",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controlled_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.adMeasurementEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.get",
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.websites.adMeasurementEnabled.clear",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": false
+            }
+          ],
+          "event": "privacy.websites.adMeasurementEnabled.onChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "privacy.services.autofillAddressEnabled.get",
+      "events": [
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.autofillAddressEnabled.onChange"
+        },
+        {
+          "args": [
+            {
+              "levelOfControl": "controllable_by_this_extension",
+              "value": true
+            }
+          ],
+          "event": "privacy.services.autofillCreditCardEnabled.onChange"
+        }
+      ],
+      "result": {
+        "levelOfControl": "controlled_by_this_extension",
+        "value": false
+      }
+    }
+  ]
+}

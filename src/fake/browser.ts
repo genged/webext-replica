@@ -171,6 +171,8 @@ export class Browser {
   cookieStore?: { removeWhere(pred: (c: { domain: string; created: number }) => boolean): void };
   historyStore?: { removeSince(since: number): void };
   omnibox?: import('./omnibox.js').Omnibox;
+  readingList?: import('./readinglist.js').ReadingList;
+  contentSettings?: import('./contentsettings.js').ContentSettingsState;
   downloadStore?: { eraseSince(since: number): void };
   /** The most visited sites (replica.seed.topSites); unset: Chrome's prepopulated list. */
   topSites?: chrome.topSites.MostVisitedURL[];
@@ -333,8 +335,8 @@ export class Browser {
    * Define a schema-validated, promise-or-callback API function.
    * `impl` receives the validated arguments (one per schema parameter).
    */
-  api(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { owner?: string; behavior?: string; sync?: boolean } = {}) {
-    const sig = signature(ns, fn, opts.owner);
+  api(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { owner?: string; displayOwner?: boolean; behavior?: string; sync?: boolean } = {}) {
+    const sig = signature(ns, fn, opts.owner, opts.displayOwner);
     const behavior = opts.behavior ?? sig.qualified;
     const browser = this;
     const f = function (this: unknown, ...raw: unknown[]) {

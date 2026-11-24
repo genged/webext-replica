@@ -1,0 +1,143 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "types",
+   "types": [
+    {
+     "id": "ChromeSettingScope",
+     "type": "string",
+     "enum": [
+      "regular",
+      "regular_only",
+      "incognito_persistent",
+      "incognito_session_only"
+     ]
+    },
+    {
+     "id": "LevelOfControl",
+     "type": "string",
+     "enum": [
+      "not_controllable",
+      "controlled_by_other_extensions",
+      "controllable_by_this_extension",
+      "controlled_by_this_extension"
+     ]
+    },
+    {
+     "id": "ChromeSetting",
+     "type": "object",
+     "js_module": "ChromeSetting",
+     "customBindings": "types.ChromeSetting",
+     "functions": [
+      {
+       "name": "get",
+       "type": "function",
+       "parameters": [
+        {
+         "name": "details",
+         "type": "object",
+         "properties": {
+          "incognito": {
+           "type": "boolean",
+           "optional": true
+          }
+         }
+        }
+       ],
+       "returns_async": {
+        "name": "callback",
+        "parameters": [
+         {
+          "name": "details",
+          "type": "object",
+          "properties": {
+           "value": {
+            "type": "any"
+           },
+           "levelOfControl": {
+            "$ref": "LevelOfControl"
+           },
+           "incognitoSpecific": {
+            "type": "boolean",
+            "optional": true
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "set",
+       "type": "function",
+       "parameters": [
+        {
+         "name": "details",
+         "type": "object",
+         "properties": {
+          "value": {
+           "type": "any"
+          },
+          "scope": {
+           "$ref": "ChromeSettingScope",
+           "optional": true
+          }
+         }
+        }
+       ],
+       "returns_async": {
+        "name": "callback",
+        "optional": true,
+        "parameters": []
+       }
+      },
+      {
+       "name": "clear",
+       "type": "function",
+       "parameters": [
+        {
+         "name": "details",
+         "type": "object",
+         "properties": {
+          "scope": {
+           "$ref": "ChromeSettingScope",
+           "optional": true
+          }
+         }
+        }
+       ],
+       "returns_async": {
+        "name": "callback",
+        "optional": true,
+        "parameters": []
+       }
+      }
+     ],
+     "events": [
+      {
+       "name": "onChange",
+       "parameters": [
+        {
+         "type": "object",
+         "name": "details",
+         "properties": {
+          "value": {
+           "type": "any"
+          },
+          "levelOfControl": {
+           "$ref": "LevelOfControl"
+          },
+          "incognitoSpecific": {
+           "type": "boolean",
+           "optional": true
+          }
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

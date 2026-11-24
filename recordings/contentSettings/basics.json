@@ -1,0 +1,644 @@
+{
+  "case": "contentSettings/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "note": "types",
+      "value": [
+        "AutoVerifyContentSetting",
+        "CameraContentSetting",
+        "ClipboardContentSetting",
+        "CookiesContentSetting",
+        "FullscreenContentSetting",
+        "ImagesContentSetting",
+        "JavascriptContentSetting",
+        "LocationContentSetting",
+        "MicrophoneContentSetting",
+        "MouselockContentSetting",
+        "MultipleAutomaticDownloadsContentSetting",
+        "NotificationsContentSetting",
+        "PluginsContentSetting",
+        "PopupsContentSetting",
+        "PpapiBrokerContentSetting",
+        "Scope",
+        "SoundContentSetting",
+        "autoVerify",
+        "automaticDownloads",
+        "camera",
+        "clipboard",
+        "cookies",
+        "fullscreen",
+        "images",
+        "javascript",
+        "location",
+        "microphone",
+        "mouselock",
+        "notifications",
+        "plugins",
+        "popups",
+        "sound",
+        "unsandboxedPlugins"
+      ]
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.autoVerify.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.automaticDownloads.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.camera.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.clipboard.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.cookies.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.fullscreen.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.location.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.microphone.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.mouselock.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.notifications.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.plugins.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.popups.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.sound.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.unsandboxedPlugins.get",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "contentSettings.cookies.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "contentSettings.plugins.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.javascript.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "allow"
+        }
+      ],
+      "call": "contentSettings.javascript.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://*.a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.javascript.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/x"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://sub.a.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "http://a.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://b.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "chrome://settings"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "file:///tmp/x"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.javascript.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.javascript.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "session_only"
+        }
+      ],
+      "call": "contentSettings.cookies.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.cookies.get",
+      "result": {
+        "setting": "session_only"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "session_only"
+        }
+      ],
+      "call": "contentSettings.javascript.set",
+      "error": "Invalid invocation: Error at property 'setting': Value must be one of allow, block.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "ask"
+        }
+      ],
+      "call": "contentSettings.javascript.set",
+      "error": "Invalid invocation: Error at property 'setting': Value must be one of allow, block.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "ask"
+        }
+      ],
+      "call": "contentSettings.notifications.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.fullscreen.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.plugins.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": "nope"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid invocation: Error at property 'setting': Value must be one of allow, block.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "setting": 1
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid invocation: Error at property 'setting': Invalid type: expected contentSettings.ImagesContentSetting, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Error in invocation of contentSettings.ContentSetting.set(object details, optional function callback): Error at parameter 'details': Missing required property 'setting'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "not a pattern",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Missing scheme separator."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/path/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Specific paths are not allowed."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "secondaryPattern": "https://b.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Embedded patterns are not supported for this setting."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "secondaryPattern": "https://b.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.cookies.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/",
+          "secondaryUrl": "https://b.test/"
+        }
+      ],
+      "call": "contentSettings.cookies.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/",
+          "secondaryUrl": "https://c.test/"
+        }
+      ],
+      "call": "contentSettings.cookies.get",
+      "result": {
+        "setting": "session_only"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test:8080/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test:8080/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "*://*/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "http://z.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "not a url"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "error": "The URL \"not a url\" is invalid."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "scope": "incognito_session_only",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "You do not have permission to access incognito preferences."
+    },
+    {
+      "args": [
+        {
+          "incognito": true,
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "error": "You do not have permission to access incognito preferences."
+    },
+    {
+      "args": [
+        {
+          "scope": "incognito_session_only"
+        }
+      ],
+      "call": "contentSettings.images.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/*",
+          "resourceIdentifier": {
+            "id": "x"
+          },
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    }
+  ]
+}

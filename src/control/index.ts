@@ -218,6 +218,16 @@ export class Replica {
       this.browser.topSites = sites.map((s) => ({ url: s.url, title: s.title ?? s.url }));
     },
 
+    /** Entries already in the reading list (no events). Times default to now. */
+    readingList: (entries: Array<{ url: string; title?: string; hasBeenRead?: boolean; creationTime?: number; lastUpdateTime?: number }>) => {
+      const rl = this.browser.readingList!;
+      for (const e of entries) {
+        const url = new URL(e.url).href;
+        const created = e.creationTime ?? this.browser.now;
+        rl.entries.set(url, { url, title: e.title ?? '', hasBeenRead: !!e.hasBeenRead, creationTime: created, lastUpdateTime: e.lastUpdateTime ?? created });
+      }
+    },
+
     /** Put items into storage without firing onChanged. */
     storage: async (items: Partial<Record<'local' | 'sync' | 'session' | 'managed', Record<string, unknown>>>) => {
       for (const [area, values] of Object.entries(items)) {

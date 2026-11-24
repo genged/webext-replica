@@ -24,7 +24,7 @@ export const NAMESPACES = [
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
   'cookies', 'bookmarks', 'history', 'downloads', 'sessions', 'identity', 'idle', 'declarativeNetRequest',
   'webRequest', 'userScripts', 'extensionTypes', 'extension',
-  'management', 'topSites', 'browsingData', 'omnibox',
+  'management', 'topSites', 'browsingData', 'omnibox', 'readingList', 'contentSettings', 'privacy', 'types',
 ];
 
 const reported = execFileSync(chromePath, ['--version'], { encoding: 'utf8' }).trim();

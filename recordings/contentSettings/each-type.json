@@ -1,0 +1,1022 @@
+{
+  "case": "contentSettings/each-type",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.autoVerify.set",
+      "error": "Site-specific settings are not allowed for this type. The URL pattern must be '<all_urls>'."
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.autoVerify.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.autoVerify.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.autoVerify.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.autoVerify.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.autoVerify.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.autoVerify.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.automaticDownloads.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.automaticDownloads.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.automaticDownloads.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.automaticDownloads.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.automaticDownloads.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.automaticDownloads.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.automaticDownloads.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.camera.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.camera.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.camera.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.camera.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.camera.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.camera.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.camera.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.clipboard.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.clipboard.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.clipboard.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.clipboard.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.clipboard.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.clipboard.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.clipboard.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.cookies.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.cookies.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.cookies.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.cookies.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.cookies.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.cookies.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.cookies.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "allow"
+        }
+      ],
+      "call": "contentSettings.fullscreen.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.fullscreen.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "allow"
+        }
+      ],
+      "call": "contentSettings.fullscreen.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.fullscreen.get",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "contentSettings.fullscreen.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.fullscreen.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.fullscreen.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.images.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.images.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.javascript.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.javascript.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.javascript.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.javascript.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.javascript.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.location.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.location.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.location.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.location.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.location.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.location.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.location.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.microphone.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.microphone.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.microphone.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.microphone.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.microphone.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.microphone.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.microphone.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "allow"
+        }
+      ],
+      "call": "contentSettings.mouselock.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.mouselock.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "allow"
+        }
+      ],
+      "call": "contentSettings.mouselock.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.mouselock.get",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "contentSettings.mouselock.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.mouselock.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.mouselock.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.notifications.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.notifications.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.notifications.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.notifications.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.notifications.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.notifications.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.notifications.get",
+      "result": {
+        "setting": "ask"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.plugins.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.plugins.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.plugins.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.plugins.get",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "contentSettings.plugins.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.plugins.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.plugins.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "allow"
+        }
+      ],
+      "call": "contentSettings.popups.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.popups.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "allow"
+        }
+      ],
+      "call": "contentSettings.popups.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.popups.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.popups.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.popups.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.popups.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.sound.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.sound.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.sound.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.sound.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [],
+      "call": "contentSettings.sound.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.sound.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.sound.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://each.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.unsandboxedPlugins.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.unsandboxedPlugins.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.unsandboxedPlugins.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.unsandboxedPlugins.get",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "contentSettings.unsandboxedPlugins.getResourceIdentifiers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "contentSettings.unsandboxedPlugins.clear",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://each.test/"
+        }
+      ],
+      "call": "contentSettings.unsandboxedPlugins.get",
+      "result": null
+    }
+  ]
+}

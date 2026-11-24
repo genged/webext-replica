@@ -44,8 +44,8 @@ function typeName(ns: string, spec: Spec): string {
  * Find the schema for `ns.fn` or for a function on a type (`storage.StorageArea.get`).
  * `display` is the name Chrome prints: `tabs.query`, or `storage.get` for area methods.
  */
-export function signature(ns: string, fn: string, owner?: string): Signature {
-  const key = `${ns}.${owner ?? ''}.${fn}`;
+export function signature(ns: string, fn: string, owner?: string, displayOwner = false): Signature {
+  const key = `${ns}.${owner ?? ''}.${fn}.${displayOwner}`;
   const hit = sigCache.get(key);
   if (hit) return hit;
   const nsSchema = schemas[ns];
@@ -57,7 +57,9 @@ export function signature(ns: string, fn: string, owner?: string): Signature {
   const shown = params.map((p) => `${p.optional ? 'optional ' : ''}${typeName(ns, p.spec)} ${p.name}`);
   if (async) shown.push(`optional function ${f.returns_async.name ?? 'callback'}`);
   else if (params.some((p) => p.spec.type === 'function')) void 0;
-  const sig: Signature = { qualified: `${ns}.${fn}`, display: `${ns}.${fn}(${shown.join(', ')})`, params, async };
+  // contentSettings/basics prints the type: contentSettings.ContentSetting.set(…); storage areas don't.
+  const shownName = displayOwner && owner ? `${ns}.${owner}.${fn}` : `${ns}.${fn}`;
+  const sig: Signature = { qualified: `${ns}.${fn}`, display: `${shownName}(${shown.join(', ')})`, params, async };
   sigCache.set(key, sig);
   return sig;
 }

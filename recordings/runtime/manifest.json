@@ -117,7 +117,10 @@
           "downloads.open",
           "management",
           "topSites",
-          "browsingData"
+          "browsingData",
+          "readingList",
+          "contentSettings",
+          "privacy"
         ],
         "side_panel": {
           "default_path": "panel.html"

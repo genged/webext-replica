@@ -36,6 +36,8 @@ export function inventory(): Behavior[] {
       if (typeof v === 'function') add({ name, kind: 'function', implemented: !v[UNSUPPORTED] });
       else if (v && typeof v.addListener === 'function') add({ name, kind: 'event', implemented: FIRED_EVENTS.has(name) });
       else if (v && typeof v === 'object' && /^(local|sync|session|managed)$/.test(k)) walk(v, name);
+      // contentSettings.<type> and privacy's ChromeSettings: objects with get/set (and privacy's groups).
+      else if (v && typeof v === 'object' && (typeof v.get === 'function' || path === 'privacy')) walk(v, name);
     }
   };
   for (const ns of IMPLEMENTED_NAMESPACES) walk((chrome as any)[ns], ns);

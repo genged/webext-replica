@@ -14,6 +14,7 @@
           "alarms",
           "bookmarks",
           "browsingData",
+          "contentSettings",
           "contextMenus",
           "cookies",
           "downloads",
@@ -25,6 +26,7 @@
           "management",
           "nativeMessaging",
           "notifications",
+          "privacy",
           "sessions",
           "storage",
           "tabs",
@@ -39,6 +41,7 @@
           "sidePanel",
           "downloads.ui",
           "webRequestAuthProvider",
+          "readingList",
           "userScripts"
         ]
       }

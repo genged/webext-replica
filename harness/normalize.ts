@@ -222,7 +222,9 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
     // browsingData's `since` (an argument, and settings().options.since) is a wall-clock time;
     // 0 ("since the beginning") is kept (browsingData/basics).
     const browsingSince = ns === 'browsingData' && k === 'since' && x !== 0;
-    if (typeof x === 'number' && (TIME_KEYS.has(k) || (cookie && k === 'expirationDate') || browsingSince)) {
+    // A reading list entry's creationTime and lastUpdateTime are wall-clock times (readingList/basics).
+    const readingTime = ns === 'readingList' && (k === 'creationTime' || k === 'lastUpdateTime');
+    if (typeof x === 'number' && (TIME_KEYS.has(k) || (cookie && k === 'expirationDate') || browsingSince || readingTime)) {
       out[k] = '$time';
       continue;
     }

@@ -1,0 +1,594 @@
+{
+  "case": "readingList/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {}
+      ],
+      "call": "readingList.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false,
+          "title": "A",
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.addEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": false,
+              "lastUpdateTime": "$time",
+              "title": "A",
+              "url": "https://a.test/"
+            }
+          ],
+          "event": "readingList.onEntryAdded"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": true,
+          "title": "B",
+          "url": "https://b.test/page?q=1#frag"
+        }
+      ],
+      "call": "readingList.addEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": false,
+              "lastUpdateTime": "$time",
+              "title": "B",
+              "url": "https://b.test/page?q=1#frag"
+            }
+          ],
+          "event": "readingList.onEntryAdded"
+        },
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": true,
+              "lastUpdateTime": "$time",
+              "title": "B",
+              "url": "https://b.test/page?q=1#frag"
+            }
+          ],
+          "event": "readingList.onEntryUpdated"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false,
+          "title": "C page",
+          "url": "http://c.test"
+        }
+      ],
+      "call": "readingList.addEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": false,
+              "lastUpdateTime": "$time",
+              "title": "C page",
+              "url": "http://c.test/"
+            }
+          ],
+          "event": "readingList.onEntryAdded"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "readingList.query",
+      "result": [
+        {
+          "creationTime": "$time",
+          "hasBeenRead": false,
+          "lastUpdateTime": "$time",
+          "title": "C page",
+          "url": "http://c.test/"
+        },
+        {
+          "creationTime": "$time",
+          "hasBeenRead": false,
+          "lastUpdateTime": "$time",
+          "title": "A",
+          "url": "https://a.test/"
+        },
+        {
+          "creationTime": "$time",
+          "hasBeenRead": true,
+          "lastUpdateTime": "$time",
+          "title": "B",
+          "url": "https://b.test/page?q=1#frag"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false
+        }
+      ],
+      "call": "readingList.query",
+      "result": [
+        {
+          "creationTime": "$time",
+          "hasBeenRead": false,
+          "lastUpdateTime": "$time",
+          "title": "C page",
+          "url": "http://c.test/"
+        },
+        {
+          "creationTime": "$time",
+          "hasBeenRead": false,
+          "lastUpdateTime": "$time",
+          "title": "A",
+          "url": "https://a.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.query",
+      "result": [
+        {
+          "creationTime": "$time",
+          "hasBeenRead": false,
+          "lastUpdateTime": "$time",
+          "title": "A",
+          "url": "https://a.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "https://a.test"
+        }
+      ],
+      "call": "readingList.query",
+      "result": [
+        {
+          "creationTime": "$time",
+          "hasBeenRead": false,
+          "lastUpdateTime": "$time",
+          "title": "A",
+          "url": "https://a.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "title": "B"
+        }
+      ],
+      "call": "readingList.query",
+      "result": [
+        {
+          "creationTime": "$time",
+          "hasBeenRead": true,
+          "lastUpdateTime": "$time",
+          "title": "B",
+          "url": "https://b.test/page?q=1#frag"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "title": "b"
+        }
+      ],
+      "call": "readingList.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "url": "https://*.test/*"
+        }
+      ],
+      "call": "readingList.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false,
+          "title": "again",
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.addEntry",
+      "error": "Duplicate URL."
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false,
+          "title": "x",
+          "url": "not a url"
+        }
+      ],
+      "call": "readingList.addEntry",
+      "error": "URL is not valid."
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false,
+          "title": "x",
+          "url": "chrome://settings"
+        }
+      ],
+      "call": "readingList.addEntry",
+      "error": "URL is not supported."
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false,
+          "title": "x",
+          "url": "file:///tmp/x"
+        }
+      ],
+      "call": "readingList.addEntry",
+      "error": "URL is not supported."
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false,
+          "title": "",
+          "url": "https://d.test/"
+        }
+      ],
+      "call": "readingList.addEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": false,
+              "lastUpdateTime": "$time",
+              "title": "",
+              "url": "https://d.test/"
+            }
+          ],
+          "event": "readingList.onEntryAdded"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": true,
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": true,
+              "lastUpdateTime": "$time",
+              "title": "A",
+              "url": "https://a.test/"
+            }
+          ],
+          "event": "readingList.onEntryUpdated"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after marking read",
+      "value": {
+        "lastUpdateTime": "changed",
+        "updatedAfterCreation": true
+      }
+    },
+    {
+      "args": [
+        {
+          "title": "A2",
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": true,
+              "lastUpdateTime": "$time",
+              "title": "A2",
+              "url": "https://a.test/"
+            }
+          ],
+          "event": "readingList.onEntryUpdated"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after a new title",
+      "value": {
+        "lastUpdateTime": "unchanged",
+        "updatedAfterCreation": true
+      }
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": false,
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": false,
+              "lastUpdateTime": "$time",
+              "title": "A2",
+              "url": "https://a.test/"
+            }
+          ],
+          "event": "readingList.onEntryUpdated"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after marking unread",
+      "value": {
+        "lastUpdateTime": "changed",
+        "updatedAfterCreation": true
+      }
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": true,
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": true,
+              "lastUpdateTime": "$time",
+              "title": "A2",
+              "url": "https://a.test/"
+            }
+          ],
+          "event": "readingList.onEntryUpdated"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "hasBeenRead": true,
+          "title": "A2",
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "error": "At least one of `title` or `hasBeenRead` must be provided."
+    },
+    {
+      "args": [
+        {
+          "title": "x",
+          "url": "https://missing.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "error": "URL not found."
+    },
+    {
+      "args": [
+        {
+          "title": "",
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.updateEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": true,
+              "lastUpdateTime": "$time",
+              "title": "",
+              "url": "https://a.test/"
+            }
+          ],
+          "event": "readingList.onEntryUpdated"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.query",
+      "result": [
+        {
+          "creationTime": "$time",
+          "hasBeenRead": true,
+          "lastUpdateTime": "$time",
+          "title": "",
+          "url": "https://a.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.removeEntry",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": true,
+              "lastUpdateTime": "$time",
+              "title": "",
+              "url": "https://a.test/"
+            }
+          ],
+          "event": "readingList.onEntryRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "readingList.removeEntry",
+      "error": "URL not found."
+    },
+    {
+      "args": [
+        {
+          "url": "not a url"
+        }
+      ],
+      "call": "readingList.removeEntry",
+      "error": "URL is not valid."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "readingList.query",
+      "events": [
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": false,
+              "lastUpdateTime": "$time",
+              "title": "C page",
+              "url": "http://c.test/"
+            }
+          ],
+          "event": "readingList.onEntryRemoved"
+        },
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": true,
+              "lastUpdateTime": "$time",
+              "title": "B",
+              "url": "https://b.test/page?q=1#frag"
+            }
+          ],
+          "event": "readingList.onEntryRemoved"
+        },
+        {
+          "args": [
+            {
+              "creationTime": "$time",
+              "hasBeenRead": false,
+              "lastUpdateTime": "$time",
+              "title": "",
+              "url": "https://d.test/"
+            }
+          ],
+          "event": "readingList.onEntryRemoved"
+        }
+      ],
+      "result": [
+        {
+          "creationTime": "$time",
+          "hasBeenRead": false,
+          "lastUpdateTime": "$time",
+          "title": "C page",
+          "url": "http://c.test/"
+        },
+        {
+          "creationTime": "$time",
+          "hasBeenRead": true,
+          "lastUpdateTime": "$time",
+          "title": "B",
+          "url": "https://b.test/page?q=1#frag"
+        },
+        {
+          "creationTime": "$time",
+          "hasBeenRead": false,
+          "lastUpdateTime": "$time",
+          "title": "",
+          "url": "https://d.test/"
+        }
+      ]
+    },
+    {
+      "note": "times",
+      "value": {
+        "creationIsUpdate": true,
+        "recent": true
+      }
+    }
+  ]
+}
