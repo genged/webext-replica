@@ -22,13 +22,17 @@ export function randomDocumentId(): string {
 }
 
 
-/** The title Chrome shows for a page with no <title> (tabs/on-updated-load, tabs/default-urls). */
+/**
+ * The title Chrome shows for a page with no <title> (tabs/on-updated-load, tabs/default-urls):
+ * the URL without its scheme and a lone trailing '/', and without a leading "www."
+ * (cookies/public-suffix: http://www.example.com/ shows "example.com").
+ */
 export function defaultTitle(url: string): string {
   if (url === NEW_TAB_URL) return 'New Tab';
   try {
     const u = new URL(url);
     if (u.protocol === 'http:' || u.protocol === 'https:') {
-      const rest = url.slice(u.protocol.length + 2);
+      const rest = url.slice(u.protocol.length + 2).replace(/^www\./, '');
       return u.pathname === '/' && !u.search && !u.hash && rest.endsWith('/') ? rest.slice(0, -1) : rest;
     }
   } catch {

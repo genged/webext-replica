@@ -82,6 +82,10 @@ export default defineCase('management/permission-warnings', async (chrome, t) =>
   await warn({ host_permissions: ['https://*.a.test/*', 'https://b.test/*', 'https://c.test/*'] });
   await warn({ host_permissions: ['https://a.test/*', 'file:///*'] });
   await warn({ host_permissions: ['https://a.test/*'], permissions: ['tabs'], optional_permissions: ['history'] });
+  // Wildcards over public suffixes: multi-label (co.uk), private (github.io), and below one.
+  for (const h of [['https://*.co.uk/*'], ['https://*.uk/*'], ['https://*.github.io/*'], ['https://*.a.co.uk/*'], ['https://*.alice.github.io/*'], ['https://*.co.uk/*', 'https://a.test/*']]) {
+    await warn({ host_permissions: h });
+  }
   // Malformed content_scripts, and Manifest V2 hosts listed among permissions.
   await warn({ content_scripts: { a: 1 } });
   await warn({ content_scripts: 'x' });

@@ -291,7 +291,8 @@ export const behaviors = {
   "browsingData.removeCookies": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/public-suffix"
     ]
   },
   "browsingData.removeDownloads": {
@@ -836,7 +837,8 @@ export const behaviors = {
   "cookies.getPartitionKey": {
     "status": "verified",
     "cases": [
-      "cookies/partition-key"
+      "cookies/partition-key",
+      "cookies/public-suffix"
     ]
   },
   "cookies.onChanged": {
@@ -855,7 +857,8 @@ export const behaviors = {
   "cookies.set": {
     "status": "verified",
     "cases": [
-      "cookies/basics"
+      "cookies/basics",
+      "cookies/public-suffix"
     ]
   },
   "declarativeNetRequest.getAvailableStaticRuleCount": {
