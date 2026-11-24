@@ -29,6 +29,7 @@ import { createBookmarksApi, createCookiesApi, createHistoryApi, createIdentityA
 import { MenuState, createCommandsApi, createContextMenusApi, createSidePanelApi } from './menus.js';
 import { createManagementApi } from './management.js';
 import { createTopSitesApi } from './topsites.js';
+import { createBrowsingDataApi } from './browsingdata.js';
 
 export interface FakeParts {
   strip: TabStrip;
@@ -195,7 +196,7 @@ export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
   'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts', 'extension',
-  'management', 'topSites',
+  'management', 'topSites', 'browsingData',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -319,6 +320,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.sidePanel = fillFromSchema(b, 'sidePanel', merge(enums('sidePanel'), createSidePanelApi(b, strip)));
   c.management = fillFromSchema(b, 'management', merge(enums('management'), createManagementApi(b)));
   c.topSites = fillFromSchema(b, 'topSites', createTopSitesApi(b));
+  c.browsingData = fillFromSchema(b, 'browsingData', createBrowsingDataApi(b));
 
   // Every other namespace @types/chrome declares exists, unimplemented (UnsupportedError).
   for (const [typedName, surface] of Object.entries(namespaceSurface)) {

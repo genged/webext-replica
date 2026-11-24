@@ -226,6 +226,7 @@ Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
 - **management**: getSelf, other installed extensions (`ReplicaOptions.extensions`),
   enabling and disabling them, and the install prompt's permission warnings for any manifest.
 - **topSites**: Chrome's prepopulated list, or the sites a test seeds.
+- **browsingData**: removing cookies, history and downloads, with their events.
 
 Everything else Chrome exposes exists too, under the same permission rules as Chrome, so
 feature detection works: every other namespace (`omnibox`, `tts`, …). Calling any of it throws

@@ -1,0 +1,1139 @@
+{
+  "case": "browsingData/basics",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "browsingData.settings",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "dataRemovalPermitted": {
+          "cache": true,
+          "cacheStorage": true,
+          "cookies": true,
+          "downloads": true,
+          "fileSystems": true,
+          "formData": true,
+          "history": true,
+          "indexedDB": true,
+          "localStorage": true,
+          "passwords": true,
+          "pluginData": true,
+          "serviceWorkers": true
+        },
+        "dataToRemove": {
+          "cache": true,
+          "cacheStorage": true,
+          "cookies": true,
+          "downloads": true,
+          "fileSystems": true,
+          "formData": false,
+          "history": true,
+          "indexedDB": true,
+          "localStorage": true,
+          "passwords": false,
+          "pluginData": false,
+          "serviceWorkers": true
+        },
+        "options": {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          },
+          "since": "$time"
+        }
+      }
+    },
+    {
+      "note": "settings since, minutes before now",
+      "value": 60
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeCookies",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after removeCookies",
+      "value": {
+        "cookies": [],
+        "history": [
+          "http://bd1.test/",
+          "http://bd2.test/"
+        ]
+      }
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeHistory",
+      "events": [
+        {
+          "args": [
+            {
+              "allHistory": true,
+              "urls": []
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after removeHistory",
+      "value": {
+        "cookies": [],
+        "history": []
+      }
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bd1.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after removeCookies for one origin",
+      "value": {
+        "cookies": [
+          "bd2.test"
+        ],
+        "history": [
+          "http://bd1.test/",
+          "http://bd2.test/"
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bd2.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {},
+        {
+          "cookies": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after removing the rest",
+      "value": {
+        "cookies": [],
+        "history": [
+          "http://bd1.test/",
+          "http://bd2.test/"
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "cookies": true,
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "note": "since an hour from now",
+      "value": {
+        "cookies": [
+          "bd1.test",
+          "bd2.test"
+        ],
+        "history": [
+          "http://bd1.test/",
+          "http://bd2.test/"
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "cookies": true,
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "allHistory": false,
+              "urls": [
+                "http://bd1.test/",
+                "http://bd2.test/"
+              ]
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "since an hour ago",
+      "value": {
+        "cookies": [],
+        "history": []
+      }
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bd1.test"
+          ]
+        },
+        {
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bd1.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bd2.test"
+          ],
+          "origins": [
+            "http://bd1.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "Don't set both 'origins' and 'excludeOrigins' at the same time."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "not a url"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'not a url' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "origins": []
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "Error in invocation of browsingData.removeCookies(browsingData.RemovalOptions options, optional function callback): Error at parameter 'options': Error at property 'origins': Array must have at least 1 items; found 0.",
+      "sync": true
+    },
+    {
+      "args": [
+        {},
+        {}
+      ],
+      "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {},
+        {
+          "bogus": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "error": "Error in invocation of browsingData.remove(browsingData.RemovalOptions options, browsingData.DataTypeSet dataToRemove, optional function callback): Error at parameter 'dataToRemove': Unexpected property: 'bogus'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true
+          }
+        },
+        {
+          "cookies": true,
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "allHistory": true,
+              "urls": []
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "originTypes extension only",
+      "value": {
+        "cookies": [
+          "bd1.test",
+          "bd2.test"
+        ],
+        "history": []
+      }
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          }
+        },
+        {
+          "cookies": true,
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "allHistory": true,
+              "urls": []
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "originTypes protectedWeb only",
+      "value": {
+        "cookies": [
+          "bd1.test",
+          "bd2.test"
+        ],
+        "history": []
+      }
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "unprotectedWeb": false
+          }
+        },
+        {
+          "cookies": true,
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "allHistory": true,
+              "urls": []
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "unprotectedWeb false",
+      "value": {
+        "cookies": [
+          "bd1.test",
+          "bd2.test"
+        ],
+        "history": []
+      }
+    },
+    {
+      "args": [
+        {},
+        {
+          "cookies": true,
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "allHistory": true,
+              "urls": []
+            }
+          ],
+          "event": "history.onVisitRemoved"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "sub.bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "sub.bd1.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "deep.sub.bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "deep.sub.bd1.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": ".sub.bd1.test",
+                "hostOnly": false,
+                "httpOnly": false,
+                "name": "dom",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "domain cookie"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://sub.bd1.test/"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd1.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "sub.bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "sub.bd1.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "deep.sub.bd1.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "deep.sub.bd1.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": ".sub.bd1.test",
+                "hostOnly": false,
+                "httpOnly": false,
+                "name": "dom",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "domain cookie"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after removeCookies for http://sub.bd1.test/",
+      "value": {
+        "cookies": [
+          "bd2.test"
+        ],
+        "history": []
+      }
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "https://bd2.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "bd2.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "k",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "bd2.test"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after removeCookies for https://bd2.test",
+      "value": {
+        "cookies": [],
+        "history": []
+      }
+    },
+    {
+      "args": [
+        {},
+        {
+          "cookies": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeDownloads",
+      "events": [
+        {
+          "args": [
+            "$dl1"
+          ],
+          "event": "downloads.onErased"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "download after removeDownloads",
+      "value": 0
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeCache",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeCacheStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeFileSystems",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeFormData",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeIndexedDB",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeLocalStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removePasswords",
+      "error": "Requested data type is deprecated."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeServiceWorkers",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeWebSQL",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removePluginData",
+      "result": null
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeAppcache",
+      "result": null
+    },
+    {
+      "args": [
+        {},
+        {
+          "cache": true,
+          "cacheStorage": true,
+          "fileSystems": true,
+          "formData": true,
+          "indexedDB": true,
+          "localStorage": true,
+          "passwords": true,
+          "serviceWorkers": true,
+          "webSQL": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    }
+  ]
+}

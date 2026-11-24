@@ -264,6 +264,102 @@ export const behaviors = {
       "bookmarks/tree"
     ]
   },
+  "browsingData.remove": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeAppcache": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeCache": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeCacheStorage": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeCookies": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeDownloads": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeFileSystems": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeFormData": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeHistory": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeIndexedDB": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeLocalStorage": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removePasswords": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removePluginData": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeServiceWorkers": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.removeWebSQL": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
+  "browsingData.settings": {
+    "status": "verified",
+    "cases": [
+      "browsingData/basics"
+    ]
+  },
   "commands.getAll": {
     "status": "verified",
     "cases": [
@@ -334,6 +430,7 @@ export const behaviors = {
   "cookies.onChanged": {
     "status": "verified",
     "cases": [
+      "browsingData/basics",
       "cookies/basics"
     ]
   },
@@ -490,6 +587,7 @@ export const behaviors = {
   "downloads.onErased": {
     "status": "verified",
     "cases": [
+      "browsingData/basics",
       "downloads/basics",
       "downloads/extras"
     ]
@@ -618,6 +716,7 @@ export const behaviors = {
   "history.onVisitRemoved": {
     "status": "verified",
     "cases": [
+      "browsingData/basics",
       "history/basics"
     ]
   },

@@ -219,7 +219,10 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
       out[k] = ids.doc(x);
       continue;
     }
-    if (typeof x === 'number' && (TIME_KEYS.has(k) || (cookie && k === 'expirationDate'))) {
+    // browsingData's `since` (an argument, and settings().options.since) is a wall-clock time;
+    // 0 ("since the beginning") is kept (browsingData/basics).
+    const browsingSince = ns === 'browsingData' && k === 'since' && x !== 0;
+    if (typeof x === 'number' && (TIME_KEYS.has(k) || (cookie && k === 'expirationDate') || browsingSince)) {
       out[k] = '$time';
       continue;
     }

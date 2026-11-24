@@ -90,6 +90,16 @@ export function createDownloadsApi(b: Browser) {
       return true;
     });
 
+  // browsingData/basics: removing downloads erases them (onErased), like downloads.erase.
+  b.downloadStore = {
+    eraseSince: (since) => {
+      for (const d of [...items.values()]) {
+        if (Date.parse(d.startTime) < since) continue;
+        items.delete(d.id);
+        b.event('downloads.onErased').dispatch(d.id);
+      }
+    },
+  };
   return {
     download: b.api('downloads', 'download', (o: { url: string; filename?: string; conflictAction?: string }) => {
       let url: URL;

@@ -167,6 +167,10 @@ export class Browser {
   /** Idle detection (src/fake/profile.ts IdleMonitor); replica.user.setIdleState drives it. */
   idle?: import('./profile.js').IdleMonitor;
   management?: import('./management.js').ExtensionRegistry;
+  /** Hooks into profile data for chrome.browsingData (set by the cookies, history and downloads APIs). */
+  cookieStore?: { removeWhere(pred: (c: { domain: string; created: number }) => boolean): void };
+  historyStore?: { removeSince(since: number): void };
+  downloadStore?: { eraseSince(since: number): void };
   /** The most visited sites (replica.seed.topSites); unset: Chrome's prepopulated list. */
   topSites?: chrome.topSites.MostVisitedURL[];
   /** The user turned the extension off (replica.user.disableExtension). */

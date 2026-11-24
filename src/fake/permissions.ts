@@ -36,7 +36,7 @@ const known = new Set(knownPermissions);
  * order measured for the permissions the recorder holds; others sort alphabetically after.
  */
 const ID_ORDER = [
-  'alarms', 'bookmarks', 'contextMenus', 'cookies', 'downloads', 'downloads.open', 'downloads.shelf', 'history', 'identity',
+  'alarms', 'bookmarks', 'browsingData', 'contextMenus', 'cookies', 'downloads', 'downloads.open', 'downloads.shelf', 'history', 'identity',
   'idle', 'management', 'nativeMessaging', 'notifications', 'sessions', 'storage', 'tabs', 'topSites', 'webNavigation', 'webRequest',
   'declarativeNetRequest', 'declarativeNetRequestFeedback', 'tabGroups', 'scripting', 'offscreen', 'sidePanel',
   'downloads.ui', 'webRequestAuthProvider', 'userScripts',

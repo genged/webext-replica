@@ -23,6 +23,7 @@
             "permissions": [
               "alarms",
               "bookmarks",
+              "browsingData",
               "contextMenus",
               "cookies",
               "declarativeNetRequest",
@@ -269,6 +270,7 @@
             "permissions": [
               "alarms",
               "bookmarks",
+              "browsingData",
               "contextMenus",
               "cookies",
               "declarativeNetRequest",
