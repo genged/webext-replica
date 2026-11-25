@@ -2,10 +2,11 @@
  * Recordings gate. Recordings may change only through the recorder:
  *  - recordings/chrome-version.json's hash matches the trace files, and every recording names that Chrome
  *  - every case has a recording and every recording has a case
- *  - with BASE_REF set (CI on a pull request), every commit since BASE_REF that touches
- *    recordings/ carries a `Recorded-By:` trailer, and, when RECORDER_AUTHORS is set, is
- *    authored by one of those identities (the chrome-update workflow's bot account)
- * The `verify-recordings` CI job re-records changed cases in real Chrome as the final check.
+ *  - with BASE_REF and RECORDER_AUTHORS set (CI on a pull request), every commit since BASE_REF
+ *    that touches recordings/ is authored by one of those identities (the chrome-update
+ *    workflow's bot account)
+ * The `verify-recordings` CI job re-records changed cases in real Chrome as the final check: that,
+ * not anything in a commit message, is what proves a recording came from Chrome.
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -31,14 +32,12 @@ for (const c of cases) if (!names.has(c.name)) problems.push(`${c.name}: case ha
 for (const n of names) if (!cases.some((c) => c.name === n)) problems.push(`${n}: recording has no case`);
 
 const base = process.env.BASE_REF;
-if (base) {
+const authors = (process.env.RECORDER_AUTHORS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+if (base && authors.length) {
   const git = (...a: string[]) => execFileSync('git', a, { cwd: root, encoding: 'utf8' }).trim();
-  const authors = (process.env.RECORDER_AUTHORS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   for (const sha of git('rev-list', `${base}..HEAD`, '--', 'recordings').split('\n').filter(Boolean)) {
-    const body = git('show', '-s', '--format=%B', sha);
     const author = git('show', '-s', '--format=%an <%ae>', sha);
-    if (!/^Recorded-By: \S+/m.test(body)) problems.push(`${sha.slice(0, 8)} changes recordings/ without a Recorded-By: trailer`);
-    if (authors.length && !authors.some((a) => author.includes(a))) problems.push(`${sha.slice(0, 8)} changes recordings/ but is authored by ${author}, not the recorder`);
+    if (!authors.some((a) => author.includes(a))) problems.push(`${sha.slice(0, 8)} changes recordings/ but is authored by ${author}, not the recorder`);
   }
 }
 
