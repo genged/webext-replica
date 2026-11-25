@@ -102,11 +102,15 @@ export function disableExtension(b: import('./browser.js').Browser, session: Map
   b.disabled = true;
 }
 
-/** ...and on again: a new worker instance gets runtime.onEnabled, then onExtensionLoaded({ reason: 'enable' }). */
+/**
+ * ...and on again: a new worker instance gets runtime.onEnabled, then
+ * onExtensionLoaded({ reason: 'enable', previousVersion }). Chrome 158 added previousVersion
+ * (runtime/disable-enable); the version doesn't change across an enable, so it is the manifest's.
+ */
 export async function enableExtension(b: import('./browser.js').Browser) {
   b.disabled = false;
   await b.worker.start('enabled');
   b.event('runtime.onEnabled').dispatch();
-  b.event('runtime.onExtensionLoaded').dispatch({ reason: 'enable' });
+  b.event('runtime.onExtensionLoaded').dispatch({ previousVersion: b.manifest.version, reason: 'enable' });
   await b.settle();
 }
