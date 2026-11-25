@@ -56,7 +56,10 @@ export default defineCase('readingList/basics', async (chrome, t) => {
   await t.attempt(() => rl.query({ url: 'chrome://settings' }));
   await rl.query({});
   const [entry] = await t.quiet(() => rl.query({ url: 'https://b.test/page?q=1#frag' }));
-  t.record('times', entry ? { creationIsUpdate: entry.creationTime === entry.lastUpdateTime, recent: Math.abs(t.now() - entry.creationTime) < 60_000 } : null);
+  // B is added read: Chrome stores it unread, then marks it read, so lastUpdateTime equals
+  // creationTime or lands a millisecond after it (both seen on Chrome 158).
+  const sinceCreation = entry ? entry.lastUpdateTime - entry.creationTime : NaN;
+  t.record('times', entry ? { updatedAtCreation: sinceCreation >= 0 && sinceCreation < 1000, recent: Math.abs(t.now() - entry.creationTime) < 60_000 } : null);
   await t.quiet(async () => {
     for (const e of await rl.query({})) await rl.removeEntry({ url: e.url });
   });

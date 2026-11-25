@@ -1,6 +1,6 @@
 {
   "case": "cookies/partition-key",
-  "chrome": "157.0.8103.78",
+  "chrome": "158.0.8127.88",
   "trace": [
     {
       "args": [
