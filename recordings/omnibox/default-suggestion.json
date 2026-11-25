@@ -1,0 +1,161 @@
+{
+  "case": "omnibox/default-suggestion",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "description": "Plain"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "description": "Run <match>%s</match> and <url>x</url> <dim>y</dim>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "description": ""
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Error in invocation of omnibox.setDefaultSuggestion(omnibox.DefaultSuggestResult suggestion, optional function callback): Error at parameter 'suggestion': Error at property 'description': String must have at least 1 characters; found 0.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "description": "<match>unclosed"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : Opening and ending tag mismatch: match line 1 and fragment\n<fragment><match>unclosed</fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "a & b"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: unbalanced elements: Entity: line 1: parser error : xmlParseEntityRef: no name\n<fragment>a & b</fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "a &amp; b"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "description": "<b>bold</b>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "description": "<match><url>nested</url></match>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "description": "a < b"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : StartTag: invalid element name\n<fragment>a < b</fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "&foo;"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : Entity 'foo' not defined\n<fragment>&foo;</fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "<dim x=\">\">y</dim>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "description": "<url>a</match>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : Opening and ending tag mismatch: url line 1 and match\n<fragment><url>a</match></fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "<match>a</match></dim>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Invalid XML: bad content: Entity: line 1: parser error : Opening and ending tag mismatch: fragment line 1 and dim\n<fragment><match>a</match></dim></fragment>"
+    },
+    {
+      "args": [
+        {
+          "description": "a &lt; b &#65; &#x42;"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "content": "y",
+          "description": "x"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Error in invocation of omnibox.setDefaultSuggestion(omnibox.DefaultSuggestResult suggestion, optional function callback): Error at parameter 'suggestion': Unexpected property: 'content'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "error": "Error in invocation of omnibox.setDefaultSuggestion(omnibox.DefaultSuggestResult suggestion, optional function callback): Error at parameter 'suggestion': Missing required property 'description'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "description": "Run <match>%s</match>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    }
+  ]
+}

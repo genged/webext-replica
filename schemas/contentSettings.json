@@ -1,0 +1,430 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "contentSettings",
+   "types": [
+    {
+     "id": "ResourceIdentifier",
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "description": {
+       "type": "string",
+       "optional": true
+      }
+     }
+    },
+    {
+     "id": "Scope",
+     "type": "string",
+     "enum": [
+      "regular",
+      "incognito_session_only"
+     ]
+    },
+    {
+     "id": "ContentSetting",
+     "js_module": "ContentSetting",
+     "type": "object",
+     "functions": [
+      {
+       "name": "clear",
+       "type": "function",
+       "parameters": [
+        {
+         "name": "details",
+         "type": "object",
+         "properties": {
+          "scope": {
+           "$ref": "Scope",
+           "optional": true
+          }
+         }
+        }
+       ],
+       "returns_async": {
+        "name": "callback",
+        "optional": true,
+        "parameters": []
+       }
+      },
+      {
+       "name": "get",
+       "type": "function",
+       "parameters": [
+        {
+         "name": "details",
+         "type": "object",
+         "properties": {
+          "primaryUrl": {
+           "type": "string"
+          },
+          "secondaryUrl": {
+           "type": "string",
+           "optional": true
+          },
+          "resourceIdentifier": {
+           "$ref": "ResourceIdentifier",
+           "optional": true
+          },
+          "incognito": {
+           "type": "boolean",
+           "optional": true
+          }
+         }
+        }
+       ],
+       "returns_async": {
+        "name": "callback",
+        "parameters": [
+         {
+          "name": "details",
+          "type": "object",
+          "properties": {
+           "setting": {
+            "type": "any"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "name": "set",
+       "type": "function",
+       "parameters": [
+        {
+         "name": "details",
+         "type": "object",
+         "properties": {
+          "primaryPattern": {
+           "type": "string"
+          },
+          "secondaryPattern": {
+           "type": "string",
+           "optional": true
+          },
+          "resourceIdentifier": {
+           "$ref": "ResourceIdentifier",
+           "optional": true
+          },
+          "setting": {
+           "type": "any"
+          },
+          "scope": {
+           "$ref": "Scope",
+           "optional": true
+          }
+         }
+        }
+       ],
+       "returns_async": {
+        "name": "callback",
+        "optional": true,
+        "parameters": []
+       }
+      },
+      {
+       "name": "getResourceIdentifiers",
+       "type": "function",
+       "parameters": [],
+       "returns_async": {
+        "name": "callback",
+        "parameters": [
+         {
+          "name": "resourceIdentifiers",
+          "type": "array",
+          "optional": true,
+          "items": {
+           "$ref": "ResourceIdentifier"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "AutoVerifyContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block"
+     ]
+    },
+    {
+     "id": "ClipboardContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block",
+      "ask"
+     ]
+    },
+    {
+     "id": "CookiesContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block",
+      "session_only"
+     ]
+    },
+    {
+     "id": "ImagesContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block"
+     ]
+    },
+    {
+     "id": "JavascriptContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block"
+     ]
+    },
+    {
+     "id": "LocationContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block",
+      "ask"
+     ]
+    },
+    {
+     "id": "PluginsContentSetting",
+     "type": "string",
+     "enum": [
+      "block"
+     ]
+    },
+    {
+     "id": "PopupsContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block"
+     ]
+    },
+    {
+     "id": "NotificationsContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block",
+      "ask"
+     ]
+    },
+    {
+     "id": "FullscreenContentSetting",
+     "type": "string",
+     "enum": [
+      "allow"
+     ]
+    },
+    {
+     "id": "MouselockContentSetting",
+     "type": "string",
+     "enum": [
+      "allow"
+     ]
+    },
+    {
+     "id": "MicrophoneContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block",
+      "ask"
+     ]
+    },
+    {
+     "id": "CameraContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block",
+      "ask"
+     ]
+    },
+    {
+     "id": "PpapiBrokerContentSetting",
+     "type": "string",
+     "enum": [
+      "block"
+     ]
+    },
+    {
+     "id": "MultipleAutomaticDownloadsContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block",
+      "ask"
+     ]
+    },
+    {
+     "id": "SoundContentSetting",
+     "type": "string",
+     "enum": [
+      "allow",
+      "block"
+     ]
+    }
+   ],
+   "properties": {
+    "autoVerify": {
+     "$ref": "ContentSetting",
+     "value": [
+      "anti-abuse",
+      {
+       "$ref": "AutoVerifyContentSetting"
+      }
+     ]
+    },
+    "cookies": {
+     "$ref": "ContentSetting",
+     "value": [
+      "cookies",
+      {
+       "$ref": "CookiesContentSetting"
+      }
+     ]
+    },
+    "images": {
+     "$ref": "ContentSetting",
+     "value": [
+      "images",
+      {
+       "$ref": "ImagesContentSetting"
+      }
+     ]
+    },
+    "javascript": {
+     "$ref": "ContentSetting",
+     "value": [
+      "javascript",
+      {
+       "$ref": "JavascriptContentSetting"
+      }
+     ]
+    },
+    "location": {
+     "$ref": "ContentSetting",
+     "value": [
+      "geolocation",
+      {
+       "$ref": "LocationContentSetting"
+      }
+     ]
+    },
+    "plugins": {
+     "$ref": "ContentSetting",
+     "value": [
+      "plugins",
+      {
+       "$ref": "PluginsContentSetting"
+      }
+     ]
+    },
+    "popups": {
+     "$ref": "ContentSetting",
+     "value": [
+      "popups",
+      {
+       "$ref": "PopupsContentSetting"
+      }
+     ]
+    },
+    "notifications": {
+     "$ref": "ContentSetting",
+     "value": [
+      "notifications",
+      {
+       "$ref": "NotificationsContentSetting"
+      }
+     ]
+    },
+    "fullscreen": {
+     "$ref": "ContentSetting",
+     "value": [
+      "fullscreen",
+      {
+       "$ref": "FullscreenContentSetting"
+      }
+     ]
+    },
+    "mouselock": {
+     "$ref": "ContentSetting",
+     "value": [
+      "mouselock",
+      {
+       "$ref": "MouselockContentSetting"
+      }
+     ]
+    },
+    "microphone": {
+     "$ref": "ContentSetting",
+     "value": [
+      "media-stream-mic",
+      {
+       "$ref": "MicrophoneContentSetting"
+      }
+     ]
+    },
+    "clipboard": {
+     "$ref": "ContentSetting",
+     "value": [
+      "clipboard",
+      {
+       "$ref": "ClipboardContentSetting"
+      }
+     ]
+    },
+    "camera": {
+     "$ref": "ContentSetting",
+     "value": [
+      "media-stream-camera",
+      {
+       "$ref": "CameraContentSetting"
+      }
+     ]
+    },
+    "unsandboxedPlugins": {
+     "$ref": "ContentSetting",
+     "value": [
+      "ppapi-broker",
+      {
+       "$ref": "PpapiBrokerContentSetting"
+      }
+     ]
+    },
+    "automaticDownloads": {
+     "$ref": "ContentSetting",
+     "value": [
+      "automatic-downloads",
+      {
+       "$ref": "MultipleAutomaticDownloadsContentSetting"
+      }
+     ]
+    },
+    "sound": {
+     "$ref": "ContentSetting",
+     "value": [
+      "sound",
+      {
+       "$ref": "SoundContentSetting"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

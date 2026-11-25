@@ -8,7 +8,9 @@
         "action",
         "alarms",
         "bookmarks",
+        "browsingData",
         "commands",
+        "contentSettings",
         "contextMenus",
         "cookies",
         "csi",
@@ -24,7 +26,10 @@
         "management",
         "notifications",
         "offscreen",
+        "omnibox",
         "permissions",
+        "privacy",
+        "readingList",
         "runtime",
         "scripting",
         "sessions",
@@ -32,6 +37,7 @@
         "storage",
         "tabGroups",
         "tabs",
+        "topSites",
         "webNavigation",
         "webRequest",
         "windows"
@@ -102,9 +108,62 @@
           "search",
           "update"
         ],
+        "browsingData": [
+          "remove",
+          "removeAppcache",
+          "removeCache",
+          "removeCacheStorage",
+          "removeCookies",
+          "removeDownloads",
+          "removeFileSystems",
+          "removeFormData",
+          "removeHistory",
+          "removeIndexedDB",
+          "removeLocalStorage",
+          "removePasswords",
+          "removePluginData",
+          "removeServiceWorkers",
+          "removeWebSQL",
+          "settings"
+        ],
         "commands": [
           "getAll",
           "onCommand"
+        ],
+        "contentSettings": [
+          "AutoVerifyContentSetting",
+          "CameraContentSetting",
+          "ClipboardContentSetting",
+          "CookiesContentSetting",
+          "FullscreenContentSetting",
+          "ImagesContentSetting",
+          "JavascriptContentSetting",
+          "LocationContentSetting",
+          "MicrophoneContentSetting",
+          "MouselockContentSetting",
+          "MultipleAutomaticDownloadsContentSetting",
+          "NotificationsContentSetting",
+          "PluginsContentSetting",
+          "PopupsContentSetting",
+          "PpapiBrokerContentSetting",
+          "Scope",
+          "SoundContentSetting",
+          "autoVerify",
+          "automaticDownloads",
+          "camera",
+          "clipboard",
+          "cookies",
+          "fullscreen",
+          "images",
+          "javascript",
+          "location",
+          "microphone",
+          "mouselock",
+          "notifications",
+          "plugins",
+          "popups",
+          "sound",
+          "unsandboxedPlugins"
         ],
         "contextMenus": [
           "ACTION_MENU_TOP_LEVEL_LIMIT",
@@ -237,8 +296,21 @@
           "ExtensionInstallType",
           "ExtensionType",
           "LaunchType",
+          "createAppShortcut",
+          "generateAppForLink",
+          "get",
+          "getAll",
+          "getPermissionWarningsById",
           "getPermissionWarningsByManifest",
           "getSelf",
+          "launchApp",
+          "onDisabled",
+          "onEnabled",
+          "onInstalled",
+          "onUninstalled",
+          "setEnabled",
+          "setLaunchType",
+          "uninstall",
           "uninstallSelf"
         ],
         "notifications": [
@@ -261,6 +333,18 @@
           "createDocument",
           "hasDocument"
         ],
+        "omnibox": [
+          "DescriptionStyleType",
+          "OnInputEnteredDisposition",
+          "onActionExecuted",
+          "onDeleteSuggestion",
+          "onInputCancelled",
+          "onInputChanged",
+          "onInputEntered",
+          "onInputStarted",
+          "sendSuggestions",
+          "setDefaultSuggestion"
+        ],
         "permissions": [
           "addHostAccessRequest",
           "contains",
@@ -270,6 +354,22 @@
           "remove",
           "removeHostAccessRequest",
           "request"
+        ],
+        "privacy": [
+          "AutofillBlockedType",
+          "IPHandlingPolicy",
+          "network",
+          "services",
+          "websites"
+        ],
+        "readingList": [
+          "addEntry",
+          "onEntryAdded",
+          "onEntryRemoved",
+          "onEntryUpdated",
+          "query",
+          "removeEntry",
+          "updateEntry"
         ],
         "runtime": [
           "ContextType",
@@ -409,6 +509,9 @@
           "ungroup",
           "unsplit",
           "update"
+        ],
+        "topSites": [
+          "get"
         ],
         "webNavigation": [
           "TransitionQualifier",

@@ -1,0 +1,206 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "readingList",
+   "functions": [
+    {
+     "name": "addEntry",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "AddEntryOptions",
+       "name": "entry"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "removeEntry",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "RemoveOptions",
+       "name": "info"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "updateEntry",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "UpdateEntryOptions",
+       "name": "info"
+      }
+     ],
+     "returns_async": {
+      "parameters": [],
+      "name": "callback"
+     }
+    },
+    {
+     "name": "query",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "QueryInfo",
+       "name": "info"
+      }
+     ],
+     "returns_async": {
+      "parameters": [
+       {
+        "type": "array",
+        "items": {
+         "$ref": "ReadingListEntry"
+        },
+        "name": "entries"
+       }
+      ],
+      "name": "callback"
+     }
+    }
+   ],
+   "types": [
+    {
+     "id": "ReadingListEntry",
+     "properties": {
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "title": {
+       "type": "string",
+       "name": "title"
+      },
+      "hasBeenRead": {
+       "type": "boolean",
+       "name": "hasBeenRead"
+      },
+      "lastUpdateTime": {
+       "type": "number",
+       "name": "lastUpdateTime"
+      },
+      "creationTime": {
+       "type": "number",
+       "name": "creationTime"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "AddEntryOptions",
+     "properties": {
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "title": {
+       "type": "string",
+       "name": "title"
+      },
+      "hasBeenRead": {
+       "type": "boolean",
+       "name": "hasBeenRead"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "RemoveOptions",
+     "properties": {
+      "url": {
+       "type": "string",
+       "name": "url"
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "UpdateEntryOptions",
+     "properties": {
+      "url": {
+       "type": "string",
+       "name": "url"
+      },
+      "title": {
+       "type": "string",
+       "name": "title",
+       "optional": true
+      },
+      "hasBeenRead": {
+       "type": "boolean",
+       "name": "hasBeenRead",
+       "optional": true
+      }
+     },
+     "type": "object"
+    },
+    {
+     "id": "QueryInfo",
+     "properties": {
+      "url": {
+       "type": "string",
+       "name": "url",
+       "optional": true
+      },
+      "title": {
+       "type": "string",
+       "name": "title",
+       "optional": true
+      },
+      "hasBeenRead": {
+       "type": "boolean",
+       "name": "hasBeenRead",
+       "optional": true
+      }
+     },
+     "type": "object"
+    }
+   ],
+   "events": [
+    {
+     "name": "onEntryAdded",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "ReadingListEntry",
+       "name": "entry"
+      }
+     ]
+    },
+    {
+     "name": "onEntryRemoved",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "ReadingListEntry",
+       "name": "entry"
+      }
+     ]
+    },
+    {
+     "name": "onEntryUpdated",
+     "type": "function",
+     "parameters": [
+      {
+       "$ref": "ReadingListEntry",
+       "name": "entry"
+      }
+     ]
+    }
+   ],
+   "properties": {},
+   "platforms": null,
+   "deprecated": null
+  }
+ ]
+}

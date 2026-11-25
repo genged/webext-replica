@@ -1,0 +1,331 @@
+{
+  "case": "contentSettings/patterns",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "primaryPattern": "ftp://a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid scheme."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https:///*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Host can not be empty."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.*.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid host wildcard."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://*a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid host wildcard."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test:abc/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid port."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test:99999/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid port."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Empty path."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://a.test/",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Specific paths are not allowed."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "chrome://settings/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid scheme."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "chrome-extension://abc/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid scheme."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "file:///*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Path wildcards in file URL patterns are not allowed."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "file:///tmp/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Path wildcards in file URL patterns are not allowed."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "ws://a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid scheme."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "*://a.test/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://*/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://1.2.3.4/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "https://[::1]/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "HTTPS://A.TEST/*",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Invalid scheme."
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "<all_urls>",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "primaryPattern": "",
+          "setting": "block"
+        }
+      ],
+      "call": "contentSettings.images.set",
+      "error": "Missing scheme separator."
+    },
+    {
+      "note": "*://a.test/* then https://*.a.test/*",
+      "value": "*://a.test/*"
+    },
+    {
+      "note": "https://*.a.test/* then *://a.test/*",
+      "value": "*://a.test/*"
+    },
+    {
+      "note": "https://a.test:443/* then https://a.test/*",
+      "value": "https://a.test:443/*"
+    },
+    {
+      "note": "https://a.test/* then https://a.test:443/*",
+      "value": "https://a.test:443/*"
+    },
+    {
+      "note": "*://a.test/* then https://a.test/*",
+      "value": "https://a.test/*"
+    },
+    {
+      "note": "https://a.test/* then *://a.test/*",
+      "value": "https://a.test/*"
+    },
+    {
+      "note": "https://*/* then https://*.test/*",
+      "value": "https://*.test/*"
+    },
+    {
+      "note": "https://*.test/* then https://*/*",
+      "value": "https://*.test/*"
+    },
+    {
+      "note": "<all_urls> then *://*/*",
+      "value": "*://*/*"
+    },
+    {
+      "note": "*://*/* then <all_urls>",
+      "value": "<all_urls>"
+    },
+    {
+      "note": "https://*.a.test/* then https://*.test/*",
+      "value": "https://*.a.test/*"
+    },
+    {
+      "note": "https://*.test/* then https://*.a.test/*",
+      "value": "https://*.a.test/*"
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test:8443/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://sub.a.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://a.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://x.y.a.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "https://ba.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "allow"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "http://a.test/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "block"
+      }
+    },
+    {
+      "args": [
+        {
+          "primaryUrl": "http://a.test:8080/"
+        }
+      ],
+      "call": "contentSettings.images.get",
+      "result": {
+        "setting": "allow"
+      }
+    }
+  ]
+}

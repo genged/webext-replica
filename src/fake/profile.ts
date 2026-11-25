@@ -6,6 +6,7 @@
  */
 import type { Browser, TabState } from './browser.js';
 import type { TabStrip } from './tabs.js';
+import { hasListedSuffix, isCookieSuffix, siteOf } from './sites.js';
 
 const parseUrl = (s: string): URL | undefined => {
   try {
@@ -31,6 +32,11 @@ interface Cookie {
   storeId: string;
   /** Creation order, for Chrome's getAll ordering. */
   seq: number;
+  /**
+   * Creation time (ms), for browsingData's `since`. browsingData/basics: an overwrite with the
+   * same value keeps it; one with a new value gives the cookie a new creation time.
+   */
+  created: number;
 }
 
 /** cookies/basics: an expiry is capped at 400 days from now (RFC 6265bis). */
@@ -40,7 +46,7 @@ export function createCookiesApi(b: Browser) {
   let cookies: Cookie[] = [];
   let seq = 0;
   const pub = (c: Cookie) => {
-    const { seq: _s, ...rest } = c;
+    const { seq: _s, created: _c, ...rest } = c;
     return { ...rest, ...(c.session ? {} : { expirationDate: c.expirationDate }) } as chrome.cookies.Cookie;
   };
   const changed = (cookie: Cookie, removed: boolean, cause: string) => b.event('cookies.onChanged').dispatch({ cause, cookie: pub(cookie), removed });
@@ -57,6 +63,17 @@ export function createCookiesApi(b: Browser) {
     const u = parseUrl(s);
     if (!u) throw new Error(`Invalid url: "${s}".`);
     return u;
+  };
+  // browsingData removes cookies in creation order, each with onChanged 'explicit' (browsingData/basics).
+  b.cookieStore = {
+    removeWhere: (pred) => {
+      alive();
+      for (const c of [...cookies].sort((x, y) => x.seq - y.seq)) {
+        if (!pred({ domain: c.domain.replace(/^\./, ''), created: c.created })) continue;
+        cookies = cookies.filter((x) => x !== c);
+        changed(c, true, 'explicit');
+      }
+    },
   };
   return {
     get: b.api('cookies', 'get', (d: { url: string; name: string }) => {
@@ -87,7 +104,8 @@ export function createCookiesApi(b: Browser) {
       let hostOnly = true;
       if (d.domain !== undefined) {
         const dom = d.domain.replace(/^\./, '');
-        if (u.hostname !== dom && !u.hostname.endsWith('.' + dom)) throw new Error(`Failed to parse or set cookie named "${name}".`);
+        // cookies/public-suffix: not on a public suffix (co.uk, github.io, an unlisted TLD).
+        if ((u.hostname !== dom && !u.hostname.endsWith('.' + dom)) || isCookieSuffix(dom)) throw new Error(`Failed to parse or set cookie named "${name}".`);
         domain = '.' + dom;
         hostOnly = false;
       }
@@ -118,6 +136,7 @@ export function createCookiesApi(b: Browser) {
         storeId: '0',
         value: d.value ?? '',
         seq: ++seq,
+        created: old && old.value === (d.value ?? '') ? old.created : b.now,
       };
       if (old) {
         cookies = cookies.filter((c) => c !== old);
@@ -145,7 +164,12 @@ export function createCookiesApi(b: Browser) {
       if (!t) throw new Error(d.tabId !== undefined ? 'Invalid `tabId`.' : 'Invalid `documentId`.');
       if ((d.frameId ?? 0) !== 0) throw new Error('Invalid `frameId`.');
       const u = parseUrl(t.url);
-      return { partitionKey: { hasCrossSiteAncestor: false, topLevelSite: u ? `${u.protocol}//${u.hostname.split('.').slice(-2).join('.')}` : '' } };
+      // cookies/public-suffix: an http:// page under a listed suffix (example.com, a.co.uk,
+      // alice.github.io) has no serializable key in Chrome; localhost and unlisted TLDs (.test)
+      // do. https:// can't be recorded (the recorder's server is plain HTTP), so there the key
+      // is the site, as for http://bd1.test, which is not measured.
+      if (u && u.protocol === 'http:' && hasListedSuffix(u.hostname)) throw new Error('PartitionKey requested is not serializable.');
+      return { partitionKey: { hasCrossSiteAncestor: false, topLevelSite: u ? `${u.protocol}//${siteOf(u.hostname)}` : '' } };
     }),
     getAllCookieStores: b.api('cookies', 'getAllCookieStores', () => [{ id: '0', tabIds: [...b.windows.values()].flatMap((w) => w.tabs) }]),
     onChanged: b.event('cookies.onChanged'),
@@ -361,6 +385,27 @@ export function createHistoryApi(b: Browser) {
     if (/^https?:/.test(t.url)) visit(t.url);
   });
   const removed = (allHistory: boolean, urls: string[]) => b.event('history.onVisitRemoved').dispatch({ allHistory, urls });
+  const deleteAll = () => {
+    entries = [];
+    lastId = 0;
+    lastVisit = 0;
+    removed(true, []);
+  };
+  /** Remove visits in [start, end]; onVisitRemoved lists the URLs left without visits. */
+  const deleteRange = (start: number, end: number, quietIfNone = false) => {
+    const urls: string[] = [];
+    for (const e of entries) {
+      const before = e.visits.length;
+      e.visits = e.visits.filter((v) => v.visitTime < start || v.visitTime > end);
+      if (e.visits.length < before && !e.visits.length) urls.push(e.url);
+    }
+    entries = entries.filter((e) => e.visits.length);
+    if (!urls.length && quietIfNone) return;
+    removed(false, urls);
+  };
+  // browsingData/basics: since 0 is all history (allHistory: true); otherwise a range, with no
+  // event when nothing in it was removed.
+  b.historyStore = { removeSince: (since) => (since > 0 ? deleteRange(since, Infinity, true) : deleteAll()) };
   return {
     addUrl: b.api('history', 'addUrl', (d: { url: string }) => {
       if (!parseUrl(d.url)) throw new Error('Url is invalid.');
@@ -388,21 +433,11 @@ export function createHistoryApi(b: Browser) {
       return undefined;
     }),
     deleteRange: b.api('history', 'deleteRange', (r: { startTime: number; endTime: number }) => {
-      const urls: string[] = [];
-      for (const e of entries) {
-        const before = e.visits.length;
-        e.visits = e.visits.filter((v) => v.visitTime < r.startTime || v.visitTime > r.endTime);
-        if (e.visits.length < before && !e.visits.length) urls.push(e.url);
-      }
-      entries = entries.filter((e) => e.visits.length);
-      removed(false, urls);
+      deleteRange(r.startTime, r.endTime);
       return undefined;
     }),
     deleteAll: b.api('history', 'deleteAll', () => {
-      entries = [];
-      lastId = 0;
-      lastVisit = 0;
-      removed(true, []);
+      deleteAll();
       return undefined;
     }),
     onVisited: b.event('history.onVisited'),

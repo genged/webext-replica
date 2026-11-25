@@ -1,0 +1,41 @@
+{
+ "source": "Chrome 157.0.8103.78 (compiled API schemas)",
+ "schema": [
+  {
+   "namespace": "topSites",
+   "types": [
+    {
+     "id": "MostVisitedURL",
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "name": "get",
+     "type": "function",
+     "parameters": [],
+     "returns_async": {
+      "name": "callback",
+      "parameters": [
+       {
+        "type": "array",
+        "name": "data",
+        "items": {
+         "$ref": "MostVisitedURL"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

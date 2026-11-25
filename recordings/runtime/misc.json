@@ -127,7 +127,7 @@
                 "muted": false
               },
               "openerTabId": "$tab2",
-              "pendingUrl": "chrome-extension://$ext/options.html",
+              "pendingUrl": "chrome-extension://$ext1/options.html",
               "pinned": false,
               "selected": true,
               "splitViewId": -1,

@@ -1,7 +1,9 @@
 {
   "manifest_version": 3,
   "name": "webext-replica recorder (minimal)",
+  "short_name": "minimal",
   "version": "0.1.0",
+  "version_name": "0.1 beta",
   "description": "Runs webext-replica cases that need fewer permissions. Never published.",
   "background": {
     "service_worker": "sw.js",
@@ -12,5 +14,13 @@
   ],
   "host_permissions": [
     "http://a.test/*"
-  ]
+  ],
+  "homepage_url": "https://home.test/",
+  "icons": {
+    "48": "icon.png",
+    "16": "icon.png"
+  },
+  "options_ui": {
+    "page": "options.html"
+  }
 }

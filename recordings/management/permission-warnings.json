@@ -1,0 +1,1915 @@
+{
+  "case": "management/permission-warnings",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"activeTab\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"alarms\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"background\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"bookmarks\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your bookmarks"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"browsingData\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"certificateProvider\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"clipboardRead\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read data you copy and paste"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"clipboardWrite\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Modify data you copy and paste"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"contentSettings\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Change and grant access to features such as geolocation, microphone, camera, cookies, etc., for all your websites and extensions, including this extension."
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"contextMenus\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"cookies\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"debugger\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Access the page debugger backend",
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeContent\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequest\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Block content on any page"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequestWithHostAccess\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequestFeedback\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"desktopCapture\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Capture content of your screen"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"dns\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"documentScan\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"downloads\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Manage your downloads"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"downloads.open\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Open downloaded files"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"downloads.ui\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"downloads.shelf\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"favicon\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read the icons of the websites you visit"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"fileBrowserHandler\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"fontSettings\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"gcm\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"geolocation\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Detect your physical location"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"history\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"identity\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"identity.email\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Know your email address"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"idle\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"management\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Manage your apps, extensions, and themes"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"nativeMessaging\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Communicate with cooperating native applications"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"notifications\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Display notifications"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"offscreen\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"pageCapture\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"power\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"printerProvider\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"printing\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"printingMetrics\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"privacy\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Change your privacy-related settings"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"processes\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"proxy\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"readingList\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change entries in the reading list"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"scripting\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"search\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"sessions\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"sidePanel\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"storage\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"system.cpu\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"system.display\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"system.memory\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"system.storage\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Identify and eject storage devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabCapture\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabGroups\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "View and manage your tab groups"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"topSites\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read a list of your most frequently visited websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tts\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"ttsEngine\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read all text spoken using synthesized speech"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"unlimitedStorage\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"userScripts\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"webAuthenticationProxy\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"webNavigation\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"webRequest\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"webRequestBlocking\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"webRequestAuthProvider\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"loginState\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"platformKeys\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"enterprise.platformKeys\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"enterprise.deviceAttributes\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"enterprise.hardwarePlatform\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"audio\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"wallpaper\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"vpnProvider\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"accessibilityFeatures.read\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your accessibility settings"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"accessibilityFeatures.modify\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Change your accessibility settings"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"contextMenus\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"webRequestFilterResponse\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"devtools\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"input\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"history\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"webNavigation\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"sessions\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"history\",\"sessions\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"history\",\"sessions\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"topSites\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"history\",\"topSites\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"favicon\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"webNavigation\",\"history\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"sessions\",\"webNavigation\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"tabGroups\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history",
+        "View and manage your tab groups"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabGroups\",\"history\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices",
+        "View and manage your tab groups"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"readingList\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history",
+        "Read and change entries in the reading list"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"clipboardRead\",\"clipboardWrite\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and modify data you copy and paste"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"downloads\",\"downloads.open\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Manage your downloads",
+        "Open downloaded files"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"downloads\",\"downloads.ui\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Manage your downloads"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"bookmarks\",\"history\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices",
+        "Read and change your bookmarks"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"pageCapture\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"tabCapture\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"debugger\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Access the page debugger backend",
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequestFeedback\",\"tabs\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"accessibilityFeatures.read\",\"accessibilityFeatures.modify\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your accessibility settings"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"identity\",\"identity.email\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Know your email address"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"notifications\",\"tabs\",\"bookmarks\",\"history\",\"management\",\"downloads\",\"tabGroups\",\"nativeMessaging\",\"downloads.open\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices",
+        "Display notifications",
+        "Read and change your bookmarks",
+        "Manage your downloads",
+        "Open downloaded files",
+        "Manage your apps, extensions, and themes",
+        "Communicate with cooperating native applications",
+        "View and manage your tab groups"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"contentSettings\",\"privacy\",\"proxy\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites",
+        "Change and grant access to features such as geolocation, microphone, camera, cookies, etc., for all your websites and extensions, including this extension.",
+        "Change your privacy-related settings"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"geolocation\",\"clipboardRead\",\"tts\",\"tabs\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Detect your physical location",
+        "Read your browsing history",
+        "Read data you copy and paste"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"topSites\",\"favicon\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read the icons of the websites you visit",
+        "Read a list of your most frequently visited websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"processes\",\"tabs\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequestFeedback\",\"history\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"sessions\",\"topSites\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read a list of your most frequently visited websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"sessions\",\"favicon\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read the icons of the websites you visit"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"sessions\",\"webNavigation\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"processes\",\"sessions\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequestFeedback\",\"sessions\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"debugger\",\"tabCapture\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Access the page debugger backend",
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"debugger\",\"history\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Access the page debugger backend",
+        "Read and change all your data on all websites",
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"clipboardWrite\",\"clipboardRead\",\"accessibilityFeatures.modify\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Change your accessibility settings",
+        "Read and modify data you copy and paste"
+      ]
+    },
+    {
+      "args": [
+        "$string(length=361,fnv=99db18bc)"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Detect your physical location",
+        "Read and change your browsing history on all your signed-in devices",
+        "Block content on any page",
+        "Display notifications",
+        "Read your accessibility settings",
+        "Read and change your bookmarks",
+        "Read and change entries in the reading list",
+        "Read data you copy and paste",
+        "Capture content of your screen",
+        "Manage your downloads",
+        "Open downloaded files",
+        "Know your email address",
+        "Identify and eject storage devices",
+        "Change and grant access to features such as geolocation, microphone, camera, cookies, etc., for all your websites and extensions, including this extension.",
+        "Manage your apps, extensions, and themes",
+        "Communicate with cooperating native applications",
+        "Change your privacy-related settings",
+        "View and manage your tab groups",
+        "Read all text spoken using synthesized speech"
+      ]
+    },
+    {
+      "args": [
+        "$string(length=372,fnv=cdd06446)"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Access the page debugger backend",
+        "Read and change all your data on all websites",
+        "Detect your physical location",
+        "Display notifications",
+        "Change your accessibility settings",
+        "Read and change your bookmarks",
+        "Read and change entries in the reading list",
+        "Modify data you copy and paste",
+        "Capture content of your screen",
+        "Manage your downloads",
+        "Open downloaded files",
+        "Know your email address",
+        "Identify and eject storage devices",
+        "Change and grant access to features such as geolocation, microphone, camera, cookies, etc., for all your websites and extensions, including this extension.",
+        "Manage your apps, extensions, and themes",
+        "Communicate with cooperating native applications",
+        "Change your privacy-related settings",
+        "View and manage your tab groups",
+        "Read all text spoken using synthesized speech"
+      ]
+    },
+    {
+      "args": [
+        "$string(length=245,fnv=bf55be28)"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Detect your physical location",
+        "Read the icons of the websites you visit",
+        "Read a list of your most frequently visited websites",
+        "Display notifications",
+        "Read and change your accessibility settings",
+        "Read and change your bookmarks",
+        "Read and change entries in the reading list",
+        "Read and modify data you copy and paste",
+        "View and manage your tab groups"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"favicon\",\"bookmarks\",\"tabGroups\",\"notifications\",\"geolocation\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Detect your physical location",
+        "Read the icons of the websites you visit",
+        "Display notifications",
+        "Read and change your bookmarks",
+        "View and manage your tab groups"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"sessions\",\"bookmarks\",\"geolocation\",\"notifications\",\"desktopCapture\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Detect your physical location",
+        "Read your browsing history on all your signed-in devices",
+        "Display notifications",
+        "Read and change your bookmarks",
+        "Capture content of your screen"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"http://a.test/*\",\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"https://b.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test and b.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"https://b.test/*\",\"https://c.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test, b.test, and c.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"https://b.test/*\",\"https://c.test/*\",\"https://d.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a number of websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"https://b.test/*\",\"https://c.test/*\",\"https://d.test/*\",\"https://e.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a number of websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://d.test/*\",\"https://c.test/*\",\"https://b.test/*\",\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a number of websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all a.test sites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.a.test/*\",\"https://*.b.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all a.test sites and all b.test sites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.a.test/*\",\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all a.test sites and a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"*://*/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"http://*/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"file:///*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"http://localhost/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on localhost"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"http://127.0.0.1/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on 127.0.0.1"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test:8080/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/path/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://www.a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on www.a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.com/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.co.uk/*\",\"https://b.co.uk/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.co.uk and b.co.uk"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"chrome://favicon/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\"],\"host_permissions\":[\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test",
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"history\",\"cookies\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites",
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"webRequest\",\"webNavigation\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"topSites\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"favicon\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequest\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequestFeedback\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"processes\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"desktopCapture\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites",
+        "Capture content of your screen"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"bookmarks\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites",
+        "Read and change your bookmarks"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"sessions\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"debugger\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Access the page debugger backend",
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"readingList\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites",
+        "Read and change entries in the reading list"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabGroups\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites",
+        "View and manage your tab groups"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"sessions\"],\"host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"geolocation\",\"notifications\",\"bookmarks\"],\"host_permissions\":[\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test",
+        "Detect your physical location",
+        "Display notifications",
+        "Read and change your bookmarks"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"debugger\"],\"host_permissions\":[\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Access the page debugger backend",
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"https://*.a.test/*\",\"https://b.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all a.test sites, a.test, and b.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://b.test/*\",\"https://a.test/*\",\"https://*.b.test/*\",\"https://*.a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a number of websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.b.test/*\",\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all b.test sites and a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://b.test/*\",\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test and b.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://b.test/*\",\"https://a.test/*\",\"https://c.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test, b.test, and c.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"http://b.test:81/x\",\"https://B.TEST/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test and b.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.a.test/*\",\"https://www.a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all a.test sites and www.a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"*://*.a.test/*\",\"https://*.b.test/*\",\"https://*.c.test/*\",\"https://*.d.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a number of websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.a.test/*\",\"https://b.test/*\",\"https://c.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all a.test sites, b.test, and c.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\",\"file:///*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://a.test/*\"],\"permissions\":[\"tabs\"],\"optional_permissions\":[\"history\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test",
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.co.uk/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.uk/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.github.io/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all github.io sites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.a.co.uk/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all a.co.uk sites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.alice.github.io/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on all alice.github.io sites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"https://*.co.uk/*\",\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":{\"a\":1}}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":\"x\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[{\"matches\":\"https://cs.test/*\",\"js\":[\"a.js\"]}]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[{\"js\":[\"a.js\"]}]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":2,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"https://a.test/*\",\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change all your data on all websites"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":2,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"https://a.test/*\",\"https://b.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test and b.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[{\"matches\":[\"https://cs.test/*\"],\"js\":[\"a.js\"]}]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on cs.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"content_scripts\":[{\"matches\":[\"https://cs.test/*\"],\"js\":[\"a.js\"]}],\"host_permissions\":[\"https://a.test/*\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your data on a.test and cs.test"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"optional_permissions\":[\"tabs\"],\"optional_host_permissions\":[\"<all_urls>\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"tabs\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[{\"usbDevices\":[]}]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":[\"not a pattern\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"declarativeNetRequest\",\"topSites\",\"favicon\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read the icons of the websites you visit",
+        "Read a list of your most frequently visited websites",
+        "Block content on any page"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"history\",\"favicon\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read and change your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\",\"sessions\",\"favicon\",\"topSites\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history on all your signed-in devices"
+      ]
+    },
+    {
+      "args": [
+        "{\"name\":\"x\",\"version\":\"1\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"version\":\"1\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":2,\"name\":\"x\",\"version\":\"1\",\"permissions\":[\"tabs\"]}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": [
+        "Read your browsing history"
+      ]
+    },
+    {
+      "args": [
+        "{\"manifest_version\":4,\"name\":\"x\",\"version\":\"1\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "result": []
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"\",\"version\":\"1\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"abc\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"permissions\":\"tabs\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        "{\"manifest_version\":3,\"name\":\"x\",\"version\":\"1\",\"host_permissions\":\"https://a.test/*\"}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to create extension from manifest."
+    },
+    {
+      "args": [
+        ""
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "EOF while parsing a value at line 1 column 0"
+    },
+    {
+      "args": [
+        "{"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "EOF while parsing an object at line 1 column 1"
+    },
+    {
+      "args": [
+        "{\"a\":1,}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "trailing comma at line 1 column 8"
+    },
+    {
+      "args": [
+        "{\"a\":1} x"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "trailing characters at line 1 column 9"
+    },
+    {
+      "args": [
+        "{'a':1}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "key must be a string at line 1 column 2"
+    },
+    {
+      "args": [
+        "nul"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "EOF while parsing a value at line 1 column 3"
+    },
+    {
+      "args": [
+        "1"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to parse manifest."
+    },
+    {
+      "args": [
+        "\"x\""
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to parse manifest."
+    },
+    {
+      "args": [
+        "null"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "Failed to parse manifest."
+    },
+    {
+      "args": [
+        "{\"a\":}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "expected value at line 1 column 6"
+    },
+    {
+      "args": [
+        "{\"a\" 1}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "expected `:` at line 1 column 6"
+    },
+    {
+      "args": [
+        "\n\n  {\"name\": x}"
+      ],
+      "call": "management.getPermissionWarningsByManifest",
+      "error": "expected value at line 3 column 12"
+    }
+  ]
+}

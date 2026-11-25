@@ -100,6 +100,11 @@ export interface BrowserOptions {
   userScriptsEnabled?: boolean;
   /** Extension ID. Default: a fixed 32-character ID. */
   extensionId?: string;
+  /**
+   * Other extensions installed in the browser (chrome.management): IDs are 32 letters a-p,
+   * distinct, and not this extension's. `enabled` defaults to true.
+   */
+  extensions?: Array<{ id: string; manifest: Manifest; enabled?: boolean }>;
 }
 
 /** Timers captured at load, so vi.useFakeTimers() in a test cannot freeze the fake. */
@@ -164,6 +169,16 @@ export class Browser {
   sortBookmarks?: (folderId: string) => void;
   /** Idle detection (src/fake/profile.ts IdleMonitor); replica.user.setIdleState drives it. */
   idle?: import('./profile.js').IdleMonitor;
+  management?: import('./management.js').ExtensionRegistry;
+  /** Hooks into profile data for chrome.browsingData (set by the cookies, history and downloads APIs). */
+  cookieStore?: { removeWhere(pred: (c: { domain: string; created: number }) => boolean): void };
+  historyStore?: { removeSince(since: number): void };
+  omnibox?: import('./omnibox.js').Omnibox;
+  readingList?: import('./readinglist.js').ReadingList;
+  contentSettings?: import('./contentsettings.js').ContentSettingsState;
+  downloadStore?: { eraseSince(since: number): void };
+  /** The most visited sites (replica.seed.topSites); unset: Chrome's prepopulated list. */
+  topSites?: chrome.topSites.MostVisitedURL[];
   /** The user turned the extension off (replica.user.disableExtension). */
   disabled = false;
   /** Called after virtual time moves (advanceClock). */
@@ -323,8 +338,8 @@ export class Browser {
    * Define a schema-validated, promise-or-callback API function.
    * `impl` receives the validated arguments (one per schema parameter).
    */
-  api(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { owner?: string; behavior?: string; sync?: boolean } = {}) {
-    const sig = signature(ns, fn, opts.owner);
+  api(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { owner?: string; displayOwner?: boolean; behavior?: string; sync?: boolean } = {}) {
+    const sig = signature(ns, fn, opts.owner, opts.displayOwner);
     const behavior = opts.behavior ?? sig.qualified;
     const browser = this;
     const f = function (this: unknown, ...raw: unknown[]) {

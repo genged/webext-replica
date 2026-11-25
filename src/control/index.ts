@@ -53,6 +53,14 @@ export interface ReplicaOptions {
   downloadsDir?: string;
   /** Bodies for downloaded URLs: { 'https://a.test/x.json': { body: '{}', mime: 'application/json' } }. */
   downloads?: Record<string, { body: string; mime: string }>;
+  /**
+   * Other extensions installed in the browser, for chrome.management:
+   * [{ id: 'aaaabbbbccccddddeeeeffffgggghhhh', manifest: { manifest_version: 3, name: 'Other', version: '1' } }].
+   * IDs are 32 letters a-p, distinct, and not this extension's (`chrome.runtime.id`); anything else
+   * throws. `enabled: false` installs one disabled. All of them, and this extension, are
+   * unpacked ("development").
+   */
+  extensions?: BrowserOptions['extensions'];
 }
 
 export interface SeedTab {
@@ -126,6 +134,7 @@ export class Replica {
       authHosts: options.authHosts,
       userScriptsEnabled: options.userScriptsEnabled,
       downloads: options.downloads,
+      extensions: options.extensions,
     };
     this.browser = new Browser(bopts);
     const built = buildChrome(this.browser);
@@ -201,6 +210,32 @@ export class Replica {
       this.injectSeeded(t.id);
       await this.settle();
       return this.seededTab(t);
+    },
+
+    /**
+     * The user's most visited sites, as chrome.topSites.get() returns them (most visited
+     * first). Without this, the list is Chrome's prepopulated one (the Web Store).
+     */
+    topSites: (sites: Array<{ url: string; title?: string }>) => {
+      this.browser.topSites = sites.map((s) => ({ url: s.url, title: s.title ?? s.url }));
+    },
+
+    /** Entries already in the reading list (no events). Times default to now. */
+    readingList: (entries: Array<{ url: string; title?: string; hasBeenRead?: boolean; creationTime?: number; lastUpdateTime?: number }>) => {
+      const rl = this.browser.readingList!;
+      for (const e of entries) {
+        // The same URLs readingList.addEntry takes (readingList/basics): http and https only.
+        let url: string;
+        try {
+          url = new URL(e.url).href;
+        } catch {
+          throw new Error(`replica.seed.readingList: "${e.url}" is not a valid URL`);
+        }
+        if (!/^https?:$/.test(new URL(url).protocol)) throw new Error(`replica.seed.readingList: "${e.url}" is not http or https; Chrome's reading list takes only those`);
+        if (rl.entries.has(url)) throw new Error(`replica.seed.readingList: "${e.url}" is listed twice`);
+        const created = e.creationTime ?? this.browser.now;
+        rl.entries.set(url, { url, title: e.title ?? '', hasBeenRead: !!e.hasBeenRead, creationTime: created, lastUpdateTime: e.lastUpdateTime ?? created });
+      }
     },
 
     /** Put items into storage without firing onChanged. */
@@ -373,6 +408,34 @@ export class Replica {
     setIdleState: async (state: 'active' | 'idle' | 'locked') => {
       this.browser.idle?.set(state);
       await this.settle();
+    },
+    /**
+     * The user types into the address bar (chrome.omnibox), as recorded in omnibox/input and
+     * omnibox/edges: `type('rx hello')` types the keyword, a space and the text, focusing the
+     * bar first (Ctrl+L) if it isn't focused. `key('Return')` enters it ('Alt+Return' in a
+     * new tab) and takes focus away; `key('Escape')` ends the session but keeps the text
+     * (more typing starts a new one), a second Escape clears it; `key('Down')` moves to the
+     * extension's next suggestion; `key('Shift+Delete')` deletes the selected deletable one;
+     * `key('BackSpace')` edits. `focus()` starts over with an empty bar, as Ctrl+L does.
+     */
+    omnibox: {
+      focus: async () => {
+        this.browser.omnibox!.focus();
+        await this.settle();
+      },
+      type: async (text: string) => {
+        const box = this.browser.omnibox!;
+        if (!(this.browser.manifest.omnibox as { keyword?: string } | undefined)?.keyword) {
+          throw new Error('replica.user.omnibox: the manifest has no "omnibox": { "keyword": … }');
+        }
+        if (!box.focused) box.focus();
+        box.type(text);
+        await this.settle();
+      },
+      key: async (key: 'Return' | 'Alt+Return' | 'Escape' | 'Down' | 'Shift+Delete' | 'BackSpace') => {
+        this.browser.omnibox!.key(key);
+        await this.settle();
+      },
     },
     /** Run code as if the user just clicked something (permissions.request needs this). */
     gesture: async <T>(fn: () => T | Promise<T>): Promise<T> => this.browser.contexts.withGesture(async () => await fn()),

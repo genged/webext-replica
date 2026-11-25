@@ -22,6 +22,8 @@ for (const ns of Object.keys(minimal)) {
   for (const m of full[ns] ?? []) {
     if (minimal[ns].includes(m)) continue;
     if (/native/i.test(m)) gated[`${ns}.${m}`] = 'nativeMessaging';
+    // management/self-minimal: without the permission, only getSelf, getPermissionWarningsByManifest and uninstallSelf.
+    else if (ns === 'management') gated[`${ns}.${m}`] = 'management';
     else throw new Error(`${ns}.${m} needs a permission the minimal extension lacks: name it in tools/gen-surface.ts`);
   }
 }

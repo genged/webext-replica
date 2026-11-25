@@ -134,7 +134,7 @@
         {}
       ],
       "call": "action.getPopup",
-      "result": "chrome-extension://$ext/popup.html"
+      "result": "chrome-extension://$ext1/popup.html"
     },
     {
       "args": [

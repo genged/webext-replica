@@ -1,0 +1,83 @@
+{
+  "case": "management/self",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [],
+      "call": "management.getSelf",
+      "result": {
+        "description": "Runs webext-replica cases in real Chrome. Never published.",
+        "enabled": true,
+        "homepageUrl": "",
+        "hostPermissions": [
+          "<all_urls>"
+        ],
+        "id": "$ext1",
+        "installType": "development",
+        "isApp": false,
+        "mayDisable": true,
+        "name": "webext-replica recorder",
+        "offlineEnabled": false,
+        "optionsUrl": "chrome-extension://$ext1/options.html",
+        "permissions": [
+          "alarms",
+          "bookmarks",
+          "browsingData",
+          "contentSettings",
+          "contextMenus",
+          "cookies",
+          "declarativeNetRequest",
+          "declarativeNetRequestFeedback",
+          "downloads",
+          "downloads.open",
+          "downloads.shelf",
+          "downloads.ui",
+          "history",
+          "identity",
+          "idle",
+          "management",
+          "nativeMessaging",
+          "notifications",
+          "offscreen",
+          "privacy",
+          "readingList",
+          "scripting",
+          "sessions",
+          "sidePanel",
+          "storage",
+          "tabGroups",
+          "tabs",
+          "topSites",
+          "userScripts",
+          "webNavigation",
+          "webRequest",
+          "webRequestAuthProvider"
+        ],
+        "shortName": "webext-replica recorder",
+        "type": "extension",
+        "version": "0.1.0",
+        "versionName": ""
+      }
+    },
+    {
+      "args": [
+        "$ext1"
+      ],
+      "call": "management.getPermissionWarningsById",
+      "result": [
+        "Read and change all your data on all websites",
+        "Read and change your browsing history on all your signed-in devices",
+        "Display notifications",
+        "Read and change your bookmarks",
+        "Read and change entries in the reading list",
+        "Manage your downloads",
+        "Open downloaded files",
+        "Change and grant access to features such as geolocation, microphone, camera, cookies, etc., for all your websites and extensions, including this extension.",
+        "Manage your apps, extensions, and themes",
+        "Communicate with cooperating native applications",
+        "Change your privacy-related settings",
+        "View and manage your tab groups"
+      ]
+    }
+  ]
+}

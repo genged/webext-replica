@@ -27,6 +27,13 @@ import { createDownloadsApi } from './downloads.js';
 import { createUserScriptsApi } from './userscripts.js';
 import { createBookmarksApi, createCookiesApi, createHistoryApi, createIdentityApi, createIdleApi, createSessionsApi } from './profile.js';
 import { MenuState, createCommandsApi, createContextMenusApi, createSidePanelApi } from './menus.js';
+import { createManagementApi } from './management.js';
+import { createTopSitesApi } from './topsites.js';
+import { createBrowsingDataApi } from './browsingdata.js';
+import { createOmniboxApi } from './omnibox.js';
+import { createReadingListApi } from './readinglist.js';
+import { createContentSettingsApi } from './contentsettings.js';
+import { PRIVACY_EVENTS, createPrivacyApi } from './privacy.js';
 
 export interface FakeParts {
   strip: TabStrip;
@@ -193,6 +200,7 @@ export const IMPLEMENTED_NAMESPACES = [
   'tabs', 'windows', 'storage', 'runtime', 'alarms', 'notifications', 'action', 'permissions',
   'tabGroups', 'webNavigation', 'i18n', 'contextMenus', 'scripting', 'commands', 'sidePanel', 'offscreen',
   'cookies', 'bookmarks', 'history', 'sessions', 'identity', 'idle', 'declarativeNetRequest', 'webRequest', 'downloads', 'userScripts', 'extension',
+  'management', 'topSites', 'browsingData', 'omnibox', 'readingList', 'contentSettings', 'privacy',
 ];
 
 /** Marks functions the fake does not implement (they throw UnsupportedError). */
@@ -219,6 +227,10 @@ export const FIRED_EVENTS = new Set([
   'downloads.onCreated', 'downloads.onChanged', 'downloads.onErased',
   'history.onVisited', 'history.onVisitRemoved', 'sessions.onChanged', 'idle.onStateChanged',
   'tabGroups.onCreated', 'tabGroups.onUpdated', 'tabGroups.onMoved', 'tabGroups.onRemoved',
+  'management.onEnabled', 'management.onDisabled',
+  ...PRIVACY_EVENTS,
+  'readingList.onEntryAdded', 'readingList.onEntryRemoved', 'readingList.onEntryUpdated',
+  'omnibox.onInputStarted', 'omnibox.onInputChanged', 'omnibox.onInputEntered', 'omnibox.onInputCancelled', 'omnibox.onDeleteSuggestion',
 ]);
 
 function fillFromSchema(b: Browser, ns: string, impl: Record<string, unknown>) {
@@ -313,6 +325,13 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   c.webNavigation = fillFromSchema(b, 'webNavigation', merge(enums('webNavigation'), createWebNavigationApi(b)));
   c.offscreen = fillFromSchema(b, 'offscreen', merge(enums('offscreen'), createOffscreenApi(b)));
   c.sidePanel = fillFromSchema(b, 'sidePanel', merge(enums('sidePanel'), createSidePanelApi(b, strip)));
+  c.management = fillFromSchema(b, 'management', merge(enums('management'), createManagementApi(b)));
+  c.topSites = fillFromSchema(b, 'topSites', createTopSitesApi(b));
+  c.browsingData = fillFromSchema(b, 'browsingData', createBrowsingDataApi(b));
+  c.omnibox = fillFromSchema(b, 'omnibox', merge(enums('omnibox'), createOmniboxApi(b)));
+  c.readingList = fillFromSchema(b, 'readingList', createReadingListApi(b));
+  c.contentSettings = fillFromSchema(b, 'contentSettings', merge(enums('contentSettings'), createContentSettingsApi(b)));
+  c.privacy = fillFromSchema(b, 'privacy', merge(enums('privacy'), createPrivacyApi(b)));
 
   // Every other namespace @types/chrome declares exists, unimplemented (UnsupportedError).
   for (const [typedName, surface] of Object.entries(namespaceSurface)) {

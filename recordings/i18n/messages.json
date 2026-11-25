@@ -92,11 +92,11 @@
         "@@extension_id"
       ],
       "call": "i18n.getMessage",
-      "result": "$ext"
+      "result": "$ext1"
     },
     {
       "note": "@@extension_id",
-      "value": "$ext"
+      "value": "$ext1"
     },
     {
       "args": [

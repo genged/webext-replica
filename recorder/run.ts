@@ -47,7 +47,7 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   });
   cpSync(join(extension, manifest), join(out, 'manifest.json'));
   cpSync(join(extension, 'page.html'), join(out, 'page.html'));
-  for (const f of ['options.html', 'panel.html']) cpSync(join(extension, f), join(out, f));
+  for (const f of ['options.html', 'panel.html', 'icon.png']) cpSync(join(extension, f), join(out, f));
   if (name === 'full') {
     cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
     cpSync(join(extension, 'rules'), join(out, 'rules'), { recursive: true });
@@ -111,6 +111,8 @@ if (filters.length && recorded !== chromeVersion) {
  */
 let ctx!: BrowserContext;
 let cdpBrowser!: Browser;
+/** The CDP connection each extension's current worker handle came from (findWorker). */
+const workerConnections = new Map<string, Browser>();
 let cdp!: CDPSession;
 
 async function launch(dir: string) {
@@ -176,7 +178,41 @@ async function relaunch(dir: string) {
 }
 
 async function workerOf(extensionName: string): Promise<Worker> {
-  return current.get(extensionName)!;
+  const w = current.get(extensionName)!;
+  // A case can disable and re-enable the other extension (cases/management/others), which
+  // replaces its worker: find the live instance again.
+  if (await w.evaluate(() => (self as any).__instanceId as string).then(() => true, () => false)) return w;
+  return findWorker(extensionName, null);
+}
+
+/**
+ * Look up the extension's service worker through a fresh connection (Playwright keeps stale
+ * handles for stopped instances), skipping the instance `staleId`. Wakes it with a tab if
+ * no instance is running.
+ */
+async function findWorker(extensionName: string, staleId: string | null): Promise<Worker> {
+  const origin = origins.get(extensionName)!;
+  for (let i = 0; i < 100; i++) {
+    const fresh = await chromium.connectOverCDP(`http://127.0.0.1:${debugPort}`);
+    for (const w of fresh.contexts()[0]?.serviceWorkers() ?? []) {
+      if (!w.url().startsWith(origin)) continue;
+      // A live instance has run harness/worker-script.ts, which sets its __instanceId.
+      const id = await w.evaluate(() => (self as any).__instanceId as string | undefined).catch(() => undefined);
+      if (typeof id === 'string' && id !== staleId) {
+        await new Promise((r) => setTimeout(r, 200));
+        current.set(extensionName, w);
+        // Keep this connection for the worker's handle; drop the one the old handle came from.
+        const previous = workerConnections.get(extensionName);
+        workerConnections.set(extensionName, fresh);
+        if (previous && ![...workerConnections.values()].includes(previous)) await previous.close();
+        return w;
+      }
+    }
+    await fresh.close(); // disconnects; the browser keeps running
+    if (i === 20 && staleId === null) await (await ctx.newPage()).close(); // not running: wake it (tabs.onCreated)
+    await new Promise((r) => setTimeout(r, 100));
+  }
+  throw new Error(`${extensionName}: no new service worker instance`);
 }
 
 /** Stop the extension's service worker, then wake it with an event and return the new instance. */
@@ -199,22 +235,8 @@ async function restartWorker(extensionName: string, wake: LifecycleWake): Promis
     await new Promise((r) => setTimeout(r, 300));
     await page.close();
   }
-  // Playwright keeps a stale handle for the stopped instance, so look the new one up
-  // through a fresh connection, and make sure it really is a new instance.
-  for (let i = 0; i < 100; i++) {
-    const fresh = await chromium.connectOverCDP(`http://127.0.0.1:${debugPort}`);
-    for (const w of fresh.contexts()[0]?.serviceWorkers() ?? []) {
-      if (!w.url().startsWith(origin)) continue;
-      const id = await w.evaluate(() => (self as any).__instanceId as string).catch(() => instanceId);
-      if (id !== instanceId) {
-        await new Promise((r) => setTimeout(r, 200));
-        current.set(extensionName, w);
-        return w;
-      }
-    }
-    await new Promise((r) => setTimeout(r, 100));
-  }
-  throw new Error(`${extensionName}: no new service worker instance after the restart`);
+  // Make sure it really is a new instance.
+  return findWorker(extensionName, instanceId);
 }
 
 // Playwright intercepts downloads (into its artifacts directory, renamed to a GUID) whenever
@@ -245,6 +267,17 @@ async function focusedWindow(extensionName: string) {
 
 async function hostAction(extensionName: string, action: { op: string; [k: string]: unknown }) {
   const id = new URL(origins.get(extensionName)!).host;
+  if (action.op === 'type') {
+    xinput ??= await XInput.open();
+    const w = await focusedWindow(extensionName);
+    await xinput.move(w.left + w.width / 2, w.top + w.height / 2);
+    for (const ch of action.text as string) {
+      await xinput.press(ch === ' ' ? 'space' : ch);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    await new Promise((r) => setTimeout(r, 500));
+    return null;
+  }
   if (action.op === 'keys') {
     xinput ??= await XInput.open();
     // No window manager under Xvfb: the keyboard goes to the window under the pointer.

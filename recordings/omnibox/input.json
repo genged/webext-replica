@@ -1,0 +1,209 @@
+{
+  "case": "omnibox/input",
+  "chrome": "157.0.8103.78",
+  "trace": [
+    {
+      "args": [
+        {
+          "description": "Run <match>%s</match>"
+        }
+      ],
+      "call": "omnibox.setDefaultSuggestion",
+      "result": null
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type r",
+      "value": []
+    },
+    {
+      "note": "type x",
+      "value": []
+    },
+    {
+      "note": "type space",
+      "value": []
+    },
+    {
+      "note": "type a",
+      "value": [
+        "started",
+        [
+          "changed",
+          "a",
+          "function"
+        ]
+      ]
+    },
+    {
+      "note": "type b",
+      "value": [
+        [
+          "changed",
+          "ab",
+          "function"
+        ]
+      ]
+    },
+    {
+      "note": "backspace",
+      "value": [
+        [
+          "changed",
+          "a",
+          "function"
+        ]
+      ]
+    },
+    {
+      "note": "enter",
+      "value": [
+        "cancelled",
+        [
+          "entered",
+          "a",
+          "currentTab"
+        ]
+      ]
+    },
+    {
+      "note": "tabs",
+      "value": [
+        "http://omni.test/"
+      ]
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx q",
+      "value": [
+        "started",
+        [
+          "changed",
+          "q",
+          "function"
+        ]
+      ]
+    },
+    {
+      "note": "escape",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "escape",
+      "value": []
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx t",
+      "value": [
+        "started",
+        [
+          "changed",
+          "t",
+          "function"
+        ]
+      ]
+    },
+    {
+      "note": "down",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "enter",
+      "value": [
+        [
+          "entered",
+          "one t",
+          "currentTab"
+        ]
+      ]
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx w",
+      "value": [
+        "started",
+        [
+          "changed",
+          "w",
+          "function"
+        ]
+      ]
+    },
+    {
+      "note": "alt+enter",
+      "value": [
+        "cancelled",
+        [
+          "entered",
+          "w",
+          "newForegroundTab"
+        ]
+      ]
+    },
+    {
+      "note": "tabs",
+      "value": [
+        "http://omni.test/"
+      ]
+    },
+    {
+      "note": "ctrl+l",
+      "value": []
+    },
+    {
+      "note": "type rx z",
+      "value": [
+        "started",
+        [
+          "changed",
+          "z",
+          "function"
+        ]
+      ]
+    },
+    {
+      "note": "down",
+      "value": [
+        "cancelled"
+      ]
+    },
+    {
+      "note": "down",
+      "value": []
+    },
+    {
+      "note": "shift+delete",
+      "value": [
+        [
+          "deleted",
+          "Second x"
+        ]
+      ]
+    },
+    {
+      "note": "escape",
+      "value": []
+    },
+    {
+      "note": "escape",
+      "value": []
+    }
+  ]
+}

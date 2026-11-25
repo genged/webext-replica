@@ -100,13 +100,13 @@ features.
 
 | Namespace | Does |
 | --- | --- |
-| `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`. Starting state, no events fired. |
-| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture`, `setIdleState`, `grantSite`, `pinAction`, `sortBookmarks`, `disableExtension`, `enableExtension` |
+| `replica.seed` | `window(tabs, opts)`, `tab(windowId, tab)`, `storage({ local, sync, session })`, `topSites(sites)`, `readingList(entries)`. Starting state, no events fired. |
+| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `clickMenuItem`, `pressCommand`, `gesture`, `setIdleState`, `grantSite`, `pinAction`, `sortBookmarks`, `disableExtension`, `enableExtension`, `omnibox.type`, `omnibox.key` |
 | `replica.inPage(tabId)` | `pushState`, `replaceState`, `setHash`, `open`: what the page's own script does (webNavigation events). |
 | `replica.external` | `sendMessage`, `connect`: another extension messaging yours. |
 | `replica.admin` | `setPolicy(values)`: an enterprise policy (`chrome.storage.managed`), checked against your managed schema. |
 | `replica.worker` | `start`, `idle`, `crash`, `wake`, `state`, `run`. Controls the MV3 service worker. |
-| `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time for alarms. |
+| `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time (from 2026-01-01) for alarms, history, cookies and the like. Times you pass to `chrome` (`browsingData`'s `since`, `history.search`'s `startTime`) are in this clock: use `replica.clock.now()`, not `Date.now()`. |
 | `replica.permissions` | `grant`, `revoke`, `answerPrompt`, `requests`, `has` |
 | `replica.notifications` | `shown()`, `active()`. What the user would see. |
 | `replica.page(name)` | Run code as an extension page (`popup`, `options`). |
@@ -223,9 +223,16 @@ Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
   scripts), **i18n**, **contextMenus**, **commands**, **sidePanel**, **offscreen**.
 - **alarms**, **notifications**, **action**, **permissions**: everything that doesn't need a
   real user click.
+- **management**: getSelf, other installed extensions (`ReplicaOptions.extensions`),
+  enabling and disabling them, and the install prompt's permission warnings for any manifest.
+- **topSites**: Chrome's prepopulated list, or the sites a test seeds.
+- **browsingData**: removing cookies, history and downloads, with their events.
+- **omnibox**: a keyword input session from typing in the address bar (`replica.user.omnibox`).
+- **readingList**, **contentSettings** (per-site rules and their precedence), **privacy** (every
+  setting, with `onChange`).
 
 Everything else Chrome exposes exists too, under the same permission rules as Chrome, so
-feature detection works: every other namespace (`bookmarks`, `cookies`, …). Calling any of it throws
+feature detection works: every other namespace (`tts`, `proxy`, …). Calling any of it throws
 `UnsupportedError` pointing at SPEC.md. See [SPEC.md](SPEC.md)
 for each behavior, the case that measured it, and what surprised us. For example,
 `storage.session.getBytesInUse({k: 'v'})` is `0`.

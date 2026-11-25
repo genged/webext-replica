@@ -113,7 +113,10 @@ const POSITIONAL: Record<string, Kind[]> = {
 /** Random UUIDs (e.g. generated notification IDs) become $uuid1, $uuid2, ... */
 const UUID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/g;
 
-/** Extension IDs: 32 chars a-p. Different per install, so never compared. */
+/**
+ * Extension IDs: 32 chars a-p. Different per install, so they become $ext1, $ext2, … in order
+ * of first appearance: which extension is meant stays checkable (management/others).
+ */
 const EXT_ID = /\b[a-p]{32}\b/g;
 
 const isTabObject = (o: Record<string, Json>) => 'index' in o && 'windowId' in o;
@@ -161,6 +164,13 @@ export class IdMap {
     return p;
   }
 
+  private exts = new Map<string, string>();
+  ext(id: string): string {
+    let p = this.exts.get(id);
+    if (!p) this.exts.set(id, (p = `$ext${this.exts.size + 1}`));
+    return p;
+  }
+
   private uuids = new Map<string, string>();
   uuid(u: string): string {
     let p = this.uuids.get(u);
@@ -197,7 +207,7 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
     // Where downloads are saved is the user's setting, not API behavior: keep the file name.
     if (v.startsWith('/') || /^[A-Z]:\\/.test(v)) return '$downloads/' + v.split(/[\\/]/).pop();
   }
-  if (typeof v === 'string') return v.replace(EXT_ID, '$ext').replace(UUID, (u) => ids.uuid(u));
+  if (typeof v === 'string') return v.replace(EXT_ID, (x) => ids.ext(x)).replace(UUID, (u) => ids.uuid(u));
   if (v === null || typeof v !== 'object') return ids.map(kind, v);
   const out: Record<string, Json> = {};
   const tab = isTabObject(v);
@@ -219,7 +229,12 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
       out[k] = ids.doc(x);
       continue;
     }
-    if (typeof x === 'number' && (TIME_KEYS.has(k) || (cookie && k === 'expirationDate'))) {
+    // browsingData's `since` (an argument, and settings().options.since) is a wall-clock time;
+    // 0 ("since the beginning") is kept (browsingData/basics).
+    const browsingSince = ns === 'browsingData' && k === 'since' && x !== 0;
+    // A reading list entry's creationTime and lastUpdateTime are wall-clock times (readingList/basics).
+    const readingTime = ns === 'readingList' && (k === 'creationTime' || k === 'lastUpdateTime');
+    if (typeof x === 'number' && (TIME_KEYS.has(k) || (cookie && k === 'expirationDate') || browsingSince || readingTime)) {
       out[k] = '$time';
       continue;
     }
@@ -259,7 +274,9 @@ function normEntry(e: TraceEntry, ids: IdMap): TraceEntry {
   if (e.error !== undefined) out.error = e.error
       .replace(/(id: )(\d+)/g, (m, p, n) => p + (ids.known(Number(n)) ?? n))
       // IDs elsewhere in a message ("No frame with id 7 in tab with id 614079604"): long numbers we know.
-      .replace(/\b\d{6,}\b/g, (n) => ids.known(Number(n)) ?? n);
+      .replace(/\b\d{6,}\b/g, (n) => ids.known(Number(n)) ?? n)
+      // Extension IDs, as in values ("Extension <id> is not an App.": management/others).
+      .replace(EXT_ID, (x) => ids.ext(x));
   if (e.sync) out.sync = true;
   if ('value' in e) out.value = normValue(e.value ?? null, ids);
   if (e.events) out.events = e.events.map((x) => normEntry(x, ids));
