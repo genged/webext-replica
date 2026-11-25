@@ -832,7 +832,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.onConnectExternal` | verified | runtime/external |  |
 | `runtime.onConnectNative` | unsupported | — | Fires when a native application connects to the extension (ChromeOS). |
 | `runtime.onEnabled` | verified | runtime/disable-enable |  |
-| `runtime.onExtensionLoaded` | verified | runtime/disable-enable |  |
+| `runtime.onExtensionLoaded` | verified | runtime/disable-enable | An enable gives `{previousVersion, reason: 'enable'}` (since Chrome 158), with the unchanged version as `previousVersion`. |
 | `runtime.onInstalled` | verified | runtime/on-installed |  |
 | `runtime.onMessage` | verified | content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
 | `runtime.onMessageExternal` | verified | runtime/external |  |

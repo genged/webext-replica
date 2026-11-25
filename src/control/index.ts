@@ -382,7 +382,7 @@ export class Replica {
       disableExtension(this.browser, this.parts.storage.areas.session);
       await this.settle();
     },
-    /** ...and on: a new worker instance gets runtime.onEnabled and onExtensionLoaded({ reason: 'enable' }). */
+    /** ...and on: a new worker instance gets runtime.onEnabled and onExtensionLoaded({ reason: 'enable', previousVersion }). */
     enableExtension: async () => {
       await enableExtension(this.browser);
     },
