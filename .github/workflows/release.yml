@@ -1,0 +1,45 @@
+name: release
+
+# Pushing a tag vX.Y.Z publishes that version to npm, after every CI gate passes.
+# Needs the NPM_TOKEN secret (an npm automation token for webext-replica).
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write # npm provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: The tag names package.json's version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match package.json version $VERSION"; exit 1
+          fi
+      - run: npm ci
+      - run: npm run check
+      - run: npx vitest run
+      - run: npm run test:examples
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CHROME=$(node -p "require('./recordings/chrome-version.json').chrome")
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --verify-tag \
+            --notes "Verified against Chrome for Testing $CHROME. See [SPEC.md](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/SPEC.md) for every behavior and its evidence."

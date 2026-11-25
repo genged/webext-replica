@@ -74,7 +74,7 @@ jobs:
           git config user.name "webext-replica-recorder[bot]"
           git config user.email "webext-replica-recorder[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add -A recordings schemas src/generated SPEC.md
+          git add -A recordings schemas src/generated SPEC.md README.md
           TITLE=$(head -1 "$RUNNER_TEMP/summary.md" | sed 's/^# //')
           git commit -m "$TITLE" -m "Recorded by the recorder." -m "Recorded-By: $RUN_URL"
           git push -u origin "$BRANCH"

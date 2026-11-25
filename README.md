@@ -174,7 +174,7 @@ ManifestV2Error: chrome.tabs.executeScript is a Manifest V2 API. Chrome removed 
 ## Unverified behavior fails loudly
 
 ```
-✗ chrome.action.onClicked is not verified in webext-replica (Chrome 157.0.8103.78)
+✗ chrome.action.onClicked is not verified in webext-replica (Chrome 158.0.8127.88)
   Status: unverified — see SPEC.md#action.onClicked
   Allow with: replica({ allowUnverified: ['action.onClicked'] })
 ```
@@ -197,14 +197,14 @@ npx webext-replica report src
 ```
 
 ```
-  ✓ chrome.tabs.query            verified (Chrome 157.0.8103.78)  src/background.ts
-  ✓ chrome.storage.local.set     verified (Chrome 157.0.8103.78)  src/background.ts
+  ✓ chrome.tabs.query            verified (Chrome 158.0.8127.88)  src/background.ts
+  ✓ chrome.storage.local.set     verified (Chrome 158.0.8127.88)  src/background.ts
   ~ chrome.action.onClicked      unverified                       src/background.ts
 ```
 
 ## What's covered
 
-Release 0.1 is verified against **Chrome for Testing 157.0.8103.78**:
+Release 0.1 is verified against **Chrome for Testing 158.0.8127.88**:
 
 - **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload,
   sendMessage, and every tab-strip event. Includes pinned regions, multi-selection,
@@ -286,6 +286,10 @@ npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, stat
 
 To add a behavior: write a case in `cases/`, run the recorder, make the match gate pass, then run
 `npm run gen`. The SPEC.md row promotes itself to verified.
+
+To release: set `version` in package.json, merge, then push the tag `v<version>`. The release
+workflow runs every gate, publishes to npm with provenance (needs the `NPM_TOKEN` secret) and
+creates the GitHub release.
 
 ## License
 

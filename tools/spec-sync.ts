@@ -11,6 +11,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { evidence, inventory } from './behaviors.js';
 import { parseSpec, type Row } from './gen-status.js';
 import { namespaceSurface } from '../src/generated/type-data.js';
+import { STAMPED_DOCS, stampChromeVersion } from './chrome-stamp.js';
+import { readVersion } from './recordings-lib.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const BEGIN = '<!-- BEGIN BEHAVIORS (tools/spec-sync.ts) -->';
@@ -64,5 +66,11 @@ lines.push(others.map((n) => `\`${n}\``).join(', '));
 const tail = spec.slice(spec.indexOf(END) + END.length).replace(/^\n+### Namespaces not implemented[\s\S]*$/, '');
 const out = spec.slice(0, spec.indexOf(BEGIN)) + lines.join('\n') + '\n' + tail.replace(/^\n+/, '');
 writeFileSync(`${root}SPEC.md`, out);
+// The docs name the recorded Chrome version.
+const { chrome } = readVersion(`${root}recordings`);
+for (const file of STAMPED_DOCS) {
+  const text = readFileSync(`${root}${file}`, 'utf8');
+  writeFileSync(`${root}${file}`, stampChromeVersion(text, chrome));
+}
 const tally = (s: string) => rows.filter((r) => r.status === s).length;
 console.log(`SPEC.md: ${rows.length} behaviors (${tally('verified')} verified, ${tally('unverified')} unverified, ${tally('unsupported')} unsupported)`);

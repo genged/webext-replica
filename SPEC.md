@@ -10,7 +10,7 @@ the status the fake checks at runtime.
 | **unverified** | Implemented from Chrome's docs or by analogy, but no recording covers it yet. | Throws `UnverifiedError` unless allowed with `allowUnverified`. |
 | **unsupported** | Not implemented. The function or event still exists, so feature detection behaves as in Chrome. | Throws `UnsupportedError` unless allowed. Even if allowed, unsupported functions still throw and unsupported events never fire. |
 
-Verified against **Chrome for Testing 157.0.8103.78** (see `recordings/chrome-version.json`).
+Verified against **Chrome for Testing 158.0.8127.88** (see `recordings/chrome-version.json`).
 
 ## How evidence is produced
 
@@ -313,7 +313,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   and clicks go through the X server's XTEST extension (`recorder/xinput.ts`: shortcuts, the
   context menu, notification popups), and chrome://extensions, chrome://bookmarks and
   chrome://policy actions through the private APIs behind their buttons. Positions are
-  Chrome 157's layout: the toolbar button is clicked through its shortcut, a menu item is
+  the recorded Chrome's layout: the toolbar button is clicked through its shortcut, a menu item is
   chosen by its first letter, and a notification button by its place in the popup's
   bottom row (`notifications/click` checks each).
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
@@ -668,7 +668,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `notifications.onClicked` | verified | notifications/click |  |
 | `notifications.onClosed` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
 | `notifications.onPermissionLevelChanged` | verified | notifications/settings | Fires when the user changes the extension's notification permission in Chrome's settings. |
-| `notifications.onShowSettings` | unsupported | — | Chrome 157 doesn't fire it: the popup's gear opens inline settings instead (notifications/settings records that path). |
+| `notifications.onShowSettings` | unsupported | — | Chrome doesn't fire it: the popup's gear opens inline settings instead (notifications/settings records that path). |
 | `notifications.update` | verified | notifications/lifecycle |  |
 
 ### offscreen
