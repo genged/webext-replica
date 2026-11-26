@@ -4,12 +4,14 @@
  *  - a `verified` row cites ≥ MIN_CASES cases whose recordings exercise that behavior
  *  - an unimplemented behavior is `unsupported`, an implemented one is not
  *  - generated files (cases/index.ts, src/generated/*) are up to date
+ *  - SPEC.md and README.md name the recorded Chrome version (tools/chrome-stamp.ts)
  */
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { evidence, inventory } from '../behaviors.js';
 import { parseSpec, renderStatus } from '../gen-status.js';
 import { readVersion } from '../recordings-lib.js';
+import { STAMPED_DOCS, stampChromeVersion } from '../chrome-stamp.js';
 
 const MIN_CASES = Number(process.env.MIN_CASES ?? 1);
 const root = new URL('../..', import.meta.url).pathname;
@@ -40,6 +42,10 @@ const check = (file: string, expected: string, fix: string) => {
   if (readFileSync(`${root}${file}`, 'utf8') !== expected) problems.push(`${file} is stale (run: ${fix})`);
 };
 check('src/generated/status.ts', renderStatus(parseSpec(), readVersion(`${root}recordings`).chrome), 'npx tsx tools/gen-status.ts');
+for (const file of STAMPED_DOCS) {
+  const text = readFileSync(`${root}${file}`, 'utf8');
+  check(file, stampChromeVersion(text, readVersion(`${root}recordings`).chrome), 'npx tsx tools/spec-sync.ts');
+}
 const before = readFileSync(`${root}cases/index.ts`, 'utf8');
 execFileSync('npx', ['tsx', `${root}tools/gen-cases.ts`], { stdio: 'ignore' });
 if (readFileSync(`${root}cases/index.ts`, 'utf8') !== before) problems.push('cases/index.ts was stale (regenerated; commit it)');
