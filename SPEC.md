@@ -319,11 +319,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   bottom row (`notifications/click` checks each).
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
-- **User scripts**: `userScripts.execute` runs `code` strings with a user-script `chrome`
-  (`runtime.sendMessage`/`connect` when the world was configured with messaging before it
-  was created), but there is no DOM, so code that touches the page fails. Registered user
-  scripts' `code` is not run on page loads; `file` sources run the content script loader
-  registered for that path.
+- **User scripts** run inline code on explicit execution and on matching top-level navigations.
+  A world configured with messaging can reach the extension through `runtime.sendMessage` and
+  `connect`. File sources use the loader registered for that path. The replica supplies no page
+  DOM or browser isolation for user scripts (`userScripts/execute`, `userScripts/navigation`).
+  The navigation case covers URL globs supplied at registration. Changing glob filters on an
+  existing registration via `userScripts.update` needs separate coverage.
 - **Content scripts** run in frame 0 only, and the replica has no DOM: the script's logic
   runs, but `document` is whatever your test environment provides (e.g. jsdom).
 
@@ -843,7 +844,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.onSuspendCanceled` | unsupported | — | See runtime.onSuspend. |
 | `runtime.onUpdateAvailable` | unsupported | — | Needs a packed, signed extension and an update server. |
 | `runtime.onUserScriptConnect` | verified | userScripts/execute |  |
-| `runtime.onUserScriptMessage` | verified | userScripts/execute |  |
+| `runtime.onUserScriptMessage` | verified | userScripts/execute, userScripts/navigation |  |
 | `runtime.openOptionsPage` | verified | runtime/misc |  |
 | `runtime.Port.disconnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
@@ -1009,13 +1010,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `userScripts.configureWorld` | verified | userScripts/execute, userScripts/register |  |
-| `userScripts.execute` | verified | userScripts/execute | Runs code strings in a page; the replica has no page to run them in. |
+| `userScripts.configureWorld` | verified | userScripts/execute, userScripts/navigation, userScripts/register |  |
+| `userScripts.execute` | verified | userScripts/execute | Runs inline code with a user-script messaging context. |
 | `userScripts.getScripts` | verified | userScripts/register |  |
 | `userScripts.getWorldConfigurations` | verified | userScripts/register |  |
-| `userScripts.register` | verified | userScripts/register |  |
-| `userScripts.resetWorldConfiguration` | verified | userScripts/register |  |
-| `userScripts.unregister` | verified | userScripts/register |  |
+| `userScripts.register` | verified | userScripts/navigation, userScripts/register |  |
+| `userScripts.resetWorldConfiguration` | verified | userScripts/navigation, userScripts/register |  |
+| `userScripts.unregister` | verified | userScripts/navigation, userScripts/register |  |
 | `userScripts.update` | verified | userScripts/register |  |
 
 ### webNavigation
@@ -1025,7 +1026,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `webNavigation.getAllFrames` | verified | webNavigation/events |  |
-| `webNavigation.getFrame` | verified | scripting/execute, webNavigation/events |  |
+| `webNavigation.getFrame` | verified | scripting/execute, userScripts/navigation, webNavigation/events |  |
 | `webNavigation.onBeforeNavigate` | verified | webNavigation/events, webNavigation/page-script |  |
 | `webNavigation.onCommitted` | verified | webNavigation/events, webNavigation/page-script |  |
 | `webNavigation.onCompleted` | verified | webNavigation/events, webNavigation/page-script |  |

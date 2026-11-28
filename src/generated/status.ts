@@ -2169,7 +2169,8 @@ export const behaviors = {
   "runtime.onUserScriptMessage": {
     "status": "verified",
     "cases": [
-      "userScripts/execute"
+      "userScripts/execute",
+      "userScripts/navigation"
     ]
   },
   "runtime.openOptionsPage": {
@@ -3223,6 +3224,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "userScripts/execute",
+      "userScripts/navigation",
       "userScripts/register"
     ]
   },
@@ -3247,18 +3249,21 @@ export const behaviors = {
   "userScripts.register": {
     "status": "verified",
     "cases": [
+      "userScripts/navigation",
       "userScripts/register"
     ]
   },
   "userScripts.resetWorldConfiguration": {
     "status": "verified",
     "cases": [
+      "userScripts/navigation",
       "userScripts/register"
     ]
   },
   "userScripts.unregister": {
     "status": "verified",
     "cases": [
+      "userScripts/navigation",
       "userScripts/register"
     ]
   },
@@ -3278,6 +3283,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "scripting/execute",
+      "userScripts/navigation",
       "webNavigation/events"
     ]
   },

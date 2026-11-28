@@ -1,0 +1,392 @@
+{
+  "case": "userScripts/navigation",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "args": [
+        {
+          "messaging": true
+        }
+      ],
+      "call": "userScripts.configureWorld",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://inline.test/excluded"
+            ],
+            "id": "marker",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"ready\")"
+              }
+            ],
+            "matches": [
+              "http://inline.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/first"
+      }
+    },
+    {
+      "note": "/first",
+      "value": {
+        "documentId": "$doc1",
+        "messages": [
+          {
+            "documentId": "$doc1",
+            "frameId": 0,
+            "message": "ready",
+            "tabId": "$tab1",
+            "url": "http://inline.test/first"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc2",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/excluded"
+      }
+    },
+    {
+      "note": "/excluded",
+      "value": {
+        "documentId": "$doc2",
+        "messages": []
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc3",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/second"
+      }
+    },
+    {
+      "note": "/second",
+      "value": {
+        "documentId": "$doc3",
+        "messages": [
+          {
+            "documentId": "$doc3",
+            "frameId": 0,
+            "message": "ready",
+            "tabId": "$tab1",
+            "url": "http://inline.test/second"
+          }
+        ]
+      }
+    },
+    {
+      "args": [],
+      "call": "userScripts.resetWorldConfiguration",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc4",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/messaging-disabled"
+      }
+    },
+    {
+      "note": "/messaging-disabled",
+      "value": {
+        "documentId": "$doc4",
+        "messages": []
+      }
+    },
+    {
+      "args": [
+        {
+          "messaging": true,
+          "worldId": "named"
+        }
+      ],
+      "call": "userScripts.configureWorld",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "marker"
+          ]
+        }
+      ],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "id": "marker",
+            "includeGlobs": [
+              "*glob-?"
+            ],
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"filtered\")"
+              }
+            ],
+            "matches": [
+              "http://inline.test/match-*"
+            ],
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc5",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/glob-1"
+      }
+    },
+    {
+      "note": "/glob-1",
+      "value": {
+        "documentId": "$doc5",
+        "messages": [
+          {
+            "documentId": "$doc5",
+            "frameId": 0,
+            "message": "filtered",
+            "tabId": "$tab1",
+            "url": "http://inline.test/glob-1"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc6",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/match-only"
+      }
+    },
+    {
+      "note": "/match-only",
+      "value": {
+        "documentId": "$doc6",
+        "messages": [
+          {
+            "documentId": "$doc6",
+            "frameId": 0,
+            "message": "filtered",
+            "tabId": "$tab1",
+            "url": "http://inline.test/match-only"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc7",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/match-skip"
+      }
+    },
+    {
+      "note": "/match-skip",
+      "value": {
+        "documentId": "$doc7",
+        "messages": []
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc8",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/glob-12"
+      }
+    },
+    {
+      "note": "/glob-12",
+      "value": {
+        "documentId": "$doc8",
+        "messages": []
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc9",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/match-glob-1"
+      }
+    },
+    {
+      "note": "/match-glob-1",
+      "value": {
+        "documentId": "$doc9",
+        "messages": [
+          {
+            "documentId": "$doc9",
+            "frameId": 0,
+            "message": "filtered",
+            "tabId": "$tab1",
+            "url": "http://inline.test/match-glob-1"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            "marker"
+          ]
+        }
+      ],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc10",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://inline.test/match-glob-2"
+      }
+    },
+    {
+      "note": "/match-glob-2",
+      "value": {
+        "documentId": "$doc10",
+        "messages": []
+      }
+    },
+    {
+      "args": [
+        "named"
+      ],
+      "call": "userScripts.resetWorldConfiguration",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.resetWorldConfiguration",
+      "result": null
+    }
+  ]
+}
