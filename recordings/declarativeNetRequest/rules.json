@@ -237,6 +237,259 @@
     {
       "args": [
         {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestDomains": [
+                  "method.test"
+                ],
+                "requestMethods": [
+                  "post"
+                ],
+                "resourceTypes": [
+                  "main_frame"
+                ]
+              },
+              "id": 10
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "get",
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "post",
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 10,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "removeRuleIds": [
+            10
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestMethods": [
+                  "post"
+                ],
+                "requestDomains": [
+                  "method.test"
+                ],
+                "resourceTypes": [
+                  "main_frame"
+                ]
+              },
+              "id": 10
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 10,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "get",
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 10,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "post",
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "removeRuleIds": [
+            10
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestDomains": [
+                  "method.test"
+                ],
+                "requestMethods": [
+                  "get"
+                ],
+                "resourceTypes": [
+                  "main_frame"
+                ]
+              },
+              "id": 10
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 10,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "get",
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 10,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "post",
+          "type": "main_frame",
+          "url": "http://method.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "removeRuleIds": [
+            10
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
           "regex": "^https?://a\\.test/(.*)$"
         }
       ],

@@ -59,9 +59,19 @@ export function createScriptingApi(b: Browser) {
   return {
     executeScript: b.api('scripting', 'executeScript', async (inj: { target: Target; func?: (...a: unknown[]) => unknown; files?: string[]; args?: unknown[]; world?: string }) => {
       exactlyOne(inj.func, inj.files, "'func' and 'files'", false);
+      // scripting/execute: explicit document targets are exclusive with frame selectors.
+      const { documentIds, frameIds, allFrames } = inj.target;
+      if (documentIds && frameIds) throw new Error("Cannot specify both 'frameIds' and 'documentIds'.");
+      if (allFrames && (documentIds || frameIds)) throw new Error("Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified.");
       const t = targetTab(inj.target);
       if (inj.files) checkFiles(inj.files);
+      if (documentIds?.length === 0) return [];
       const doc = b.content.docFor(t);
+      // scripting/execute: validate the whole target list before invoking a loader or function.
+      for (const id of documentIds ?? []) {
+        if (!/^[a-f0-9]{32}$/i.test(id) || id === '0'.repeat(32)) throw new Error(`Invalid document id ${id}`);
+        if (id.toUpperCase() !== doc.documentId) throw new Error(`No document with id ${id} in tab with id ${t.id}`);
+      }
       let result: unknown = null;
       try {
         if (inj.func) {

@@ -3277,6 +3277,7 @@ export const behaviors = {
   "webNavigation.getFrame": {
     "status": "verified",
     "cases": [
+      "scripting/execute",
       "webNavigation/events"
     ]
   },

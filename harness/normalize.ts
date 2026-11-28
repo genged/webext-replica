@@ -164,6 +164,10 @@ export class IdMap {
     return p;
   }
 
+  knownDoc(d: string): string {
+    return this.docs.get(d) ?? d;
+  }
+
   private exts = new Map<string, string>();
   ext(id: string): string {
     let p = this.exts.get(id);
@@ -229,6 +233,11 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
       out[k] = ids.doc(x);
       continue;
     }
+    // scripting/execute: only replace IDs previously observed from Chrome.
+    if (ns === 'scripting' && k === 'documentIds' && Array.isArray(x)) {
+      out[k] = x.map((id) => typeof id === 'string' ? ids.knownDoc(id) : id);
+      continue;
+    }
     // browsingData's `since` (an argument, and settings().options.since) is a wall-clock time;
     // 0 ("since the beginning") is kept (browsingData/basics).
     const browsingSince = ns === 'browsingData' && k === 'since' && x !== 0;
@@ -272,6 +281,7 @@ function normEntry(e: TraceEntry, ids: IdMap): TraceEntry {
   }
   if ('result' in e) out.result = normValue(e.result ?? null, ids, RESULT_KINDS[name!] ?? 'none', name?.split('.')[0]);
   if (e.error !== undefined) out.error = e.error
+      .replace(/(No document with id )([0-9A-F]{32})\b/g, (_, prefix, id) => prefix + ids.knownDoc(id))
       .replace(/(id: )(\d+)/g, (m, p, n) => p + (ids.known(Number(n)) ?? n))
       // IDs elsewhere in a message ("No frame with id 7 in tab with id 614079604"): long numbers we know.
       .replace(/\b\d{6,}\b/g, (n) => ids.known(Number(n)) ?? n)

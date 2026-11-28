@@ -22,6 +22,20 @@ export default defineCase('declarativeNetRequest/rules', async (chrome, t) => {
   await dnr.testMatchOutcome({ url: 'http://blocked.test/', type: 'main_frame' as any });
   await dnr.testMatchOutcome({ url: 'http://allowed.blocked.test/', type: 'main_frame' as any });
   await dnr.testMatchOutcome({ url: 'http://other.test/', type: 'main_frame' as any });
+  const methodRequest = { url: 'http://method.test/', type: 'main_frame' } as const;
+  const methodConditions: chrome.declarativeNetRequest.RuleCondition[] = [
+    { requestMethods: ['post'] }, { excludedRequestMethods: ['post'] }, { requestMethods: ['get'] },
+  ];
+  for (const condition of methodConditions) {
+    await dnr.updateSessionRules({ addRules: [{
+      id: 10, action: { type: 'block' },
+      condition: { requestDomains: ['method.test'], resourceTypes: [methodRequest.type], ...condition },
+    }] });
+    await dnr.testMatchOutcome(methodRequest);
+    await dnr.testMatchOutcome({ ...methodRequest, method: 'get' });
+    await dnr.testMatchOutcome({ ...methodRequest, method: 'post' });
+    await dnr.updateSessionRules({ removeRuleIds: [10] });
+  }
   await dnr.isRegexSupported({ regex: '^https?://a\\.test/(.*)$' });
   await dnr.isRegexSupported({ regex: '(' });
   await dnr.getAvailableStaticRuleCount();

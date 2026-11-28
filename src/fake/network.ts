@@ -24,6 +24,7 @@ interface Rule {
     requestDomains?: string[];
     excludedRequestDomains?: string[];
     requestMethods?: string[];
+    excludedRequestMethods?: string[];
   };
 }
 
@@ -59,6 +60,7 @@ function ruleMatches(r: Rule, url: string, type: string, method = 'get'): boolea
   // declarativeNetRequest/rules: without resourceTypes, a rule matches every type but main_frame.
   if (c.resourceTypes ? !c.resourceTypes.includes(type) : type === 'main_frame') return false;
   if (c.excludedResourceTypes?.includes(type)) return false;
+  if (c.excludedRequestMethods?.includes(method)) return false;
   if (c.requestMethods && !c.requestMethods.includes(method)) return false;
   let host = '';
   try {
@@ -98,12 +100,12 @@ export class RuleState {
   actionCount = new Map<number, number>();
 
   /** The winning rule for a request, with its ruleset ID. */
-  match(url: string, type: string): { rule: Rule; rulesetId: string } | undefined {
+  match(url: string, type: string, method?: string): { rule: Rule; rulesetId: string } | undefined {
     const all = [
       ...this.dynamic.map((rule) => ({ rule, rulesetId: '_dynamic' })),
       ...this.session.map((rule) => ({ rule, rulesetId: '_session' })),
       ...this.static.filter((r) => r.enabled).flatMap((r) => r.rules.filter((rule) => !r.disabled.has(rule.id)).map((rule) => ({ rule, rulesetId: r.id }))),
-    ].filter((x) => ruleMatches(x.rule, url, type));
+    ].filter((x) => ruleMatches(x.rule, url, type, method));
     all.sort((a, b) => (b.rule.priority ?? 1) - (a.rule.priority ?? 1) || (ACTION_RANK[b.rule.action.type] ?? 0) - (ACTION_RANK[a.rule.action.type] ?? 0));
     return all[0];
   }
@@ -164,8 +166,9 @@ export function createDnrApi(b: Browser, s: RuleState) {
     updateSessionRules: b.api('declarativeNetRequest', 'updateSessionRules', update('session')),
     getDynamicRules: b.api('declarativeNetRequest', 'getDynamicRules', get('dynamic')),
     getSessionRules: b.api('declarativeNetRequest', 'getSessionRules', get('session')),
-    testMatchOutcome: b.api('declarativeNetRequest', 'testMatchOutcome', (r: { url: string; type: string }) => {
-      const m = s.match(r.url, r.type);
+    // declarativeNetRequest/rules: the hypothetical request supplies its own HTTP method.
+    testMatchOutcome: b.api('declarativeNetRequest', 'testMatchOutcome', (r: { url: string; type: string; method?: string }) => {
+      const m = s.match(r.url, r.type, r.method);
       return { matchedRules: m ? [{ ruleId: m.rule.id, rulesetId: m.rulesetId }] : [] };
     }),
     isRegexSupported: b.api('declarativeNetRequest', 'isRegexSupported', (r: { regex: string }) => {
