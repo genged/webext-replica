@@ -34,7 +34,8 @@ the data it changes is not observable behavior:
 - Extension IDs become `$ext1`, `$ext2`, … in order of first appearance, in values and in
   error messages, so which extension is meant stays checkable (`management/others`). Random UUIDs (generated notification IDs) become `$uuid1`, …,
   and document IDs (`documentId` and `parentDocumentId`, 32 hex digits, new for every
-  document) become `$doc1`, …
+  document) become placeholders such as `$doc1`. In `scripting/execute` Chrome assigns different IDs on each run.
+  Target lists and missing-document errors reuse the placeholder for a previously observed ID.
 - Split view IDs (`tabs.createSplit`, `splitViewId`) become `$split1`, … like tab IDs (`tabs/split`).
 - Bookmark IDs and session IDs (numeric strings that keep counting up across runs in one
   profile) become `$bm1`, `$session1`, … (`bookmarks/tree`, `sessions/recently-closed`).
@@ -1024,7 +1025,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `webNavigation.getAllFrames` | verified | webNavigation/events |  |
-| `webNavigation.getFrame` | verified | webNavigation/events |  |
+| `webNavigation.getFrame` | verified | scripting/execute, webNavigation/events |  |
 | `webNavigation.onBeforeNavigate` | verified | webNavigation/events, webNavigation/page-script |  |
 | `webNavigation.onCommitted` | verified | webNavigation/events, webNavigation/page-script |  |
 | `webNavigation.onCompleted` | verified | webNavigation/events, webNavigation/page-script |  |

@@ -238,6 +238,216 @@
     {
       "args": [
         {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://page.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": "injected"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc2",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "No document with id $doc1 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "injected"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "$doc2",
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "No document with id $doc1 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Invalid document id invalid"
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "abcdef0123456789abcdef0123456789"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "No document with id abcdef0123456789abcdef0123456789 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "00000000000000000000000000000000"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Invalid document id 00000000000000000000000000000000"
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "$doc2",
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "injected"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "$doc2"
+            ],
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Cannot specify both 'frameIds' and 'documentIds'."
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "allFrames": true,
+            "documentIds": [
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
           "target": {
             "tabId": "$tab3"
           }
