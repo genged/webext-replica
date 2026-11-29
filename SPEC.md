@@ -24,6 +24,16 @@ Verified against **Chrome for Testing 158.0.8127.88** (see `recordings/chrome-ve
    normalize to identical bytes. Otherwise the case is reported as unstable.
 3. The match gate runs every case against the fake and requires byte-identical output.
 
+### Verified functions, untested options
+
+"Verified" is per function: a recording calls it, and the fake reproduces that recording. It
+doesn't mean every option was recorded. `untested-options.json` lists each option and enum
+value that no successful recorded call uses. They are **not** blocked at test time, and what the fake does
+with them may be wrong. `npm run options` shows the totals, and `npm run options -- tabs.query`
+shows one function's. The coverage gate fails when an untested option isn't in the file, or
+when the file lists one that is now tested. Combinations of options, numeric limits and
+`addListener` arguments aren't tracked (`tools/options.ts`).
+
 ### Normalization
 
 Normalization is shared by both worlds (`harness/normalize.ts`). Each rule claims that
@@ -273,6 +283,28 @@ same top-level worker script (`harness/worker-script.ts`).
 - `runtime.onInstalled` delivers `{reason: 'install'}` for a freshly loaded unpacked
   extension (`runtime/on-installed`).
 
+**declarativeNetRequest**
+- When a domain is both included and excluded, the most specific entry decides:
+  `initiatorDomains: ['sub.a.test']` with `excludedInitiatorDomains: ['a.test']` matches
+  `sub.a.test`. Without a `topUrl`, `topDomains` reads the initiator, and a request without an
+  initiator is third-party. A non-empty `excludedResourceTypes` is enough for a rule to match
+  `main_frame`. `testMatchOutcome` refuses a response header value that isn't a token, so
+  `'a, b'` and `''` are errors (`declarativeNetRequest/conditions`).
+- A block, redirect or upgrade beats header rules whatever their priorities; an allow rule
+  stops only the header rules at or below its own. A redirect to the request's own URL, or
+  upgradeScheme on https, does nothing but still keeps lower-priority rules from
+  applying. Rules on response headers run later and can't undo a block or redirect. At equal
+  priority, static rules beat dynamic ones, which beat session ones, and a header
+  rule with a higher ID comes first (`declarativeNetRequest/priority`).
+- Dynamic and session rules share the 1000 regex rules. The "unsafe" limit (5000 rules that
+  aren't block, allow, allowAllRequests or upgradeScheme) only shows for dynamic rules
+  (`declarativeNetRequest/limits`).
+- Most empty lists are refused, but empty `excluded*` lists are accepted, except
+  `excludedResponseHeaders` (`declarativeNetRequest/validation`).
+- A `regexSubstitution` replaces only the text that matched, and one that gives an invalid
+  URL doesn't redirect. A redirect back to where the request has been ends it with
+  `net::ERR_ABORTED` (`declarativeNetRequest/redirects`).
+
 **Argument validation** uses Chromium's own schemas (vendored in `schemas/`, compiled into
 `src/generated/schemas.ts`). Messages match Chrome's bindings, including enum lists sorted
 alphabetically and `null` treated as absent for optional properties (`tabs/validation`).
@@ -325,6 +357,26 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   DOM or browser isolation for user scripts (`userScripts/execute`, `userScripts/navigation`).
   The navigation case covers URL globs supplied at registration. Changing glob filters on an
   existing registration via `userScripts.update` needs separate coverage.
+- **declarativeNetRequest regexes** are RE2 in Chrome and JavaScript in the replica. JavaScript
+  syntax RE2 lacks is refused as in Chrome (`declarativeNetRequest/regex`). Syntax only RE2 has,
+  or reads differently (`(?i)`, `\A`, `\pL`, `[[:alpha:]]`), fails with an error that says so.
+  Chrome's 2KB limit on a compiled regex is **not** modeled: the replica accepts regexes that
+  Chrome refuses as `memoryLimitExceeded`, which can be as short as `[a-z]{200}`. So
+  accepting or using a regex throws `UnverifiedError` unless
+  `allowUnverified` has `'declarativeNetRequest.regexFilter'`: adding a rule with one,
+  `isRegexSupported` answering that one is supported, and a request that gets as far as a static
+  rule's regex. A regex with syntax Chrome is recorded refusing gets Chrome's own answer, without
+  the opt-in. Opting in doesn't add the memory limit: check your regexes in Chrome.
+- **declarativeNetRequest ties:** when rules of one ruleset have the same priority and action,
+  the replica picks the one added last. That is recorded for up to three rules with the same
+  condition (`declarativeNetRequest/priority`). With more rules, or different kinds of
+  conditions, Chrome's choice follows its internal index and can differ. Give rules different
+  priorities when it matters.
+- **declarativeNetRequest on page loads:** the replica's pages have no response headers, so rules
+  on response headers never match a load (they do in `testMatchOutcome`). `upgradeScheme` and
+  `modifyHeaders` rules are reported as matches but don't change the load. A chain of
+  more than 20 redirects that never repeats a URL ends with `net::ERR_TOO_MANY_REDIRECTS`,
+  which is not recorded.
 - **Content scripts** run in frame 0 only, and the replica has no DOM: the script's logic
   runs, but `document` is whatever your test environment provides (e.g. jsdom).
 
@@ -531,19 +583,19 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `declarativeNetRequest.getAvailableStaticRuleCount` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
-| `declarativeNetRequest.getDisabledRuleIds` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.getDisabledRuleIds` | verified | declarativeNetRequest/static |  |
 | `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/rules |  |
 | `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
-| `declarativeNetRequest.getMatchedRules` | verified | declarativeNetRequest/feedback | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
-| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/rules, runtime/disable-enable |  |
-| `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.onRuleMatchedDebug` | verified | declarativeNetRequest/feedback | Needs the declarativeNetRequestFeedback permission; not recorded yet. |
-| `declarativeNetRequest.setExtensionActionOptions` | verified | declarativeNetRequest/feedback | Changes the toolbar badge; not recorded yet. |
-| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
-| `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/rules |  |
-| `declarativeNetRequest.updateEnabledRulesets` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
-| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules |  |
-| `declarativeNetRequest.updateStaticRules` | verified | declarativeNetRequest/static | Needs static rulesets (manifest rule_resources); the recorder extension has none yet. |
+| `declarativeNetRequest.getMatchedRules` | verified | declarativeNetRequest/feedback |  |
+| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation, runtime/disable-enable |  |
+| `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/regex, declarativeNetRequest/rules |  |
+| `declarativeNetRequest.onRuleMatchedDebug` | verified | declarativeNetRequest/feedback |  |
+| `declarativeNetRequest.setExtensionActionOptions` | verified | declarativeNetRequest/feedback |  |
+| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/conditions, declarativeNetRequest/priority, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/static |  |
+| `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation |  |
+| `declarativeNetRequest.updateEnabledRulesets` | verified | declarativeNetRequest/static |  |
+| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/conditions, declarativeNetRequest/feedback, declarativeNetRequest/priority, declarativeNetRequest/redirects, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/validation |  |
+| `declarativeNetRequest.updateStaticRules` | verified | declarativeNetRequest/static |  |
 
 ### downloads
 
@@ -1046,11 +1098,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `webRequest.handlerBehaviorChanged` | verified | webRequest/events |  |
 | `webRequest.onActionIgnored` | unsupported | — | Fires when another extension's change to the same request wins; needs two extensions with webRequest. |
 | `webRequest.onAuthRequired` | verified | webRequest/auth | Needs a server asking for HTTP authentication; not recorded yet. |
-| `webRequest.onBeforeRedirect` | verified | declarativeNetRequest/rules |  |
+| `webRequest.onBeforeRedirect` | verified | declarativeNetRequest/redirects, declarativeNetRequest/rules |  |
 | `webRequest.onBeforeRequest` | verified | declarativeNetRequest/rules, webRequest/events |  |
 | `webRequest.onBeforeSendHeaders` | verified | webRequest/events |  |
 | `webRequest.onCompleted` | verified | webRequest/auth, webRequest/events |  |
-| `webRequest.onErrorOccurred` | verified | webRequest/events |  |
+| `webRequest.onErrorOccurred` | verified | declarativeNetRequest/redirects, webRequest/events |  |
 | `webRequest.onHeadersReceived` | verified | webRequest/events |  |
 | `webRequest.onResponseStarted` | verified | webRequest/events |  |
 | `webRequest.onSendHeaders` | verified | webRequest/events |  |

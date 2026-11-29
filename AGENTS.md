@@ -14,12 +14,17 @@ reproduces the recordings in `recordings/` byte for byte.
 - Behavior first measured, then implemented. If you don't know what Chrome does, write
   a case, run the recorder, read the recording (`npm run show -- <case>`), then implement.
 
+- Don't add to `untested-options.json` to get past the coverage gate: record a case that uses
+  the option. If Chrome can't be made to, say why in SPEC.md ("Known limits") and the PR. When
+  a case closes a gap, run `npm run options -- --prune`.
+
 ## Loop
 
 ```bash
 npm run record -- <case-prefix>     # record (needs Chrome for Testing; xvfb on Linux)
 npm run check:match -- <case-prefix> # compare the replica
 npx tsx tools/first-diff.ts <case>   # first divergence, with context
+npm run options -- <function-prefix> # options no recording tests
 npm run gen                          # refresh cases/index.ts, SPEC.md table, status
 npm run check && npx vitest run      # everything CI runs
 ```

@@ -21,4 +21,7 @@ export default defineCase('tabs/capture-language', async (chrome, t) => {
   await t.wait(1100);
   await chrome.tabs.detectLanguage(win.tabs![0].id!);
   await t.attempt(() => chrome.tabs.detectLanguage(987654321));
-}, { covers: ['tabs.captureVisibleTab'] });
+}, {
+  covers: ['tabs.captureVisibleTab'],
+  coversOptions: { 'tabs.captureVisibleTab': ['windowId', 'options', 'options.format', 'options.format=png', 'options.format=jpeg', 'options.quality'] },
+});

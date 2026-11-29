@@ -70,6 +70,7 @@
     "check:match": "tsx tools/gates/match.ts",
     "check:coverage": "tsx tools/gates/coverage.ts",
     "gen": "tsx tools/gen-cases.ts && tsx tools/gen-schemas.ts && tsx tools/gen-type-data.ts && tsx tools/gen-surface.ts && tsx tools/spec-sync.ts && tsx tools/gen-status.ts",
+    "options": "tsx tools/options.ts",
     "show": "tsx tools/show.ts",
     "report": "tsx src/cli.ts report",
     "prepublishOnly": "npm run build"

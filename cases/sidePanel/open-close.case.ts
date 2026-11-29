@@ -14,4 +14,4 @@ export default defineCase('sidePanel/open-close', async (chrome, t) => {
   await t.wait(500);
   await c.sidePanel.close({ windowId: win.id });
   await t.wait(500);
-});
+}, { coversOptions: { 'sidePanel.open': ['options.windowId'] } });
