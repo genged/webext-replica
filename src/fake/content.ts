@@ -6,11 +6,13 @@
  * registers for the manifest's js path (the vitest plugin's `contentScripts` option).
  */
 import { matchPattern, type Browser, type TabState } from './browser.js';
+import { runUserScriptSource } from './userscripts.js';
 import { randomDocumentId } from './tabs.js';
 
 export type ContentLoader = () => unknown | Promise<unknown>;
 
-interface ContentDoc {
+export interface ContentDoc {
+  userWorldMessaging: Map<string, boolean>;
   context: string;
   tabId: number;
   frameId: number;
@@ -60,6 +62,7 @@ export class ContentScripts {
   readonly docs = new Map<string, ContentDoc>();
   /** Dynamically registered scripts, in registration order. */
   readonly registered = new Map<string, RegisteredScript>();
+  readonly userWorlds = new Map<string, chrome.userScripts.WorldProperties>();
   /** chrome.userScripts registrations; their `file` sources inject like content scripts. */
   readonly userScripts = new Map<string, UserScript>();
 
@@ -72,13 +75,7 @@ export class ContentScripts {
   private scripts(): ManifestContentScript[] {
     const fromManifest = (this.b.manifest.content_scripts as ManifestContentScript[] | undefined) ?? [];
     const dynamic = [...this.registered.values()].map((r) => ({ matches: r.matches, exclude_matches: r.excludeMatches, js: r.js, run_at: r.runAt }));
-    const user = [...this.userScripts.values()].map((u) => ({
-      matches: u.matches,
-      exclude_matches: u.excludeMatches,
-      js: u.js.filter((s) => s.file).map((s) => s.file!),
-      run_at: u.runAt,
-    }));
-    return [...fromManifest, ...dynamic, ...user];
+    return [...fromManifest, ...dynamic];
   }
 
   /** The content-script context of the tab's current document (created on first use). */
@@ -86,7 +83,7 @@ export class ContentScripts {
     let d = [...this.docs.values()].find((x) => x.tabId === t.id && x.url === t.url);
     if (!d) {
       const documentId = (t.documentId ??= randomDocumentId());
-      d = { context: `content:${t.id}:${documentId}`, tabId: t.id, frameId: 0, documentId, url: t.url };
+      d = { userWorldMessaging: new Map(), context: `content:${t.id}:${documentId}`, tabId: t.id, frameId: 0, documentId, url: t.url };
       this.docs.set(d.context, d);
     }
     return d;
@@ -113,18 +110,33 @@ export class ContentScripts {
 
   /** Inject the content scripts that match the tab's URL for this point in the load. */
   inject(t: TabState, phase: 'commit' | 'complete') {
+    const atPhase = (at = 'document_idle') => (phase === 'commit') === (at !== 'document_idle');
+    const matches = (patterns?: string[]) => patterns?.some((p) => matchPattern(p, t.url));
+    const loadFile = (file: string) => {
+      const loader = this.loaders.get(file.replace(/^\.?\//, ''));
+      if (!loader) return;
+      const ctx = this.docFor(t).context;
+      this.b.track(Promise.resolve(this.b.runIn(ctx, async () => await loader())));
+    };
     for (const cs of this.scripts()) {
-      const at = cs.run_at ?? 'document_idle';
-      if ((phase === 'commit') !== (at !== 'document_idle')) continue;
-      if (!(cs.matches ?? []).some((p) => matchPattern(p, t.url))) continue;
-      if ((cs.exclude_matches ?? []).some((p) => matchPattern(p, t.url))) continue;
-      for (const js of cs.js ?? []) {
-        const loader = this.loaders.get(js.replace(/^\.?\//, ''));
-        if (!loader) continue;
-        const ctx = this.docFor(t).context;
-        this.b.track(Promise.resolve(this.b.runIn(ctx, async () => await loader())));
+      if (!atPhase(cs.run_at) || !matches(cs.matches) || matches(cs.exclude_matches)) continue;
+      for (const file of cs.js ?? []) loadFile(file);
+    }
+    // userScripts/navigation: either inclusion selects the URL and either exclusion vetoes it.
+    const globMatches = (globs?: string[]) => globs?.some((glob) => {
+      const literal = glob.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+      const pattern = literal.replaceAll('*', '.*').replaceAll('?', '.');
+      return new RegExp('^' + pattern + '$').test(t.url);
+    });
+    for (const script of this.userScripts.values()) {
+      if (!atPhase(script.runAt) || !(matches(script.matches) || globMatches(script.includeGlobs))) continue;
+      if (matches(script.excludeMatches) || globMatches(script.excludeGlobs)) continue;
+      for (const source of script.js) {
+        const result = runUserScriptSource(this.b, this.docFor(t), source, script);
+        if (source.file !== undefined) this.b.track(result);
+        // Chrome ignores a registered inline script's completion value, including a rejected promise.
+        else void result.catch(() => {});
       }
     }
   }
 }
-

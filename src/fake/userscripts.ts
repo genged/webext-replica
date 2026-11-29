@@ -1,10 +1,10 @@
 /**
  * chrome.userScripts, measured by cases/userScripts/register (with "Allow User Scripts" on:
  * BrowserOptions.userScriptsEnabled). Scripts given as `file` run the content script loader
- * registered for that path; `code` strings are kept but never run (the replica has no page).
+ * registered for that path; inline code uses the document's user-script messaging context.
  */
 import type { Browser } from './browser.js';
-import type { UserScript } from './content.js';
+import type { ContentDoc, UserScript } from './content.js';
 import { deliver, senderFor } from './runtime.js';
 import { openPort } from './ports.js';
 import { WORKER } from './context.js';
@@ -15,7 +15,21 @@ import { WORKER } from './context.js';
  * runtime.sendMessage/connect only when the world was configured with messaging before it
  * was created (the replica has no DOM: code that touches the page fails).
  */
-function runUserCode(b: Browser, docContext: string, code: string, messaging: boolean, main: boolean): Promise<unknown> {
+export async function runUserScriptSource(
+  b: Browser, doc: ContentDoc, source: UserScript['js'][number], options: { world?: string; worldId?: string },
+): Promise<unknown> {
+  // userScripts/execute and userScripts/navigation share a world's configuration within a document.
+  const docContext = doc.context;
+  const worldId = options.worldId ?? '';
+  const main = options.world === 'MAIN';
+  if (!main && !doc.userWorldMessaging.has(worldId)) {
+    doc.userWorldMessaging.set(worldId, !!b.content.userWorlds.get(worldId)?.messaging);
+  }
+  if (source.file !== undefined) {
+    const loader = b.content.loaders.get(source.file.replace(/^\.?\//, ''));
+    return loader ? b.runIn(docContext, loader) : null;
+  }
+  const messaging = !main && doc.userWorldMessaging.get(worldId);
   const from = `userscript:${docContext}`;
   const sender = () => senderFor(b, docContext, { toContentScript: false });
   const toExtension = (c: string) => c === WORKER || c.startsWith('page:');
@@ -27,14 +41,12 @@ function runUserCode(b: Browser, docContext: string, code: string, messaging: bo
       }
     : undefined;
   const scope = main ? {} : { runtime };
-  return b.runIn(from, async () => await new Function('chrome', `return eval(${JSON.stringify(code)})`)(scope));
+  return b.runIn(from, async () => await new Function('chrome', `return eval(${JSON.stringify(source.code)})`)(scope));
 }
 
 export function createUserScriptsApi(b: Browser) {
   const reg = b.content.userScripts;
-  const worlds = new Map<string, Record<string, unknown>>();
-  /** A document's user script world keeps the configuration it was created with. */
-  const createdWith = new Map<string, boolean>();
+  const worlds = b.content.userWorlds;
   const view = (u: UserScript) => ({
     allFrames: u.allFrames ?? false,
     ...(u.excludeGlobs ? { excludeGlobs: u.excludeGlobs } : {}),
@@ -82,21 +94,16 @@ export function createUserScriptsApi(b: Browser) {
       for (const id of f.ids) reg.delete(id);
       return undefined;
     }),
-    execute: b.api('userScripts', 'execute', async (inj: { target: { tabId: number; frameIds?: number[] }; js: Array<{ code?: string; file?: string }>; world?: string }) => {
+    execute: b.api('userScripts', 'execute', async (inj: { target: { tabId: number; frameIds?: number[] }; js: Array<{ code?: string; file?: string }>; world?: string; worldId?: string }) => {
       const t = b.tabs.get(inj.target.tabId);
       if (!t) throw new Error(`No tab with id: ${inj.target.tabId}`);
       if (!inj.js?.length) throw new Error('User script must specify at least one js source.');
       for (const s of inj.js) if ((s.code === undefined) === (s.file === undefined)) throw new Error("User script must specify exactly one of 'code' or 'file' as a js source.");
       const doc = b.content.docFor(t);
-      if (!createdWith.has(doc.documentId)) createdWith.set(doc.documentId, !!worlds.get('')?.messaging);
       let result: unknown = null;
       for (const s of inj.js) {
         try {
-          if (s.code !== undefined) result = await runUserCode(b, doc.context, s.code, createdWith.get(doc.documentId)!, inj.world === 'MAIN');
-          else {
-            const loader = b.content.loaders.get(s.file!.replace(/^\.?\//, ''));
-            result = loader ? await b.runIn(doc.context, async () => await loader()) : null;
-          }
+          result = await runUserScriptSource(b, doc, s, inj);
         } catch {
           result = null;
         }
