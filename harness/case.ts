@@ -34,6 +34,12 @@ export interface CaseOptions {
    */
   covers?: string[];
   /**
+   * Options this case tests in calls the trace doesn't hold (t.quiet, a 'gesture' HostAction),
+   * by function, named as `npm run options` prints them. Only for calls that succeed and
+   * whose outcome the case records. Recorded calls count automatically.
+   */
+  coversOptions?: Record<string, string[]>;
+  /**
    * Which recorder extension runs the case. 'full' holds tabs, storage and alarms.
    * 'minimal' holds only storage and a host permission for http://a.test/*.
    */

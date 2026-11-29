@@ -1,0 +1,1221 @@
+{
+  "case": "declarativeNetRequest/redirects",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {}
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://from.test/a?x=1&y=2&x=3#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a?x=1&y=2&x=3#f",
+              "requestId": "$req1",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab1",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a?x=1&y=2&x=3#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "path": "/new path"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/new%20path?x=1&y=2&x=3#f",
+              "requestId": "$req2",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab2",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/new%20path?x=1&y=2&x=3#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "path": ""
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/?x=1&y=2&x=3#f",
+              "requestId": "$req3",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab3",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/?x=1&y=2&x=3#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "query": ""
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a#f",
+              "requestId": "$req4",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab4",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "query": "?q=1"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a?q=1#f",
+              "requestId": "$req5",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab5",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a?q=1#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "fragment": "",
+                    "host": "to.test"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a?x=1&y=2&x=3",
+              "requestId": "$req6",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab6",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a?x=1&y=2&x=3"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "fragment": "#g",
+                    "host": "to.test"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a?x=1&y=2&x=3#g",
+              "requestId": "$req7",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab7",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a?x=1&y=2&x=3#g"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "port": "8080"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test:8080/a?x=1&y=2&x=3#f",
+              "requestId": "$req8",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab8",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test:8080/a?x=1&y=2&x=3#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "password": "p",
+                    "username": "u"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://u:p@to.test/a?x=1&y=2&x=3#f",
+              "requestId": "$req9",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab9",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://u:p@to.test/a?x=1&y=2&x=3#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "queryTransform": {
+                      "removeParams": [
+                        "x"
+                      ]
+                    }
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a?y=2#f",
+              "requestId": "$req10",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab10",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a?y=2#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "queryTransform": {
+                      "removeParams": [
+                        "x",
+                        "y"
+                      ]
+                    }
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a#f",
+              "requestId": "$req11",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab11",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "queryTransform": {
+                      "addOrReplaceParams": [
+                        {
+                          "key": "x",
+                          "value": "n w"
+                        },
+                        {
+                          "key": "z",
+                          "value": "&"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a?x=n+w&y=2&x=3&z=%26#f",
+              "requestId": "$req12",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab12",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a?x=n+w&y=2&x=3&z=%26#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "queryTransform": {
+                      "addOrReplaceParams": [
+                        {
+                          "key": "x",
+                          "value": "8"
+                        },
+                        {
+                          "key": "x",
+                          "value": "9"
+                        },
+                        {
+                          "key": "x",
+                          "value": "10"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a?x=8&y=2&x=9&x=10#f",
+              "requestId": "$req13",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab13",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a?x=8&y=2&x=9&x=10#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test",
+                    "queryTransform": {
+                      "addOrReplaceParams": [
+                        {
+                          "key": "y",
+                          "replaceOnly": true,
+                          "value": "7"
+                        },
+                        {
+                          "key": "z",
+                          "replaceOnly": true,
+                          "value": "7"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a?x=1&y=7&x=3#f",
+              "requestId": "$req14",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab14",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a?x=1&y=7&x=3#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "queryTransform": {
+                      "removeParams": [
+                        "x"
+                      ]
+                    }
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://from.test/a?y=2#f",
+              "requestId": "$req15",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab15",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a?x=1&y=2&x=3#f"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://from.test/a?y=2#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "queryTransform": {
+                      "removeParams": [
+                        "absent"
+                      ]
+                    }
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://from.test/a?x=1&y=2&x=3#f"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "regexSubstitution": "http://to.test/\\2/\\1"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "regexFilter": "^http://from\\.test/(.*)/(.*)$",
+                "resourceTypes": [
+                  "main_frame"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/b/a",
+              "requestId": "$req16",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab16",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a/b"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/b/a"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "regexSubstitution": "http://to.test/\\0"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "regexFilter": "^http://from.test/a",
+                "resourceTypes": [
+                  "main_frame"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/http://from.test/a/b",
+              "requestId": "$req17",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab17",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a/b"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/http://from.test/a/b"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "regexSubstitution": "to"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "regexFilter": "from",
+                "resourceTypes": [
+                  "main_frame"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/a/b",
+              "requestId": "$req18",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab18",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/a/b"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/a/b"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "regexSubstitution": "\\1"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "regexFilter": "^http://from.test/(.*)$",
+                "resourceTypes": [
+                  "main_frame"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://from.test/a/b"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "to.test"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||from.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "host": "from.test"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||to.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "events": [
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "redirectUrl": "http://to.test/",
+              "requestId": "$req19",
+              "statusCode": 307,
+              "statusLine": "HTTP/1.1 307 Internal Redirect",
+              "tabId": "$tab19",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://from.test/"
+            }
+          ],
+          "event": "webRequest.onBeforeRedirect"
+        },
+        {
+          "args": [
+            {
+              "documentLifecycle": "active",
+              "error": "net::ERR_ABORTED",
+              "frameId": 0,
+              "frameType": "outermost_frame",
+              "fromCache": false,
+              "method": "GET",
+              "parentFrameId": -1,
+              "requestId": "$req19",
+              "tabId": "$tab19",
+              "timeStamp": "$time",
+              "type": "main_frame",
+              "url": "http://to.test/"
+            }
+          ],
+          "event": "webRequest.onErrorOccurred"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "ends at",
+      "value": "http://to.test/"
+    }
+  ]
+}

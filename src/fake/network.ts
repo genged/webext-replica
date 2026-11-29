@@ -1,78 +1,28 @@
 /**
  * The network as extensions see it: chrome.declarativeNetRequest rules (which can block or
  * redirect page loads) and chrome.webRequest events for each page load. The fake's only
- * requests are top-level page loads (type main_frame). Measured by
- * cases/declarativeNetRequest/rules and cases/webRequest/events.
+ * requests are top-level page loads (type main_frame) and their favicons. The rules
+ * themselves are in dnr.ts. Measured by cases/declarativeNetRequest/* and cases/webRequest/events.
  */
 import type { Browser, TabState } from './browser.js';
 import { matchPattern } from './browser.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkLimits, compileRegex, LIMITS, matchRules, redirectTarget, testRequest, validateRule, type Match, type Rule, type RuleRequest } from './dnr.js';
 
 // ------------------------------------------------------------------ declarativeNetRequest
 
-interface Rule {
-  id: number;
-  priority?: number;
-  action: { type: string; redirect?: { url?: string; extensionPath?: string } };
-  condition: {
-    urlFilter?: string;
-    regexFilter?: string;
-    isUrlFilterCaseSensitive?: boolean;
-    resourceTypes?: string[];
-    excludedResourceTypes?: string[];
-    requestDomains?: string[];
-    excludedRequestDomains?: string[];
-    requestMethods?: string[];
-    excludedRequestMethods?: string[];
-  };
-}
-
-/** Tie-break among equal priorities: allow-type actions win (Chromium's RulesetMatcher). */
-const ACTION_RANK: Record<string, number> = { allow: 5, allowAllRequests: 4, block: 3, upgradeScheme: 2, redirect: 1, modifyHeaders: 0 };
-
-/** DNR urlFilter syntax: `||` domain anchor, `|` start/end anchors, `*` wildcard, `^` separator. */
-function urlFilterRegex(filter: string, caseSensitive: boolean): RegExp {
-  let f = filter;
-  let prefix = '';
-  let suffix = '';
-  if (f.startsWith('||')) {
-    prefix = '^[a-z][a-z0-9+.-]*://([^/?#]*\\.)?';
-    f = f.slice(2);
-  } else if (f.startsWith('|')) {
-    prefix = '^';
-    f = f.slice(1);
-  }
-  if (f.endsWith('|')) {
-    suffix = '$';
-    f = f.slice(0, -1);
-  }
-  const body = [...f]
-    .map((ch) => (ch === '*' ? '.*' : ch === '^' ? '(?:[^a-zA-Z0-9_.%-]|$)' : ch.replace(/[.+?${}()|[\]\\/]/g, '\\$&')))
-    .join('');
-  return new RegExp(prefix + body + suffix, caseSensitive ? '' : 'i');
-}
-
-const domainMatches = (host: string, domains: string[]) => domains.some((d) => host === d || host.endsWith('.' + d));
-
-function ruleMatches(r: Rule, url: string, type: string, method = 'get'): boolean {
-  const c = r.condition;
-  // declarativeNetRequest/rules: without resourceTypes, a rule matches every type but main_frame.
-  if (c.resourceTypes ? !c.resourceTypes.includes(type) : type === 'main_frame') return false;
-  if (c.excludedResourceTypes?.includes(type)) return false;
-  if (c.excludedRequestMethods?.includes(method)) return false;
-  if (c.requestMethods && !c.requestMethods.includes(method)) return false;
-  let host = '';
-  try {
-    host = new URL(url).hostname;
-  } catch {
-    return false;
-  }
-  if (c.requestDomains && !domainMatches(host, c.requestDomains)) return false;
-  if (c.excludedRequestDomains && domainMatches(host, c.excludedRequestDomains)) return false;
-  if (c.regexFilter !== undefined) return new RegExp(c.regexFilter, c.isUrlFilterCaseSensitive ? '' : 'i').test(url);
-  if (c.urlFilter !== undefined) return urlFilterRegex(c.urlFilter, !!c.isUrlFilterCaseSensitive).test(url);
-  return true;
+/**
+ * Regexes need an opt-in: the replica can accept one that Chrome refuses (its 2KB limit on
+ * a compiled regex isn't modeled; SPEC.md, "Known limits"). Checked where the replica would
+ * accept or use one, so what Chrome is recorded refusing needs no opt-in
+ * (declarativeNetRequest/regex). Static rules are checked when a request gets to their regex.
+ */
+function requireRegex(b: Browser) {
+  b.gateOption(
+    'declarativeNetRequest.regexFilter',
+    'Chrome may refuse this regex: it limits a compiled regex to 2KB, which the replica doesn\'t model (SPEC.md, "Known limits of the evidence"). Check your regexes in Chrome.',
+  );
 }
 
 interface StaticRuleset {
@@ -99,33 +49,10 @@ export class RuleState {
   countAsBadge = false;
   actionCount = new Map<number, number>();
 
-  /** The winning rule for a request, with its ruleset ID. */
-  match(url: string, type: string, method?: string): { rule: Rule; rulesetId: string } | undefined {
-    const all = [
-      ...this.dynamic.map((rule) => ({ rule, rulesetId: '_dynamic' })),
-      ...this.session.map((rule) => ({ rule, rulesetId: '_session' })),
-      ...this.static.filter((r) => r.enabled).flatMap((r) => r.rules.filter((rule) => !r.disabled.has(rule.id)).map((rule) => ({ rule, rulesetId: r.id }))),
-    ].filter((x) => ruleMatches(x.rule, url, type, method));
-    all.sort((a, b) => (b.rule.priority ?? 1) - (a.rule.priority ?? 1) || (ACTION_RANK[b.rule.action.type] ?? 0) - (ACTION_RANK[a.rule.action.type] ?? 0));
-    return all[0];
-  }
-}
-
-/** Rule checks, in Chromium's order, with its messages (declarativeNetRequest/rules). */
-function validateRule(r: Rule, taken: Set<number>) {
-  if (r.id < 1) throw new Error(`Rule with id ${r.id} has an invalid value for id key. This should be greater than or equal to 1.`);
-  if (taken.has(r.id)) throw new Error(`Rule with id ${r.id} does not have a unique ID.`);
-  if (r.priority !== undefined && r.priority < 1) throw new Error(`Rule with id ${r.id} has an invalid value for priority key. This should be greater than or equal to 1.`);
-  if (r.condition.urlFilter !== undefined && r.condition.regexFilter !== undefined) {
-    throw new Error(`Rule with id ${r.id} can only specify one of "urlFilter" or "regexFilter" keys.`);
-  }
-  if (r.action.type === 'redirect' && !r.action.redirect) throw new Error(`Rule with id ${r.id} specifies an incorrect value for the "action.redirect" key.`);
-  if (r.condition.regexFilter !== undefined) {
-    try {
-      new RegExp(r.condition.regexFilter);
-    } catch {
-      throw new Error(`Rule with id ${r.id} specified an invalid regular expression.`);
-    }
+  /** The rules that apply to a request, the highest first. */
+  match(q: RuleRequest, b: Browser): Match[] {
+    const on = this.static.filter((r) => r.enabled).map((r) => ({ id: r.id, rules: r.rules.filter((rule) => !r.disabled.has(rule.id)) }));
+    return matchRules([...on, { id: '_dynamic', rules: this.dynamic }, { id: '_session', rules: this.session }], q, b.extensionId, () => requireRegex(b));
   }
 }
 
@@ -153,10 +80,13 @@ export function createDnrApi(b: Browser, s: RuleState) {
     const kept = s[which].filter((r) => !remove.has(r.id));
     const taken = new Set(kept.map((r) => r.id));
     for (const r of o.addRules ?? []) {
-      validateRule(r, taken);
+      validateRule(r, taken, which === 'session');
       taken.add(r.id);
     }
-    s[which] = [...kept, ...structuredClone(o.addRules ?? [])];
+    const next = [...kept, ...structuredClone(o.addRules ?? [])];
+    checkLimits(which, next, s[which === 'dynamic' ? 'session' : 'dynamic']);
+    if (o.addRules?.some((r) => r.condition.regexFilter !== undefined)) requireRegex(b);
+    s[which] = next;
     return undefined;
   };
   const get = (which: 'dynamic' | 'session') => (f: { ruleIds?: number[] } = {}) =>
@@ -166,18 +96,13 @@ export function createDnrApi(b: Browser, s: RuleState) {
     updateSessionRules: b.api('declarativeNetRequest', 'updateSessionRules', update('session')),
     getDynamicRules: b.api('declarativeNetRequest', 'getDynamicRules', get('dynamic')),
     getSessionRules: b.api('declarativeNetRequest', 'getSessionRules', get('session')),
-    // declarativeNetRequest/rules: the hypothetical request supplies its own HTTP method.
-    testMatchOutcome: b.api('declarativeNetRequest', 'testMatchOutcome', (r: { url: string; type: string; method?: string }) => {
-      const m = s.match(r.url, r.type, r.method);
-      return { matchedRules: m ? [{ ruleId: m.rule.id, rulesetId: m.rulesetId }] : [] };
-    }),
-    isRegexSupported: b.api('declarativeNetRequest', 'isRegexSupported', (r: { regex: string }) => {
-      try {
-        new RegExp(r.regex);
-        return { isSupported: true };
-      } catch {
-        return { isSupported: false, reason: 'syntaxError' };
-      }
+    testMatchOutcome: b.api('declarativeNetRequest', 'testMatchOutcome', (r: Parameters<typeof testRequest>[0]) => ({
+      matchedRules: s.match(testRequest(r), b).map((m) => ({ ruleId: m.rule.id, rulesetId: m.rulesetId })),
+    })),
+    isRegexSupported: b.api('declarativeNetRequest', 'isRegexSupported', (r: { regex: string; isCaseSensitive?: boolean }) => {
+      if (!compileRegex(r.regex, !!r.isCaseSensitive)) return { isSupported: false, reason: 'syntaxError' };
+      requireRegex(b);
+      return { isSupported: true };
     }),
     getAvailableStaticRuleCount: b.api('declarativeNetRequest', 'getAvailableStaticRuleCount', () =>
       STATIC_RULE_QUOTA - s.static.filter((r) => r.enabled).reduce((n, r) => n + r.rules.length, 0),
@@ -210,10 +135,7 @@ export function createDnrApi(b: Browser, s: RuleState) {
       return undefined;
     }),
     onRuleMatchedDebug: b.event('declarativeNetRequest.onRuleMatchedDebug'),
-    MAX_NUMBER_OF_DYNAMIC_RULES: 30000,
-    MAX_NUMBER_OF_SESSION_RULES: 5000,
-    MAX_NUMBER_OF_REGEX_RULES: 1000,
-    GUARANTEED_MINIMUM_STATIC_RULES: 30000,
+    ...LIMITS,
   };
 }
 
@@ -276,7 +198,7 @@ let nextRequest = 1;
  * onErrorOccurred. A navigation an extension started (tabs.update) carries its origin as
  * the initiator. Returns the URL the load ends at and its error, if any.
  */
-export function pageRequest(b: Browser, t: TabState, url: string, initiator: string | undefined, requestId = nextRequest++): { url: string; error?: string } {
+export function pageRequest(b: Browser, t: TabState, url: string, initiator: string | undefined, requestId = nextRequest++, visited: string[] = []): { url: string; error?: string } {
   const base = () => ({
     documentLifecycle: 'active',
     frameId: 0,
@@ -292,30 +214,38 @@ export function pageRequest(b: Browser, t: TabState, url: string, initiator: str
   });
   const fire = (name: string, extra: Record<string, unknown> = {}) => b.event(`webRequest.${name}`).dispatch({ ...base(), ...extra });
   const rules = b.rules;
-  const m = rules?.match(url, 'main_frame');
+  // The replica's pages have no response headers for rules to read (SPEC.md, "Known limits").
+  const matches = rules?.match({ url, type: 'main_frame', initiator, tabId: t.id }, b) ?? [];
+  const m = matches[0];
+  const target = m?.rule.action.type === 'redirect' ? redirectTarget(m.rule, url, b.extensionId) : undefined;
+  if (target !== undefined && (visited.includes(target) || visited.length >= 20)) {
+    // declarativeNetRequest/redirects: a redirect back to where the request has been stops it.
+    // (The cap, for chains that never repeat a URL, is not measured.)
+    const error = visited.includes(target) ? 'net::ERR_ABORTED' : 'net::ERR_TOO_MANY_REDIRECTS';
+    fire('onErrorOccurred', { error, fromCache: false });
+    return { url, error };
+  }
   // A new page load (not a redirect's continuation) starts a new match count for the tab.
   if (rules && requestId === nextRequest - 1) rules.actionCount.delete(t.id);
-  if (rules && m) {
+  for (const x of rules ? matches : []) {
     // declarativeNetRequest/feedback: a match is logged, counted, and reported to unpacked extensions.
-    const rule = { ruleId: m.rule.id, rulesetId: m.rulesetId };
-    rules.matched.push({ rule, tabId: t.id, timeStamp: b.now });
-    rules.actionCount.set(t.id, (rules.actionCount.get(t.id) ?? 0) + 1);
+    const rule = { ruleId: x.rule.id, rulesetId: x.rulesetId };
+    rules!.matched.push({ rule, tabId: t.id, timeStamp: b.now });
+    rules!.actionCount.set(t.id, (rules!.actionCount.get(t.id) ?? 0) + 1);
     const { timeStamp: _t, ...request } = base();
     b.event('declarativeNetRequest.onRuleMatchedDebug').dispatch({ request, rule });
   }
-  if (m && m.rule.action.type === 'block') {
+  if (m?.rule.action.type === 'block') {
     fire('onBeforeRequest');
     fire('onErrorOccurred', { error: 'net::ERR_BLOCKED_BY_CLIENT', fromCache: false });
     return { url, error: 'net::ERR_BLOCKED_BY_CLIENT' };
   }
-  if (m && m.rule.action.type === 'redirect') {
-    const r = m.rule.action.redirect!;
-    const target = r.url ?? (r.extensionPath ? `chrome-extension://${b.extensionId}${r.extensionPath}` : url);
+  if (target !== undefined) {
     fire('onBeforeRequest');
     fire('onBeforeRedirect', { fromCache: false, redirectUrl: target, statusCode: 307, statusLine: 'HTTP/1.1 307 Internal Redirect' });
     // declarativeNetRequest/rules: the same request (same requestId) continues to the target;
     // the tab goes straight there (onUpdated reports only the target).
-    return pageRequest(b, t, target, initiator, requestId);
+    return pageRequest(b, t, target, initiator, requestId, [...visited, url]);
   }
   fire('onBeforeRequest');
   fire('onBeforeSendHeaders');
@@ -386,7 +316,7 @@ export function faviconRequest(b: Browser, t: TabState) {
     return;
   }
   const url = `${origin}/favicon.ico`;
-  if (b.rules?.match(url, 'image')?.rule.action.type === 'block') return;
+  if (b.rules?.match({ url, type: 'image', initiator: origin, topUrl: t.url, tabId: t.id }, b)[0]?.rule.action.type === 'block') return;
   const base = {
     documentId: t.documentId,
     documentLifecycle: 'active',

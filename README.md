@@ -190,6 +190,14 @@ also acts in Chrome's own pages (site access and pinning on chrome://extensions,
 manager, policies), clicks extension pages for user gestures, messages from another extension,
 and runs a page's own script. The gate stays for whatever a new Chrome version adds.
 
+Status is per function, not per option. [`untested-options.json`](untested-options.json) lists
+the options and enum values no successful recorded call uses; those aren't blocked, so check it
+when a test depends on an unusual option.
+
+One option does need opting in: `declarativeNetRequest` regexes. Chrome refuses a regex that is
+over 2KB once compiled, and the replica can't tell which ones are. Check yours in Chrome, then use
+`allowUnverified: ['declarativeNetRequest.regexFilter']`.
+
 To list every API your extension calls and its status:
 
 ```bash
@@ -263,7 +271,7 @@ Four gates run on every push, without a browser:
 | --- | --- |
 | Match | Any behavior drift in the replica |
 | Recordings | Editing expected results to make tests pass |
-| Coverage | Silent gaps between Chromium's API schema, SPEC.md and the evidence |
+| Coverage | Silent gaps between Chromium's API schema, SPEC.md and the evidence, including each function's options |
 | Types | Drift between the replica's surface and `@types/chrome` |
 
 A daily workflow (`chrome-update.yml`) re-records every case when Chrome stable changes, and opens a pull request
@@ -281,6 +289,7 @@ npm run check          # the four CI gates
 npm run record        # re-record recordings in real Chrome (needs xvfb on Linux)
 npm run record -- tabs/move   # one prefix
 npm run show -- tabs/move      # compact view of a recording
+npm run options        # which options of verified functions no recording tests
 npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, status
 ```
 

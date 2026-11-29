@@ -3,6 +3,8 @@
  *  - every function and event of the in-scope namespaces has a SPEC.md row
  *  - a `verified` row cites ≥ MIN_CASES cases whose recordings exercise that behavior
  *  - an unimplemented behavior is `unsupported`, an implemented one is not
+ *  - every option and enum value of a verified function is used by a recorded call that
+ *    succeeds, or is listed in untested-options.json, which lists nothing else (tools/options.ts)
  *  - generated files (cases/index.ts, src/generated/*) are up to date
  *  - SPEC.md and README.md name the recorded Chrome version (tools/chrome-stamp.ts)
  */
@@ -11,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import { evidence, inventory } from '../behaviors.js';
 import { parseSpec, renderStatus } from '../gen-status.js';
 import { readVersion } from '../recordings-lib.js';
+import { compareUntested, misdeclared, optionCoverage, readUntested } from '../options.js';
 import { STAMPED_DOCS, stampChromeVersion } from '../chrome-stamp.js';
 
 const MIN_CASES = Number(process.env.MIN_CASES ?? 1);
@@ -38,6 +41,9 @@ for (const b of inv) {
 }
 for (const name of rows.keys()) if (!inv.some((b) => b.name === name)) problems.push(`${name}: SPEC.md row for a behavior the fake doesn't expose`);
 
+const options = optionCoverage();
+problems.push(...misdeclared(options), ...compareUntested(options, readUntested()));
+
 const check = (file: string, expected: string, fix: string) => {
   if (readFileSync(`${root}${file}`, 'utf8') !== expected) problems.push(`${file} is stale (run: ${fix})`);
 };
@@ -53,7 +59,10 @@ const schemasBefore = readFileSync(`${root}src/generated/schemas.ts`, 'utf8');
 execFileSync('npx', ['tsx', `${root}tools/gen-schemas.ts`], { stdio: 'ignore' });
 if (readFileSync(`${root}src/generated/schemas.ts`, 'utf8') !== schemasBefore) problems.push('src/generated/schemas.ts was stale (regenerated; commit it)');
 
+const declaredCount = [...options.values()].reduce((n, o) => n + o.declared.size, 0);
+const untestedCount = [...options.values()].reduce((n, o) => n + o.untested.length, 0);
 const tally = (s: string) => [...rows.values()].filter((r) => r.status === s).length;
 for (const p of problems) console.log(`  ✗ ${p}`);
 console.log(`coverage: ${rows.size} behaviors — ${tally('verified')} verified, ${tally('unverified')} unverified, ${tally('unsupported')} unsupported${problems.length ? `; ${problems.length} problem(s)` : ''}`);
+console.log(`options: ${declaredCount - untestedCount} of ${declaredCount} tested, ${untestedCount} untested (npm run options)`);
 if (problems.length) process.exitCode = 1;

@@ -314,6 +314,11 @@ export class Browser {
     throw new UnverifiedError(behavior, status);
   }
 
+  /** Throw unless an option of a verified function, which the fake only partly models, is allowed. */
+  gateOption(option: string, reason: string) {
+    if (!this.allowed(option)) throw new UnverifiedError(option, 'unverified', undefined, reason);
+  }
+
   allowed(behavior: string): boolean {
     const a = this.options.allowUnverified;
     if (a === '*') return true;

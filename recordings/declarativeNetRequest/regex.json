@@ -1,0 +1,471 @@
+{
+  "case": "declarativeNetRequest/regex",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "args": [
+        {
+          "regex": "(?=x)x"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "(?!x)y"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "(?<=x)y"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "(?<!x)y"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "(a)\\1"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "(?<n>a)\\k<n>"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "\\cA"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "\\u0041"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "[^]"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "a{1001}"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "\\/"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "\\-"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "\\_"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "(?<n>a)"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "(a+)(b+)(c+)"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": ""
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "a**"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "["
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "a{2,1}"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "*"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": false,
+        "reason": "syntaxError"
+      }
+    },
+    {
+      "args": [
+        {
+          "isCaseSensitive": false,
+          "regex": "(a+)(b+)(c+)"
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "regex": "(a+)(b+)(c+)",
+          "requireCapturing": true
+        }
+      ],
+      "call": "declarativeNetRequest.isRegexSupported",
+      "result": {
+        "isSupported": true
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "regexFilter": "(?=x)x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"regexFilter\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "regexFilter": ""
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty value for regexFilter key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "regexFilter": "é"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"regexFilter\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "regexFilter": "X\\.js"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/X.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "isUrlFilterCaseSensitive": true,
+                "regexFilter": "X\\.js"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/X.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "regexFilter": "^https://[^/]+\\.test/(a|b)$"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/a"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/c"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    }
+  ]
+}

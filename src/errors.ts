@@ -8,10 +8,12 @@ export class UnverifiedError extends Error {
     readonly behavior: string,
     readonly status: BehaviorStatus,
     chrome = chromeVersion,
+    /** Why, when the behavior is an option without its own row in SPEC.md. */
+    reason?: string,
   ) {
     super(
       `chrome.${behavior} is not verified in webext-replica (Chrome ${chrome})\n` +
-        `  Status: ${status} — see ${SPEC_URL}#${behavior}\n` +
+        (reason ? `  ${reason}\n` : `  Status: ${status} — see ${SPEC_URL}#${behavior}\n`) +
         `  Allow with: replica({ allowUnverified: ['${behavior}'] })`,
     );
     this.name = 'UnverifiedError';
