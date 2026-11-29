@@ -1,0 +1,1928 @@
+{
+  "case": "declarativeNetRequest/validation",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {},
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1,
+              "priority": 0
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 has an invalid value for priority key. This should be greater than or equal to 1."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": ""
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty value for urlFilter key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "||*"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"urlFilter\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "é"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"urlFilter\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "**"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "initiatorDomains": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for initiatorDomains key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedInitiatorDomains": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestDomains": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for requestDomains key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestDomains": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "topDomains": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for topDomains key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedTopDomains": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "domains": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for domains key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedDomains": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for resourceTypes key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResourceTypes": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestMethods": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for requestMethods key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestMethods": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "tabIds": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for tabIds key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedTabIds": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for condition.responseHeaders key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResponseHeaders": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for condition.excludedResponseHeaders key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "initiatorDomains": [
+                  "é.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"initiatorDomains\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedInitiatorDomains": [
+                  "é.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"excludedInitiatorDomains\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestDomains": [
+                  "é.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"requestDomains\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestDomains": [
+                  "é.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"excludedRequestDomains\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "topDomains": [
+                  "é.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"topDomains\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedTopDomains": [
+                  "é.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"excludedTopDomains\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "domains": [
+                  "é.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"domains\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedDomains": [
+                  "é.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have non-ascii characters as part of \"excludedDomains\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestDomains": [
+                  "A.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResourceTypes": [
+                  "script"
+                ],
+                "resourceTypes": [
+                  "script"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 includes and excludes the same resource."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestMethods": [
+                  "get"
+                ],
+                "requestMethods": [
+                  "get"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 includes and excludes the same request method."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedTabIds": [
+                  1
+                ],
+                "tabIds": [
+                  "$tab1"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 includes and excludes the same tab ID."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "domains": [
+                  "a.test"
+                ],
+                "initiatorDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot use deprecated field \"domains\". Use \"initiatorDomains\" instead."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedDomains": [
+                  "a.test"
+                ],
+                "excludedInitiatorDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot use deprecated field \"excludedDomains\". Use \"excludedInitiatorDomains\" instead."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResourceTypes": [
+                  "main_frame",
+                  "sub_frame",
+                  "stylesheet",
+                  "script",
+                  "image",
+                  "font",
+                  "object",
+                  "xmlhttprequest",
+                  "ping",
+                  "csp_report",
+                  "media",
+                  "websocket",
+                  "webtransport",
+                  "webbundle",
+                  "other"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 is not applicable to any resource type."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "domainType": "nope"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.updateSessionRules(declarativeNetRequest.UpdateRuleOptions options, optional function callback): Error at parameter 'options': Error at property 'addRules': Error at index 0: Error at property 'condition': Error at property 'domainType': Value must be one of firstParty, thirdParty.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": ""
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 must specify a valid header name for \"condition.responseHeaders\" key"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "bad name"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 must specify a valid header name for \"condition.responseHeaders\" key"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a",
+                    "values": []
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a",
+                    "values": [
+                      "bad\nvalue"
+                    ]
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 must specify a valid header value for \"condition.responseHeaders\" key"
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResponseHeaders": [
+                  {
+                    "header": "x-a"
+                  }
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-a"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 includes and excludes the same response header."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResponseHeaders": [
+                  {
+                    "header": "X-A",
+                    "values": [
+                      "2"
+                    ]
+                  }
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-a",
+                    "values": [
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "tabIds": [
+                  "$tab1"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "error": "Rule with id 1 specifies a value for \"tabIds\" or \"excludedTabIds\" key. These are only supported for session-scoped rules."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedTabIds": [
+                  1
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "error": "Rule with id 1 specifies a value for \"tabIds\" or \"excludedTabIds\" key. These are only supported for session-scoped rules."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 is an \"allowAllRequests\" rule and must specify the \"resourceTypes\" key. It may only include the \"main_frame\" and \"sub_frame\" resource types."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "script"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 is an \"allowAllRequests\" rule and must specify the \"resourceTypes\" key. It may only include the \"main_frame\" and \"sub_frame\" resource types."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame",
+                  "sub_frame"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {},
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "nope"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 does not provide a valid URL for action.redirect.url key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "javascript:alert(1)"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.url\" key. Redirects to javascript urls are not supported."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "extensionPath": "no-slash"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.extensionPath\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "extensionPath": "/ok",
+                  "url": "https://a.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "regexSubstitution": "https://a.test/\\1"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 can't specify the \"regexSubstitution\" key without specifying the \"regexFilter\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "regexSubstitution": "https://a.test/\\1"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "regexFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.regexSubstitution\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "regexSubstitution": "https://a.test/\\1"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "regexFilter": "(x)"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "regexSubstitution": ""
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "regexFilter": "(x)"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.regexSubstitution\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {}
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "scheme": "javascript"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.transform.scheme\" key. Allowed values are: [http, https, ftp, chrome-extension]."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "scheme": "ftp"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "port": "abc"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.transform.port\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "port": "70000"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.transform.port\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "query": "a=b"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.transform.query\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "fragment": "f"
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an incorrect value for the \"action.redirect.transform.fragment\" key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "transform": {
+                    "query": "?a=b",
+                    "queryTransform": {
+                      "removeParams": [
+                        "c"
+                      ]
+                    }
+                  }
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot specify both \"action.redirect.transform.query\" and \"action.redirect.transform.queryTransform\" keys."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 does not specify a value for \"action.requestHeaders\" or \"action.responseHeaders\" key. At least one of these keys must be specified with a non-empty list."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for action.requestHeaders key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "responseHeaders": [],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 cannot have an empty list as the value for action.responseHeaders key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "",
+                    "operation": "remove"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 must specify a valid header name to be modified."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "bad name",
+                    "operation": "remove"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 must specify a valid header name to be modified."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 must provide a value for a header to be appended/set."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "remove",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 must not provide a header value for a header to be removed."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "append",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 specifies an invalid request header to be appended. Only standard HTTP request headers that can specify multiple values for a single entry are supported."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "cookie",
+                    "operation": "append",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "note": "appendable request headers",
+      "value": [
+        "accept",
+        "accept-encoding",
+        "accept-language",
+        "access-control-request-headers",
+        "cache-control",
+        "connection",
+        "content-language",
+        "cookie",
+        "forwarded",
+        "if-match",
+        "if-none-match",
+        "keep-alive",
+        "range",
+        "te",
+        "trailer",
+        "transfer-encoding",
+        "upgrade",
+        "user-agent",
+        "via",
+        "want-digest",
+        "x-forwarded-for",
+        "Accept"
+      ]
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "bad\nvalue"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 must provide a valid header value to be appended/set."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "append",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "remove"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-b"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 1 which matches on response headers cannot modify request headers."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": ""
+              },
+              "id": 3
+            }
+          ],
+          "removeRuleIds": [
+            1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 3 cannot have an empty value for urlFilter key."
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "x"
+          },
+          "id": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": ""
+              },
+              "id": 4
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 0
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 4 cannot have an empty value for urlFilter key."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 5
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 5
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Rule with id 5 does not have a unique ID."
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ],
+          "removeRuleIds": [
+            1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "x"
+          },
+          "id": 1
+        }
+      ]
+    }
+  ]
+}

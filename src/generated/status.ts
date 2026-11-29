@@ -896,13 +896,16 @@ export const behaviors = {
   "declarativeNetRequest.getSessionRules": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/priority",
       "declarativeNetRequest/rules",
+      "declarativeNetRequest/validation",
       "runtime/disable-enable"
     ]
   },
   "declarativeNetRequest.isRegexSupported": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/regex",
       "declarativeNetRequest/rules"
     ]
   },
@@ -921,6 +924,9 @@ export const behaviors = {
   "declarativeNetRequest.testMatchOutcome": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/conditions",
+      "declarativeNetRequest/priority",
+      "declarativeNetRequest/regex",
       "declarativeNetRequest/rules",
       "declarativeNetRequest/static"
     ]
@@ -928,7 +934,9 @@ export const behaviors = {
   "declarativeNetRequest.updateDynamicRules": {
     "status": "verified",
     "cases": [
-      "declarativeNetRequest/rules"
+      "declarativeNetRequest/priority",
+      "declarativeNetRequest/rules",
+      "declarativeNetRequest/validation"
     ]
   },
   "declarativeNetRequest.updateEnabledRulesets": {
@@ -940,8 +948,13 @@ export const behaviors = {
   "declarativeNetRequest.updateSessionRules": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/conditions",
       "declarativeNetRequest/feedback",
-      "declarativeNetRequest/rules"
+      "declarativeNetRequest/priority",
+      "declarativeNetRequest/redirects",
+      "declarativeNetRequest/regex",
+      "declarativeNetRequest/rules",
+      "declarativeNetRequest/validation"
     ]
   },
   "declarativeNetRequest.updateStaticRules": {
@@ -3361,6 +3374,7 @@ export const behaviors = {
   "webRequest.onBeforeRedirect": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/redirects",
       "declarativeNetRequest/rules"
     ]
   },
@@ -3387,6 +3401,7 @@ export const behaviors = {
   "webRequest.onErrorOccurred": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/redirects",
       "webRequest/events"
     ]
   },

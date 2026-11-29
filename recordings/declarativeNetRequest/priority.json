@@ -1,0 +1,5642 @@
+{
+  "case": "declarativeNetRequest/priority",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 3,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 3,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            }
+          ],
+          "removeRuleIds": [
+            1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "resourceTypes": [
+              "sub_frame"
+            ],
+            "urlFilter": "||cdn.test"
+          },
+          "id": 2
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "resourceTypes": [
+              "sub_frame"
+            ],
+            "urlFilter": "||cdn.test"
+          },
+          "id": 3
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "resourceTypes": [
+              "sub_frame"
+            ],
+            "urlFilter": "||cdn.test"
+          },
+          "id": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 3,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 3,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_dynamic"
+          },
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 2,
+            "rulesetId": "_dynamic"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_dynamic"
+          },
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 3
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "https://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 3
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "https://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 3
+            },
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "https://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 3,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 3
+            },
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "https://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allowAllRequests"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            },
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-r"
+                  }
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-r": [
+              "1"
+            ]
+          },
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||static-block.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://static-block.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "ruleset_1"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||static-block.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://static-block.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "ruleset_1"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||static-block.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://static-block.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_dynamic"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "urlFilter": "||static-block.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "http://static-block.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_dynamic"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_dynamic"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 3
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 5
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 3,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 3
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 5
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 4,
+              "priority": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          },
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 3
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 5
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 4,
+              "priority": 4
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 2,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 3
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 5
+            },
+            {
+              "action": {
+                "requestHeaders": [
+                  {
+                    "header": "x-a",
+                    "operation": "set",
+                    "value": "1"
+                  }
+                ],
+                "type": "modifyHeaders"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 3,
+              "priority": 1
+            },
+            {
+              "action": {
+                "type": "allow"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 4,
+              "priority": 6
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 4,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "upgradeScheme"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||cdn.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "https://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "redirect": {
+                  "url": "https://target.test/"
+                },
+                "type": "redirect"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||target.test"
+              },
+              "id": 1,
+              "priority": 2
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "sub_frame"
+                ],
+                "urlFilter": "||target.test"
+              },
+              "id": 2,
+              "priority": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "https://target.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    }
+  ]
+}

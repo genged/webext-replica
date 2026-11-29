@@ -1,0 +1,4491 @@
+{
+  "case": "declarativeNetRequest/conditions",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "initiatorDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://sub.a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://nota.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://b.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedInitiatorDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://sub.a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://b.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedInitiatorDomains": [
+                  "sub.a.test"
+                ],
+                "initiatorDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://sub.a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://x.sub.a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedInitiatorDomains": [
+                  "a.test"
+                ],
+                "initiatorDomains": [
+                  "sub.a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://sub.a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "domains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://b.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://b.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestDomains": [
+                  "cdn.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://sub.cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://notcdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://CDN.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestDomains": [
+                  "cdn.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://sub.cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://other.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestDomains": [
+                  "sub.cdn.test"
+                ],
+                "requestDomains": [
+                  "cdn.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://sub.cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestDomains": [
+                  "cdn.test"
+                ],
+                "requestDomains": [
+                  "sub.cdn.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://sub.cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestDomains": [
+                  "cdn.test"
+                ],
+                "requestDomains": [
+                  "cdn.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://sub.cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestDomains": [
+                  "CDN.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestDomains": [
+                  "127.0.0.1"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "http://127.0.0.1/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "http://1.127.0.0.1.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "domainType": "firstParty"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://cdn.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://b.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://y.example.co.uk",
+          "type": "script",
+          "url": "https://x.example.co.uk/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://y.github.io",
+          "type": "script",
+          "url": "https://x.github.io/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://cdn.test",
+          "type": "script",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "domainType": "thirdParty"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://cdn.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://b.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://y.example.co.uk",
+          "type": "script",
+          "url": "https://x.example.co.uk/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://y.github.io",
+          "type": "script",
+          "url": "https://x.github.io/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://cdn.test",
+          "type": "script",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "topDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "topUrl": "https://a.test/",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "topUrl": "https://sub.a.test/",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "topUrl": "https://b.test/",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedTopDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "topUrl": "https://a.test/",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "topUrl": "https://b.test/",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "topDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test",
+          "topUrl": "https://b.test/",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "main_frame"
+                ],
+                "topDomains": [
+                  "a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://b.test",
+          "type": "main_frame",
+          "url": "https://a.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedTopDomains": [
+                  "a.test"
+                ],
+                "topDomains": [
+                  "sub.a.test"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "topUrl": "https://sub.a.test/",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "tabIds": [
+                  "$tab1"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab2",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": -1,
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedTabIds": [
+                  5
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab2",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": -1,
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "tabIds": [
+                  -1
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": -1,
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {},
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "sub_frame",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResourceTypes": [
+                  "script"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "image",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResourceTypes": []
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "resourceTypes": [
+                  "image",
+                  "main_frame"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "image",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "main_frame",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestMethods": [
+                  "post"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "method": "post",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "post",
+          "type": "websocket",
+          "url": "wss://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestMethods": [
+                  "post"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "post",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "websocket",
+          "url": "wss://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "requestMethods": [
+                  "get"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "websocket",
+          "url": "wss://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "get",
+          "type": "websocket",
+          "url": "wss://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "websocket",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedRequestMethods": [
+                  "get"
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "get",
+          "type": "websocket",
+          "url": "wss://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {},
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "X-A": [
+              "ONE"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "two",
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one, two"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": []
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "X-A",
+                    "values": [
+                      "one"
+                    ]
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {},
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "X-A": [
+              "ONE"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "two",
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one, two"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": []
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a",
+                    "values": [
+                      "o*"
+                    ]
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {},
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "X-A": [
+              "ONE"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "two",
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one, two"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": []
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "xo"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a",
+                    "values": [
+                      "?ne"
+                    ]
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "ne"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "xone"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "excludedValues": [
+                      "one"
+                    ],
+                    "header": "x-a"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {},
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "X-A": [
+              "ONE"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "two",
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one, two"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": []
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "excludedValues": [
+                      "one"
+                    ],
+                    "header": "x-a",
+                    "values": [
+                      "t*"
+                    ]
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {},
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "X-A": [
+              "ONE"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "two",
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one, two"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": []
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a"
+                  },
+                  {
+                    "header": "x-b"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "1"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-c": [
+              "1"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResponseHeaders": [
+                  {
+                    "header": "x-a"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {},
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "X-A": [
+              "ONE"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "two",
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one, two"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": []
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResponseHeaders": [
+                  {
+                    "header": "x-a",
+                    "values": [
+                      "one"
+                    ]
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {},
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "X-A": [
+              "ONE"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "two",
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one, two"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": []
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "excludedResponseHeaders": [
+                  {
+                    "header": "x-b"
+                  }
+                ],
+                "responseHeaders": [
+                  {
+                    "header": "x-a"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "1"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "1"
+            ],
+            "x-b": [
+              "1"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a"
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": "one"
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Values for header \"x-a\" must be specified as a list."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              1
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header name \"\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "bad name": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header name \"bad name\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "a b"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "a,b"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              ""
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              " a"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "a\nb"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "a;b=\"c\""
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid header value for header \"x-a\"."
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": null
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a",
+                    "values": []
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-b": [
+              "one"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "responseHeaders": [
+                  {
+                    "header": "x-a",
+                    "values": [
+                      "one"
+                    ]
+                  },
+                  {
+                    "header": "x-a",
+                    "values": [
+                      "two"
+                    ]
+                  }
+                ]
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": {
+            "x-a": [
+              "two"
+            ]
+          },
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "X.JS"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "isUrlFilterCaseSensitive": true,
+                "urlFilter": "X.JS"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/X.JS"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "||cdn.test^"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test:8080/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://a.cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://acdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test.evil/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://evil.test/?cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "||test/x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdntest/x"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "|https://cdn"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "http://cdn.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "http://a.test/?https://cdn"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x.js|"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js?y"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.jsx"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "a*b^c"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/a1b/c"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/ab?c"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/ab-c"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/ab%c"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/abc"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/ab_c"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/ab.c"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": []
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x.js^"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js#frag"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "*"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x.js#frag"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "https://cdn.test/x.js#frag"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "x"
+              },
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "type": "script",
+          "url": "nope"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid test request URL."
+    },
+    {
+      "args": [
+        {
+          "initiator": "nope",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid test request initiator."
+    },
+    {
+      "args": [
+        {
+          "topUrl": "nope",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid test request top URL."
+    },
+    {
+      "args": [
+        {
+          "tabId": -2,
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid test request tab ID."
+    },
+    {
+      "args": [
+        {
+          "initiator": "https://a.test/path?q",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    },
+    {
+      "args": [
+        {
+          "initiator": "",
+          "type": "script",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Invalid test request initiator."
+    },
+    {
+      "args": [
+        {
+          "method": "get",
+          "type": "websocket",
+          "url": "https://cdn.test/x.js"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "result": {
+        "matchedRules": [
+          {
+            "ruleId": 1,
+            "rulesetId": "_session"
+          }
+        ]
+      }
+    }
+  ]
+}

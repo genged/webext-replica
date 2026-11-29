@@ -1,0 +1,192 @@
+{
+  "case": "declarativeNetRequest/limits",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "note": "Session: one over the limit",
+      "value": {
+        "count": 0,
+        "outcome": "Session rule count exceeded."
+      }
+    },
+    {
+      "note": "Session: at the limit",
+      "value": {
+        "count": 5000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Session: one more",
+      "value": {
+        "count": 5000,
+        "outcome": "Session rule count exceeded."
+      }
+    },
+    {
+      "note": "Session: one more, removing one",
+      "value": {
+        "count": 5000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Session: one unsafe rule over the unsafe limit",
+      "value": {
+        "count": 0,
+        "outcome": "Session rule count exceeded."
+      }
+    },
+    {
+      "note": "Session: unsafe rules at the limit",
+      "value": {
+        "count": 5000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Session: plus a safe rule",
+      "value": {
+        "count": 5000,
+        "outcome": "Session rule count exceeded."
+      }
+    },
+    {
+      "note": "Session: one regex rule over the regex limit",
+      "value": {
+        "count": 0,
+        "outcome": "Session rule count for regex rules exceeded."
+      }
+    },
+    {
+      "note": "Session: regex rules at the limit",
+      "value": {
+        "count": 1000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Session: one more regex rule",
+      "value": {
+        "count": 1000,
+        "outcome": "Session rule count for regex rules exceeded."
+      }
+    },
+    {
+      "note": "Session: plus a rule without a regex",
+      "value": {
+        "count": 1001,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Dynamic: one over the limit",
+      "value": {
+        "count": 0,
+        "outcome": "Dynamic rule count exceeded."
+      }
+    },
+    {
+      "note": "Dynamic: at the limit",
+      "value": {
+        "count": 30000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Dynamic: one more",
+      "value": {
+        "count": 30000,
+        "outcome": "Dynamic rule count exceeded."
+      }
+    },
+    {
+      "note": "Dynamic: one more, removing one",
+      "value": {
+        "count": 30000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Dynamic: one unsafe rule over the unsafe limit",
+      "value": {
+        "count": 0,
+        "outcome": "Dynamic unsafe rule count exceeded."
+      }
+    },
+    {
+      "note": "Dynamic: unsafe rules at the limit",
+      "value": {
+        "count": 5000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Dynamic: plus a safe rule",
+      "value": {
+        "count": 5001,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Dynamic: one regex rule over the regex limit",
+      "value": {
+        "count": 0,
+        "outcome": "Dynamic rule count for regex rules exceeded."
+      }
+    },
+    {
+      "note": "Dynamic: regex rules at the limit",
+      "value": {
+        "count": 1000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Dynamic: one more regex rule",
+      "value": {
+        "count": 1000,
+        "outcome": "Dynamic rule count for regex rules exceeded."
+      }
+    },
+    {
+      "note": "Dynamic: plus a rule without a regex",
+      "value": {
+        "count": 1001,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Shared regex: dynamic at the limit",
+      "value": {
+        "count": 1000,
+        "outcome": "ok"
+      }
+    },
+    {
+      "note": "Shared regex: then session",
+      "value": {
+        "count": 0,
+        "outcome": "Session rule count for regex rules exceeded."
+      }
+    },
+    {
+      "note": "constants",
+      "value": {
+        "DYNAMIC_RULESET_ID": "_dynamic",
+        "GETMATCHEDRULES_QUOTA_INTERVAL": 10,
+        "GUARANTEED_MINIMUM_STATIC_RULES": 30000,
+        "MAX_GETMATCHEDRULES_CALLS_PER_INTERVAL": 20,
+        "MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES": 5000,
+        "MAX_NUMBER_OF_DYNAMIC_RULES": 30000,
+        "MAX_NUMBER_OF_ENABLED_STATIC_RULESETS": 50,
+        "MAX_NUMBER_OF_REGEX_RULES": 1000,
+        "MAX_NUMBER_OF_SESSION_RULES": 5000,
+        "MAX_NUMBER_OF_STATIC_RULESETS": 100,
+        "MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES": 5000,
+        "MAX_NUMBER_OF_UNSAFE_SESSION_RULES": 5000,
+        "SESSION_RULESET_ID": "_session"
+      }
+    }
+  ]
+}
