@@ -9,7 +9,8 @@ export default defineCase('tabs/create', async (chrome, t) => {
   t.listen(chrome.tabs.onMoved);
   await chrome.tabs.create({ windowId: win.id, url: t.url('new.test'), active: false, index: 1 });
   await chrome.tabs.create({ windowId: win.id, url: t.url('new2.test'), active: true });
-  await chrome.tabs.create({ windowId: win.id, url: t.url('new3.test'), index: 99, active: false });
-  await t.settle();
+  const last = await chrome.tabs.create({ windowId: win.id, url: t.url('new3.test'), index: 99, active: false });
+  // On a busy machine it can still be loading once events have settled.
+  await t.waitForLoad(last.id!);
   await chrome.tabs.query({ windowId: win.id });
 });

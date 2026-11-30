@@ -22,6 +22,9 @@ Verified against **Chrome for Testing 158.0.8127.88** (see `recordings/chrome-ve
    `full` (tabs, storage, alarms) and `minimal` (storage, plus a host permission for
    `http://a.test/*`). It runs each case 3 times. A recording is written only if all runs
    normalize to identical bytes. Otherwise the case is reported as unstable.
+   Under Xvfb the cases are split between several Chromes (`JOBS`, by default one per
+   CPU core, at most 4), each with its own X display, profile, home directory and copy of the extensions. A case's 3 runs stay
+   together, in a row in one Chrome, so a case that leaves something behind still shows.
 3. The match gate runs every case against the fake and requires byte-identical output.
 
 ### Verified functions, untested options

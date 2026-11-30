@@ -291,6 +291,7 @@ npm test               # unit tests + the fake checked against every recording
 npm run check          # the four CI gates
 npm run record        # re-record recordings in real Chrome (needs xvfb on Linux)
 npm run record -- tabs/move   # one prefix
+JOBS=1 npm run record  # in one Chrome, not one per CPU core (at most 4; about 500 MB each)
 npm run show -- tabs/move      # compact view of a recording
 npm run options        # which options of verified functions no recording tests
 npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, status
