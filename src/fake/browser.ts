@@ -66,6 +66,20 @@ export interface WindowState {
   height: number;
 }
 
+/** What a downloaded URL answers (BrowserOptions.downloads). Measured by downloads/query-states. */
+export interface DownloadFixture {
+  body: string;
+  mime: string;
+  /** Where the URL redirects to. */
+  finalUrl?: string;
+  /** Send only this many bytes: the download stays in progress. */
+  stallAfter?: number;
+  /** The download fails before its body arrives (an HTTP error), with this reason. */
+  error?: 'SERVER_UNAUTHORIZED' | 'SERVER_FORBIDDEN' | 'SERVER_BAD_CONTENT' | 'SERVER_FAILED';
+  /** Chrome finds the file dangerous: it stays in progress until the user keeps it. */
+  danger?: 'file';
+}
+
 export interface BrowserOptions {
   manifest?: Manifest;
   /** Behaviors allowed even though their SPEC.md status is not verified. '*' allows all. */
@@ -94,8 +108,8 @@ export interface BrowserOptions {
   fileSchemeAccess?: boolean;
   /** Where chrome.downloads saves files. Default '/home/user/Downloads'. */
   downloadsDir?: string;
-  /** Bodies the fake's server sends for downloads, by URL (default: a small HTML page). */
-  downloads?: Record<string, { body: string; mime: string }>;
+  /** What the fake's server answers to downloads, by URL (default: a small HTML page). */
+  downloads?: Record<string, DownloadFixture>;
   /** userScripts is only available once the user allows it (developer mode). Default false. */
   userScriptsEnabled?: boolean;
   /** Extension ID. Default: a fixed 32-character ID. */

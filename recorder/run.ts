@@ -20,6 +20,7 @@ import { chromium, type Browser, type BrowserContext, type CDPSession, type Work
 import { tmpdir } from 'node:os';
 import { recordingFile } from '../harness/normalize.js';
 import { cases } from '../cases/index.js';
+import { DOWNLOAD_FILES } from '../harness/download-files.js';
 import { phaseCount, type LifecycleWake } from '../harness/case.js';
 import { XInput } from './xinput.js';
 import { VERSION_FILE, versionFileFor } from '../tools/recordings-lib.js';
@@ -72,6 +73,21 @@ const server = createServer((req, res) => {
     res.writeHead(401, { 'www-authenticate': 'Basic realm="replica"', 'content-type': 'text/html', 'cache-control': 'no-store' });
     res.end('<!doctype html>');
     return;
+  }
+  // cases/downloads/*: files that differ in size, type and outcome (harness/download-files.ts).
+  if ((req.headers.host ?? '') === 'files.test') {
+    const file = DOWNLOAD_FILES[new URL(req.url!, 'http://files.test').pathname];
+    if (file?.redirect) {
+      res.writeHead(302, { location: `http://files.test${file.redirect}`, 'cache-control': 'no-store' });
+      res.end();
+      return;
+    }
+    if (file) {
+      res.writeHead(file.status ?? 200, { 'content-type': file.mime, 'content-length': Buffer.byteLength(file.body), 'cache-control': 'no-store' });
+      if (file.stallAfter === undefined) res.end(file.body);
+      else res.write(file.body.slice(0, file.stallAfter));
+      return;
+    }
   }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
   res.end('<!doctype html>');

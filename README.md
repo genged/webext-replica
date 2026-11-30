@@ -234,6 +234,9 @@ Release 0.1 is verified against **Chrome for Testing 158.0.8127.88**:
 - **management**: getSelf, other installed extensions (`ReplicaOptions.extensions`),
   enabling and disabling them, and the install prompt's permission warnings for any manifest.
 - **topSites**: Chrome's prepopulated list, or the sites a test seeds.
+- **downloads**: every `search` and `erase` filter, checked against Chrome, which ignores some
+  (`error`, `fileSize`) and treats others unlike its docs. URLs can answer with a body, redirect,
+  stall, fail or be dangerous (`ReplicaOptions.downloads`).
 - **browsingData**: removing cookies, history and downloads, with their events.
 - **omnibox**: a keyword input session from typing in the address bar (`replica.user.omnibox`).
 - **readingList**, **contentSettings** (per-site rules and their precedence), **privacy** (every

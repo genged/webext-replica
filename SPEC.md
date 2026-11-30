@@ -189,6 +189,47 @@ same top-level worker script (`harness/worker-script.ts`).
   Filtering history by origin fails with `At least one data type doesn't support filtering by
   origin.`; both lists at once fail too (`browsingData/basics`).
 
+**Downloads: `search` and `erase`**
+- Both take the same query and pick the same downloads in every recorded query. `erase`
+  returns their IDs, fires `onErased` for each, and leaves the files on disk and every other
+  download alone (`downloads/query-*`).
+- **`error` and `fileSize` filter nothing.** `erase({ error: 'SERVER_FORBIDDEN' })` erases every
+  download, up to the limit (`downloads/query-filters`, `downloads/query-states`).
+- **`state: 'interrupted'` finds cancelled downloads only.** Failed ones report
+  `state: 'interrupted'` too, but no `state` filter finds them. `orderBy: ['state']` sorts in
+  progress, complete, cancelled, failed (`downloads/query-states`).
+- **`danger: 'safe'` finds nothing**, though downloads report it. `'file'` finds a held-back
+  `.crx`, which stays in progress (`downloads/query-states`).
+- **Without a `limit` you get at most 1000**, and `erase({})` erases at most 1000. `limit: 0` is
+  no limit (`downloads/query-limit`). A negative one is `Invalid query limit`. The limit counts
+  matches, after sorting (`downloads/query-order`).
+- **Without `orderBy` the order changes from run to run**, and so does which downloads a `limit`
+  keeps. Give `orderBy` whenever you give `limit`. Its keys are `bytesReceived`, `danger`,
+  `endTime`, `exists`, `filename`, `finalUrl`, `mime`, `paused`, `startTime`, `state`,
+  `totalBytes` and `url`, with `-` for descending. Any other is `Invalid orderBy field`,
+  including `id`, `error` and `fileSize`. Empty keys are skipped. Ties go by ID, ascending even for
+  `-` keys. Strings sort by character code: `S` before `a` (`downloads/query-order`,
+  `downloads/query-terms`).
+- **Dates compare as strings** with the times downloads report (`2026-01-31T12:00:00.000Z`).
+  Nothing is invalid. Only that exact format is reliable: milliseconds since 1970, which the docs
+  list, are wrong (`startedAfter: String(Date.now())` finds every download). After and before
+  leave out the exact time. A download that hasn't ended counts as ended at
+  `1601-01-01T00:00:00.000Z`, so `endedBefore` usually finds it (`downloads/query-dates`).
+- **A leading `-` in a `query` term doesn't exclude anything**, although the docs say so: `-one`
+  looks for the text "-one". Every term must be in the file's whole path (its folders too), the
+  URL or the final URL. Case and accents don't matter ("strasse" finds "Straße"). URLs match as
+  written and as displayed, where only some escapes are decoded: "ü", and of the ASCII symbols
+  the space and `" - < > _ ~` (`downloads/query-terms`).
+- **Regexes are RE2**, case-sensitive, and match any part of the text. `filenameRegex` and
+  `filename` are about the whole path. A bad one is `Invalid query filter`: lookaround,
+  backreferences, repeats over 1000. `declarativeNetRequest`'s 2KB limit doesn't apply
+  (`[a-z]{200}` is fine) (`downloads/query-regex`). `\pL{1000}` is refused, as RE2's
+  default memory limit would explain (tried in Chrome, not in a case).
+- Errors are checked in this order: `limit`, `orderBy`, then regexes (`downloads/query-order`).
+- A failed download has no `endTime`. After an HTTP error it has its name and expected size, but
+  `bytesReceived: 0`. Cancelling resets `bytesReceived` to 0. `canResume` is true for a paused
+  download, `SERVER_FAILED` (500) and `NETWORK_FAILED` (`downloads/query-states`).
+
 **Reading list, content settings, privacy**
 - `readingList` keeps one entry per URL (http and https only), listed in URL-string order.
   Adding an entry as read fires `onEntryAdded` with `hasBeenRead: false`, then
@@ -377,6 +418,43 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   `modifyHeaders` rules are reported as matches but don't change the load. A chain of
   more than 20 redirects that never repeats a URL ends with `net::ERR_TOO_MANY_REDIRECTS`,
   which is not recorded.
+- **Downloads without `orderBy`** come in the order they were started in the replica. Chrome's
+  order is arbitrary, so with `limit` but no `orderBy`, which downloads `search` finds and
+  `erase` erases isn't evidence: the cases record only how many.
+- **Downloads regexes** (`filenameRegex`, `urlRegex`, `finalUrlRegex`) are RE2 in Chrome and
+  translated to JavaScript in the replica, without `declarativeNetRequest`'s translation: file
+  names aren't only ASCII, matching is case-sensitive, and the memory limit differs. The common
+  syntax in `downloads/query-regex` is translated. Anything else fails with an error that says so,
+  whether or not Chrome accepts it, so it never erases the wrong downloads: flags (`(?i)`), named
+  groups, `\A`, `\z`, `\pL`, `\Q`, octal and `\x{}` escapes, `[[:alpha:]]`, a leading `]` or a
+  middle `-` in a class, negated classes inside a class (`[\D]`), repeated assertions (`^*`),
+  a counted repeat inside another, and very large or deeply nested regexes
+  (`test/ext/downloads-query.test.ts`). For any case, write `[Aa]`.
+- **Downloads `query` terms** use the ICU collation in Node, so a Node built with other ICU data
+  could differ outside ASCII. Only the accents and "ß" in `downloads/query-terms` are recorded.
+  When URLs are displayed, the replica decodes non-ASCII letters, marks and digits but keeps other
+  escapes, such as emoji, and doesn't decode punycode hosts. Neither is recorded.
+- **Download states, errors and dangers:** the recorder produces running, paused, cancelled,
+  complete, deleted and failed downloads, the errors `USER_CANCELED`, `NETWORK_FAILED`,
+  `SERVER_UNAUTHORIZED` (401), `SERVER_FORBIDDEN` (403), `SERVER_BAD_CONTENT` (404) and
+  `SERVER_FAILED` (500), and the dangers `safe` and `file`. It doesn't produce the other errors
+  (disk, timeout, certificate, crash, shutdown and so on), but since the filter is ignored,
+  every `error` value is recorded with `search` and `erase`. The other 22 `danger` values need
+  Safe Browsing, an enterprise scan, a policy or a user's choice. They stay in
+  `untested-options.json`, and find nothing in the replica because no download there has them.
+  `danger: 'safe'` finding nothing is recorded in Chrome for Testing, without a Safe Browsing
+  verdict. Chrome with Safe Browsing could differ.
+- **Other download details:** `estimatedEndTime` depends on network speed, and the replica leaves
+  it out. A download that fails without a response gets its MIME type from its name. Only `.txt`
+  is recorded; the replica also knows `.html`, `.htm` and `.json`, and uses `''` for the rest. Whether a failed
+  download fires `onDeterminingFilename` isn't recorded (a listener changes the names Chrome
+  picks), and the replica doesn't fire it. Accepting a dangerous download needs Chrome's
+  prompt, so `acceptDanger` on one fails with an error.
+- **Many failed downloads crash the recorder's worker:** starting 60 or more downloads back to
+  back that answer 403 crashed the extension's service worker in Chrome, while 60 started
+  one at a time with a wait between them didn't, and neither did 1002 successful ones. The cause
+  isn't known. `downloads/query-limit` uses successful downloads, and the other cases wait
+  after each one.
 - **Content scripts** run in frame 0 only, and the replica has no DOM: the script's logic
   runs, but `document` is whatever your test environment provides (e.g. jsdom).
 
