@@ -56,7 +56,7 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   });
   cpSync(join(extension, manifest), join(out, 'manifest.json'));
   cpSync(join(extension, 'page.html'), join(out, 'page.html'));
-  for (const f of ['options.html', 'panel.html', 'icon.png']) cpSync(join(extension, f), join(out, f));
+  for (const f of ['options.html', 'panel.html', 'icon.png', 'style.css']) cpSync(join(extension, f), join(out, f));
   if (name === 'full') {
     cpSync(join(extension, '_locales'), join(out, '_locales'), { recursive: true });
     cpSync(join(extension, 'rules'), join(out, 'rules'), { recursive: true });
@@ -98,6 +98,13 @@ const server = createServer((req, res) => {
     }
   }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+  // cases/*/inject-immediately: a page that commits at once and takes a second to finish
+  // parsing. (The padding gets Chrome past the bytes it buffers before it commits a page.)
+  if ((req.headers.host ?? '').startsWith('slow')) {
+    res.write(`<!doctype html><title>slow</title><!--${' '.repeat(2048)}-->`);
+    setTimeout(() => res.end('<p>done</p>'), 1000);
+    return;
+  }
   res.end('<!doctype html>');
 });
 await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));

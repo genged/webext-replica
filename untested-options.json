@@ -665,18 +665,7 @@
   ],
   "scripting.executeScript": [
     "injection.files",
-    "injection.injectImmediately",
-    "injection.target.frameIds",
     "injection.world=ISOLATED"
-  ],
-  "scripting.insertCSS": [
-    "injection.files",
-    "injection.origin",
-    "injection.origin=AUTHOR",
-    "injection.origin=USER",
-    "injection.target.allFrames",
-    "injection.target.documentIds",
-    "injection.target.frameIds"
   ],
   "scripting.registerContentScripts": [
     "scripts[].allFrames",
@@ -691,15 +680,6 @@
     "scripts[].world",
     "scripts[].world=ISOLATED",
     "scripts[].world=MAIN"
-  ],
-  "scripting.removeCSS": [
-    "injection.files",
-    "injection.origin",
-    "injection.origin=AUTHOR",
-    "injection.origin=USER",
-    "injection.target.allFrames",
-    "injection.target.documentIds",
-    "injection.target.frameIds"
   ],
   "scripting.updateContentScripts": [
     "scripts[].allFrames",
@@ -824,15 +804,6 @@
     "details.scope=incognito_session_only",
     "details.scope=regular"
   ],
-  "userScripts.execute": [
-    "injection.injectImmediately",
-    "injection.js[].file",
-    "injection.target.allFrames",
-    "injection.target.documentIds",
-    "injection.target.frameIds",
-    "injection.world=USER_SCRIPT",
-    "injection.worldId"
-  ],
   "userScripts.register": [
     "scripts[].allFrames",
     "scripts[].runAt=document_idle",
@@ -855,10 +826,6 @@
     "scripts[].world=MAIN",
     "scripts[].world=USER_SCRIPT",
     "scripts[].worldId"
-  ],
-  "webNavigation.getFrame": [
-    "details.documentId",
-    "details.processId"
   ],
   "windows.create": [
     "createData.height",

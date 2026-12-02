@@ -48,7 +48,9 @@ the data it changes is not observable behavior:
   error messages, so which extension is meant stays checkable (`management/others`). Random UUIDs (generated notification IDs) become `$uuid1`, …,
   and document IDs (`documentId` and `parentDocumentId`, 32 hex digits, new for every
   document) become placeholders such as `$doc1`. In `scripting/execute` Chrome assigns different IDs on each run.
-  Target lists and missing-document errors reuse the placeholder for a previously observed ID.
+  Target lists (`documentIds` in `scripting` and `userScripts` calls: `userScripts/targets` got
+  different IDs on each run too) and missing-document errors reuse the placeholder for a
+  previously observed ID.
 - Split view IDs (`tabs.createSplit`, `splitViewId`) become `$split1`, … like tab IDs (`tabs/split`).
 - Bookmark IDs and session IDs (numeric strings that keep counting up across runs in one
   profile) become `$bm1`, `$session1`, … (`bookmarks/tree`, `sessions/recently-closed`).
@@ -440,6 +442,17 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   DOM or browser isolation for user scripts (`userScripts/execute`, `userScripts/navigation`).
   The navigation case covers URL globs supplied at registration. Changing glob filters on an
   existing registration via `userScripts.update` needs separate coverage.
+- **Injection targets** are recorded on pages with one frame (`scripting/targets`,
+  `userScripts/targets`, `webNavigation/get-frame`): a document ID list, `frameIds` and
+  `allFrames` are verified for the top frame, a frame that isn't there and a document that is
+  gone, not for subframes (the replica has none). `insertCSS`, `removeCSS` and `origin` are
+  verified as calls: which styles a page ends up with is not recorded, and the replica has no
+  styles. `webNavigation.getFrame` also took a document ID written in lower case, in a run that
+  could not be kept: normalization names only IDs in Chrome's own upper case, so the replica
+  accepts one without a recording. `injectImmediately` is recorded for an injection that
+  starts when a slow page's document commits (`scripting/inject-immediately`,
+  `userScripts/inject-immediately`). Not recorded: an injection into a tab that closes or
+  navigates again while the injection waits (in the replica it stays pending).
 - **declarativeNetRequest regexes** are RE2 in Chrome and JavaScript in the replica. JavaScript
   syntax RE2 lacks is refused as in Chrome (`declarativeNetRequest/regex`). Syntax only RE2 has,
   or reads differently (`(?i)`, `\A`, `\pL`, `[[:alpha:]]`), fails with an error that says so.
@@ -1043,11 +1056,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `scripting.executeScript` | verified | scripting/execute |  |
+| `scripting.executeScript` | verified | scripting/execute, scripting/inject-immediately, scripting/targets |  |
 | `scripting.getRegisteredContentScripts` | verified | scripting/registered |  |
-| `scripting.insertCSS` | verified | scripting/execute |  |
+| `scripting.insertCSS` | verified | scripting/execute, scripting/targets |  |
 | `scripting.registerContentScripts` | verified | scripting/registered |  |
-| `scripting.removeCSS` | verified | scripting/execute |  |
+| `scripting.removeCSS` | verified | scripting/execute, scripting/targets |  |
 | `scripting.unregisterContentScripts` | verified | scripting/registered |  |
 | `scripting.updateContentScripts` | verified | scripting/registered |  |
 
@@ -1190,7 +1203,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `userScripts.configureWorld` | verified | userScripts/execute, userScripts/navigation, userScripts/register |  |
-| `userScripts.execute` | verified | userScripts/execute | Runs inline code with a user-script messaging context. |
+| `userScripts.execute` | verified | userScripts/execute, userScripts/inject-immediately, userScripts/targets | Runs inline code with a user-script messaging context. |
 | `userScripts.getScripts` | verified | userScripts/register |  |
 | `userScripts.getWorldConfigurations` | verified | userScripts/register |  |
 | `userScripts.register` | verified | userScripts/navigation, userScripts/register |  |
@@ -1205,7 +1218,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `webNavigation.getAllFrames` | verified | webNavigation/events |  |
-| `webNavigation.getFrame` | verified | scripting/execute, userScripts/navigation, webNavigation/events |  |
+| `webNavigation.getFrame` | verified | scripting/execute, scripting/targets, userScripts/navigation, userScripts/targets, webNavigation/events, webNavigation/get-frame |  |
 | `webNavigation.onBeforeNavigate` | verified | webNavigation/events, webNavigation/page-script |  |
 | `webNavigation.onCommitted` | verified | webNavigation/events, webNavigation/page-script |  |
 | `webNavigation.onCompleted` | verified | webNavigation/events, webNavigation/page-script |  |

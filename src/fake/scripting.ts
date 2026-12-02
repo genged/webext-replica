@@ -1,38 +1,80 @@
 /**
- * chrome.scripting, measured by cases/scripting/execute and cases/scripting/registered.
+ * chrome.scripting, measured by cases/scripting/execute, scripting/targets,
+ * scripting/inject-immediately and scripting/registered.
  * An injected function runs in the tab's content-script context (so its chrome calls come
  * from the tab); `files` run the content script loader registered for that path.
  */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Browser, TabState } from './browser.js';
-import type { RegisteredScript } from './content.js';
+import type { ContentDoc, RegisteredScript } from './content.js';
 
-interface Target {
+export interface InjectionTarget {
   tabId: number;
   frameIds?: number[];
   documentIds?: string[];
   allFrames?: boolean;
 }
 
+/** A document ID as Chrome writes one: 32 hex digits, not all zero (scripting/execute, webNavigation/get-frame). */
+export const validDocumentId = (id: string) => /^[a-f0-9]{32}$/i.test(id) && id !== '0'.repeat(32);
+
+/**
+ * The document an injection targets, or Chrome's error for the target, checked in the order
+ * scripting/targets and userScripts/targets measured: the tab, then selectors that exclude
+ * each other, then each frame and each document. `undefined` for an empty frame or document
+ * list: the call succeeds and injects nowhere. The fake has one frame per tab, so every
+ * target that passes is the tab's current document.
+ */
+export function targetDocument(b: Browser, target: InjectionTarget): { tab: TabState; doc: ContentDoc } | undefined {
+  const t = b.tabs.get(target.tabId);
+  if (!t) throw new Error(`No tab with id: ${target.tabId}`); // no period, unlike tabs.*
+  const { documentIds, frameIds, allFrames } = target;
+  // scripting/targets: with all three, this is the error.
+  if (allFrames && (documentIds || frameIds)) throw new Error("Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified.");
+  if (documentIds && frameIds) throw new Error("Cannot specify both 'frameIds' and 'documentIds'.");
+  for (const f of frameIds ?? []) if (f !== 0) throw new Error(`No frame with id ${f} in tab with id ${target.tabId}`);
+  // scripting/execute: the New Tab page is chrome://newtab/.
+  const url = t.url || t.pendingUrl || '';
+  if (url.startsWith('chrome://')) throw new Error('Cannot access a chrome:// URL');
+  if (documentIds?.length === 0 || frameIds?.length === 0) return undefined;
+  const doc = b.content.docFor(t);
+  for (const id of documentIds ?? []) {
+    if (!validDocumentId(id)) throw new Error(`Invalid document id ${id}`);
+    // An earlier document of the tab is as unknown as an ID Chrome never gave out.
+    if (id.toUpperCase() !== doc.documentId) throw new Error(`No document with id ${id} in tab with id ${t.id}`);
+  }
+  return { tab: t, doc };
+}
+
+/**
+ * scripting/inject-immediately, userScripts/inject-immediately: an injection into a document
+ * that is still loading waits until it has loaded, unless injectImmediately is set. (A tab
+ * that closes while an injection waits is not measured: the injection stays pending.)
+ */
+export function documentLoaded(t: TabState, injectImmediately?: boolean): Promise<void> {
+  const loading = t.loading;
+  if (injectImmediately || !loading?.committed) return Promise.resolve();
+  return new Promise((resolve) => (loading.idle ??= []).push(resolve));
+}
+
+/** Whether the extension has this file: a registered loader, or a file under extensionRoot. */
+export function extensionFileExists(b: Browser, file: string): boolean {
+  const rel = file.replace(/^\.?\//, '');
+  return b.content.loaders.has(rel) || (!!b.options.extensionRoot && existsSync(join(b.options.extensionRoot, rel)));
+}
+
 export function createScriptingApi(b: Browser) {
   const reg = b.content.registered;
 
-  /** The tab an injection targets, or Chrome's error for it. */
-  const targetTab = (target: Target): TabState => {
-    const t = b.tabs.get(target.tabId);
-    if (!t) throw new Error(`No tab with id: ${target.tabId}`); // no period, unlike tabs.*
-    for (const f of target.frameIds ?? []) if (f !== 0) throw new Error(`No frame with id ${f} in tab with id ${target.tabId}`);
-    // scripting/execute: the New Tab page is chrome://newtab/.
-    const url = t.url || t.pendingUrl || '';
-    if (url.startsWith('chrome://')) throw new Error('Cannot access a chrome:// URL');
-    return t;
-  };
   const checkFiles = (files: string[]) => {
+    for (const f of files) if (!extensionFileExists(b, f)) throw new Error(`Could not load file: '${f}'.`);
+  };
+  /** scripting/targets: a style sheet list is checked before it is read, so removeCSS (which reads nothing) checks only this much. */
+  const checkCssFileNames = (files: string[]) => {
+    if (!files.length) throw new Error('At least one file must be specified.');
     for (const f of files) {
-      const rel = f.replace(/^\.?\//, '');
-      const known = b.content.loaders.has(rel) || (b.options.extensionRoot && existsSync(join(b.options.extensionRoot, rel)));
-      if (!known) throw new Error(`Could not load file: '${f}'.`);
+      if (!/\.css$/i.test(f)) throw new Error(`Could not load file '${f}' for content script, content script style sheets can only be loaded from supported style sheet files such as .css files.`);
     }
   };
   const exactlyOne = (a: unknown, bb: unknown, names: string, period: boolean) => {
@@ -57,21 +99,15 @@ export function createScriptingApi(b: Browser) {
   };
 
   return {
-    executeScript: b.api('scripting', 'executeScript', async (inj: { target: Target; func?: (...a: unknown[]) => unknown; files?: string[]; args?: unknown[]; world?: string }) => {
+    executeScript: b.api('scripting', 'executeScript', async (inj: { target: InjectionTarget; func?: (...a: unknown[]) => unknown; files?: string[]; args?: unknown[]; world?: string; injectImmediately?: boolean }) => {
       exactlyOne(inj.func, inj.files, "'func' and 'files'", false);
-      // scripting/execute: explicit document targets are exclusive with frame selectors.
-      const { documentIds, frameIds, allFrames } = inj.target;
-      if (documentIds && frameIds) throw new Error("Cannot specify both 'frameIds' and 'documentIds'.");
-      if (allFrames && (documentIds || frameIds)) throw new Error("Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified.");
-      const t = targetTab(inj.target);
+      // scripting/targets: a missing file is reported before anything about the target.
       if (inj.files) checkFiles(inj.files);
-      if (documentIds?.length === 0) return [];
-      const doc = b.content.docFor(t);
       // scripting/execute: validate the whole target list before invoking a loader or function.
-      for (const id of documentIds ?? []) {
-        if (!/^[a-f0-9]{32}$/i.test(id) || id === '0'.repeat(32)) throw new Error(`Invalid document id ${id}`);
-        if (id.toUpperCase() !== doc.documentId) throw new Error(`No document with id ${id} in tab with id ${t.id}`);
-      }
+      const target = targetDocument(b, inj.target);
+      if (!target) return [];
+      await documentLoaded(target.tab, inj.injectImmediately);
+      const doc = b.content.docFor(target.tab);
       let result: unknown = null;
       try {
         if (inj.func) {
@@ -90,15 +126,22 @@ export function createScriptingApi(b: Browser) {
       // Results cross a process boundary: JSON-like values; undefined becomes null.
       return [{ documentId: doc.documentId, frameId: 0, result: result === undefined ? null : JSON.parse(JSON.stringify(result) ?? 'null') }];
     }),
-    insertCSS: b.api('scripting', 'insertCSS', (inj: { target: Target; css?: string; files?: string[] }) => {
+    // The fake has no styles: both check their arguments and resolve (`origin` changes nothing to see).
+    insertCSS: b.api('scripting', 'insertCSS', (inj: { target: InjectionTarget; css?: string; files?: string[] }) => {
       exactlyOne(inj.css, inj.files, "'css' and 'files'", true);
-      targetTab(inj.target);
-      if (inj.files) checkFiles(inj.files);
+      // scripting/targets: the files are checked and read first, then the target.
+      if (inj.files) {
+        checkCssFileNames(inj.files);
+        checkFiles(inj.files);
+      }
+      targetDocument(b, inj.target);
       return undefined;
     }),
-    removeCSS: b.api('scripting', 'removeCSS', (inj: { target: Target; css?: string; files?: string[] }) => {
+    removeCSS: b.api('scripting', 'removeCSS', (inj: { target: InjectionTarget; css?: string; files?: string[] }) => {
       exactlyOne(inj.css, inj.files, "'css' and 'files'", true);
-      targetTab(inj.target);
+      // scripting/targets: here the target comes first, and a file that doesn't exist is fine.
+      targetDocument(b, inj.target);
+      if (inj.files) checkCssFileNames(inj.files);
       return undefined;
     }),
     registerContentScripts: b.api('scripting', 'registerContentScripts', (scripts: RegisteredScript[]) => {
