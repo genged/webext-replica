@@ -1,36 +1,30 @@
 /**
- * chrome.downloads, measured by cases/downloads/basics. The fake's server answers every
- * http(s) URL with the same small HTML page it loads in tabs (BrowserOptions.downloads can
- * give other bodies), and a download finishes on the next network task.
+ * chrome.downloads, measured by cases/downloads/*. What search() and erase() find is in
+ * download-query.ts. The fake's server answers every http(s) URL with the same small HTML
+ * page it loads in tabs (BrowserOptions.downloads can give other answers), and a download
+ * finishes on the next network task.
  */
-import type { Browser } from './browser.js';
+import type { Browser, DownloadFixture } from './browser.js';
+import { queryDownloads, type DownloadItem as Item, type DownloadQuery } from './download-query.js';
 import { failingHostError } from './network.js';
-
-interface Item {
-  id: number;
-  url: string;
-  finalUrl: string;
-  filename: string;
-  mime: string;
-  state: 'in_progress' | 'interrupted' | 'complete';
-  paused: boolean;
-  bytesReceived: number;
-  totalBytes: number;
-  fileSize: number;
-  exists: boolean;
-  startTime: string;
-  endTime?: string;
-  error?: string;
-}
 
 /** A 1x1 transparent PNG: what getFileIcon answers (Chrome's is the OS's icon for the file type). */
 const ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
 
 /** The body the fake's server sends (the same page tabs load). */
-const PAGE = { body: '<!doctype html>', mime: 'text/html' };
+const PAGE: DownloadFixture = { body: '<!doctype html>', mime: 'text/html' };
 
 /** Chrome makes the extension match the MIME type (downloads/basics: .txt served as HTML is saved as .html). */
 const EXTENSIONS: Record<string, string[]> = { 'text/html': ['html', 'htm'], 'text/plain': ['txt'], 'application/json': ['json'] };
+
+/** downloads/query-states: a download that never got a response takes its type from its name. */
+const mimeFromName = (path: string) => {
+  const ext = path.split('/').pop()!.split('.').slice(1).pop()?.toLowerCase();
+  return Object.keys(EXTENSIONS).find((mime) => ext && EXTENSIONS[mime].includes(ext)) ?? '';
+};
+
+/** downloads/query-states: paused downloads and these failures can be resumed. */
+const RESUMABLE = ['SERVER_FAILED', 'NETWORK_FAILED'];
 
 export function createDownloadsApi(b: Browser) {
   const items = new Map<number, Item>();
@@ -40,8 +34,8 @@ export function createDownloadsApi(b: Browser) {
   const view = (d: Item, created = false) => ({
     ...(created ? {} : { byExtensionId: b.extensionId, byExtensionName: b.manifest.name }),
     bytesReceived: d.bytesReceived,
-    canResume: false,
-    danger: 'safe',
+    canResume: d.paused ? d.state === 'in_progress' : RESUMABLE.includes(d.error ?? ''),
+    danger: d.danger,
     ...(d.endTime ? { endTime: d.endTime } : {}),
     ...(d.error ? { error: d.error } : {}),
     exists: d.exists,
@@ -59,7 +53,8 @@ export function createDownloadsApi(b: Browser) {
     url: d.url,
   });
   const changed = (d: Item, delta: Record<string, { current?: unknown; previous?: unknown }>) => b.event('downloads.onChanged').dispatch({ id: d.id, ...delta });
-  const taken = (path: string) => [...items.values()].some((x) => x.filename === path && x.exists);
+  // A failed or cancelled download reports exists: true but left no file.
+  const taken = (path: string) => [...items.values()].some((x) => x.filename === path && x.exists && x.state !== 'interrupted');
 
   const finalName = (requested: string | undefined, url: URL, mime: string, conflict: string) => {
     let name = requested ?? (decodeURIComponent(url.pathname.split('/').pop() || '') || 'download');
@@ -72,23 +67,6 @@ export function createDownloadsApi(b: Browser) {
     }
     return path;
   };
-
-  const query = (q: Record<string, unknown>) =>
-    [...items.values()].filter((d) => {
-      if (q.id !== undefined && d.id !== q.id) return false;
-      if (q.url !== undefined && d.url !== q.url) return false;
-      if (q.state !== undefined && d.state !== q.state) return false;
-      if (q.filename !== undefined && d.filename !== q.filename) return false;
-      if (q.mime !== undefined && d.mime !== q.mime) return false;
-      if (q.exists !== undefined && d.exists !== q.exists) return false;
-      for (const term of (q.query as string[] | undefined) ?? []) {
-        const neg = term.startsWith('-');
-        const w = (neg ? term.slice(1) : term).toLowerCase();
-        const hit = d.filename.toLowerCase().includes(w) || d.url.toLowerCase().includes(w);
-        if (hit === neg) return false;
-      }
-      return true;
-    });
 
   // browsingData/basics: removing downloads erases them (onErased), like downloads.erase.
   b.downloadStore = {
@@ -115,11 +93,12 @@ export function createDownloadsApi(b: Browser) {
       const d: Item = {
         id: next++,
         url: url.href,
-        finalUrl: url.href,
+        finalUrl: body.finalUrl ?? url.href,
         filename: '',
         mime: body.mime,
         state: 'in_progress',
         paused: false,
+        danger: 'safe',
         bytesReceived: 0,
         totalBytes: 0,
         fileSize: 0,
@@ -129,13 +108,18 @@ export function createDownloadsApi(b: Browser) {
       items.set(d.id, d);
       b.event('downloads.onCreated').dispatch(view(d, true));
       b.network(() => {
-        if (d.state !== 'in_progress') return;
+        if (d.state !== 'in_progress' || !items.has(d.id)) return;
         const failure = failingHostError(b, d.url);
-        if (failure) {
+        if (failure || body.error) {
+          // downloads/query-states: a failed download has a name and its expected size (none
+          // without a response), but no end time.
+          if (failure) d.mime = mimeFromName(o.filename ?? url.pathname);
+          d.filename = finalName(o.filename, url, d.mime, o.conflictAction ?? 'uniquify');
+          if (!failure) d.totalBytes = d.fileSize = Buffer.byteLength(body.body);
           d.state = 'interrupted';
-          d.error = 'NETWORK_FAILED';
-          d.endTime = iso();
-          changed(d, { endTime: { current: d.endTime }, error: { current: d.error }, state: { current: 'interrupted', previous: 'in_progress' } });
+          d.error = failure ? 'NETWORK_FAILED' : body.error!;
+          changed(d, { filename: { current: d.filename, previous: '' } });
+          changed(d, { error: { current: d.error }, state: { current: 'interrupted', previous: 'in_progress' } });
           return;
         }
         let requested = o.filename;
@@ -150,15 +134,23 @@ export function createDownloadsApi(b: Browser) {
         d.filename = finalName(requested, url, d.mime, conflict);
         changed(d, { filename: { current: d.filename, previous: '' } });
         const size = Buffer.byteLength(body.body);
-        d.bytesReceived = d.totalBytes = d.fileSize = size;
+        d.totalBytes = d.fileSize = size;
+        d.bytesReceived = Math.min(size, body.stallAfter ?? size);
         changed(d, { fileSize: { current: size, previous: 0 }, totalBytes: { current: size, previous: 0 } });
+        // downloads/query-states: a stalled download, and a dangerous one nobody has kept yet,
+        // stay in progress.
+        if (body.danger) {
+          d.danger = body.danger;
+          changed(d, { danger: { current: d.danger, previous: 'safe' } });
+        }
+        if (body.danger || body.stallAfter !== undefined) return;
         d.state = 'complete';
         d.endTime = iso();
         changed(d, { endTime: { current: d.endTime }, state: { current: 'complete', previous: 'in_progress' } });
       });
       return d.id;
     }),
-    search: b.api('downloads', 'search', (q: Record<string, unknown>) => query(q).map((d) => view(d))),
+    search: b.api('downloads', 'search', (q: DownloadQuery) => queryDownloads(items.values(), q).map((d) => view(d))),
     pause: b.api('downloads', 'pause', (id: number) => {
       const d = items.get(id);
       if (!d || d.state !== 'in_progress') throw new Error('Download must be in progress');
@@ -181,12 +173,13 @@ export function createDownloadsApi(b: Browser) {
       if (d && d.state === 'in_progress') {
         d.state = 'interrupted';
         d.error = 'USER_CANCELED';
+        d.bytesReceived = 0; // downloads/query-states
         changed(d, { error: { current: 'USER_CANCELED' }, state: { current: 'interrupted', previous: 'in_progress' } });
       }
       return undefined;
     }),
-    erase: b.api('downloads', 'erase', (q: Record<string, unknown>) => {
-      const hit = query(q);
+    erase: b.api('downloads', 'erase', (q: DownloadQuery) => {
+      const hit = queryDownloads(items.values(), q);
       for (const d of hit) {
         items.delete(d.id);
         b.event('downloads.onErased').dispatch(d.id);
@@ -217,6 +210,7 @@ export function createDownloadsApi(b: Browser) {
     }),
     // downloads/extras: on a download that isn't dangerous, acceptDanger erases it.
     acceptDanger: b.api('downloads', 'acceptDanger', (id: number) => {
+      if (items.get(id)?.danger !== 'safe' && items.has(id)) throw new Error('webext-replica does not model the prompt that asks the user to keep a dangerous download.');
       if (items.delete(id)) b.event('downloads.onErased').dispatch(id);
       return undefined;
     }),

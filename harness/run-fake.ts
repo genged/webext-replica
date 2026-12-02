@@ -8,6 +8,7 @@ import { advanceClock } from '../src/fake/alarms.js';
 import { phaseCount, runCase, type CaseDef, type TraceEntry, type World } from './case.js';
 import { workerTopLevel, type WorkerInstance } from './worker-script.js';
 import { installContentScript } from './content-script.js';
+import { downloadFixtures } from './download-files.js';
 import { recordingFile } from './normalize.js';
 import { disableExtension, enableExtension } from '../src/fake/worker.js';
 import { grant, setSiteAccess } from '../src/fake/permissions.js';
@@ -24,7 +25,7 @@ export const extensionManifests = {
 };
 
 export async function runInFake(def: CaseDef, chromeVersion: string): Promise<string> {
-  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*', extensionRoot: `${root}recorder/extension`, failingHosts: { 'fail.test': 'net::ERR_EMPTY_RESPONSE' }, authHosts: { 'auth.test': { realm: 'replica' } }, userScriptsEnabled: !!def.options.userScripts, extensions: [{ id: OTHER_EXTENSION_ID, manifest: extensionManifests[def.options.extension === 'minimal' ? 'full' : 'minimal'] }] });
+  const b = new Browser({ manifest: extensionManifests[def.options.extension ?? 'full'], allowUnverified: '*', downloads: downloadFixtures(), extensionRoot: `${root}recorder/extension`, failingHosts: { 'fail.test': 'net::ERR_EMPTY_RESPONSE' }, authHosts: { 'auth.test': { realm: 'replica' } }, userScriptsEnabled: !!def.options.userScripts, extensions: [{ id: OTHER_EXTENSION_ID, manifest: extensionManifests[def.options.extension === 'minimal' ? 'full' : 'minimal'] }] });
   const { chrome, parts } = buildChrome(b);
   // The recorder's browser starts with Playwright's window holding one about:blank tab.
   const w = parts.strip.newWindow({ focused: true });

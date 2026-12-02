@@ -1,0 +1,1145 @@
+{
+  "case": "downloads/query-order",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "note": "search {\"orderBy\":[\"bytesReceived\"]}",
+      "value": [
+        "failed.txt",
+        "danger.crx",
+        "a.txt",
+        "b.txt",
+        "c.txt",
+        "d.json",
+        "running.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-bytesReceived\"]}",
+      "value": [
+        "running.txt",
+        "d.json",
+        "c.txt",
+        "a.txt",
+        "b.txt",
+        "danger.crx",
+        "failed.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"danger\"]}",
+      "value": [
+        "danger.crx",
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "running.txt",
+        "failed.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-danger\"]}",
+      "value": [
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "running.txt",
+        "failed.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"endTime\"]}",
+      "value": [
+        "running.txt",
+        "failed.txt",
+        "danger.crx",
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-endTime\"]}",
+      "value": [
+        "b.txt",
+        "d.json",
+        "a.txt",
+        "c.txt",
+        "running.txt",
+        "failed.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"exists\"]}",
+      "value": [
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "running.txt",
+        "failed.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-exists\"]}",
+      "value": [
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "running.txt",
+        "failed.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"filename\"]}",
+      "value": [
+        "a.txt",
+        "b.txt",
+        "c.txt",
+        "d.json",
+        "danger.crx",
+        "failed.txt",
+        "running.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-filename\"]}",
+      "value": [
+        "running.txt",
+        "failed.txt",
+        "danger.crx",
+        "d.json",
+        "c.txt",
+        "b.txt",
+        "a.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"finalUrl\"]}",
+      "value": [
+        "failed.txt",
+        "a.txt",
+        "b.txt",
+        "c.txt",
+        "d.json",
+        "danger.crx",
+        "running.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-finalUrl\"]}",
+      "value": [
+        "running.txt",
+        "danger.crx",
+        "d.json",
+        "c.txt",
+        "a.txt",
+        "b.txt",
+        "failed.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"mime\"]}",
+      "value": [
+        "d.json",
+        "danger.crx",
+        "c.txt",
+        "a.txt",
+        "b.txt",
+        "running.txt",
+        "failed.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-mime\"]}",
+      "value": [
+        "c.txt",
+        "a.txt",
+        "b.txt",
+        "running.txt",
+        "failed.txt",
+        "danger.crx",
+        "d.json"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"paused\"]}",
+      "value": [
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "running.txt",
+        "failed.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-paused\"]}",
+      "value": [
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "running.txt",
+        "failed.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"startTime\"]}",
+      "value": [
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "running.txt",
+        "failed.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-startTime\"]}",
+      "value": [
+        "danger.crx",
+        "failed.txt",
+        "running.txt",
+        "b.txt",
+        "d.json",
+        "a.txt",
+        "c.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"state\"]}",
+      "value": [
+        "running.txt",
+        "danger.crx",
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "failed.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-state\"]}",
+      "value": [
+        "failed.txt",
+        "c.txt",
+        "a.txt",
+        "d.json",
+        "b.txt",
+        "running.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"totalBytes\"]}",
+      "value": [
+        "danger.crx",
+        "a.txt",
+        "b.txt",
+        "failed.txt",
+        "c.txt",
+        "d.json",
+        "running.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-totalBytes\"]}",
+      "value": [
+        "running.txt",
+        "d.json",
+        "c.txt",
+        "a.txt",
+        "b.txt",
+        "failed.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"url\"]}",
+      "value": [
+        "failed.txt",
+        "a.txt",
+        "c.txt",
+        "d.json",
+        "danger.crx",
+        "b.txt",
+        "running.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-url\"]}",
+      "value": [
+        "running.txt",
+        "b.txt",
+        "danger.crx",
+        "d.json",
+        "c.txt",
+        "a.txt",
+        "failed.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"mime\",\"-totalBytes\"]}",
+      "value": [
+        "d.json",
+        "danger.crx",
+        "running.txt",
+        "c.txt",
+        "a.txt",
+        "b.txt",
+        "failed.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-mime\",\"totalBytes\"]}",
+      "value": [
+        "a.txt",
+        "b.txt",
+        "failed.txt",
+        "c.txt",
+        "running.txt",
+        "danger.crx",
+        "d.json"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"totalBytes\",\"-filename\"]}",
+      "value": [
+        "danger.crx",
+        "failed.txt",
+        "b.txt",
+        "a.txt",
+        "c.txt",
+        "d.json",
+        "running.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"mime\",\"-mime\"]}",
+      "value": [
+        "d.json",
+        "danger.crx",
+        "c.txt",
+        "a.txt",
+        "b.txt",
+        "running.txt",
+        "failed.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"\",\"filename\"]}",
+      "value": [
+        "a.txt",
+        "b.txt",
+        "c.txt",
+        "d.json",
+        "danger.crx",
+        "failed.txt",
+        "running.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"filename\",\"\"]}",
+      "value": [
+        "a.txt",
+        "b.txt",
+        "c.txt",
+        "d.json",
+        "danger.crx",
+        "failed.txt",
+        "running.txt"
+      ]
+    },
+    {
+      "note": "{\"orderBy\":[\"nope\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"-\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"--url\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"+url\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\" url\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"url \"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"Url\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"id\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"error\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"fileSize\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"query\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"limit\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"urlRegex\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"startedAfter\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"incognito\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"url\",\"nope\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[]}",
+      "value": {
+        "erase": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "search": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"\"]}",
+      "value": {
+        "erase": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "search": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"filename\"]}",
+      "value": {
+        "erase": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "search": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"-filename\"]}",
+      "value": {
+        "erase": [
+          "running.txt",
+          "failed.txt",
+          "danger.crx",
+          "d.json",
+          "c.txt",
+          "b.txt",
+          "a.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "running.txt",
+          "failed.txt",
+          "danger.crx",
+          "d.json",
+          "c.txt",
+          "b.txt",
+          "a.txt"
+        ],
+        "search": [
+          "running.txt",
+          "failed.txt",
+          "danger.crx",
+          "d.json",
+          "c.txt",
+          "b.txt",
+          "a.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":0}",
+      "value": {
+        "erase": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "search": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":1}",
+      "value": {
+        "erase": 1,
+        "left": 6,
+        "onErased": 1,
+        "search": 1
+      }
+    },
+    {
+      "note": "{\"limit\":3}",
+      "value": {
+        "erase": 3,
+        "left": 4,
+        "onErased": 3,
+        "search": 3
+      }
+    },
+    {
+      "note": "{\"limit\":7}",
+      "value": {
+        "erase": 7,
+        "left": 0,
+        "onErased": 7,
+        "search": 7
+      }
+    },
+    {
+      "note": "{\"limit\":8}",
+      "value": {
+        "erase": 7,
+        "left": 0,
+        "onErased": 7,
+        "search": 7
+      }
+    },
+    {
+      "note": "{\"limit\":-1}",
+      "value": {
+        "erase": "error: Invalid query limit",
+        "left": 7,
+        "onErased": 0,
+        "search": "error: Invalid query limit"
+      }
+    },
+    {
+      "note": "{\"limit\":1.5}",
+      "value": {
+        "erase": "$string(length=206,fnv=e11d5844)",
+        "left": 7,
+        "onErased": 0,
+        "search": "$string(length=207,fnv=fd8abc46)"
+      }
+    },
+    {
+      "note": "{\"limit\":0,\"orderBy\":[\"filename\"]}",
+      "value": {
+        "erase": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "search": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":1,\"orderBy\":[\"filename\"]}",
+      "value": {
+        "erase": [
+          "a.txt"
+        ],
+        "left": [
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [
+          "a.txt"
+        ],
+        "search": [
+          "a.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":3,\"orderBy\":[\"filename\"]}",
+      "value": {
+        "erase": [
+          "a.txt",
+          "b.txt",
+          "c.txt"
+        ],
+        "left": [
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [
+          "a.txt",
+          "b.txt",
+          "c.txt"
+        ],
+        "search": [
+          "a.txt",
+          "b.txt",
+          "c.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":8,\"orderBy\":[\"filename\"]}",
+      "value": {
+        "erase": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "search": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":-1,\"orderBy\":[\"filename\"]}",
+      "value": {
+        "erase": "error: Invalid query limit",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid query limit"
+      }
+    },
+    {
+      "note": "{\"limit\":2,\"orderBy\":[\"-startTime\"]}",
+      "value": {
+        "erase": [
+          "danger.crx",
+          "failed.txt"
+        ],
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "running.txt"
+        ],
+        "onErased": [
+          "danger.crx",
+          "failed.txt"
+        ],
+        "search": [
+          "danger.crx",
+          "failed.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":2,\"orderBy\":[\"-totalBytes\"]}",
+      "value": {
+        "erase": [
+          "running.txt",
+          "d.json"
+        ],
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "danger.crx",
+          "failed.txt"
+        ],
+        "onErased": [
+          "running.txt",
+          "d.json"
+        ],
+        "search": [
+          "running.txt",
+          "d.json"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":1,\"orderBy\":[\"-filename\"],\"mime\":\"text/plain\"}",
+      "value": {
+        "erase": [
+          "running.txt"
+        ],
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt"
+        ],
+        "onErased": [
+          "running.txt"
+        ],
+        "search": [
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"limit\":1,\"mime\":\"application/json\"}",
+      "value": {
+        "erase": 1,
+        "left": 6,
+        "onErased": 1,
+        "search": 1
+      }
+    },
+    {
+      "note": "{\"limit\":2,\"mime\":\"application/json\"}",
+      "value": {
+        "erase": 1,
+        "left": 6,
+        "onErased": 1,
+        "search": 1
+      }
+    },
+    {
+      "note": "{\"limit\":1,\"mime\":\"text/html\"}",
+      "value": {
+        "erase": 0,
+        "left": 7,
+        "onErased": 0,
+        "search": 0
+      }
+    },
+    {
+      "note": "{\"limit\":1,\"orderBy\":[\"nope\"]}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    },
+    {
+      "note": "{\"limit\":-1,\"orderBy\":[\"nope\"]}",
+      "value": {
+        "erase": "error: Invalid query limit",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid query limit"
+      }
+    },
+    {
+      "note": "{\"limit\":-1,\"urlRegex\":\"(\"}",
+      "value": {
+        "erase": "error: Invalid query limit",
+        "left": 7,
+        "onErased": 0,
+        "search": "error: Invalid query limit"
+      }
+    },
+    {
+      "note": "{\"orderBy\":[\"nope\"],\"urlRegex\":\"(\"}",
+      "value": {
+        "erase": "error: Invalid orderBy field",
+        "left": [
+          "a.txt",
+          "b.txt",
+          "c.txt",
+          "d.json",
+          "danger.crx",
+          "failed.txt",
+          "running.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid orderBy field"
+      }
+    }
+  ]
+}

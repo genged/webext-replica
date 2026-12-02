@@ -1,0 +1,1539 @@
+{
+  "case": "downloads/query-filters",
+  "chrome": "158.0.8127.88",
+  "trace": [
+    {
+      "note": "{}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"url\":\"http://files.test/apple.txt\"}",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "four.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"finalUrl\":\"http://files.test/apple.txt\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "four.txt",
+          "one.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"url\":\"http://files.test/moved.txt\"}",
+      "value": {
+        "erase": [
+          "four.txt"
+        ],
+        "left": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "four.txt"
+        ],
+        "search": [
+          "four.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"finalUrl\":\"http://files.test/moved.txt\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"url\":\"http://files.test/none.txt\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"finalUrl\":\"http://files.test/none.txt\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"url\":\"files.test/apple.txt\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"url\":\"\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"finalUrl\":\"\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "filename: the path of one.txt",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "four.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"filename\":\"one.txt\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"filename\":\"\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"mime\":\"text/plain\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [
+          "three.json"
+        ],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"mime\":\"application/json\"}",
+      "value": {
+        "erase": [
+          "three.json"
+        ],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "three.json"
+        ],
+        "search": [
+          "three.json"
+        ]
+      }
+    },
+    {
+      "note": "{\"mime\":\"TEXT/PLAIN\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"mime\":\"text/html\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"mime\":\"\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"totalBytes\":10}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "four.txt",
+          "one.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"totalBytes\":11}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"totalBytes\":10.5}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"totalBytes\":-1}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"totalBytesGreater\":9}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"totalBytesGreater\":9.5}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"totalBytesGreater\":10}",
+      "value": {
+        "erase": [
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "four.txt",
+          "one.txt"
+        ],
+        "onErased": [
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"totalBytesGreater\":30}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"totalBytesLess\":10}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"totalBytesLess\":10.5}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "four.txt",
+          "one.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"totalBytesLess\":11}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "four.txt",
+          "one.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"totalBytesLess\":31}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"bytesReceived\":10}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "four.txt",
+          "one.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"bytesReceived\":11}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"fileSize\":10}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"fileSize\":11}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"CRASH\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_ACCESS_DENIED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_BLOCKED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_FAILED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_HASH_MISMATCH\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_NAME_TOO_LONG\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_NO_SPACE\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_SAME_AS_SOURCE\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_SECURITY_CHECK_FAILED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_TOO_LARGE\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_TOO_SHORT\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_TRANSIENT_ERROR\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"FILE_VIRUS_INFECTED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"NETWORK_DISCONNECTED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"NETWORK_FAILED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"NETWORK_INVALID_REQUEST\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"NETWORK_SERVER_DOWN\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"NETWORK_TIMEOUT\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_BAD_CONTENT\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_CERT_PROBLEM\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_CONTENT_LENGTH_MISMATCH\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_CROSS_ORIGIN_REDIRECT\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_FAILED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_FORBIDDEN\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_NO_RANGE\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_UNAUTHORIZED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_UNREACHABLE\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"USER_CANCELED\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"USER_SHUTDOWN\"}",
+      "value": {
+        "erase": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "id of one.txt, its mime",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "four.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "id of one.txt, another mime",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"id\":987654}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"mime\":\"text/plain\",\"totalBytesGreater\":10}",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"mime\":\"application/json\",\"totalBytesLess\":30}",
+      "value": {
+        "erase": [],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"totalBytesGreater\":10,\"totalBytesLess\":30}",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"moved\",\"finalUrlRegex\":\"apple\",\"query\":[\"four\"]}",
+      "value": {
+        "erase": [
+          "four.txt"
+        ],
+        "left": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "four.txt"
+        ],
+        "search": [
+          "four.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"state\":\"bogus\"}",
+      "value": {
+        "erase": "$string(length=217,fnv=c13e7206)",
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=218,fnv=4eaa0164)"
+      }
+    },
+    {
+      "note": "{\"danger\":\"bogus\"}",
+      "value": {
+        "erase": "$string(length=585,fnv=b18cd9ef)",
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=586,fnv=c967081d)"
+      }
+    },
+    {
+      "note": "{\"error\":\"bogus\"}",
+      "value": {
+        "erase": "$string(length=739,fnv=6b3ba3d4)",
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=740,fnv=2ea3e6fa)"
+      }
+    },
+    {
+      "note": "{\"bogus\":1}",
+      "value": {
+        "erase": "error: Error in invocation of downloads.erase(downloads.DownloadQuery query, optional function callback): Error at parameter 'query': Unexpected property: 'bogus'.",
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "error: Error in invocation of downloads.search(downloads.DownloadQuery query, optional function callback): Error at parameter 'query': Unexpected property: 'bogus'."
+      }
+    },
+    {
+      "note": "{\"totalBytes\":\"10\"}",
+      "value": {
+        "erase": "$string(length=210,fnv=012d6561)",
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=211,fnv=397b708b)"
+      }
+    },
+    {
+      "note": "{\"paused\":1}",
+      "value": {
+        "erase": "$string(length=208,fnv=c50bb702)",
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=209,fnv=f3bd7644)"
+      }
+    },
+    {
+      "note": "{\"mime\":1}",
+      "value": {
+        "erase": "$string(length=205,fnv=e35d6db1)",
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=206,fnv=c0a41903)"
+      }
+    },
+    {
+      "note": "{\"query\":\"one\"}",
+      "value": {
+        "erase": "$string(length=204,fnv=5de61292)",
+        "left": [
+          "four.txt",
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=205,fnv=300545f0)"
+      }
+    }
+  ]
+}
