@@ -72,7 +72,8 @@ export const behaviors = {
   "action.openPopup": {
     "status": "verified",
     "cases": [
-      "action/icon-popup"
+      "action/icon-popup",
+      "runtime/get-contexts-filters"
     ]
   },
   "action.setBadgeBackgroundColor": {
@@ -103,7 +104,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "action/badge-title-popup",
-      "action/icon-popup"
+      "action/icon-popup",
+      "runtime/get-contexts-filters"
     ]
   },
   "action.setTitle": {
@@ -1413,13 +1415,15 @@ export const behaviors = {
   "offscreen.closeDocument": {
     "status": "verified",
     "cases": [
-      "offscreen/document"
+      "offscreen/document",
+      "runtime/get-contexts-filters"
     ]
   },
   "offscreen.createDocument": {
     "status": "verified",
     "cases": [
-      "offscreen/document"
+      "offscreen/document",
+      "runtime/get-contexts-filters"
     ]
   },
   "offscreen.hasDocument": {
@@ -2074,6 +2078,7 @@ export const behaviors = {
   "runtime.getContexts": {
     "status": "verified",
     "cases": [
+      "runtime/get-contexts-filters",
       "runtime/misc"
     ]
   },
@@ -2353,6 +2358,7 @@ export const behaviors = {
   "sidePanel.close": {
     "status": "verified",
     "cases": [
+      "runtime/get-contexts-filters",
       "sidePanel/close",
       "sidePanel/open-close"
     ]

@@ -1,6 +1,6 @@
 /** chrome.contextMenus, chrome.commands and chrome.sidePanel: browser UI the extension configures. */
 import type { Browser } from './browser.js';
-import type { TabStrip } from './tabs.js';
+import { randomDocumentId, type TabStrip } from './tabs.js';
 
 export interface MenuItem {
   id: string;
@@ -108,8 +108,8 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
   const global: PanelOptions = { enabled: true };
   const perTab = new Map<number, PanelOptions>();
   let openPanelOnActionClick = false;
-  /** Windows whose side panel is open, with the page it shows. */
-  const open = new Map<number, string>();
+  /** Windows whose side panel is open, with the page it shows (runtime.getContexts lists them). */
+  const open = b.sidePanels;
   const panelPath = (tabId?: number) => {
     const p = (tabId !== undefined ? perTab.get(tabId)?.path : undefined) ?? global.path ?? manifestPath() ?? '';
     return '/' + p.replace(/^\//, '');
@@ -140,7 +140,7 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
       if (windowId === undefined || !b.windows.has(windowId)) throw new Error(`No window with id: ${o.windowId}.`);
       if (!open.has(windowId)) {
         const path = panelPath(o.tabId);
-        open.set(windowId, path);
+        open.set(windowId, { path, documentId: randomDocumentId() });
         b.event('sidePanel.onOpened').dispatch({ path, ...(o.tabId !== undefined ? { tabId: o.tabId } : {}), windowId });
       }
       return undefined;
@@ -152,7 +152,7 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
       if (o.tabId === undefined && o.windowId === undefined) throw new Error('At least one of `tabId` and `windowId` must be provided');
       if (o.windowId !== undefined && !b.windows.has(o.windowId)) throw new Error(`No window with id: ${o.windowId}.`);
       if (o.tabId !== undefined) throw new Error(`No active tab-specific side panel for tabId: ${o.tabId}`);
-      const path = open.get(o.windowId!);
+      const path = open.get(o.windowId!)?.path;
       if (path !== undefined) {
         open.delete(o.windowId!);
         b.event('sidePanel.onClosed').dispatch({ path, windowId: o.windowId });
