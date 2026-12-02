@@ -1,6 +1,6 @@
 /** chrome.notifications and chrome.action: what the user sees and clicks. */
 import type { Browser } from './browser.js';
-import type { TabStrip } from './tabs.js';
+import { randomDocumentId, type TabStrip } from './tabs.js';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -197,6 +197,8 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
       const popup = (tabId !== undefined && s.popup.get(tabId)) || s.popup.get('default') || popupUrl(manifestAction().default_popup ?? '');
       if (!popup) throw new Error('Extension does not have a popup on the active tab.');
       s.popupOpen = popup;
+      // runtime/get-contexts-filters: the popup is a POPUP context until its window closes.
+      b.popup = { url: popup, windowId: w.id, documentId: randomDocumentId() };
       return undefined;
     }),
     onClicked: b.event('action.onClicked'),

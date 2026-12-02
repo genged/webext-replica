@@ -113,7 +113,22 @@ export async function deliver(
   });
 }
 
+interface ContextFilter {
+  contextTypes?: string[];
+  contextIds?: string[];
+  documentIds?: string[];
+  documentOrigins?: string[];
+  documentUrls?: string[];
+  frameIds?: number[];
+  incognito?: boolean | null;
+  tabIds?: number[];
+  windowIds?: number[];
+}
+
 export function createRuntimeApi(b: Browser) {
+  /** runtime/get-contexts-filters: a document's contextId is a UUID of its own, not its documentId. */
+  const contextIds = new Map<string, string>();
+  const contextIdOf = (documentId: string) => contextIds.get(documentId) ?? contextIds.set(documentId, crypto.randomUUID()).get(documentId)!;
   const api = b.api.bind(b);
   const runtime: Record<string, unknown> = {
     get id() {
@@ -164,29 +179,42 @@ export function createRuntimeApi(b: Browser) {
       void application;
       return port;
     }),
-    getContexts: api('runtime', 'getContexts', (filter: { contextTypes?: string[]; tabIds?: number[]; windowIds?: number[] } = {}) => {
+    // runtime/get-contexts-filters: a context has to match every field the filter gives.
+    getContexts: api('runtime', 'getContexts', (filter: ContextFilter = {}) => {
+      const origin = `chrome-extension://${b.extensionId}`;
       const all: Array<Record<string, unknown>> = [];
+      // The worker has no document: no documentId, documentOrigin or documentUrl.
       if (b.worker.state === 'running' || b.worker.state === 'none') {
         all.push({ contextId: b.workerContextId, contextType: 'BACKGROUND', frameId: -1, incognito: false, tabId: -1, windowId: -1 });
       }
+      const document = (contextType: string, documentId: string, documentUrl: string, tabId = -1, windowId = -1) =>
+        all.push({ contextId: contextIdOf(documentId), contextType, documentId, documentOrigin: origin, documentUrl, frameId: 0, incognito: false, tabId, windowId });
       for (const [ctx, info] of b.pageTabs) {
         const tab = b.tabs.get(info.tabId);
         if (!tab) continue;
-        const page = ctx.slice('page:'.length);
-        const url = `chrome-extension://${b.extensionId}/${page}.html`;
-        all.push({ contextId: info.documentId, contextType: 'TAB', documentId: info.documentId, documentOrigin: `chrome-extension://${b.extensionId}`, documentUrl: url, frameId: 0, incognito: false, tabId: tab.id, windowId: tab.windowId });
+        document('TAB', info.documentId, `${origin}/${ctx.slice('page:'.length)}.html`, tab.id, tab.windowId);
       }
       // offscreen/document: the offscreen document is a context with no tab or window.
-      if (b.offscreen) {
-        const d = b.offscreen;
-        all.push({ contextId: d.documentId, contextType: 'OFFSCREEN_DOCUMENT', documentId: d.documentId, documentOrigin: `chrome-extension://${b.extensionId}`, documentUrl: d.url, frameId: 0, incognito: false, tabId: -1, windowId: -1 });
+      if (b.offscreen) document('OFFSCREEN_DOCUMENT', b.offscreen.documentId, b.offscreen.url);
+      // A side panel and a popup have no tab and no window either (-1), though each belongs to
+      // a window: closing the window, or sidePanel.close, ends them.
+      for (const [windowId, panel] of b.sidePanels) {
+        if (b.windows.has(windowId)) document('SIDE_PANEL', panel.documentId, origin + panel.path);
       }
-      return all.filter(
-        (x) =>
-          (!filter.contextTypes || filter.contextTypes.includes(x.contextType as string)) &&
-          (!filter.tabIds || filter.tabIds.includes(x.tabId as number)) &&
-          (!filter.windowIds || filter.windowIds.includes(x.windowId as number)),
-      );
+      if (b.popup && b.windows.has(b.popup.windowId)) document('POPUP', b.popup.documentId, b.popup.url);
+      // Each list holds exact values (URLs with their query and fragment, IDs in the letter case
+      // Chrome gives them); an empty list matches nothing. The worker's missing fields match no list.
+      const lists: Array<[unknown[] | undefined, string]> = [
+        [filter.contextTypes, 'contextType'],
+        [filter.contextIds, 'contextId'],
+        [filter.documentIds, 'documentId'],
+        [filter.documentOrigins, 'documentOrigin'],
+        [filter.documentUrls, 'documentUrl'],
+        [filter.frameIds, 'frameId'],
+        [filter.tabIds, 'tabId'],
+        [filter.windowIds, 'windowId'],
+      ];
+      return all.filter((x) => lists.every(([list, key]) => !list || list.includes(x[key])) && (typeof filter.incognito !== 'boolean' || filter.incognito === x.incognito));
     }),
     openOptionsPage: api('runtime', 'openOptionsPage', async () => {
       const page = (b.manifest.options_page as string | undefined) ?? (b.manifest.options_ui as { page?: string } | undefined)?.page;

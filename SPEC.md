@@ -349,6 +349,18 @@ same top-level worker script (`harness/worker-script.ts`).
   their own messages (`permissions/basics`).
 - `runtime.onInstalled` delivers `{reason: 'install'}` for a freshly loaded unpacked
   extension (`runtime/on-installed`).
+- `runtime.getContexts` returns the contexts that match every field of the filter. Each list
+  holds exact values: a `documentUrls` entry has to be the whole URL with its query and
+  fragment (no patterns, nothing relative), `documentOrigins` has no trailing slash, and IDs
+  match in the letter case Chrome gives them. An empty list matches nothing; `{}` and
+  `incognito: null` match everything. The service worker has `frameId`, `tabId` and `windowId`
+  -1 and no document fields, so any `documentIds`, `documentOrigins` or `documentUrls` list
+  leaves it out. An offscreen document, a side panel and a popup also have `tabId` and
+  `windowId` -1, even though the last two sit in a window; only a page in a tab has real ones.
+  A document's `contextId` is a UUID, not its `documentId`. `sidePanel.close` and closing the
+  window end the side panel's context, and opening the panel again gives a new one. Frame
+  contexts come in an order that changes from run to run, so the case sorts them
+  (`runtime/get-contexts-filters`).
 
 **declarativeNetRequest**
 - When a domain is both included and excluded, the most specific entry decides:
@@ -485,6 +497,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   one at a time with a wait between them didn't, and neither did 1002 successful ones. The cause
   isn't known. `downloads/query-limit` uses successful downloads, and the other cases wait
   after each one.
+- **Contexts `runtime.getContexts` doesn't list in the replica:** a `DEVELOPER_TOOLS` context
+  needs a `devtools_page` and an open DevTools window, which the recorder doesn't have, so
+  that filter value is only recorded finding nothing. A popup is recorded only as opened by
+  `action.openPopup()`: one opened with `replica.user.clickAction()` isn't listed. In Chrome
+  a popup also closes when it loses focus; in the replica it stays until its window closes.
+  Pages in iframes, the options page and incognito contexts aren't recorded either
+  (`runtime/get-contexts-filters`).
 - **Content scripts** run in frame 0 only, and the replica has no DOM: the script's logic
   runs, but `document` is whatever your test environment provides (e.g. jsdom).
 
@@ -509,12 +528,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.isEnabled` | verified | action/badge-title-popup |  |
 | `action.onClicked` | verified | commands/press |  |
 | `action.onUserSettingsChanged` | verified | action/user-settings |  |
-| `action.openPopup` | verified | action/icon-popup |  |
+| `action.openPopup` | verified | action/icon-popup, runtime/get-contexts-filters |  |
 | `action.setBadgeBackgroundColor` | verified | action/badge-title-popup |  |
 | `action.setBadgeText` | verified | action/badge-title-popup |  |
 | `action.setBadgeTextColor` | verified | action/badge-title-popup |  |
 | `action.setIcon` | verified | action/icon-popup |  |
-| `action.setPopup` | verified | action/badge-title-popup, action/icon-popup |  |
+| `action.setPopup` | verified | action/badge-title-popup, action/icon-popup, runtime/get-contexts-filters |  |
 | `action.setTitle` | verified | action/badge-title-popup |  |
 
 ### alarms
@@ -839,8 +858,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `offscreen.closeDocument` | verified | offscreen/document |  |
-| `offscreen.createDocument` | verified | offscreen/document |  |
+| `offscreen.closeDocument` | verified | offscreen/document, runtime/get-contexts-filters |  |
+| `offscreen.createDocument` | verified | offscreen/document, runtime/get-contexts-filters |  |
 | `offscreen.hasDocument` | verified | offscreen/document |  |
 
 ### omnibox
@@ -983,7 +1002,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.connect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.connectNative` | verified | runtime/misc |  |
 | `runtime.getBackgroundPage` | verified | runtime/page-only |  |
-| `runtime.getContexts` | verified | runtime/misc |  |
+| `runtime.getContexts` | verified | runtime/get-contexts-filters, runtime/misc |  |
 | `runtime.getManifest` | verified | runtime/manifest |  |
 | `runtime.getPackageDirectoryEntry` | verified | runtime/page-only |  |
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
@@ -1049,7 +1068,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `sidePanel.close` | verified | sidePanel/close, sidePanel/open-close | Not recorded yet. |
+| `sidePanel.close` | verified | runtime/get-contexts-filters, sidePanel/close, sidePanel/open-close | Not recorded yet. |
 | `sidePanel.getLayout` | verified | sidePanel/options |  |
 | `sidePanel.getOptions` | verified | sidePanel/options |  |
 | `sidePanel.getPanelBehavior` | verified | sidePanel/options |  |

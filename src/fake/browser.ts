@@ -202,6 +202,10 @@ export class Browser {
   readonly closeHooks: Array<(t: TabState, windowId: number, index: number) => void> = [];
   /** The open offscreen document, if any. */
   offscreen?: { url: string; documentId: string; reasons: string[] };
+  /** Open side panels by window (sidePanel.open): the page each shows, and its document. */
+  readonly sidePanels = new Map<number, { path: string; documentId: string }>();
+  /** The popup action.openPopup() opened, with the window it belongs to. */
+  popup?: { url: string; windowId: number; documentId: string };
   /** Message channels waiting for a response from these contexts. */
   readonly openChannels = new Set<{ waiting: Set<string>; close: () => void }>();
 

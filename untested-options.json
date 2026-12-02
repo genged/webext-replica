@@ -655,21 +655,6 @@
     "application.androidCertificates",
     "application.application"
   ],
-  "runtime.getContexts": [
-    "filter.contextIds",
-    "filter.contextTypes[]=BACKGROUND",
-    "filter.contextTypes[]=DEVELOPER_TOOLS",
-    "filter.contextTypes[]=OFFSCREEN_DOCUMENT",
-    "filter.contextTypes[]=POPUP",
-    "filter.contextTypes[]=SIDE_PANEL",
-    "filter.documentIds",
-    "filter.documentOrigins",
-    "filter.documentUrls",
-    "filter.frameIds",
-    "filter.incognito",
-    "filter.tabIds",
-    "filter.windowIds"
-  ],
   "runtime.sendMessage": [
     "options",
     "options.includeTlsChannelId"

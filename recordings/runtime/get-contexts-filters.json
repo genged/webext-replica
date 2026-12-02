@@ -1,0 +1,1435 @@
+{
+  "case": "runtime/get-contexts-filters",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "DOM_PARSER"
+          ],
+          "url": "page.html?offscreen=1#frag"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "note": "contexts",
+      "value": [
+        {
+          "contextId": "$uuid1",
+          "contextType": "BACKGROUND",
+          "frameId": -1,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid2",
+          "contextType": "OFFSCREEN_DOCUMENT",
+          "documentId": "$doc1",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/page.html?offscreen=1#frag",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid3",
+          "contextType": "TAB",
+          "documentId": "$doc2",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/page.html",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": "$tab1",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {},
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "BACKGROUND"
+          ]
+        },
+        "found": [
+          "BACKGROUND"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "TAB"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "OFFSCREEN_DOCUMENT"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "POPUP"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "SIDE_PANEL"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "DEVELOPER_TOOLS"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "TAB",
+            "OFFSCREEN_DOCUMENT"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "TAB",
+            "TAB"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": []
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$workerContext"
+          ]
+        },
+        "found": [
+          "BACKGROUND"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$pageContext"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$offscreenContext"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$pageContext",
+            "nope"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$pageContext in capitals"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$uuid4"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "nope"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": []
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentIds": [
+            "$pageDocument"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentIds": [
+            "$offscreenDocument"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentIds": [
+            "$pageDocument",
+            "$offscreenDocument"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentIds": [
+            "$pageDocument in small letters"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentIds": [
+            "0123456789ABCDEF0123456789ABCDEF"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentIds": [
+            "nope"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentIds": []
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentOrigins": [
+            "chrome-extension://$ext1"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentOrigins": [
+            "chrome-extension://$ext1/"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentOrigins": [
+            "$origin in capitals"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentOrigins": [
+            "https://example.test"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentOrigins": [
+            "nope"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentOrigins": []
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html?offscreen=1#frag"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html",
+            "chrome-extension://$ext1/page.html?offscreen=1#frag"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html?offscreen=1"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html#frag"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html?"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/other.html"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/*"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "page.html"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "/page.html"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": []
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "frameIds": [
+            0
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "frameIds": [
+            -1
+          ]
+        },
+        "found": [
+          "BACKGROUND"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "frameIds": [
+            0,
+            -1
+          ]
+        },
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "frameIds": [
+            7
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "frameIds": []
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "incognito": false
+        },
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "incognito": true
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "incognito": null
+        },
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "tabIds": [
+            "$pageTab"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "tabIds": [
+            -1
+          ]
+        },
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "tabIds": [
+            "$pageTab",
+            -1
+          ]
+        },
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "tabIds": [
+            "$noTab"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "tabIds": []
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "windowIds": [
+            "$pageWindow"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "windowIds": [
+            -1
+          ]
+        },
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "windowIds": [
+            "$pageWindow",
+            -1
+          ]
+        },
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "windowIds": [
+            "$noWindow"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "windowIds": []
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "OFFSCREEN_DOCUMENT"
+          ],
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html?offscreen=1#frag"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "OFFSCREEN_DOCUMENT"
+          ],
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "OFFSCREEN_DOCUMENT"
+          ],
+          "documentUrls": [
+            "chrome-extension://$ext1/other.html"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "TAB"
+          ],
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html",
+            "chrome-extension://$ext1/page.html?offscreen=1#frag"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "BACKGROUND"
+          ],
+          "documentOrigins": [
+            "chrome-extension://$ext1"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "BACKGROUND",
+            "TAB"
+          ],
+          "frameIds": [
+            -1
+          ]
+        },
+        "found": [
+          "BACKGROUND"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "frameIds": [
+            -1
+          ],
+          "tabIds": [
+            "$pageTab"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "frameIds": [
+            0
+          ],
+          "tabIds": [
+            -1
+          ],
+          "windowIds": [
+            -1
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "tabIds": [
+            "$pageTab"
+          ],
+          "windowIds": [
+            -1
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$offscreenContext"
+          ],
+          "documentIds": [
+            "$pageDocument"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$pageContext"
+          ],
+          "contextTypes": [
+            "TAB"
+          ],
+          "documentIds": [
+            "$pageDocument"
+          ],
+          "documentOrigins": [
+            "chrome-extension://$ext1"
+          ],
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html"
+          ],
+          "frameIds": [
+            0
+          ],
+          "incognito": false,
+          "tabIds": [
+            "$pageTab"
+          ],
+          "windowIds": [
+            "$pageWindow"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$pageContext"
+          ],
+          "contextTypes": [
+            "TAB"
+          ],
+          "documentIds": [
+            "$pageDocument"
+          ],
+          "documentOrigins": [
+            "chrome-extension://$ext1"
+          ],
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html"
+          ],
+          "frameIds": [
+            0
+          ],
+          "incognito": true,
+          "tabIds": [
+            "$pageTab"
+          ],
+          "windowIds": [
+            "$pageWindow"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [],
+          "incognito": false
+        },
+        "found": []
+      }
+    },
+    {
+      "args": [
+        {
+          "documentUrls": [
+            "chrome-extension://$ext1/other.html"
+          ]
+        }
+      ],
+      "call": "runtime.getContexts",
+      "result": []
+    },
+    {
+      "args": [],
+      "call": "runtime.getContexts",
+      "error": "Error in invocation of runtime.getContexts(runtime.ContextFilter filter, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "contextTypes": [
+            "NOPE"
+          ]
+        }
+      ],
+      "call": "runtime.getContexts",
+      "error": "Error in invocation of runtime.getContexts(runtime.ContextFilter filter, optional function callback): Error at parameter 'filter': Error at property 'contextTypes': Error at index 0: Value must be one of BACKGROUND, DEVELOPER_TOOLS, OFFSCREEN_DOCUMENT, POPUP, SIDE_PANEL, TAB.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "tabIds": [
+            "1"
+          ]
+        }
+      ],
+      "call": "runtime.getContexts",
+      "error": "Error in invocation of runtime.getContexts(runtime.ContextFilter filter, optional function callback): Error at parameter 'filter': Error at property 'tabIds': Error at index 0: Invalid type: expected integer, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "documentUrls": "page.html"
+        }
+      ],
+      "call": "runtime.getContexts",
+      "error": "Error in invocation of runtime.getContexts(runtime.ContextFilter filter, optional function callback): Error at parameter 'filter': Error at property 'documentUrls': Invalid type: expected array, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "urls": []
+        }
+      ],
+      "call": "runtime.getContexts",
+      "error": "Error in invocation of runtime.getContexts(runtime.ContextFilter filter, optional function callback): Error at parameter 'filter': Unexpected property: 'urls'.",
+      "sync": true
+    },
+    {
+      "note": "sidePanel.open",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "contexts with a side panel",
+      "value": [
+        {
+          "contextId": "$uuid1",
+          "contextType": "BACKGROUND",
+          "frameId": -1,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid2",
+          "contextType": "OFFSCREEN_DOCUMENT",
+          "documentId": "$doc1",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/page.html?offscreen=1#frag",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid5",
+          "contextType": "SIDE_PANEL",
+          "documentId": "$doc3",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/panel.html",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid3",
+          "contextType": "TAB",
+          "documentId": "$doc2",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/page.html",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": "$tab1",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "SIDE_PANEL"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "sidePanel.open",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "popup": "options.html"
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "action.openPopup",
+      "result": null
+    },
+    {
+      "note": "contexts with a side panel and a popup",
+      "value": [
+        {
+          "contextId": "$uuid1",
+          "contextType": "BACKGROUND",
+          "frameId": -1,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid2",
+          "contextType": "OFFSCREEN_DOCUMENT",
+          "documentId": "$doc1",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/page.html?offscreen=1#frag",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid6",
+          "contextType": "POPUP",
+          "documentId": "$doc4",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/options.html",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid7",
+          "contextType": "SIDE_PANEL",
+          "documentId": "$doc5",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/panel.html",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": -1,
+          "windowId": -1
+        },
+        {
+          "contextId": "$uuid3",
+          "contextType": "TAB",
+          "documentId": "$doc2",
+          "documentOrigin": "chrome-extension://$ext1",
+          "documentUrl": "chrome-extension://$ext1/page.html",
+          "frameId": 0,
+          "incognito": false,
+          "tabId": "$tab1",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "SIDE_PANEL"
+          ]
+        },
+        "found": [
+          "SIDE_PANEL"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "POPUP"
+          ]
+        },
+        "found": [
+          "POPUP"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "SIDE_PANEL",
+            "POPUP",
+            "DEVELOPER_TOOLS"
+          ]
+        },
+        "found": [
+          "POPUP",
+          "SIDE_PANEL"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "windowIds": [
+            "$pageWindow"
+          ]
+        },
+        "found": [
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "windowIds": [
+            -1
+          ]
+        },
+        "found": [
+          "BACKGROUND",
+          "OFFSCREEN_DOCUMENT",
+          "POPUP",
+          "SIDE_PANEL"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "frameIds": [
+            0
+          ],
+          "tabIds": [
+            -1
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT",
+          "POPUP",
+          "SIDE_PANEL"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentUrls": [
+            "chrome-extension://$ext1/panel.html",
+            "chrome-extension://$ext1/options.html"
+          ]
+        },
+        "found": [
+          "POPUP",
+          "SIDE_PANEL"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentIds": [
+            "$panelDocument",
+            "$popupDocument"
+          ]
+        },
+        "found": [
+          "POPUP",
+          "SIDE_PANEL"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$panelContext"
+          ]
+        },
+        "found": [
+          "SIDE_PANEL"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextIds": [
+            "$popupContext"
+          ],
+          "contextTypes": [
+            "SIDE_PANEL"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "documentOrigins": [
+            "chrome-extension://$ext1"
+          ]
+        },
+        "found": [
+          "OFFSCREEN_DOCUMENT",
+          "POPUP",
+          "SIDE_PANEL",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {},
+        "found": [
+          "BACKGROUND",
+          "POPUP",
+          "SIDE_PANEL",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {
+          "contextTypes": [
+            "OFFSCREEN_DOCUMENT"
+          ],
+          "documentUrls": [
+            "chrome-extension://$ext1/page.html?offscreen=1#frag"
+          ]
+        },
+        "found": []
+      }
+    },
+    {
+      "args": [
+        {
+          "popup": ""
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {},
+        "found": [
+          "BACKGROUND",
+          "POPUP",
+          "SIDE_PANEL",
+          "TAB"
+        ]
+      }
+    },
+    {
+      "note": "getContexts",
+      "value": {
+        "filter": {},
+        "found": [
+          "BACKGROUND"
+        ]
+      }
+    }
+  ]
+}
