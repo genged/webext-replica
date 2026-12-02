@@ -1,7 +1,7 @@
 /**
  * Profile data: chrome.cookies, chrome.bookmarks, chrome.history and chrome.sessions, plus
  * chrome.identity and chrome.idle for a profile with no signed-in account. Measured by
- * cases/cookies/basics, bookmarks/tree, history/basics, sessions/recently-closed,
+ * cases/cookies/basics, cookies/partitioned, cookies/store-id, bookmarks/tree, history/basics, sessions/recently-closed,
  * identity/basics and idle/basics.
  */
 import type { Browser, TabState } from './browser.js';
@@ -30,6 +30,8 @@ interface Cookie {
   session: boolean;
   expirationDate?: number;
   storeId: string;
+  /** cookies/partitioned: set for a partitioned (CHIPS) cookie; part of the cookie's identity. */
+  partitionKey?: { hasCrossSiteAncestor: boolean; topLevelSite: string };
   /** Creation order, for Chrome's getAll ordering. */
   seq: number;
   /**
@@ -42,13 +44,55 @@ interface Cookie {
 /** cookies/basics: an expiry is capped at 400 days from now (RFC 6265bis). */
 const MAX_AGE_S = 400 * 86400;
 
+type KeyArg = { topLevelSite?: string; hasCrossSiteAncestor?: boolean } | undefined;
+/** A `partitionKey` argument: `site` is the key Chrome stores, `raw` the topLevelSite as written. */
+interface Key {
+  site: string;
+  raw: string;
+  cross?: boolean;
+}
+
+/**
+ * Reads a `partitionKey` argument (cookies/partitioned). No key, or an empty topLevelSite, means
+ * unpartitioned cookies (undefined). `{}` is 'any': getAll then returns every partition, and the
+ * other functions treat it as no key. A topLevelSite is reduced to its site: scheme and
+ * registrable domain, without port or path (https://www.sub.top.test/path -> https://top.test).
+ * Each function words the errors its own way.
+ */
+function partitionKeyOf(pk: KeyArg, fn: 'get' | 'getAll' | 'set' | 'remove'): Key | 'any' | undefined {
+  if (pk === undefined) return undefined;
+  const { topLevelSite: raw, hasCrossSiteAncestor: cross } = pk;
+  if (raw === undefined) {
+    if (cross === undefined) return 'any';
+    throw new Error(fn === 'set' ? 'CookiePartitionKey.topLevelSite is not present when CookiePartitionKey.hasCrossSiteAncestor is present.' : 'CookiePartitionKey.topLevelSite unexpectedly not present.');
+  }
+  if (raw === '') {
+    if (cross) throw new Error(fn === 'set' ? 'CookiePartitionKey.hasCrossSiteAncestor is invalid.' : 'partitionKey with empty topLevelSite unexpectedly has a cross-site ancestor value of true.');
+    return undefined;
+  }
+  const u = parseUrl(raw);
+  if (!u) throw new Error(fn === 'get' || fn === 'set' ? 'Invalid value for CookiePartitionKey.topLevelSite.' : 'Cannot deserialize opaque origin to CookiePartitionKey');
+  return { site: `${u.protocol}//${siteOf(u.hostname)}`, raw, cross };
+}
+
 export function createCookiesApi(b: Browser) {
   let cookies: Cookie[] = [];
   let seq = 0;
-  const pub = (c: Cookie) => {
+  // cookies/store-id: a result repeats the storeId that was asked for ('' stays ''); onChanged says '0'.
+  const pub = (c: Cookie, storeId = '0') => {
     const { seq: _s, created: _c, ...rest } = c;
-    return { ...rest, ...(c.session ? {} : { expirationDate: c.expirationDate }) } as chrome.cookies.Cookie;
+    return { ...rest, storeId, ...(c.session ? {} : { expirationDate: c.expirationDate }) } as chrome.cookies.Cookie;
   };
+  /**
+   * cookies/store-id: the only store is '0', and '' also means it. Anything else is an error,
+   * '1' too (incognito's store, which exists only while an incognito window the extension may
+   * see is open). Chrome checks the URL first, then the store, then the partition key.
+   */
+  const storeOf = (id: string | undefined) => {
+    if (id !== undefined && id !== '0' && id !== '') throw new Error(`Invalid cookie store id: "${id}".`);
+    return id ?? '0';
+  };
+  const siteOfUrl = (u: URL) => `${u.protocol}//${siteOf(u.hostname)}`;
   const changed = (cookie: Cookie, removed: boolean, cause: string) => b.event('cookies.onChanged').dispatch({ cause, cookie: pub(cookie), removed });
   const domainMatch = (c: Cookie, host: string) => (c.hostOnly ? host === c.domain : host === c.domain.slice(1) || host.endsWith(c.domain));
   const pathMatch = (cookiePath: string, path: string) => path === cookiePath || path.startsWith(cookiePath.endsWith('/') ? cookiePath : cookiePath + '/');
@@ -76,13 +120,31 @@ export function createCookiesApi(b: Browser) {
     },
   };
   return {
-    get: b.api('cookies', 'get', (d: { url: string; name: string }) => {
+    get: b.api('cookies', 'get', (d: { url: string; name: string; storeId?: string; partitionKey?: KeyArg }) => {
       alive();
-      return sorted(forUrl(urlOf(d.url)).filter((c) => c.name === d.name)).map(pub)[0] ?? null;
+      const u = urlOf(d.url);
+      const storeId = storeOf(d.storeId);
+      const key = partitionKeyOf(d.partitionKey, 'get');
+      // cookies/partitioned: without a key (or with {}), only an unpartitioned cookie. With one,
+      // only a cookie of that partition: the topLevelSite must be spelled as the bare site
+      // (https://top.test/ finds nothing), and a missing hasCrossSiteAncestor means false when
+      // the URL is on the key's site, and true otherwise.
+      const inPartition = (c: Cookie) =>
+        key === undefined || key === 'any'
+          ? !c.partitionKey
+          : c.partitionKey?.topLevelSite === key.raw && c.partitionKey.hasCrossSiteAncestor === (key.cross ?? siteOfUrl(u) !== key.site);
+      const found = sorted(forUrl(u).filter((c) => c.name === d.name && inPartition(c)))[0];
+      return found ? pub(found, storeId) : null;
     }),
-    getAll: b.api('cookies', 'getAll', (d: { url?: string; name?: string; domain?: string; path?: string; secure?: boolean; session?: boolean }) => {
+    getAll: b.api('cookies', 'getAll', (d: { url?: string; name?: string; domain?: string; path?: string; secure?: boolean; session?: boolean; storeId?: string; partitionKey?: KeyArg }) => {
       alive();
       let list = d.url ? forUrl(urlOf(d.url)) : cookies;
+      const storeId = storeOf(d.storeId);
+      const key = partitionKeyOf(d.partitionKey, 'getAll');
+      // cookies/partitioned: no key means unpartitioned cookies only, {} means all of them, and a
+      // key means that partition's cookies only, with either hasCrossSiteAncestor unless it's given.
+      if (key === undefined) list = list.filter((c) => !c.partitionKey);
+      else if (key !== 'any') list = list.filter((c) => c.partitionKey?.topLevelSite === key.site && (key.cross === undefined || c.partitionKey.hasCrossSiteAncestor === key.cross));
       if (d.name !== undefined) list = list.filter((c) => c.name === d.name);
       if (d.domain !== undefined) {
         const dom = d.domain.replace(/^\./, '');
@@ -94,12 +156,25 @@ export function createCookiesApi(b: Browser) {
       if (d.path !== undefined) list = list.filter((c) => c.path === d.path);
       if (d.secure !== undefined) list = list.filter((c) => c.secure === d.secure);
       if (d.session !== undefined) list = list.filter((c) => c.session === d.session);
-      return sorted(list).map(pub);
+      return sorted(list).map((c) => pub(c, storeId));
     }),
-    set: b.api('cookies', 'set', (d: { url: string; name?: string; value?: string; domain?: string; path?: string; secure?: boolean; httpOnly?: boolean; sameSite?: string; expirationDate?: number }) => {
+    set: b.api('cookies', 'set', (d: { url: string; name?: string; value?: string; domain?: string; path?: string; secure?: boolean; httpOnly?: boolean; sameSite?: string; expirationDate?: number; storeId?: string; partitionKey?: KeyArg }) => {
       alive();
       const u = urlOf(d.url);
+      const storeId = storeOf(d.storeId);
+      const key = partitionKeyOf(d.partitionKey, 'set');
       const name = d.name ?? '';
+      let partitionKey: Cookie['partitionKey'];
+      if (key !== undefined && key !== 'any') {
+        // cookies/partitioned: hasCrossSiteAncestor defaults to false when the URL is on the
+        // key's site and to true otherwise; false is refused for another site's key. A
+        // partitioned cookie must be Secure.
+        const firstParty = siteOfUrl(u) === key.site;
+        if (key.cross === false && !firstParty) throw new Error('partitionKey has a first party value for hasCrossSiteAncestor when the url and the topLevelSite are not first party.');
+        if (!d.secure) throw new Error(`Failed to parse or set cookie named "${name}".`);
+        partitionKey = { hasCrossSiteAncestor: key.cross ?? !firstParty, topLevelSite: key.site };
+      }
+      const samePartition = (c: Cookie) => c.partitionKey?.topLevelSite === partitionKey?.topLevelSite && c.partitionKey?.hasCrossSiteAncestor === partitionKey?.hasCrossSiteAncestor;
       let domain = u.hostname;
       let hostOnly = true;
       if (d.domain !== undefined) {
@@ -114,7 +189,8 @@ export function createCookiesApi(b: Browser) {
       const now = b.now / 1000;
       const session = d.expirationDate === undefined;
       const expirationDate = session ? undefined : Math.min(d.expirationDate!, now + MAX_AGE_S);
-      const old = cookies.find((c) => c.name === name && c.domain === domain && c.path === path);
+      // cookies/partitioned: a cookie only replaces one in its own partition.
+      const old = cookies.find((c) => c.name === name && c.domain === domain && c.path === path && samePartition(c));
       if (!session && expirationDate! <= now) {
         // cookies/basics: an already-expired cookie is not set (result null).
         if (old) {
@@ -129,6 +205,7 @@ export function createCookiesApi(b: Browser) {
         hostOnly,
         httpOnly: !!d.httpOnly,
         name,
+        ...(partitionKey ? { partitionKey } : {}),
         path,
         sameSite: d.sameSite ?? 'unspecified',
         secure: !!d.secure,
@@ -144,18 +221,29 @@ export function createCookiesApi(b: Browser) {
       }
       cookies.push(cookie);
       changed(cookie, false, 'explicit');
-      return pub(cookie);
+      // cookies/partitioned: the cookie is set under the key's site, but Chrome then looks it up
+      // by the topLevelSite as written, so a key that isn't spelled as the bare site answers null.
+      if (key !== undefined && key !== 'any' && key.raw !== key.site) return null;
+      return pub(cookie, storeId);
     }),
-    remove: b.api('cookies', 'remove', (d: { url: string; name: string; storeId?: string }) => {
+    remove: b.api('cookies', 'remove', (d: { url: string; name: string; storeId?: string; partitionKey?: KeyArg }) => {
       alive();
       const u = urlOf(d.url);
-      const victim = sorted(forUrl(u).filter((c) => c.name === d.name))[0];
-      if (victim) {
+      const storeId = storeOf(d.storeId);
+      const key = partitionKeyOf(d.partitionKey, 'remove');
+      // cookies/partitioned: every cookie with the name that the URL matches is removed, on any
+      // path. The unpartitioned ones always are, also when a key is given; the key adds its own
+      // partition's cookies (hasCrossSiteAncestor defaults to true here), after the unpartitioned.
+      const inKey = (c: Cookie) => key !== undefined && key !== 'any' && c.partitionKey?.topLevelSite === key.site && c.partitionKey.hasCrossSiteAncestor === (key.cross ?? true);
+      const victims = forUrl(u)
+        .filter((c) => c.name === d.name && (!c.partitionKey || inKey(c)))
+        .sort((x, y) => Number(!!x.partitionKey) - Number(!!y.partitionKey) || x.seq - y.seq);
+      for (const victim of victims) {
         cookies = cookies.filter((c) => c !== victim);
         changed(victim, true, 'explicit');
       }
       // cookies/basics: removing a missing cookie still answers with the details.
-      return { name: d.name, storeId: '0', url: d.url };
+      return { name: d.name, ...(d.partitionKey !== undefined ? { partitionKey: d.partitionKey } : {}), storeId, url: d.url };
     }),
     // cookies/partition-key: a top frame's key is its own site, with no cross-site ancestor.
     getPartitionKey: b.api('cookies', 'getPartitionKey', (d: { tabId?: number; frameId?: number; documentId?: string }) => {

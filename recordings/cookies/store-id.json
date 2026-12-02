@@ -1,0 +1,732 @@
+{
+  "case": "cookies/store-id",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [],
+      "call": "cookies.getAllCookieStores",
+      "result": [
+        {
+          "id": "0",
+          "tabIds": [
+            "$tab1"
+          ]
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "url": "http://store.test/",
+          "value": "none"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "store.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "s",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "none"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "store.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "s",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "none"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "0",
+          "url": "http://store.test/",
+          "value": "in-0"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "store.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "s",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "none"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "store.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "s",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "in-0"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "store.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "s",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "in-0"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "0",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "store.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "s",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "in-0"
+      }
+    },
+    {
+      "args": [
+        {
+          "storeId": "0",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "store.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "s",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "in-0"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "0"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "store.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "s",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "in-0"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "1",
+          "url": "http://store.test/",
+          "value": "in-1"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Invalid cookie store id: \"1\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "1",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "Invalid cookie store id: \"1\"."
+    },
+    {
+      "args": [
+        {
+          "storeId": "1",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Invalid cookie store id: \"1\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "1"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Invalid cookie store id: \"1\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "nope",
+          "url": "http://store.test/",
+          "value": "in-nope"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "nope",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "storeId": "nope",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "nope"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "",
+          "url": "http://store.test/",
+          "value": "in-"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "store.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "s",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "in-0"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "store.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "s",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "in-"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "store.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "s",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "",
+        "value": "in-"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "store.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "s",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "",
+        "value": "in-"
+      }
+    },
+    {
+      "args": [
+        {
+          "storeId": "",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "store.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "s",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "",
+          "value": "in-"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": ""
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "store.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "s",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "",
+          "value": "in-"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": 0,
+          "url": "http://store.test/",
+          "value": "num"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Error in invocation of cookies.set(object details, optional function callback): Error at parameter 'details': Error at property 'storeId': Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "1",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "Invalid cookie store id: \"1\"."
+    },
+    {
+      "args": [
+        {
+          "name": "missing",
+          "storeId": "1",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "Invalid cookie store id: \"1\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "nope",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "missing",
+          "storeId": "nope",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "store.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "s",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "in-"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "s",
+        "storeId": "",
+        "url": "http://store.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "missing",
+          "storeId": "",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "missing",
+        "storeId": "",
+        "url": "http://store.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "storeId": "0",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "s",
+        "storeId": "0",
+        "url": "http://store.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "missing",
+          "storeId": "0",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "missing",
+        "storeId": "0",
+        "url": "http://store.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "storeId": "nope",
+          "url": "not a url"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "storeId": "nope",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "url": "not a url"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "storeId": "nope",
+          "url": "not a url"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "storeId": "nope",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "url": "not a url"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "storeId": "nope",
+          "url": "not a url"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "storeId": "nope",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "url": "not a url"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "storeId": "nope",
+          "url": "not a url"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "storeId": "nope",
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "Invalid cookie store id: \"nope\"."
+    },
+    {
+      "args": [
+        {
+          "name": "s",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "url": "not a url"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "Invalid url: \"not a url\"."
+    },
+    {
+      "args": [
+        {
+          "url": "http://store.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    }
+  ]
+}

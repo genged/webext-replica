@@ -1,0 +1,5198 @@
+{
+  "case": "cookies/partitioned",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "name": "n",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "plain"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "n",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "top"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "n",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "https://other.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "other"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://other.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "other"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "n",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://other.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "other"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "n",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "n",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "n",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "https://none.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://other.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "other"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "part.test",
+          "partitionKey": {}
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://other.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "other"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "part.test",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          }
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "topLevelSite": "https://none.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "top2"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top2"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "n",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top2"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "plain2"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain2"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "n",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain2"
+      }
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://other.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "other"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain2"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "sub",
+          "partitionKey": {
+            "topLevelSite": "https://www.sub.top.test/path?q#h"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "sub",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "port",
+          "partitionKey": {
+            "topLevelSite": "https://top.test:8443"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "port",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "httpkey",
+          "partitionKey": {
+            "topLevelSite": "http://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "httpkey",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "http://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "httpkey",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "http://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "v"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "insecure",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"insecure\"."
+    },
+    {
+      "args": [
+        {
+          "name": "httpurl",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "http://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"httpurl\"."
+    },
+    {
+      "args": [
+        {
+          "domain": "part.test",
+          "name": "dom",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": ".part.test",
+                "hostOnly": false,
+                "httpOnly": false,
+                "name": "dom",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": ".part.test",
+        "hostOnly": false,
+        "httpOnly": false,
+        "name": "dom",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "v"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "bad",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Invalid value for CookiePartitionKey.topLevelSite."
+    },
+    {
+      "args": [
+        {
+          "name": "empty",
+          "partitionKey": {
+            "topLevelSite": ""
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "empty",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "empty",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "v"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "nokey",
+          "partitionKey": {},
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "nokey",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "nokey",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "v"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "Invalid value for CookiePartitionKey.topLevelSite."
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Cannot deserialize opaque origin to CookiePartitionKey"
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://other.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "other"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sub",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "port",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "httpkey",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "http://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": ".part.test",
+          "hostOnly": false,
+          "httpOnly": false,
+          "name": "dom",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "empty",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "nokey",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "cross"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "x",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "cross"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "x",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "cross"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "same"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "partitionKey has a first party value for hasCrossSiteAncestor when the url and the topLevelSite are not first party."
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "topLevelSite": "https://part.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "first"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "self",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": false,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "first"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "self",
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "https://part.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "first"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://part.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "first-false"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "self",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": false,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "first"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "self",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": false,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "first-false"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "self",
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "https://part.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "first-false"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "aba"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "self",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "aba"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "self",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://part.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "aba"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "CookiePartitionKey.topLevelSite is not present when CookiePartitionKey.hasCrossSiteAncestor is present."
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "CookiePartitionKey.topLevelSite is not present when CookiePartitionKey.hasCrossSiteAncestor is present."
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "x",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "cross"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "x",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "cross"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "self",
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "https://part.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "first-false"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "self",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://part.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "aba"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "CookiePartitionKey.topLevelSite unexpectedly not present."
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sub",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "port",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": ".part.test",
+          "hostOnly": false,
+          "httpOnly": false,
+          "name": "dom",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "cross"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sub",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "port",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": ".part.test",
+          "hostOnly": false,
+          "httpOnly": false,
+          "name": "dom",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "cross"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "first-false"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "aba"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "aba"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "hasCrossSiteAncestor": true
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "CookiePartitionKey.topLevelSite unexpectedly not present."
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {
+            "hasCrossSiteAncestor": false
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "CookiePartitionKey.topLevelSite unexpectedly not present."
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {}
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://other.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "other"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sub",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "port",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "httpkey",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "http://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": ".part.test",
+          "hostOnly": false,
+          "httpOnly": false,
+          "name": "dom",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "empty",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "nokey",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "cross"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "first-false"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "aba"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "only",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "part"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "only",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "part"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "only",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "part"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "only",
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "only",
+          "partitionKey": {
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "aba",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "aba"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "aba",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "aba"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "aba",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://part.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "aba"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "aba",
+          "partitionKey": {
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "aba",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "aba",
+          "partitionKey": {
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "aba",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "aba"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "sub",
+          "partitionKey": {
+            "topLevelSite": "https://www.sub.top.test/path?q#h"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "sub",
+          "partitionKey": {
+            "topLevelSite": "https://www.sub.top.test/path?q#h"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sub",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "sub",
+          "partitionKey": {
+            "topLevelSite": "https://www.sub.top.test/path?q#h"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "sub",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "sub",
+        "partitionKey": {
+          "topLevelSite": "https://www.sub.top.test/path?q#h"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "suffix",
+          "partitionKey": {
+            "topLevelSite": "https://www.example.co.uk"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "suffix",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://example.co.uk"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "suffix",
+          "partitionKey": {
+            "topLevelSite": "https://example.co.uk"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v2"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "suffix",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://example.co.uk"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "suffix",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://example.co.uk"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v2"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "suffix",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://example.co.uk"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "v2"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "https://top.test/"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "HTTPS://TOP.TEST"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "slash",
+          "partitionKey": {
+            "topLevelSite": "https://top.test/"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "slash",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "ec",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": ""
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "CookiePartitionKey.hasCrossSiteAncestor is invalid."
+    },
+    {
+      "args": [
+        {
+          "name": "ec",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "error": "partitionKey with empty topLevelSite unexpectedly has a cross-site ancestor value of true."
+    },
+    {
+      "args": [
+        {
+          "name": "ec",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "partitionKey with empty topLevelSite unexpectedly has a cross-site ancestor value of true."
+    },
+    {
+      "args": [
+        {
+          "name": "ec",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "partitionKey with empty topLevelSite unexpectedly has a cross-site ancestor value of true."
+    },
+    {
+      "args": [
+        {
+          "name": "es",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": ""
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "es",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "es",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "v"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "es",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "es",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "v"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "es",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "es",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "es",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "es",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "es",
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": ""
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "expirationDate": 1000,
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "https://other.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "gone"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "expired_overwrite",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://other.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "other"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain2"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "r1",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "plain"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r1",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "r1",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r1",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "top"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r1",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "r1",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r1",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r1",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r1",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "r1",
+        "partitionKey": {
+          "topLevelSite": "https://top.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r1",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "name": "r1",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "r1",
+        "partitionKey": {
+          "topLevelSite": "https://top.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r1",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "name": "r2",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "top"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r2",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "r2",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r2",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "plain"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r2",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "r2",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r2",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r2",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r2",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "r2",
+        "partitionKey": {
+          "topLevelSite": "https://top.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r2",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "name": "r2",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "r2",
+        "partitionKey": {
+          "topLevelSite": "https://top.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r2",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "name": "r3",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "plain"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r3",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "r3",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r3",
+          "partitionKey": {
+            "topLevelSite": "https://none.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r3",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "r3",
+        "partitionKey": {
+          "topLevelSite": "https://none.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r3",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "top"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r4",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "r4",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "r4",
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "r4",
+        "partitionKey": {},
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {
+            "topLevelSite": ""
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "r4",
+        "partitionKey": {
+          "topLevelSite": ""
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {
+            "topLevelSite": "https://other.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "r4",
+        "partitionKey": {
+          "topLevelSite": "https://other.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "r4",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "result": {
+        "name": "r4",
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "https://top.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "r4",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "r4",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "r4",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "name": "r4",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "CookiePartitionKey.topLevelSite unexpectedly not present."
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "self",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "aba"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "self",
+        "partitionKey": {
+          "topLevelSite": "https://part.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "first-false"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "aba2"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "self",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "aba2"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "self",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://part.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "aba2"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": false,
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "self",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": false,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "first-false"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "self",
+        "partitionKey": {
+          "hasCrossSiteAncestor": false,
+          "topLevelSite": "https://part.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "aba2"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "self",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "aba2"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "self",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://part.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "self",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "name": "m1",
+          "path": "/",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "plain /"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m1",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain /"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m1",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain /"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m1",
+          "path": "/deep",
+          "secure": true,
+          "url": "https://part.test/deep/page",
+          "value": "plain /deep"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m1",
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain /deep"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m1",
+        "path": "/deep",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain /deep"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m1",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "top /"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m1",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top /"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m1",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top /"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m1",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/deep",
+          "secure": true,
+          "url": "https://part.test/deep/page",
+          "value": "top /deep"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m1",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top /deep"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m1",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/deep",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top /deep"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m2",
+          "path": "/",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "plain /"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m2",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain /"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m2",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain /"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m2",
+          "path": "/deep",
+          "secure": true,
+          "url": "https://part.test/deep/page",
+          "value": "plain /deep"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m2",
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain /deep"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m2",
+        "path": "/deep",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain /deep"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m2",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "secure": true,
+          "url": "https://part.test/",
+          "value": "top /"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m2",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top /"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m2",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top /"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m2",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/deep",
+          "secure": true,
+          "url": "https://part.test/deep/page",
+          "value": "top /deep"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m2",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top /deep"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m2",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/deep",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top /deep"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m1",
+          "url": "https://part.test/deep/page"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m1",
+        "path": "/deep",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "plain /deep"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m1",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/deep/page"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "part.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "m1",
+        "partitionKey": {
+          "hasCrossSiteAncestor": true,
+          "topLevelSite": "https://top.test"
+        },
+        "path": "/deep",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "top /deep"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m1",
+          "url": "https://part.test/deep/page"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m1",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain /"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m1",
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain /deep"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "m1",
+        "storeId": "0",
+        "url": "https://part.test/deep/page"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m1",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "m1",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top /"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "m2",
+          "partitionKey": {
+            "topLevelSite": "https://top.test"
+          },
+          "url": "https://part.test/deep/page"
+        }
+      ],
+      "call": "cookies.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m2",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain /"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m2",
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain /deep"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m2",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top /"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m2",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top /deep"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "name": "m2",
+        "partitionKey": {
+          "topLevelSite": "https://top.test"
+        },
+        "storeId": "0",
+        "url": "https://part.test/deep/page"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "m2",
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "name": "n",
+          "partitionKey": {
+            "topLevelSite": "not a site"
+          },
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.remove",
+      "error": "Cannot deserialize opaque origin to CookiePartitionKey"
+    },
+    {
+      "args": [
+        {
+          "partitionKey": {},
+          "url": "https://part.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m1",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top /"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "m1",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/deep",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top /deep"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "plain2"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "n",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "top2"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "port",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "httpkey",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "http://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": ".part.test",
+                "hostOnly": false,
+                "httpOnly": false,
+                "name": "dom",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "empty",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "nokey",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "x",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "cross"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "only",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "part"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "aba",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://part.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "aba"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "suffix",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://example.co.uk"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v2"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "part.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "slash",
+                "partitionKey": {
+                  "hasCrossSiteAncestor": true,
+                  "topLevelSite": "https://top.test"
+                },
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "v"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": [
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "n",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "plain2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "port",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "httpkey",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "http://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": ".part.test",
+          "hostOnly": false,
+          "httpOnly": false,
+          "name": "dom",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "empty",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "nokey",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "x",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "cross"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "only",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "part"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "aba",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://part.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "aba"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "suffix",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://example.co.uk"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v2"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "slash",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "v"
+        },
+        {
+          "domain": "part.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "m1",
+          "partitionKey": {
+            "hasCrossSiteAncestor": true,
+            "topLevelSite": "https://top.test"
+          },
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "top /"
+        }
+      ]
+    }
+  ]
+}
