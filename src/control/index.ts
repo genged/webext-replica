@@ -2,7 +2,7 @@
  * `replica`: the test controls real Chrome doesn't have. Tests use `chrome` for the
  * extension API and `replica` to seed state and act as the user and the browser.
  */
-import { Browser, type BrowserOptions, type TabState } from '../fake/browser.js';
+import { Browser, type BrowserOptions, type DownloadFixture, type TabState } from '../fake/browser.js';
 import { buildChrome, type FakeParts } from '../fake/chrome.js';
 import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
 import { convert } from '../fake/storage.js';
@@ -51,8 +51,11 @@ export interface ReplicaOptions {
   authHosts?: BrowserOptions['authHosts'];
   /** Where chrome.downloads saves files. */
   downloadsDir?: string;
-  /** Bodies for downloaded URLs: { 'https://a.test/x.json': { body: '{}', mime: 'application/json' } }. */
-  downloads?: Record<string, { body: string; mime: string }>;
+  /**
+   * What downloaded URLs answer: { 'https://a.test/x.json': { body: '{}', mime: 'application/json' } }.
+   * A URL can also redirect (finalUrl), stall (stallAfter), fail (error) or be dangerous (danger).
+   */
+  downloads?: Record<string, DownloadFixture>;
   /**
    * Other extensions installed in the browser, for chrome.management:
    * [{ id: 'aaaabbbbccccddddeeeeffffgggghhhh', manifest: { manifest_version: 3, name: 'Other', version: '1' } }].

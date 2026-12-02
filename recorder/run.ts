@@ -5,14 +5,21 @@
  *   npm run record -- tabs/move    # cases whose name starts with a prefix
  *   CHROME_PATH=... npm run record # a specific Chrome for Testing binary
  *   HEADLESS=1 npm run record      # headless (focus cases will not match)
+ *   JOBS=1 npm run record          # one Chrome instead of several
  *
- * Each case runs RUNS times (default 3). A recording is written only when every run
+ * Each case runs RUNS times (default 3) in a row, in one Chrome: repeating it there also
+ * shows when a case leaves something behind. A recording is written only when every run
  * normalizes to the same bytes; otherwise the case is reported as unstable.
+ *
+ * tools/run-recorder.mjs starts this once per shard (SHARD=<index>/<count>), then
+ * recorder/finish.ts. Shards run at the same time, so nothing here may be shared between
+ * them: each has its own X display, profile, home directory (Downloads) and extension
+ * folders. The folders decide the extension IDs, so one shard's managed policy
+ * (storage/managed-policy) doesn't reach another's extension.
  */
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { dirname, join } from 'node:path';
@@ -20,19 +27,21 @@ import { chromium, type Browser, type BrowserContext, type CDPSession, type Work
 import { tmpdir } from 'node:os';
 import { recordingFile } from '../harness/normalize.js';
 import { cases } from '../cases/index.js';
+import { DOWNLOAD_FILES } from '../harness/download-files.js';
 import { phaseCount, type LifecycleWake } from '../harness/case.js';
 import { XInput } from './xinput.js';
-import { VERSION_FILE, versionFileFor } from '../tools/recordings-lib.js';
+import { VERSION_FILE } from '../tools/recordings-lib.js';
+import { UNSTABLE, VERSION_OUT, casesInShard } from './shards.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const extension = join(root, 'recorder/extension');
-const dist = join(extension, 'dist');
+const [shard, shards] = (process.env.SHARD ?? '0/1').split('/').map(Number);
+const dist = join(extension, 'dist', String(shard));
 const recordings = join(root, 'recordings');
 const raw = join(root, '.recorder-raw');
 const RUNS = Number(process.env.RUNS ?? 3);
 const filters = process.argv.slice(2);
 
-execFileSync('npx', ['tsx', join(root, 'tools/gen-cases.ts')], { stdio: 'inherit' });
 rmSync(dist, { recursive: true, force: true });
 const EXTENSIONS = { full: 'manifest.json', minimal: 'manifest.minimal.json' } as const;
 for (const [name, manifest] of Object.entries(EXTENSIONS)) {
@@ -73,6 +82,21 @@ const server = createServer((req, res) => {
     res.end('<!doctype html>');
     return;
   }
+  // cases/downloads/*: files that differ in size, type and outcome (harness/download-files.ts).
+  if ((req.headers.host ?? '') === 'files.test') {
+    const file = DOWNLOAD_FILES[new URL(req.url!, 'http://files.test').pathname];
+    if (file?.redirect) {
+      res.writeHead(302, { location: `http://files.test${file.redirect}`, 'cache-control': 'no-store' });
+      res.end();
+      return;
+    }
+    if (file) {
+      res.writeHead(file.status ?? 200, { 'content-type': file.mime, 'content-length': Buffer.byteLength(file.body), 'cache-control': 'no-store' });
+      if (file.stallAfter === undefined) res.end(file.body);
+      else res.write(file.body.slice(0, file.stallAfter));
+      return;
+    }
+  }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
   res.end('<!doctype html>');
 });
@@ -90,7 +114,7 @@ const executablePath = process.env.CHROME_PATH || undefined;
 const binary = executablePath ?? chromium.executablePath();
 const versionLine = execFileSync(binary, ['--version']).toString().trim();
 const chromeVersion = versionLine.match(/(\d+\.\d+\.\d+\.\d+)/)?.[1] ?? versionLine;
-console.log(`recorder: ${versionLine}`);
+if (shard === 0) console.log(`recorder: ${versionLine}`);
 // Recording a few cases with a different Chrome than the rest would mix versions in
 // recordings/. Only a full run (the chrome-update workflow) may change the version.
 const recorded = existsSync(join(recordings, VERSION_FILE)) ? JSON.parse(readFileSync(join(recordings, VERSION_FILE), 'utf8')).chrome : chromeVersion;
@@ -115,6 +139,25 @@ let cdpBrowser!: Browser;
 const workerConnections = new Map<string, Browser>();
 let cdp!: CDPSession;
 
+/**
+ * With several shards, each Chrome's own home directory, for its Downloads folder. Queries
+ * match a download's whole path (downloads/query-terms), so its name is only digits: words
+ * or random letters in it would match the cases' terms.
+ */
+let home: string | undefined;
+if (shards > 1) {
+  for (let n = process.pid; !home; n++) {
+    try {
+      mkdirSync(`/tmp/${n}`);
+      home = `/tmp/${n}`;
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== 'EEXIST') throw e;
+    }
+  }
+  mkdirSync(join(home, 'Downloads'));
+  process.on('exit', () => rmSync(home!, { recursive: true, force: true, maxRetries: 3 }));
+}
+
 async function launch(dir: string) {
   ctx = await chromium.launchPersistentContext(dir, {
     channel: executablePath ? undefined : 'chromium',
@@ -122,6 +165,7 @@ async function launch(dir: string) {
     // Headed, under Xvfb on Linux (see tools/run-recorder.mjs): headless Chrome's window focus
     // model differs from a desktop's, and everything else records identically.
     headless: process.env.HEADLESS === '1',
+    env: home ? ({ ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, '.config') } as Record<string, string>) : undefined,
     proxy: { server: `http://127.0.0.1:${port}` },
     args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`, `--remote-debugging-port=${debugPort}`],
   });
@@ -346,7 +390,7 @@ async function hostAction(extensionName: string, action: { op: string; [k: strin
     // An administrator's policy for the extension (chrome.storage.managed). Chrome for
     // Testing reads this directory; chrome://policy's "Reload policies" applies it now.
     const dir = '/etc/opt/chrome_for_testing/policies/managed';
-    const file = join(dir, 'webext-replica.json');
+    const file = join(dir, `webext-replica-${shard}.json`);
     if (action.values === null) rmSync(file, { force: true });
     else {
       mkdirSync(dir, { recursive: true });
@@ -446,7 +490,7 @@ async function servingHost<T>(extensionName: string, worker: Worker, work: Promi
 }
 
 const names = [...owner.keys()].sort();
-const selected = names.filter((n) => !filters.length || filters.some((f) => n.startsWith(f)));
+const selected = casesInShard(names, filters, shard, shards);
 mkdirSync(recordings, { recursive: true });
 mkdirSync(raw, { recursive: true });
 
@@ -511,19 +555,5 @@ xinput?.close();
 await shutdown();
 server.close();
 
-// Drop recordings whose case no longer exists, then rewrite chrome-version.json.
-const walk = (d: string, acc: string[] = []) => {
-  for (const f of readdirSync(d, { withFileTypes: true })) {
-    const p = join(d, f.name);
-    if (f.isDirectory()) walk(p, acc);
-    else if (f.name.endsWith('.json') && f.name !== VERSION_FILE) acc.push(p);
-  }
-  return acc;
-};
-for (const f of walk(recordings)) {
-  const n = f.slice(recordings.length + 1, -'.json'.length);
-  if (!names.includes(n)) { rmSync(f); console.log(`  removed  ${n}`); }
-}
-writeFileSync(join(recordings, VERSION_FILE), versionFileFor(recordings, chromeVersion));
-console.log(`recorder: ${selected.length - unstable}/${selected.length} stable, recorded with Chrome ${chromeVersion}`);
-if (unstable) process.exitCode = 1;
+writeFileSync(join(raw, VERSION_OUT), chromeVersion);
+if (unstable) process.exitCode = UNSTABLE;

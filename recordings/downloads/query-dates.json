@@ -1,0 +1,1973 @@
+{
+  "case": "downloads/query-dates",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "startedAfter: two.txt, its exact time",
+      "value": {
+        "erase": [
+          "running.txt",
+          "three.json"
+        ],
+        "left": [
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "running.txt",
+          "three.json"
+        ],
+        "search": [
+          "running.txt",
+          "three.json"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: two.txt, 1 ms earlier",
+      "value": {
+        "erase": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "one.txt"
+        ],
+        "onErased": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: two.txt, 1 ms later",
+      "value": {
+        "erase": [
+          "running.txt",
+          "three.json"
+        ],
+        "left": [
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "running.txt",
+          "three.json"
+        ],
+        "search": [
+          "running.txt",
+          "three.json"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: two.txt, with +00:00 for Z",
+      "value": {
+        "erase": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "one.txt"
+        ],
+        "onErased": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: two.txt, without Z",
+      "value": {
+        "erase": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "one.txt"
+        ],
+        "onErased": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: two.txt, in lower case",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedAfter: two.txt, in milliseconds",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: \"\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: \"garbage\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedAfter: \"0\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: \"4102444800000\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedAfter: \"2000\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: \"2099\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedAfter: \"2099-01-01\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedAfter: \"2099-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedAfter: \"Thu, 01 Jan 2099 00:00:00 GMT\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedAfter: \"1601-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedAfter: \"1970-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: two.txt, its exact time",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: two.txt, 1 ms earlier",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: two.txt, 1 ms later",
+      "value": {
+        "erase": [
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [
+          "running.txt",
+          "three.json"
+        ],
+        "onErased": [
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: two.txt, with +00:00 for Z",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: two.txt, without Z",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: two.txt, in lower case",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: two.txt, in milliseconds",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedBefore: \"\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedBefore: \"garbage\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: \"0\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedBefore: \"4102444800000\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: \"2000\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedBefore: \"2099\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: \"2099-01-01\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: \"2099-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: \"Thu, 01 Jan 2099 00:00:00 GMT\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startedBefore: \"1601-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startedBefore: \"1970-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: two.txt, its exact time",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "startTime: two.txt, 1 ms earlier",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: two.txt, 1 ms later",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: two.txt, with +00:00 for Z",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: two.txt, without Z",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: two.txt, in lower case",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: two.txt, in milliseconds",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"garbage\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"0\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"4102444800000\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"2000\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"2099\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"2099-01-01\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"2099-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"Thu, 01 Jan 2099 00:00:00 GMT\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"1601-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "startTime: \"1970-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedAfter: two.txt, its exact time",
+      "value": {
+        "erase": [
+          "three.json"
+        ],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "three.json"
+        ],
+        "search": [
+          "three.json"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: two.txt, 1 ms earlier",
+      "value": {
+        "erase": [
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "one.txt",
+          "running.txt"
+        ],
+        "onErased": [
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: two.txt, 1 ms later",
+      "value": {
+        "erase": [
+          "three.json"
+        ],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "three.json"
+        ],
+        "search": [
+          "three.json"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: two.txt, with +00:00 for Z",
+      "value": {
+        "erase": [
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "one.txt",
+          "running.txt"
+        ],
+        "onErased": [
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: two.txt, without Z",
+      "value": {
+        "erase": [
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "one.txt",
+          "running.txt"
+        ],
+        "onErased": [
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: two.txt, in lower case",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedAfter: two.txt, in milliseconds",
+      "value": {
+        "erase": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "running.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: \"\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: \"garbage\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedAfter: \"0\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: \"4102444800000\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedAfter: \"2000\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "running.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: \"2099\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedAfter: \"2099-01-01\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedAfter: \"2099-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedAfter: \"Thu, 01 Jan 2099 00:00:00 GMT\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedAfter: \"1601-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "running.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedAfter: \"1970-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [
+          "running.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: two.txt, its exact time",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "running.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: two.txt, 1 ms earlier",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "running.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: two.txt, 1 ms later",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "two.txt"
+        ],
+        "left": [
+          "three.json"
+        ],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: two.txt, with +00:00 for Z",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "running.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: two.txt, without Z",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt"
+        ],
+        "left": [
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "running.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: two.txt, in lower case",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: two.txt, in milliseconds",
+      "value": {
+        "erase": [
+          "running.txt"
+        ],
+        "left": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "running.txt"
+        ],
+        "search": [
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: \"\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedBefore: \"garbage\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: \"0\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedBefore: \"4102444800000\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: \"2000\"",
+      "value": {
+        "erase": [
+          "running.txt"
+        ],
+        "left": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "running.txt"
+        ],
+        "search": [
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: \"2099\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: \"2099-01-01\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: \"2099-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: \"Thu, 01 Jan 2099 00:00:00 GMT\"",
+      "value": {
+        "erase": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endedBefore: \"1601-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endedBefore: \"1970-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [
+          "running.txt"
+        ],
+        "left": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "running.txt"
+        ],
+        "search": [
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "endTime: two.txt, its exact time",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "endTime: two.txt, 1 ms earlier",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: two.txt, 1 ms later",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: two.txt, with +00:00 for Z",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: two.txt, without Z",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: two.txt, in lower case",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: two.txt, in milliseconds",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"garbage\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"0\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"4102444800000\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"2000\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"2099\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"2099-01-01\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"2099-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"Thu, 01 Jan 2099 00:00:00 GMT\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "endTime: \"1601-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [
+          "running.txt"
+        ],
+        "left": [
+          "one.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [
+          "running.txt"
+        ],
+        "search": [
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "endTime: \"1970-01-01T00:00:00.000Z\"",
+      "value": {
+        "erase": [],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "started between one.txt and three.json",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"startedAfter\":5}",
+      "value": {
+        "erase": "$string(length=213,fnv=b0f9d4e8)",
+        "left": [
+          "one.txt",
+          "running.txt",
+          "three.json",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=214,fnv=65750f52)"
+      }
+    }
+  ]
+}

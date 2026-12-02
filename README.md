@@ -234,6 +234,9 @@ Release 0.1 is verified against **Chrome for Testing 158.0.8127.91**:
 - **management**: getSelf, other installed extensions (`ReplicaOptions.extensions`),
   enabling and disabling them, and the install prompt's permission warnings for any manifest.
 - **topSites**: Chrome's prepopulated list, or the sites a test seeds.
+- **downloads**: every `search` and `erase` filter, checked against Chrome, which ignores some
+  (`error`, `fileSize`) and treats others unlike its docs. URLs can answer with a body, redirect,
+  stall, fail or be dangerous (`ReplicaOptions.downloads`).
 - **browsingData**: removing cookies, history and downloads, with their events.
 - **omnibox**: a keyword input session from typing in the address bar (`replica.user.omnibox`).
 - **readingList**, **contentSettings** (per-site rules and their precedence), **privacy** (every
@@ -288,6 +291,7 @@ npm test               # unit tests + the fake checked against every recording
 npm run check          # the four CI gates
 npm run record        # re-record recordings in real Chrome (needs xvfb on Linux)
 npm run record -- tabs/move   # one prefix
+JOBS=1 npm run record  # in one Chrome, not one per CPU core (at most 4; about 500 MB each)
 npm run show -- tabs/move      # compact view of a recording
 npm run options        # which options of verified functions no recording tests
 npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, status

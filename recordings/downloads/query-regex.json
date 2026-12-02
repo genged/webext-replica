@@ -1,0 +1,919 @@
+{
+  "case": "downloads/query-regex",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "{\"urlRegex\":\"apple\"}",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"apple\"}",
+      "value": {
+        "erase": [
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json"
+        ],
+        "onErased": [
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"APPLE\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"APPLE\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"moved\"}",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"moved\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"^http://files\\\\.test/\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"^http://files\\\\.test/\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"txt$\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [
+          "four[4].json"
+        ],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"txt$\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [
+          "four[4].json"
+        ],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"^apple\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"^apple\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"nomatch\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"nomatch\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"urlRegex\":\"(\"}",
+      "value": {
+        "erase": "error: Invalid query filter",
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid query filter"
+      }
+    },
+    {
+      "note": "{\"finalUrlRegex\":\"(\"}",
+      "value": {
+        "erase": "error: Invalid query filter",
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid query filter"
+      }
+    },
+    {
+      "note": "{\"filenameRegex\":\"one\"}",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"filenameRegex\":\"ONE\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"filenameRegex\":\"^one\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"filenameRegex\":\"^/\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"filenameRegex\":\"txt$\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [
+          "four[4].json"
+        ],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"filenameRegex\":\"nomatch\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"filenameRegex\":\"\"}",
+      "value": {
+        "erase": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"filenameRegex\":\"(\"}",
+      "value": {
+        "erase": "error: Invalid query filter",
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "error: Invalid query filter"
+      }
+    },
+    {
+      "note": "search {\"filenameRegex\":\"o.e\\\\.\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"o.?e\\\\.\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(one|two)\\\\.txt$\"}",
+      "value": [
+        "one.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(?:one|two)\\\\.json\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"f[a-o]ur\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"f[^o]ur\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"/[A-Z]r\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[0-9] \"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\d \"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\D\\\\d\\\\]\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\w\\\\.txt$\"}",
+      "value": [
+        "one.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\W\\\\.txt$\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"3\\\\s\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\S 3\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\bone\\\\b\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"n\\\\Be\\\\.\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"t{2}\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"fo{1,2}u\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"n{1,}e\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"on+?e\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"on*?e\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"on??e\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\x6fne\"}",
+      "value": [
+        "one.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\[4\\\\]\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"4]\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"one\\\\.txt|two\\\\.txt\"}",
+      "value": [
+        "one.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[-x]two|[x-]one\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[\\\\[\\\\]]\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[\\\\w.]+$\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt",
+        "four[4].json",
+        "one.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[\\\\d]\\\\]\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[.]json$\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"()\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt",
+        "four[4].json",
+        "one.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(|one)\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt",
+        "four[4].json",
+        "one.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"one|\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt",
+        "four[4].json",
+        "one.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"ß . 😀\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"é .\\\\.txt\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"é ..\\\\.txt\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"é \\\\W\\\\.\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\bß\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[ß] [é] [😀]\\\\.\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[à-ê] \"}",
+      "value": [
+        "Drei 3 ß é 😀.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[^a]\\\\.txt$\"}",
+      "value": [
+        "Drei 3 ß é 😀.txt",
+        "one.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"e{,2}\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"one{\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"one}\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"one{x}\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"4\\\\]{1}\"}",
+      "value": [
+        "four[4].json"
+      ]
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a{1000}\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a{1001}\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\".{1000}\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[a-z]{200}\"}",
+      "value": []
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a**\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a+*\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a{2}{3}\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a{2}*\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a???\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"*a\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"+\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"{2}\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(*a)\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a|*b\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a{3,2}\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[b-a]\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[a\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[^\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[]\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"[^]\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(a\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"a)\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(?!a)\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(?=a)\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(?<!a)\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(?<=a)\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"(a)\\\\1\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\u0061\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\cA\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\k\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "search {\"filenameRegex\":\"\\\\é\"}",
+      "value": "error: Invalid query filter"
+    },
+    {
+      "note": "{\"urlRegex\":\"apple|banana\",\"filenameRegex\":\"one\"}",
+      "value": {
+        "erase": [
+          "one.txt"
+        ],
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "two.txt"
+        ],
+        "onErased": [
+          "one.txt"
+        ],
+        "search": [
+          "one.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"urlRegex\":1}",
+      "value": {
+        "erase": "$string(length=209,fnv=15144a4d)",
+        "left": [
+          "Drei 3 ß é 😀.txt",
+          "four[4].json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=210,fnv=4739252b)"
+      }
+    }
+  ]
+}

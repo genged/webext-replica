@@ -1,0 +1,1290 @@
+{
+  "case": "downloads/query-states",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "done.txt",
+      "value": {
+        "bytesReceived": 10,
+        "canResume": false,
+        "danger": "safe",
+        "ended": true,
+        "exists": true,
+        "fileSize": 10,
+        "filename": "done.txt",
+        "finalUrl": "http://files.test/apple.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "complete",
+        "totalBytes": 10,
+        "url": "http://files.test/apple.txt"
+      }
+    },
+    {
+      "note": "done.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": true,
+        "error": null,
+        "exists": null,
+        "filename": "done.txt",
+        "paused": null,
+        "state": {
+          "current": "complete",
+          "previous": "in_progress"
+        }
+      }
+    },
+    {
+      "note": "deleted.txt",
+      "value": {
+        "bytesReceived": 10,
+        "canResume": false,
+        "danger": "safe",
+        "ended": true,
+        "exists": false,
+        "fileSize": 10,
+        "filename": "deleted.txt",
+        "finalUrl": "http://files.test/apple.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "complete",
+        "totalBytes": 10,
+        "url": "http://files.test/apple.txt"
+      }
+    },
+    {
+      "note": "deleted.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": true,
+        "error": null,
+        "exists": {
+          "current": false,
+          "previous": true
+        },
+        "filename": "deleted.txt",
+        "paused": null,
+        "state": {
+          "current": "complete",
+          "previous": "in_progress"
+        }
+      }
+    },
+    {
+      "note": "running.txt",
+      "value": {
+        "bytesReceived": 2000,
+        "canResume": false,
+        "danger": "safe",
+        "ended": false,
+        "exists": true,
+        "fileSize": 5000,
+        "filename": "running.txt",
+        "finalUrl": "http://files.test/stall.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "in_progress",
+        "totalBytes": 5000,
+        "url": "http://files.test/stall.txt"
+      }
+    },
+    {
+      "note": "running.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": false,
+        "error": null,
+        "exists": null,
+        "filename": "running.txt",
+        "paused": null,
+        "state": null
+      }
+    },
+    {
+      "note": "paused.txt",
+      "value": {
+        "bytesReceived": 2000,
+        "canResume": true,
+        "danger": "safe",
+        "ended": false,
+        "exists": true,
+        "fileSize": 5000,
+        "filename": "paused.txt",
+        "finalUrl": "http://files.test/stall.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": true,
+        "referrer": "",
+        "state": "in_progress",
+        "totalBytes": 5000,
+        "url": "http://files.test/stall.txt"
+      }
+    },
+    {
+      "note": "paused.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": false,
+        "error": null,
+        "exists": null,
+        "filename": "paused.txt",
+        "paused": {
+          "current": true,
+          "previous": false
+        },
+        "state": null
+      }
+    },
+    {
+      "note": "cancelled.txt",
+      "value": {
+        "bytesReceived": 0,
+        "canResume": false,
+        "danger": "safe",
+        "ended": false,
+        "error": "USER_CANCELED",
+        "exists": true,
+        "fileSize": 5000,
+        "filename": "cancelled.txt",
+        "finalUrl": "http://files.test/stall.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "interrupted",
+        "totalBytes": 5000,
+        "url": "http://files.test/stall.txt"
+      }
+    },
+    {
+      "note": "cancelled.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": false,
+        "error": {
+          "current": "USER_CANCELED"
+        },
+        "exists": null,
+        "filename": "cancelled.txt",
+        "paused": null,
+        "state": {
+          "current": "interrupted",
+          "previous": "in_progress"
+        }
+      }
+    },
+    {
+      "note": "s401.txt",
+      "value": {
+        "bytesReceived": 0,
+        "canResume": false,
+        "danger": "safe",
+        "ended": false,
+        "error": "SERVER_UNAUTHORIZED",
+        "exists": true,
+        "fileSize": 10,
+        "filename": "s401.txt",
+        "finalUrl": "http://files.test/401.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "interrupted",
+        "totalBytes": 10,
+        "url": "http://files.test/401.txt"
+      }
+    },
+    {
+      "note": "s401.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": false,
+        "error": {
+          "current": "SERVER_UNAUTHORIZED"
+        },
+        "exists": null,
+        "filename": "s401.txt",
+        "paused": null,
+        "state": {
+          "current": "interrupted",
+          "previous": "in_progress"
+        }
+      }
+    },
+    {
+      "note": "s403.txt",
+      "value": {
+        "bytesReceived": 0,
+        "canResume": false,
+        "danger": "safe",
+        "ended": false,
+        "error": "SERVER_FORBIDDEN",
+        "exists": true,
+        "fileSize": 10,
+        "filename": "s403.txt",
+        "finalUrl": "http://files.test/403.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "interrupted",
+        "totalBytes": 10,
+        "url": "http://files.test/403.txt"
+      }
+    },
+    {
+      "note": "s403.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": false,
+        "error": {
+          "current": "SERVER_FORBIDDEN"
+        },
+        "exists": null,
+        "filename": "s403.txt",
+        "paused": null,
+        "state": {
+          "current": "interrupted",
+          "previous": "in_progress"
+        }
+      }
+    },
+    {
+      "note": "s404.txt",
+      "value": {
+        "bytesReceived": 0,
+        "canResume": false,
+        "danger": "safe",
+        "ended": false,
+        "error": "SERVER_BAD_CONTENT",
+        "exists": true,
+        "fileSize": 10,
+        "filename": "s404.txt",
+        "finalUrl": "http://files.test/404.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "interrupted",
+        "totalBytes": 10,
+        "url": "http://files.test/404.txt"
+      }
+    },
+    {
+      "note": "s404.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": false,
+        "error": {
+          "current": "SERVER_BAD_CONTENT"
+        },
+        "exists": null,
+        "filename": "s404.txt",
+        "paused": null,
+        "state": {
+          "current": "interrupted",
+          "previous": "in_progress"
+        }
+      }
+    },
+    {
+      "note": "s500.txt",
+      "value": {
+        "bytesReceived": 0,
+        "canResume": true,
+        "danger": "safe",
+        "ended": false,
+        "error": "SERVER_FAILED",
+        "exists": true,
+        "fileSize": 10,
+        "filename": "s500.txt",
+        "finalUrl": "http://files.test/500.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "interrupted",
+        "totalBytes": 10,
+        "url": "http://files.test/500.txt"
+      }
+    },
+    {
+      "note": "s500.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": false,
+        "error": {
+          "current": "SERVER_FAILED"
+        },
+        "exists": null,
+        "filename": "s500.txt",
+        "paused": null,
+        "state": {
+          "current": "interrupted",
+          "previous": "in_progress"
+        }
+      }
+    },
+    {
+      "note": "refused.txt",
+      "value": {
+        "bytesReceived": 0,
+        "canResume": true,
+        "danger": "safe",
+        "ended": false,
+        "error": "NETWORK_FAILED",
+        "exists": true,
+        "fileSize": 0,
+        "filename": "refused.txt",
+        "finalUrl": "http://fail.test/x.txt",
+        "incognito": false,
+        "mime": "text/plain",
+        "paused": false,
+        "referrer": "",
+        "state": "interrupted",
+        "totalBytes": 0,
+        "url": "http://fail.test/x.txt"
+      }
+    },
+    {
+      "note": "refused.txt changed",
+      "value": {
+        "danger": null,
+        "endTime": false,
+        "error": {
+          "current": "NETWORK_FAILED"
+        },
+        "exists": null,
+        "filename": "refused.txt",
+        "paused": null,
+        "state": {
+          "current": "interrupted",
+          "previous": "in_progress"
+        }
+      }
+    },
+    {
+      "note": "danger.crx",
+      "value": {
+        "bytesReceived": 3,
+        "canResume": false,
+        "danger": "file",
+        "ended": false,
+        "exists": true,
+        "fileSize": 3,
+        "filename": "danger.crx",
+        "finalUrl": "http://files.test/danger.crx",
+        "incognito": false,
+        "mime": "application/x-chrome-extension",
+        "paused": false,
+        "referrer": "",
+        "state": "in_progress",
+        "totalBytes": 3,
+        "url": "http://files.test/danger.crx"
+      }
+    },
+    {
+      "note": "danger.crx changed",
+      "value": {
+        "danger": {
+          "current": "file",
+          "previous": "safe"
+        },
+        "endTime": false,
+        "error": null,
+        "exists": null,
+        "filename": "danger.crx",
+        "paused": null,
+        "state": null
+      }
+    },
+    {
+      "note": "search {\"orderBy\":[\"state\"]}",
+      "value": [
+        "running.txt",
+        "paused.txt",
+        "danger.crx",
+        "done.txt",
+        "deleted.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-state\"]}",
+      "value": [
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "cancelled.txt",
+        "done.txt",
+        "deleted.txt",
+        "running.txt",
+        "paused.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"paused\"]}",
+      "value": [
+        "done.txt",
+        "deleted.txt",
+        "running.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "danger.crx",
+        "paused.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-paused\"]}",
+      "value": [
+        "paused.txt",
+        "done.txt",
+        "deleted.txt",
+        "running.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"exists\"]}",
+      "value": [
+        "deleted.txt",
+        "done.txt",
+        "running.txt",
+        "paused.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-exists\"]}",
+      "value": [
+        "done.txt",
+        "running.txt",
+        "paused.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "danger.crx",
+        "deleted.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"danger\"]}",
+      "value": [
+        "danger.crx",
+        "done.txt",
+        "deleted.txt",
+        "running.txt",
+        "paused.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-danger\"]}",
+      "value": [
+        "done.txt",
+        "deleted.txt",
+        "running.txt",
+        "paused.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"endTime\"]}",
+      "value": [
+        "running.txt",
+        "paused.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "danger.crx",
+        "done.txt",
+        "deleted.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-endTime\"]}",
+      "value": [
+        "deleted.txt",
+        "done.txt",
+        "running.txt",
+        "paused.txt",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "danger.crx"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"bytesReceived\"]}",
+      "value": [
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt",
+        "danger.crx",
+        "done.txt",
+        "deleted.txt",
+        "running.txt",
+        "paused.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-bytesReceived\"]}",
+      "value": [
+        "running.txt",
+        "paused.txt",
+        "done.txt",
+        "deleted.txt",
+        "danger.crx",
+        "cancelled.txt",
+        "s401.txt",
+        "s403.txt",
+        "s404.txt",
+        "s500.txt",
+        "refused.txt"
+      ]
+    },
+    {
+      "note": "{}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"state\":\"in_progress\"}",
+      "value": {
+        "erase": [
+          "danger.crx",
+          "paused.txt",
+          "running.txt"
+        ],
+        "left": [
+          "cancelled.txt",
+          "deleted.txt",
+          "done.txt",
+          "refused.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "danger.crx",
+          "paused.txt",
+          "running.txt"
+        ],
+        "search": [
+          "danger.crx",
+          "paused.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"state\":\"interrupted\"}",
+      "value": {
+        "erase": [
+          "cancelled.txt"
+        ],
+        "left": [
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "cancelled.txt"
+        ],
+        "search": [
+          "cancelled.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"state\":\"complete\"}",
+      "value": {
+        "erase": [
+          "deleted.txt",
+          "done.txt"
+        ],
+        "left": [
+          "cancelled.txt",
+          "danger.crx",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "deleted.txt",
+          "done.txt"
+        ],
+        "search": [
+          "deleted.txt",
+          "done.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"danger\":\"safe\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"danger\":\"file\"}",
+      "value": {
+        "erase": [
+          "danger.crx"
+        ],
+        "left": [
+          "cancelled.txt",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "danger.crx"
+        ],
+        "search": [
+          "danger.crx"
+        ]
+      }
+    },
+    {
+      "note": "{\"danger\":\"url\"}",
+      "value": {
+        "erase": [],
+        "left": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"paused\":true}",
+      "value": {
+        "erase": [
+          "paused.txt"
+        ],
+        "left": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "paused.txt"
+        ],
+        "search": [
+          "paused.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"paused\":false}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "left": [
+          "paused.txt"
+        ],
+        "onErased": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"exists\":true}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "danger.crx",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "left": [
+          "deleted.txt"
+        ],
+        "onErased": [
+          "cancelled.txt",
+          "danger.crx",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "danger.crx",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"exists\":false}",
+      "value": {
+        "erase": [
+          "deleted.txt"
+        ],
+        "left": [
+          "cancelled.txt",
+          "danger.crx",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "deleted.txt"
+        ],
+        "search": [
+          "deleted.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"USER_CANCELED\"}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"SERVER_FORBIDDEN\"}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"NETWORK_FAILED\"}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"error\":\"CRASH\"}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"bytesReceived\":2000}",
+      "value": {
+        "erase": [
+          "paused.txt",
+          "running.txt"
+        ],
+        "left": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "refused.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "paused.txt",
+          "running.txt"
+        ],
+        "search": [
+          "paused.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"bytesReceived\":0}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "refused.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "left": [
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "running.txt"
+        ],
+        "onErased": [
+          "cancelled.txt",
+          "refused.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "refused.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"totalBytes\":5000}",
+      "value": {
+        "erase": [
+          "cancelled.txt",
+          "paused.txt",
+          "running.txt"
+        ],
+        "left": [
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "refused.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "cancelled.txt",
+          "paused.txt",
+          "running.txt"
+        ],
+        "search": [
+          "cancelled.txt",
+          "paused.txt",
+          "running.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"totalBytes\":0}",
+      "value": {
+        "erase": [
+          "refused.txt"
+        ],
+        "left": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "refused.txt"
+        ],
+        "search": [
+          "refused.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"state\":\"in_progress\",\"paused\":true}",
+      "value": {
+        "erase": [
+          "paused.txt"
+        ],
+        "left": [
+          "cancelled.txt",
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "paused.txt"
+        ],
+        "search": [
+          "paused.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"state\":\"interrupted\",\"error\":\"SERVER_FORBIDDEN\"}",
+      "value": {
+        "erase": [
+          "cancelled.txt"
+        ],
+        "left": [
+          "danger.crx",
+          "deleted.txt",
+          "done.txt",
+          "paused.txt",
+          "refused.txt",
+          "running.txt",
+          "s401.txt",
+          "s403.txt",
+          "s404.txt",
+          "s500.txt"
+        ],
+        "onErased": [
+          "cancelled.txt"
+        ],
+        "search": [
+          "cancelled.txt"
+        ]
+      }
+    }
+  ]
+}

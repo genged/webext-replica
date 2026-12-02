@@ -1,0 +1,71 @@
+{
+  "case": "downloads/query-limit",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "complete",
+      "value": 1002
+    },
+    {
+      "note": "search {}",
+      "value": 1000
+    },
+    {
+      "note": "search {\"limit\":0}",
+      "value": 1002
+    },
+    {
+      "note": "search {\"limit\":1000}",
+      "value": 1000
+    },
+    {
+      "note": "search {\"limit\":1001}",
+      "value": 1001
+    },
+    {
+      "note": "search {\"limit\":5000}",
+      "value": 1002
+    },
+    {
+      "note": "search {\"orderBy\":[\"startTime\"]}",
+      "value": 1000
+    },
+    {
+      "note": "search {\"limit\":0,\"orderBy\":[\"startTime\"]}",
+      "value": 1002
+    },
+    {
+      "note": "search {\"mime\":\"text/plain\"}",
+      "value": 1000
+    },
+    {
+      "note": "erase {}",
+      "value": {
+        "erased": 1000,
+        "left": 2
+      }
+    },
+    {
+      "note": "complete",
+      "value": 1002
+    },
+    {
+      "note": "erase {\"limit\":1001}",
+      "value": {
+        "erased": 1001,
+        "left": 1
+      }
+    },
+    {
+      "note": "complete",
+      "value": 1002
+    },
+    {
+      "note": "erase {\"limit\":0}",
+      "value": {
+        "erased": 1002,
+        "left": 0
+      }
+    }
+  ]
+}

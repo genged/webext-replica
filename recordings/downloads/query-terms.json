@@ -1,0 +1,1203 @@
+{
+  "case": "downloads/query-terms",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "{\"query\":[]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"\",\"zzz\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"\",\"two\"]}",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"zzz\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"two\"]}",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"TWO\"]}",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"tẃo\"]}",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"two\",\"one\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"one\",\"json\"]}",
+      "value": {
+        "erase": [
+          "a-one.json"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "a-one.json"
+        ],
+        "search": [
+          "a-one.json"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"two txt\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\" two\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"two \"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"\\\"two\\\"\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"moved\"]}",
+      "value": {
+        "erase": [
+          "two.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt"
+        ],
+        "onErased": [
+          "two.txt"
+        ],
+        "search": [
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"apple\"]}",
+      "value": {
+        "erase": [
+          "one.txt",
+          "two.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "symbols.txt"
+        ],
+        "onErased": [
+          "one.txt",
+          "two.txt"
+        ],
+        "search": [
+          "one.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"http://files\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"files.test\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"plain\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"webext\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"-one\"]}",
+      "value": {
+        "erase": [
+          "a-one.json"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "a-one.json"
+        ],
+        "search": [
+          "a-one.json"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"-two\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"one\",\"-two\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"txt\",\"-one\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"-\"]}",
+      "value": {
+        "erase": [
+          "a-one.json",
+          "symbols.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "escaped.txt",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "a-one.json",
+          "symbols.txt"
+        ],
+        "search": [
+          "a-one.json",
+          "symbols.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"--one\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"a-one\"]}",
+      "value": {
+        "erase": [
+          "a-one.json"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "a-one.json"
+        ],
+        "search": [
+          "a-one.json"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"strasse\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt"
+        ],
+        "left": [
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "Straße Café.txt"
+        ],
+        "search": [
+          "Straße Café.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"STRASSE\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt"
+        ],
+        "left": [
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "Straße Café.txt"
+        ],
+        "search": [
+          "Straße Café.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"straße\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt"
+        ],
+        "left": [
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "Straße Café.txt"
+        ],
+        "search": [
+          "Straße Café.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"stras\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"strase\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"cafe\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt"
+        ],
+        "left": [
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "Straße Café.txt"
+        ],
+        "search": [
+          "Straße Café.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"CAFÉ\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt"
+        ],
+        "left": [
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "Straße Café.txt"
+        ],
+        "search": [
+          "Straße Café.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"café\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt"
+        ],
+        "left": [
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "Straße Café.txt"
+        ],
+        "search": [
+          "Straße Café.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"café.txt\"]}",
+      "value": {
+        "erase": [
+          "Straße Café.txt"
+        ],
+        "left": [
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "Straße Café.txt"
+        ],
+        "search": [
+          "Straße Café.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"sp ace\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt"
+        ],
+        "search": [
+          "escaped.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"sp%20ace\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt"
+        ],
+        "search": [
+          "escaped.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"SP%20ACE\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt"
+        ],
+        "search": [
+          "escaped.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"ace/x\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"ace%2Fx\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt"
+        ],
+        "search": [
+          "escaped.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"xü\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt"
+        ],
+        "search": [
+          "escaped.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"xu\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt"
+        ],
+        "search": [
+          "escaped.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"x%C3%BC\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt"
+        ],
+        "search": [
+          "escaped.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"ü&\"]}",
+      "value": {
+        "erase": [],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": []
+      }
+    },
+    {
+      "note": "{\"query\":[\"ü%26\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt"
+        ],
+        "search": [
+          "escaped.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"%26\"]}",
+      "value": {
+        "erase": [
+          "escaped.txt",
+          "symbols.txt"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "one.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "escaped.txt",
+          "symbols.txt"
+        ],
+        "search": [
+          "escaped.txt",
+          "symbols.txt"
+        ]
+      }
+    },
+    {
+      "note": "symbols.txt url, in two halves",
+      "value": [
+        "http://files.test/x%20yx%21yx%22yx%23yx%24yx%25yx%26yx%27yx%28yx%29yx%2Ayx%2Byx%2Cyx%2Dyx%2Eyx%2Fyx%",
+        "3Ayx%3Byx%3Cyx%3Dyx%3Eyx%3Fyx%40yx%5Byx%5Cyx%5Dyx%5Eyx%5Fyx%60yx%7Byx%7Cyx%7Dyx%7Ey.txt"
+      ]
+    },
+    {
+      "note": "search {\"query\":[\"x y\"]}",
+      "value": [
+        "symbols.txt"
+      ]
+    },
+    {
+      "note": "search {\"query\":[\"x!y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x\\\"y\"]}",
+      "value": [
+        "symbols.txt"
+      ]
+    },
+    {
+      "note": "search {\"query\":[\"x#y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x$y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x%y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x&y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x'y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x(y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x)y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x*y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x+y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x,y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x-y\"]}",
+      "value": [
+        "symbols.txt"
+      ]
+    },
+    {
+      "note": "search {\"query\":[\"x.y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x/y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x:y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x;y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x<y\"]}",
+      "value": [
+        "symbols.txt"
+      ]
+    },
+    {
+      "note": "search {\"query\":[\"x=y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x>y\"]}",
+      "value": [
+        "symbols.txt"
+      ]
+    },
+    {
+      "note": "search {\"query\":[\"x?y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x@y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x[y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x\\\\y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x]y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x^y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x_y\"]}",
+      "value": [
+        "symbols.txt"
+      ]
+    },
+    {
+      "note": "search {\"query\":[\"x`y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x{y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x|y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x}y\"]}",
+      "value": []
+    },
+    {
+      "note": "search {\"query\":[\"x~y\"]}",
+      "value": [
+        "symbols.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"filename\"]}",
+      "value": [
+        "Straße Café.txt",
+        "a-one.json",
+        "escaped.txt",
+        "one.txt",
+        "symbols.txt",
+        "two.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"-filename\"]}",
+      "value": [
+        "two.txt",
+        "symbols.txt",
+        "one.txt",
+        "escaped.txt",
+        "a-one.json",
+        "Straße Café.txt"
+      ]
+    },
+    {
+      "note": "search {\"orderBy\":[\"url\"]}",
+      "value": [
+        "one.txt",
+        "Straße Café.txt",
+        "a-one.json",
+        "two.txt",
+        "escaped.txt",
+        "symbols.txt"
+      ]
+    },
+    {
+      "note": "query: the download folder's name",
+      "value": {
+        "erase": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "left": [],
+        "onErased": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "search": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[\"one\"],\"mime\":\"application/json\"}",
+      "value": {
+        "erase": [
+          "a-one.json"
+        ],
+        "left": [
+          "Straße Café.txt",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [
+          "a-one.json"
+        ],
+        "search": [
+          "a-one.json"
+        ]
+      }
+    },
+    {
+      "note": "{\"query\":[1]}",
+      "value": {
+        "erase": "$string(length=224,fnv=b3325c72)",
+        "left": [
+          "Straße Café.txt",
+          "a-one.json",
+          "escaped.txt",
+          "one.txt",
+          "symbols.txt",
+          "two.txt"
+        ],
+        "onErased": [],
+        "search": "$string(length=225,fnv=76f47914)"
+      }
+    }
+  ]
+}
