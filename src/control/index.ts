@@ -10,7 +10,7 @@ import { advanceClock } from '../fake/alarms.js';
 import { grant, revoke, toPermissions } from '../fake/permissions.js';
 import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../fake/ui.js';
 import { disableExtension, enableExtension } from '../fake/worker.js';
-import { clickMenuItem, contextMenuKeys, type MenuClickOptions } from '../fake/menus.js';
+import { clickMenuItem, menuItemBlocked, type MenuClickOptions } from '../fake/menus.js';
 import { managedSchema, setManagedPolicy } from '../fake/storage.js';
 import { connectExternal, sendExternalMessage } from '../fake/external.js';
 import { fragment, historyState, openFromPage } from '../fake/pagescript.js';
@@ -359,10 +359,16 @@ export class Replica {
       await this.settle();
     },
     /**
-     * Click a context menu item (contextMenus.onClicked with Chrome's documented OnClickData).
-     * A checkbox or radio item toggles first. Clicks can't be recorded, so this is unverified.
+     * Click a context menu item (contextMenus.onClicked with Chrome's OnClickData; a checkbox
+     * or radio item toggles first). `opts` say what was right-clicked: nothing for the page,
+     * `linkUrl` for a link. Throws when Chrome wouldn't let a user click the item there
+     * (contextMenus/shown, contextMenus/link): it is disabled or hidden, its
+     * documentUrlPatterns don't match the page, or its contexts or targetUrlPatterns don't
+     * match what was clicked.
      */
     clickMenuItem: async (menuItemId: string | number, opts: MenuClickOptions = {}) => {
+      const blocked = menuItemBlocked(this.browser, this.parts.menus, this.strip, menuItemId, opts);
+      if (blocked) throw new Error(`replica.user.clickMenuItem: menu item ${menuItemId} ${blocked}`);
       clickMenuItem(this.browser, this.parts.menus, this.strip, menuItemId, opts);
       await this.settle();
     },

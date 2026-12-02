@@ -791,31 +791,43 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "contextMenus/click",
-      "contextMenus/items"
+      "contextMenus/items",
+      "contextMenus/link",
+      "contextMenus/patterns",
+      "contextMenus/shown"
     ]
   },
   "contextMenus.onClicked": {
     "status": "verified",
     "cases": [
-      "contextMenus/click"
+      "contextMenus/click",
+      "contextMenus/link",
+      "contextMenus/shown"
     ]
   },
   "contextMenus.remove": {
     "status": "verified",
     "cases": [
-      "contextMenus/items"
+      "contextMenus/items",
+      "contextMenus/link",
+      "contextMenus/patterns",
+      "contextMenus/shown"
     ]
   },
   "contextMenus.removeAll": {
     "status": "verified",
     "cases": [
-      "contextMenus/items"
+      "contextMenus/items",
+      "contextMenus/patterns"
     ]
   },
   "contextMenus.update": {
     "status": "verified",
     "cases": [
-      "contextMenus/items"
+      "contextMenus/items",
+      "contextMenus/link",
+      "contextMenus/patterns",
+      "contextMenus/shown"
     ]
   },
   "cookies.get": {

@@ -1,0 +1,662 @@
+{
+  "case": "contextMenus/link",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "contexts": [
+            "link"
+          ],
+          "id": "link",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "linkUrl": "http://link.test/a",
+              "menuItemId": "link",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": "link"
+    },
+    {
+      "note": "link item, on a link",
+      "value": [
+        "link"
+      ]
+    },
+    {
+      "note": "link item, on the page",
+      "value": []
+    },
+    {
+      "args": [
+        "link",
+        {
+          "contexts": [
+            "page"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "menuItemId": "link",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "updated to a page item, on a link",
+      "value": []
+    },
+    {
+      "note": "updated to a page item, on the page",
+      "value": [
+        "link"
+      ]
+    },
+    {
+      "args": [
+        "link",
+        {
+          "contexts": [
+            "page",
+            "link"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "linkUrl": "http://link.test/a",
+              "menuItemId": "link",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "updated to page and link, on a link",
+      "value": [
+        "link"
+      ]
+    },
+    {
+      "args": [
+        "link"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "id": "default",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "default"
+    },
+    {
+      "note": "default contexts, on a link",
+      "value": []
+    },
+    {
+      "args": [
+        "default"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "all"
+          ],
+          "id": "all",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "linkUrl": "http://link.test/a",
+              "menuItemId": "all",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": "all"
+    },
+    {
+      "note": "all contexts, on a link",
+      "value": [
+        "all"
+      ]
+    },
+    {
+      "args": [
+        "all"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "link"
+          ],
+          "id": "target",
+          "targetUrlPatterns": [
+            "http://link.test/*"
+          ],
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "linkUrl": "http://link.test/a",
+              "menuItemId": "target",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": "target"
+    },
+    {
+      "note": "created for this link",
+      "value": [
+        "target"
+      ]
+    },
+    {
+      "args": [
+        "target",
+        {
+          "targetUrlPatterns": [
+            "http://other.test/*"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated to another link",
+      "value": []
+    },
+    {
+      "args": [
+        "target",
+        {
+          "targetUrlPatterns": []
+        }
+      ],
+      "call": "contextMenus.update",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "linkUrl": "http://link.test/a",
+              "menuItemId": "target",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "updated to no target patterns",
+      "value": [
+        "target"
+      ]
+    },
+    {
+      "args": [
+        "target"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "all"
+          ],
+          "id": "target-other",
+          "targetUrlPatterns": [
+            "http://menu.test/*"
+          ],
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "linkUrl": "http://link.test/a",
+              "menuItemId": "target-other",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        },
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "menuItemId": "target-other",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": "target-other"
+    },
+    {
+      "note": "created for links to the page URL",
+      "value": [
+        "target-other"
+      ]
+    },
+    {
+      "note": "the same item, on the page",
+      "value": [
+        "target-other"
+      ]
+    },
+    {
+      "args": [
+        "target-other",
+        {
+          "targetUrlPatterns": [
+            "http://other.test/*",
+            "http://link.test/a"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "linkUrl": "http://link.test/a",
+              "menuItemId": "target-other",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "updated to include this link",
+      "value": [
+        "target-other"
+      ]
+    },
+    {
+      "args": [
+        "target-other"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "link"
+          ],
+          "documentUrlPatterns": [
+            "http://link.test/*"
+          ],
+          "id": "doc",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "doc"
+    },
+    {
+      "note": "document pattern matches the link only",
+      "value": []
+    },
+    {
+      "args": [
+        "doc",
+        {
+          "documentUrlPatterns": [
+            "http://menu.test/*"
+          ],
+          "targetUrlPatterns": [
+            "http://link.test/*"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "events": [
+        {
+          "args": [
+            {
+              "editable": false,
+              "frameId": 0,
+              "frameUrl": "http://menu.test/",
+              "linkUrl": "http://link.test/a",
+              "menuItemId": "doc",
+              "pageUrl": "http://menu.test/"
+            },
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "menu.test",
+              "url": "http://menu.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "contextMenus.onClicked"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "document and target patterns both match",
+      "value": [
+        "doc"
+      ]
+    },
+    {
+      "args": [
+        "doc",
+        {
+          "documentUrlPatterns": [
+            "http://other.test/*"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "target pattern matches, document pattern does not",
+      "value": []
+    }
+  ]
+}

@@ -383,14 +383,42 @@ async function hostAction(extensionName: string, action: { op: string; [k: strin
   if (action.op === 'contextMenu') {
     xinput ??= await XInput.open();
     const w = await focusedWindow(extensionName);
+    // With `link`, the page is covered by a link to that URL for the click (a "link" context).
+    const cover = async (url: string | null) => {
+      const worker = await workerOf(extensionName);
+      // (As source text: tsx's helpers don't exist in the worker or the page.)
+      await worker.evaluate(`(async () => {
+        const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+        await chrome.scripting.executeScript({
+          target: { tabId: tab.id },
+          args: [${JSON.stringify(url)}],
+          func: function (u) {
+            document.getElementById('replica-link')?.remove();
+            if (!u) return;
+            const a = document.createElement('a');
+            a.id = 'replica-link';
+            a.href = u;
+            a.textContent = 'link';
+            a.style.cssText = 'position:fixed;inset:0;display:block';
+            document.body.append(a);
+          },
+        });
+      })()`);
+    };
+    if (action.link !== undefined) await cover(action.link as string);
     // The middle of the page area (below the toolbar): a right-click there is a "page" context.
     await xinput.click(w.left + w.width / 2, w.top + w.height * 0.6, 3);
     await new Promise((r) => setTimeout(r, 500));
+    if (process.env.SHOT_DIR) {
+      // Writing a case: capture the open menu to see what it shows.
+      writeFileSync(join(process.env.SHOT_DIR, `menu-${Date.now()}.png`), await xinput.screenshot(0, 0, xinput.width, xinput.height));
+    }
     for (const k of action.keys as string[]) {
       await xinput.press(k);
       await new Promise((r) => setTimeout(r, 150));
     }
     await new Promise((r) => setTimeout(r, 500));
+    if (action.link !== undefined) await cover(null);
     return null;
   }
   if (action.op === 'setPolicy') {
