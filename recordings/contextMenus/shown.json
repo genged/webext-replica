@@ -1,0 +1,249 @@
+{
+  "case": "contextMenus/shown",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "enabled": false,
+          "id": "enabled",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "enabled"
+    },
+    {
+      "note": "created disabled",
+      "value": []
+    },
+    {
+      "args": [
+        "enabled",
+        {
+          "enabled": true
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated to enabled",
+      "value": [
+        "enabled"
+      ]
+    },
+    {
+      "args": [
+        "enabled",
+        {
+          "enabled": false
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated to disabled",
+      "value": []
+    },
+    {
+      "args": [
+        "enabled"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "id": "visible",
+          "title": "Zebra replica",
+          "visible": false
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "visible"
+    },
+    {
+      "note": "created hidden",
+      "value": []
+    },
+    {
+      "args": [
+        "visible",
+        {
+          "visible": true
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated to visible",
+      "value": [
+        "visible"
+      ]
+    },
+    {
+      "args": [
+        "visible",
+        {
+          "visible": false
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated to hidden",
+      "value": []
+    },
+    {
+      "args": [
+        "visible"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentUrlPatterns": [
+            "http://menu.test/*"
+          ],
+          "id": "doc",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "doc"
+    },
+    {
+      "note": "created for this page",
+      "value": [
+        "doc"
+      ]
+    },
+    {
+      "args": [
+        "doc",
+        {
+          "documentUrlPatterns": [
+            "http://other.test/*"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated to another page",
+      "value": []
+    },
+    {
+      "args": [
+        "doc",
+        {
+          "documentUrlPatterns": []
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated to no patterns",
+      "value": [
+        "doc"
+      ]
+    },
+    {
+      "args": [
+        "doc"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentUrlPatterns": [
+            "http://other.test/*",
+            "http://third.test/*"
+          ],
+          "id": "doc-other",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "doc-other"
+    },
+    {
+      "note": "created for other pages",
+      "value": []
+    },
+    {
+      "args": [
+        "doc-other",
+        {
+          "documentUrlPatterns": [
+            "http://other.test/*",
+            "*://menu.test/*"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated to include this page",
+      "value": [
+        "doc-other"
+      ]
+    },
+    {
+      "args": [
+        "doc-other"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "id": "target",
+          "targetUrlPatterns": [
+            "http://other.test/*"
+          ],
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "target"
+    },
+    {
+      "note": "created with a target pattern, clicked on the page",
+      "value": [
+        "target"
+      ]
+    },
+    {
+      "args": [
+        "target",
+        {
+          "targetUrlPatterns": [
+            "http://third.test/*"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated target pattern, clicked on the page",
+      "value": [
+        "target"
+      ]
+    }
+  ]
+}

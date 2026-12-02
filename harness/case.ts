@@ -125,7 +125,7 @@ export type HostAction =
   | { op: 'setPolicy'; values: Record<string, unknown> | null } // an administrator sets the extension's policy (storage.managed); null removes it
   | { op: 'keys'; keys: string } // real key presses (XTEST) in the focused window: 'Control+Shift+y'
   | { op: 'type'; text: string } // real key presses (XTEST) typing lowercase text, digits and spaces into what has focus
-  | { op: 'contextMenu'; keys: string[] } // a real right-click in the focused window's page, then keys in the menu
+  | { op: 'contextMenu'; keys: string[]; link?: string } // a real right-click in the focused window's page (on a link to `link`, if given), then keys in the menu
   | { op: 'clickNotification'; at: 'body' | { button: number } } // a real click on the notification popup
   | { op: 'notificationSettings'; choices: Array<'block' | 'allow'> }; // the popup's gear, then its inline settings, then Done
 

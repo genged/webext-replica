@@ -82,7 +82,7 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
         if (id !== undefined) clickNotification(b, id, action.at === 'body' ? undefined : action.at.button);
         await b.settle();
       } else if (action.op === 'contextMenu') {
-        contextMenuKeys(b, parts.menus, parts.strip, action.keys);
+        contextMenuKeys(b, parts.menus, parts.strip, action.keys, action.link !== undefined ? { linkUrl: action.link } : {});
         await b.settle();
       } else if (action.op === 'keys') {
         // Ctrl+L focuses the address bar; keys then go to it (omnibox/input).

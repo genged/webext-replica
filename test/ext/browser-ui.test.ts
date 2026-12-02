@@ -26,6 +26,38 @@ test('context menu clicks reach onClicked with the item and the tab', async () =
   ]);
 });
 
+test('clicking a menu item a user could not click throws', async () => {
+  const r = createReplica({ manifest });
+  await r.seed.window([{ url: 'https://a.test/' }]);
+  const clicks: unknown[] = [];
+  r.chrome.contextMenus.onClicked.addListener((info) => void clicks.push([info.menuItemId, info.linkUrl]));
+  const create = (props: object) => r.chrome.contextMenus.create({ title: 'x', ...props } as chrome.contextMenus.CreateProperties);
+  create({ id: 'disabled', enabled: false });
+  create({ id: 'hidden', visible: false });
+  create({ id: 'elsewhere', documentUrlPatterns: ['https://b.test/*'] });
+  create({ id: 'link', contexts: ['link'], targetUrlPatterns: ['https://l.test/*'] });
+  create({ id: 'page' });
+  create({ id: 'all', contexts: ['all'], targetUrlPatterns: ['https://nowhere.test/*'] });
+  create({ id: 'selection', contexts: ['selection'], documentUrlPatterns: ['https://b.test/*'] });
+  const click = (...args: Parameters<typeof r.user.clickMenuItem>) => r.user.clickMenuItem(...args);
+  await expect(click('disabled')).rejects.toThrow('menu item disabled is disabled (enabled: false)');
+  await expect(click('hidden')).rejects.toThrow('menu item hidden is hidden (visible: false)');
+  await expect(click('elsewhere')).rejects.toThrow("documentUrlPatterns that don't match the page https://a.test/");
+  await expect(click('link')).rejects.toThrow('has contexts ["link"], which a right-click on the page itself doesn\'t show');
+  await expect(click('link', { linkUrl: 'https://other.test/' })).rejects.toThrow("targetUrlPatterns that don't match the link https://other.test/");
+  await expect(click('page', { linkUrl: 'https://l.test/' })).rejects.toThrow('has contexts ["page"], which a right-click on a link doesn\'t show');
+  await expect(click('selection', { selectionText: 'hi' })).rejects.toThrow("documentUrlPatterns that don't match the page");
+  expect(clicks).toEqual([]);
+  // The same items once a user could click them.
+  await r.chrome.contextMenus.update('disabled', { enabled: true });
+  await r.chrome.contextMenus.update('hidden', { visible: true });
+  await r.chrome.contextMenus.update('elsewhere', { documentUrlPatterns: ['https://a.test/*'] });
+  for (const id of ['disabled', 'hidden', 'elsewhere', 'page', 'all']) await click(id);
+  await click('link', { linkUrl: 'https://l.test/x' });
+  await click('all', { linkUrl: 'https://l.test/x' });
+  expect(clicks).toEqual([['disabled', undefined], ['hidden', undefined], ['elsewhere', undefined], ['page', undefined], ['all', undefined], ['link', 'https://l.test/x'], ['all', 'https://l.test/x']]);
+});
+
 test('commands come from the manifest; pressing one fires onCommand', async () => {
   const r = createReplica({ manifest, allowUnverified: ['commands.onCommand'] });
   await r.seed.window([{ url: 'https://a.test/' }]);

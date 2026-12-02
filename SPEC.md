@@ -434,6 +434,15 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   incognito window is open and the extension is allowed in incognito; the recorder's
   extensions aren't, so Chrome answers `"1"` like any unknown store (`cookies/store-id`), and so
   does the replica. `storeId` itself is recorded with `"0"` and `""`.
+- **Context menus** are recorded for a right-click on a page and on a link, with one top-level
+  item (`contextMenus/shown`, `contextMenus/link`): `enabled`, `visible`, `documentUrlPatterns`,
+  `targetUrlPatterns` and the `page`, `link` and `all` contexts decide whether the item can be
+  picked, and `replica.user.clickMenuItem` throws when it can't. Not recorded, so not checked:
+  the other contexts (selection, image, editable, frame, the toolbar button…), for which
+  `clickMenuItem` trusts the test's `selectionText`, `srcUrl`, `mediaType` or `editable`; child
+  items' contexts; and the submenu Chrome puts the items under when an extension has several
+  top-level ones. What the menu looks like (a greyed-out item, separators, check marks) can't
+  be read back from Chrome: a recording only shows whether the item's letter picked it.
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
 - **User scripts** run inline code on explicit execution and on matching top-level navigations.
@@ -696,11 +705,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `contextMenus.create` | verified | contextMenus/click, contextMenus/items |  |
-| `contextMenus.onClicked` | verified | contextMenus/click | Fired by `replica.user.clickMenuItem`. |
-| `contextMenus.remove` | verified | contextMenus/items |  |
-| `contextMenus.removeAll` | verified | contextMenus/items |  |
-| `contextMenus.update` | verified | contextMenus/items |  |
+| `contextMenus.create` | verified | contextMenus/click, contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/shown |  |
+| `contextMenus.onClicked` | verified | contextMenus/click, contextMenus/link, contextMenus/shown | Fired by `replica.user.clickMenuItem`. |
+| `contextMenus.remove` | verified | contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/shown |  |
+| `contextMenus.removeAll` | verified | contextMenus/items, contextMenus/patterns |  |
+| `contextMenus.update` | verified | contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/shown |  |
 
 ### cookies
 
