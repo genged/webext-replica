@@ -1,6 +1,6 @@
 {
   "case": "declarativeNetRequest/regex",
-  "chrome": "158.0.8127.88",
+  "chrome": "158.0.8127.91",
   "trace": [
     {
       "args": [
