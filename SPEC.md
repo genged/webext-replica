@@ -291,6 +291,29 @@ same top-level worker script (`harness/worker-script.ts`).
   server is plain HTTP); the replica gives the site for them, which is not measured.
 - A page without a `<title>` shows its URL without a leading `www.` (`cookies/public-suffix`).
 
+**Partitioned cookies and cookie stores**
+- A cookie set with `partitionKey.topLevelSite` is a different cookie from the unpartitioned
+  one with the same name, and from the same name under another site; each overwrites (and
+  expires) only itself. The key is stored as a site: scheme and registrable domain, without
+  port or path. The cookie must be `secure`. `hasCrossSiteAncestor` defaults to `false` when
+  the URL is on the key's site and to `true` otherwise; `false` for another site's key is an
+  error, and with the URL's own site both values can exist side by side (`cookies/partitioned`).
+- No `partitionKey`, `{}` (except in `getAll`) and an empty `topLevelSite` all mean
+  unpartitioned cookies. `get` finds only the cookie in the partition asked for. `getAll`
+  without a key returns unpartitioned cookies only, with `{}` every cookie, and with a key
+  that partition's only (either `hasCrossSiteAncestor`, unless given).
+- `remove` with a key removes the partition's cookie **and the unpartitioned one**, and
+  without a key only the unpartitioned one. It removes every cookie with the name that the
+  URL matches, on any path, not just the one `get` would return. Its missing
+  `hasCrossSiteAncestor` means `true`, also for the URL's own site.
+- `get` and `set`'s result compare `topLevelSite` as written: `https://top.test/` or
+  `https://www.top.test` sets the cookie under `https://top.test` (onChanged shows it) but
+  `set` answers `null`, and `get` finds nothing. `getAll` and `remove` reduce it to the site.
+- `storeId` must be `"0"` or `""`; results repeat it as written (`""` stays `""`, while
+  `onChanged` says `"0"`). Anything else, `"1"` included, fails with
+  `Invalid cookie store id: "1".` An invalid URL is reported before the store, and the store
+  before an invalid partition key (`cookies/store-id`).
+
 **Ports (`runtime.connect`, `tabs.connect`)**
 - `connect()` returns the port at once. Messages posted before the far end exists are
   delivered, in order, once it does. With no `onConnect` listener on the other side, the
@@ -393,6 +416,10 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   the recorded Chrome's layout: the toolbar button is clicked through its shortcut, a menu item is
   chosen by its first letter, and a notification button by its place in the popup's
   bottom row (`notifications/click` checks each).
+- **Incognito's cookie store (`storeId: "1"`) isn't recorded.** It exists only while an
+  incognito window is open and the extension is allowed in incognito; the recorder's
+  extensions aren't, so Chrome answers `"1"` like any unknown store (`cookies/store-id`), and so
+  does the replica. `storeId` itself is recorded with `"0"` and `""`.
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
 - **User scripts** run inline code on explicit execution and on matching top-level navigations.
@@ -649,13 +676,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `cookies.get` | verified | cookies/basics |  |
-| `cookies.getAll` | verified | cookies/basics |  |
-| `cookies.getAllCookieStores` | verified | cookies/basics |  |
+| `cookies.get` | verified | cookies/basics, cookies/partitioned, cookies/store-id |  |
+| `cookies.getAll` | verified | cookies/basics, cookies/partitioned, cookies/store-id |  |
+| `cookies.getAllCookieStores` | verified | cookies/basics, cookies/store-id |  |
 | `cookies.getPartitionKey` | verified | cookies/partition-key, cookies/public-suffix | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
-| `cookies.onChanged` | verified | browsingData/basics, cookies/basics |  |
-| `cookies.remove` | verified | cookies/basics |  |
-| `cookies.set` | verified | cookies/basics, cookies/public-suffix |  |
+| `cookies.onChanged` | verified | browsingData/basics, cookies/basics, cookies/partitioned, cookies/store-id |  |
+| `cookies.remove` | verified | cookies/basics, cookies/partitioned, cookies/store-id |  |
+| `cookies.set` | verified | cookies/basics, cookies/partitioned, cookies/public-suffix, cookies/store-id |  |
 
 ### declarativeNetRequest
 

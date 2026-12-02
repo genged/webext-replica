@@ -819,19 +819,24 @@ export const behaviors = {
   "cookies.get": {
     "status": "verified",
     "cases": [
-      "cookies/basics"
+      "cookies/basics",
+      "cookies/partitioned",
+      "cookies/store-id"
     ]
   },
   "cookies.getAll": {
     "status": "verified",
     "cases": [
-      "cookies/basics"
+      "cookies/basics",
+      "cookies/partitioned",
+      "cookies/store-id"
     ]
   },
   "cookies.getAllCookieStores": {
     "status": "verified",
     "cases": [
-      "cookies/basics"
+      "cookies/basics",
+      "cookies/store-id"
     ]
   },
   "cookies.getPartitionKey": {
@@ -845,20 +850,26 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "browsingData/basics",
-      "cookies/basics"
+      "cookies/basics",
+      "cookies/partitioned",
+      "cookies/store-id"
     ]
   },
   "cookies.remove": {
     "status": "verified",
     "cases": [
-      "cookies/basics"
+      "cookies/basics",
+      "cookies/partitioned",
+      "cookies/store-id"
     ]
   },
   "cookies.set": {
     "status": "verified",
     "cases": [
       "cookies/basics",
-      "cookies/public-suffix"
+      "cookies/partitioned",
+      "cookies/public-suffix",
+      "cookies/store-id"
     ]
   },
   "declarativeNetRequest.getAvailableStaticRuleCount": {

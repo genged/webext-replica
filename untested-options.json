@@ -221,37 +221,17 @@
     "updateProperties.type=separator",
     "updateProperties.visible"
   ],
-  "cookies.get": [
-    "details.partitionKey",
-    "details.partitionKey.hasCrossSiteAncestor",
-    "details.partitionKey.topLevelSite",
-    "details.storeId"
-  ],
   "cookies.getAll": [
-    "details.partitionKey",
-    "details.partitionKey.hasCrossSiteAncestor",
-    "details.partitionKey.topLevelSite",
     "details.path",
     "details.secure",
-    "details.session",
-    "details.storeId"
+    "details.session"
   ],
   "cookies.getPartitionKey": [
     "details.documentId"
   ],
-  "cookies.remove": [
-    "details.partitionKey",
-    "details.partitionKey.hasCrossSiteAncestor",
-    "details.partitionKey.topLevelSite",
-    "details.storeId"
-  ],
   "cookies.set": [
-    "details.partitionKey",
-    "details.partitionKey.hasCrossSiteAncestor",
-    "details.partitionKey.topLevelSite",
     "details.sameSite=strict",
-    "details.sameSite=unspecified",
-    "details.storeId"
+    "details.sameSite=unspecified"
   ],
   "declarativeNetRequest.getMatchedRules": [
     "filter.minTimeStamp"
