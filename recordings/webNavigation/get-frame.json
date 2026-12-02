@@ -1,0 +1,262 @@
+{
+  "case": "webNavigation/get-frame",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://frame-next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://frame-next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://frame-next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://frame-next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "frameId": 7,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "frameId": 7
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "tabId": "$tab3"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc2"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "invalid"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "error": "Invalid documentId."
+    },
+    {
+      "args": [
+        {
+          "documentId": "invalid",
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "error": "Invalid documentId."
+    },
+    {
+      "args": [
+        {
+          "documentId": "abcdef0123456789abcdef0123456789"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc3"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "error": "Invalid documentId."
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "webNavigation.getFrame",
+      "error": "Either documentId or both tabId and frameId must be specified."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "error": "Either documentId or both tabId and frameId must be specified."
+    },
+    {
+      "args": [
+        {
+          "frameId": 0
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "error": "Either documentId or both tabId and frameId must be specified."
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "processId": "$process",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://frame-next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "processId": "$process",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://frame-next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "processId": "$process"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://frame-next.test/"
+      }
+    }
+  ]
+}

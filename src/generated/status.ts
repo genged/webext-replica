@@ -2292,7 +2292,9 @@ export const behaviors = {
   "scripting.executeScript": {
     "status": "verified",
     "cases": [
-      "scripting/execute"
+      "scripting/execute",
+      "scripting/inject-immediately",
+      "scripting/targets"
     ]
   },
   "scripting.getRegisteredContentScripts": {
@@ -2304,7 +2306,8 @@ export const behaviors = {
   "scripting.insertCSS": {
     "status": "verified",
     "cases": [
-      "scripting/execute"
+      "scripting/execute",
+      "scripting/targets"
     ]
   },
   "scripting.registerContentScripts": {
@@ -2316,7 +2319,8 @@ export const behaviors = {
   "scripting.removeCSS": {
     "status": "verified",
     "cases": [
-      "scripting/execute"
+      "scripting/execute",
+      "scripting/targets"
     ]
   },
   "scripting.unregisterContentScripts": {
@@ -3261,7 +3265,9 @@ export const behaviors = {
   "userScripts.execute": {
     "status": "verified",
     "cases": [
-      "userScripts/execute"
+      "userScripts/execute",
+      "userScripts/inject-immediately",
+      "userScripts/targets"
     ]
   },
   "userScripts.getScripts": {
@@ -3313,8 +3319,11 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "scripting/execute",
+      "scripting/targets",
       "userScripts/navigation",
-      "webNavigation/events"
+      "userScripts/targets",
+      "webNavigation/events",
+      "webNavigation/get-frame"
     ]
   },
   "webNavigation.onBeforeNavigate": {

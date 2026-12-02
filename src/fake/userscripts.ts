@@ -1,5 +1,6 @@
 /**
- * chrome.userScripts, measured by cases/userScripts/register (with "Allow User Scripts" on:
+ * chrome.userScripts, measured by cases/userScripts/register, userScripts/execute,
+ * userScripts/targets and userScripts/inject-immediately (with "Allow User Scripts" on:
  * BrowserOptions.userScriptsEnabled). Scripts given as `file` run the content script loader
  * registered for that path; inline code uses the document's user-script messaging context.
  */
@@ -8,6 +9,7 @@ import type { ContentDoc, UserScript } from './content.js';
 import { deliver, senderFor } from './runtime.js';
 import { openPort } from './ports.js';
 import { WORKER } from './context.js';
+import { documentLoaded, extensionFileExists, targetDocument, type InjectionTarget } from './scripting.js';
 
 /**
  * userScripts/execute: run user script code in a document's user script world and give its
@@ -94,12 +96,17 @@ export function createUserScriptsApi(b: Browser) {
       for (const id of f.ids) reg.delete(id);
       return undefined;
     }),
-    execute: b.api('userScripts', 'execute', async (inj: { target: { tabId: number; frameIds?: number[] }; js: Array<{ code?: string; file?: string }>; world?: string; worldId?: string }) => {
-      const t = b.tabs.get(inj.target.tabId);
-      if (!t) throw new Error(`No tab with id: ${inj.target.tabId}`);
+    execute: b.api('userScripts', 'execute', async (inj: { target: InjectionTarget; js: Array<{ code?: string; file?: string }>; world?: string; worldId?: string; injectImmediately?: boolean }) => {
+      // userScripts/targets: the sources, the world and the files are checked before the target.
       if (!inj.js?.length) throw new Error('User script must specify at least one js source.');
       for (const s of inj.js) if ((s.code === undefined) === (s.file === undefined)) throw new Error("User script must specify exactly one of 'code' or 'file' as a js source.");
-      const doc = b.content.docFor(t);
+      if (inj.worldId !== undefined && inj.world === 'MAIN') throw new Error('World ID can only be specified for USER_SCRIPT worlds.');
+      for (const s of inj.js) if (s.file !== undefined && !extensionFileExists(b, s.file)) throw new Error(`Could not load file: '${s.file}'.`);
+      // userScripts/targets: the same target rules as scripting.executeScript.
+      const target = targetDocument(b, inj.target);
+      if (!target) return [];
+      await documentLoaded(target.tab, inj.injectImmediately);
+      const doc = b.content.docFor(target.tab);
       let result: unknown = null;
       for (const s of inj.js) {
         try {

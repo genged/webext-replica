@@ -1,0 +1,1206 @@
+{
+  "case": "scripting/targets",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://page.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc2",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "No document with id $doc1 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc2",
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "No document with id $doc1 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Invalid document id invalid"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "abcdef0123456789abcdef0123456789"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "No document with id abcdef0123456789abcdef0123456789 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc2",
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "frameIds": [
+              0,
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "frameIds": [],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": false,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "documentIds": [
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc2"
+            ],
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Cannot specify both 'frameIds' and 'documentIds'."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "style.css"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "/style.css"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "content.js"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Could not load file 'content.js' for content script, content script style sheets can only be loaded from supported style sheet files such as .css files."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Could not load file: 'missing.css'."
+    },
+    {
+      "args": [
+        {
+          "files": [],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "At least one file must be specified."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Could not load file: 'missing.css'."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "content.js"
+          ],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Could not load file 'content.js' for content script, content script style sheets can only be loaded from supported style sheet files such as .css files."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Could not load file: 'missing.css'."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Could not load file: 'missing.css'."
+    },
+    {
+      "args": [
+        {
+          "files": [],
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "At least one file must be specified."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Could not load file: 'missing.css'."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "documentIds": [
+              "$doc2"
+            ],
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "origin": "USER",
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "origin": "AUTHOR",
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.insertCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No document with id $doc1 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc2",
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No document with id $doc1 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Invalid document id invalid"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "abcdef0123456789abcdef0123456789"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No document with id abcdef0123456789abcdef0123456789 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc2",
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "frameIds": [
+              0,
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "frameIds": [],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": false,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "documentIds": [
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "$doc2"
+            ],
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Cannot specify both 'frameIds' and 'documentIds'."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "style.css"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "/style.css"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "content.js"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Could not load file 'content.js' for content script, content script style sheets can only be loaded from supported style sheet files such as .css files."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "files": [],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "At least one file must be specified."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "content.js"
+          ],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Invalid document id invalid"
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "files": [],
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.css"
+          ],
+          "target": {
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "target": {
+            "allFrames": true,
+            "documentIds": [
+              "$doc2"
+            ],
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "origin": "USER",
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "css": "body { color: red }",
+          "origin": "AUTHOR",
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "frameIds": [],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "frameIds": [
+              0,
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "frameIds": [
+              0,
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "allFrames": false,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.js"
+          ],
+          "target": {
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.js"
+          ],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "missing.js"
+          ],
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "css": "p { color: blue }",
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.removeCSS",
+      "result": null
+    }
+  ]
+}

@@ -1,0 +1,708 @@
+{
+  "case": "userScripts/targets",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc1",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://us.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "frameId": 0,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "webNavigation.getFrame",
+      "result": {
+        "documentId": "$doc2",
+        "documentLifecycle": "active",
+        "errorOccurred": false,
+        "frameType": "outermost_frame",
+        "parentFrameId": -1,
+        "url": "http://us-next.test/"
+      }
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "No document with id $doc1 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "$doc2",
+              "$doc1"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "No document with id $doc1 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Invalid document id invalid"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "abcdef0123456789abcdef0123456789"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "No document with id abcdef0123456789abcdef0123456789 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "00000000000000000000000000000000"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Invalid document id 00000000000000000000000000000000"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "$doc2",
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "frameIds": [
+              0,
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "No frame with id 7 in tab with id $tab1"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "frameIds": [],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "frameIds": [
+              0,
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "allFrames": true,
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "allFrames": false,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "allFrames": true,
+            "documentIds": [
+              "$doc2"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "$doc2"
+            ],
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Cannot specify both 'frameIds' and 'documentIds'."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          },
+          "world": "USER_SCRIPT"
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          },
+          "worldId": "other"
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": "ran"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          },
+          "world": "MAIN",
+          "worldId": "other"
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "file": "content.js"
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "result": [
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "file": "missing.js"
+            }
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "file": "missing.js"
+            }
+          ],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "file": "missing.js"
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "file": "missing.js"
+            }
+          ],
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "allFrames": true,
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "documentIds": [
+              "invalid"
+            ],
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "No tab with id: $tab2"
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "file": "missing.js"
+            }
+          ],
+          "target": {
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "allFrames": true,
+            "documentIds": [
+              "$doc2"
+            ],
+            "frameIds": [
+              0
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "Cannot specify 'allFrames' if either 'frameIds' or 'documentIds' is specified."
+    },
+    {
+      "args": [
+        {
+          "js": [
+            {
+              "code": "\"ran\""
+            }
+          ],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          },
+          "world": "MAIN",
+          "worldId": "other"
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [
+        {
+          "js": [],
+          "target": {
+            "tabId": "$tab2"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "User script must specify at least one js source."
+    },
+    {
+      "args": [
+        {
+          "js": [],
+          "target": {
+            "frameIds": [
+              7
+            ],
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "userScripts.execute",
+      "error": "User script must specify at least one js source."
+    }
+  ]
+}

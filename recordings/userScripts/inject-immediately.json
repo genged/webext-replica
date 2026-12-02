@@ -1,0 +1,48 @@
+{
+  "case": "userScripts/inject-immediately",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "injected",
+      "value": {
+        "beforeDOMContentLoaded": true,
+        "injectImmediately": true,
+        "result": [
+          {
+            "documentId": "$doc1",
+            "frameId": 0,
+            "result": "ran"
+          }
+        ]
+      }
+    },
+    {
+      "note": "injected",
+      "value": {
+        "beforeDOMContentLoaded": false,
+        "injectImmediately": false,
+        "result": [
+          {
+            "documentId": "$doc2",
+            "frameId": 0,
+            "result": "ran"
+          }
+        ]
+      }
+    },
+    {
+      "note": "injected",
+      "value": {
+        "beforeDOMContentLoaded": false,
+        "injectImmediately": null,
+        "result": [
+          {
+            "documentId": "$doc3",
+            "frameId": 0,
+            "result": "ran"
+          }
+        ]
+      }
+    }
+  ]
+}

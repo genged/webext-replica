@@ -207,7 +207,7 @@ export class TabStrip {
     }
     if (kind !== 'reload') t.pendingUrl = url;
     t.status = 'loading';
-    const token = (t.loading = { url, reload: kind === 'reload' });
+    const token: NonNullable<TabState['loading']> = (t.loading = { url, reload: kind === 'reload' });
     const transition = kind === 'reload' ? 'reload' : 'link';
     this.b.network(() => {
       if (t.loading !== token || !this.b.tabs.has(t.id)) return;
@@ -237,6 +237,7 @@ export class TabStrip {
       if (failure) nav('onErrorOccurred', { documentId: t.documentId, error: failure });
       else nav('onCommitted', { documentId: t.documentId, transitionQualifiers: [], transitionType: transition });
       t.url = url;
+      token.committed = true;
       if (!failure) for (const hook of this.b.commitHooks) hook(t);
       delete t.pendingUrl;
       t.title = defaultTitle(url);
@@ -267,6 +268,8 @@ export class TabStrip {
         }
         this.ev('tabs.onUpdated', t.id, { status: 'complete' }, this.toTab(t));
         if (!t.navError) this.b.content.inject(t, 'complete');
+        // scripting/inject-immediately: injections that waited for the document run after it has parsed.
+        for (const run of token.idle ?? []) run();
         if (!t.navError) faviconRequest(this.b, t);
       });
     });

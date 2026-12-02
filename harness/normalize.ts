@@ -233,8 +233,8 @@ function normValue(v: Json, ids: IdMap, kind: Kind = 'none', ns = ''): Json {
       out[k] = ids.doc(x);
       continue;
     }
-    // scripting/execute: only replace IDs previously observed from Chrome.
-    if (ns === 'scripting' && k === 'documentIds' && Array.isArray(x)) {
+    // scripting/execute, userScripts/targets: only replace IDs previously observed from Chrome.
+    if ((ns === 'scripting' || ns === 'userScripts') && k === 'documentIds' && Array.isArray(x)) {
       out[k] = x.map((id) => typeof id === 'string' ? ids.knownDoc(id) : id);
       continue;
     }

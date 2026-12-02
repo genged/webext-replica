@@ -49,7 +49,11 @@ export interface TabState {
   /** Language tabs.detectLanguage reports ('und' when the page has no text). */
   language?: string;
   /** Load in progress: commits on the next network task. */
-  loading?: { url: string; reload: boolean };
+  /**
+   * The load in progress. `committed`: its document replaced the old one. `idle`: injections
+   * waiting for that document to finish loading (scripting/inject-immediately).
+   */
+  loading?: { url: string; reload: boolean; committed?: boolean; idle?: Array<() => void> };
 }
 
 export interface WindowState {
