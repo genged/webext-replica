@@ -174,7 +174,7 @@ ManifestV2Error: chrome.tabs.executeScript is a Manifest V2 API. Chrome removed 
 ## Unverified behavior fails loudly
 
 ```
-✗ chrome.action.onClicked is not verified in webext-replica (Chrome 158.0.8127.91)
+✗ chrome.action.onClicked is not verified in webext-replica (Chrome 158.0.8127.107)
   Status: unverified — see SPEC.md#action.onClicked
   Allow with: replica({ allowUnverified: ['action.onClicked'] })
 ```
@@ -205,14 +205,14 @@ npx webext-replica report src
 ```
 
 ```
-  ✓ chrome.tabs.query            verified (Chrome 158.0.8127.91)  src/background.ts
-  ✓ chrome.storage.local.set     verified (Chrome 158.0.8127.91)  src/background.ts
+  ✓ chrome.tabs.query            verified (Chrome 158.0.8127.107)  src/background.ts
+  ✓ chrome.storage.local.set     verified (Chrome 158.0.8127.107)  src/background.ts
   ~ chrome.action.onClicked      unverified                       src/background.ts
 ```
 
 ## What's covered
 
-Release 0.1 is verified against **Chrome for Testing 158.0.8127.91**:
+Release 0.1 is verified against **Chrome for Testing 158.0.8127.107**:
 
 - **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload,
   sendMessage, and every tab-strip event. Includes pinned regions, multi-selection,
