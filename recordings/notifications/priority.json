@@ -1,0 +1,398 @@
+{
+  "case": "notifications/priority",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        "p-3",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": -3,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "p-3"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "p-2",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": -2,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "p-2"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "p-1",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": -1,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "p-1"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "p0",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": 0,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "p0"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "p0",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "p0": true
+      }
+    },
+    {
+      "args": [
+        "p1",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": 1,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "p1"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "p1",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "p1": true
+      }
+    },
+    {
+      "args": [
+        "p2",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": 2,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "p2"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "p2",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "p2": true
+      }
+    },
+    {
+      "args": [
+        "p3",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": 3,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "p3"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "p3",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "p3": true
+      }
+    },
+    {
+      "args": [
+        "fraction",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": 0.5,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'priority': Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        "u",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "u"
+    },
+    {
+      "args": [
+        "u",
+        {
+          "priority": -3
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "u": true
+      }
+    },
+    {
+      "args": [
+        "u",
+        {
+          "priority": -2
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "u": true
+      }
+    },
+    {
+      "args": [
+        "u",
+        {
+          "priority": -1
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "u": true
+      }
+    },
+    {
+      "args": [
+        "u",
+        {
+          "priority": 0
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "u": true
+      }
+    },
+    {
+      "args": [
+        "u",
+        {
+          "priority": 1
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "u": true
+      }
+    },
+    {
+      "args": [
+        "u",
+        {
+          "priority": 2
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "u": true
+      }
+    },
+    {
+      "args": [
+        "u",
+        {
+          "priority": 3
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "u": true
+      }
+    },
+    {
+      "args": [
+        "high",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "priority": 2,
+          "title": "Priority",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "high"
+    },
+    {
+      "args": [
+        "high",
+        {
+          "title": "still high"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [
+        "high",
+        {
+          "priority": -1
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "high": true,
+        "u": true
+      }
+    },
+    {
+      "args": [
+        "missing",
+        {
+          "priority": -1
+        }
+      ],
+      "call": "notifications.update",
+      "events": [
+        {
+          "args": [
+            "high",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "u",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": false
+    }
+  ]
+}

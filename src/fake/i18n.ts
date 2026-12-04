@@ -70,8 +70,10 @@ export function createI18nApi(b: Browser) {
     getMessage: b.api(
       'i18n',
       'getMessage',
-      (name: string, substitutions?: unknown) => {
-        const subs = substitutions === undefined ? [] : Array.isArray(substitutions) ? substitutions.map(String) : [String(substitutions)];
+      (name: string, substitutions?: unknown, options?: { escapeLt?: boolean }) => {
+        // i18n/escape-lt: a substitution is a string or a list (whose items are made strings);
+        // any other value, like a number or an object, substitutes nothing.
+        const subs = Array.isArray(substitutions) ? substitutions.map(String) : typeof substitutions === 'string' ? [substitutions] : [];
         // i18n/messages: more than nine substitutions returns undefined.
         if (subs.length > 9) return undefined;
         const pre = predefined(name);
@@ -81,7 +83,9 @@ export function createI18nApi(b: Browser) {
         const placeholders = Object.fromEntries(Object.entries(m.placeholders ?? {}).map(([k, v]) => [k.toLowerCase(), v.content]));
         // $NAME$ placeholders expand to their content, then $1..$9 and $$ apply to the whole.
         const expanded = m.message.replace(/\$([A-Za-z0-9_@]+)\$/g, (whole, p: string) => placeholders[p.toLowerCase()] ?? whole);
-        return substitute(expanded, subs);
+        // i18n/escape-lt: escapeLt turns "<" into "&lt;" in the message and in what its
+        // placeholders hold, but not in the substitutions.
+        return substitute(options?.escapeLt ? expanded.replace(/</g, '&lt;') : expanded, subs);
       },
       { sync: true },
     ),

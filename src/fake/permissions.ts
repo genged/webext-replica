@@ -1,5 +1,5 @@
 /** chrome.permissions and the user's answer to a permission prompt. Verified by cases/permissions/basics. */
-import { isOrigin, isValidPattern, type Browser } from './browser.js';
+import { isOrigin, isValidPattern, matchPattern, type Browser, type TabState } from './browser.js';
 import { knownPermissions } from '../generated/type-data.js';
 
 export class PermissionPrompt {
@@ -50,6 +50,28 @@ const byChromeOrder = (a: string, b: string) => {
   return a.localeCompare(b);
 };
 
+/** A match pattern with any path: what it says about sites. */
+const siteOf = (pattern: string) => (pattern === '<all_urls>' ? pattern : pattern.replace(/^([^:]+:\/\/[^/]*)\/.*$/, '$1/*'));
+
+/** Whether two match patterns can match the same site (paths aside). */
+function patternsOverlap(x: string, y: string): boolean {
+  if (x === '<all_urls>' || y === '<all_urls>') return true;
+  const parse = (p: string) => /^([^:]+):\/\/([^/]*)\//.exec(p);
+  const [mx, my] = [parse(x), parse(y)];
+  if (!mx || !my) return false;
+  const web = (scheme: string) => ['http', 'https', 'ws', 'wss'].includes(scheme);
+  const schemes = mx[1] === my[1] || (mx[1] === '*' && web(my[1])) || (my[1] === '*' && web(mx[1]));
+  const within = (host: string, base: string) => host === base || host.endsWith('.' + base);
+  const hosts = (h: string, k: string): boolean => {
+    if (h === '*' || k === '*') return true;
+    if (h.startsWith('*.') && k.startsWith('*.')) return within(h.slice(2), k.slice(2)) || within(k.slice(2), h.slice(2));
+    if (h.startsWith('*.')) return within(k, h.slice(2));
+    if (k.startsWith('*.')) return within(h, k.slice(2));
+    return h === k;
+  };
+  return schemes && hosts(mx[2], my[2]);
+}
+
 export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
   const api = b.api.bind(b);
   const check = (req: chrome.permissions.Permissions) => {
@@ -70,6 +92,42 @@ export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
     for (const cs of (b.manifest.content_scripts as Array<{ matches?: string[] }> | undefined) ?? []) for (const m of cs.matches ?? []) out.add(m);
     return out;
   };
+  interface HostAccessRequest {
+    tabId?: number;
+    documentId?: string;
+    pattern?: string;
+  }
+  /** The tab a host access request names, by exactly one of tabId and documentId (host-access-requests). */
+  const requestTab = (req: HostAccessRequest): TabState => {
+    if ((req.tabId === undefined) === (req.documentId === undefined)) throw new Error("Must specify either 'documentId' or 'tabId'.");
+    if (req.tabId !== undefined) return b.strip.tab(req.tabId);
+    const tab = [...b.tabs.values()].find((t) => t.documentId === req.documentId);
+    if (!tab) throw new Error(`No document with ID '${req.documentId}'.`);
+    return tab;
+  };
+  const originOf = (url: string) => {
+    try {
+      return new URL(url).origin;
+    } catch {
+      return url;
+    }
+  };
+  /**
+   * A tab's request state. host-access-requests: it ends (the request, and the rate limit's
+   * memory) when the tab goes to another site, or when the extension gets access to the
+   * site while a request is open; a new page on the same site keeps it.
+   */
+  const requestState = (tab: TabState, create: boolean) => {
+    let state = b.hostAccessRequests.get(tab.id);
+    if (state && (state.origin !== originOf(tab.url) || (state.request && b.hasHostAccess(tab.url)))) {
+      b.hostAccessRequests.delete(tab.id);
+      state = undefined;
+    }
+    if (!state && create) b.hostAccessRequests.set(tab.id, (state = { origin: originOf(tab.url) }));
+    return state;
+  };
+  /** host-access-requests: an extension changes its request in a tab at most once a second. */
+  const throttled = (state: { changed?: number }) => state.changed !== undefined && b.now - state.changed < 1000;
   return {
     // permissions/basics: names sorted; origins include content_scripts match patterns.
     getAll: api('permissions', 'getAll', () => ({ origins: [...allOrigins()].sort(), permissions: [...b.granted].sort(byChromeOrder) })),
@@ -102,18 +160,50 @@ export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
       revoke(b, req);
       return true;
     }),
-    // permissions/host-access
-    addHostAccessRequest: api('permissions', 'addHostAccessRequest', (req: { tabId?: number; documentId?: string; pattern?: string }) => {
-      if (req.tabId === undefined && req.documentId === undefined) throw new Error("Must specify either 'documentId' or 'tabId'.");
-      const tab = req.tabId !== undefined ? b.strip.tab(req.tabId) : undefined;
-      if (tab && b.hasHostAccess(tab.url)) throw new Error('Extension cannot add a host access request for a host it already has access to.');
-      if (tab) b.hostAccessRequests.add(tab.id);
+    // permissions/host-access, host-access-requests, host-access-minimal
+    addHostAccessRequest: api('permissions', 'addHostAccessRequest', (req: HostAccessRequest) => {
+      const tab = requestTab(req);
+      if (req.pattern !== undefined && !isValidPattern(req.pattern)) throw new Error("Extension cannot add a request with an invalid value for 'pattern'.");
+      const required = (b.manifest.host_permissions as string[] | undefined) ?? [];
+      const optional = (b.manifest.optional_host_permissions as string[] | undefined) ?? [];
+      if (!required.length && !optional.length) {
+        // Not recorded (both recorder extensions ask for hosts): the error is Chromium's
+        // kExtensionHasNoHostPermissionsError.
+        b.gateOption('permissions.addHostAccessRequest:noHostPermissions', 'A request from an extension whose manifest has no host permissions is not recorded.');
+        throw new Error('Extension cannot add a host access request when it does not have any host permissions.');
+      }
+      if (b.hasHostAccess(tab.url)) throw new Error('Extension cannot add a host access request for a host it already has access to.');
+      if (req.pattern !== undefined && ![...required, ...optional].some((h) => patternsOverlap(h, req.pattern!))) {
+        throw new Error('Extension cannot add a host access request with a pattern that does match any of its host permissions.');
+      }
+      // host-access-minimal: on a site the manifest doesn't ask for, the call resolves but
+      // there is no request (removing it says it doesn't exist).
+      if (![...required, ...optional].some((h) => matchPattern(h, tab.url))) return undefined;
+      const state = requestState(tab, true)!;
+      // host-access-requests: a pattern that doesn't match the tab's site is accepted too, and
+      // takes away the request that was there.
+      if (req.pattern !== undefined && !matchPattern(siteOf(req.pattern), tab.url)) {
+        delete state.request;
+        return undefined;
+      }
+      if (throttled(state)) throw new Error('Extension cannot add a host access request due to rate limiting.');
+      state.changed = b.now;
+      // Adding again replaces the request, and its pattern.
+      state.request = req.pattern === undefined ? {} : { pattern: req.pattern };
       return undefined;
     }),
-    removeHostAccessRequest: api('permissions', 'removeHostAccessRequest', (req: { tabId?: number; documentId?: string; pattern?: string }) => {
-      if (req.tabId === undefined && req.documentId === undefined) throw new Error("Must specify either 'documentId' or 'tabId'.");
-      const tab = req.tabId !== undefined ? b.strip.tab(req.tabId) : undefined;
-      if (!tab || !b.hostAccessRequests.delete(tab.id)) throw new Error("Extension cannot remove a host access request that doesn't exist.");
+    removeHostAccessRequest: api('permissions', 'removeHostAccessRequest', (req: HostAccessRequest) => {
+      const tab = requestTab(req);
+      if (req.pattern !== undefined && !isValidPattern(req.pattern)) throw new Error("Extension cannot remove a request with an invalid value for 'pattern'.");
+      const state = requestState(tab, false);
+      // host-access-requests: without a pattern any request is removed; with one, only a
+      // request made with exactly that pattern. A missing request is reported before the rate limit.
+      if (!state?.request || (req.pattern !== undefined && state.request.pattern !== req.pattern)) {
+        throw new Error("Extension cannot remove a host access request that doesn't exist.");
+      }
+      if (throttled(state)) throw new Error('Extension cannot remove a host access request due to rate limiting.');
+      state.changed = b.now;
+      delete state.request;
       return undefined;
     }),
     onAdded: b.event('permissions.onAdded'),

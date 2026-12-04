@@ -1,0 +1,415 @@
+{
+  "case": "runtime/get-views",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "one page in a tab",
+      "value": [
+        {
+          "filter": null,
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {},
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "type": "tab"
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "type": "popup"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "type": "nope"
+          },
+          "views": {
+            "error": "Error in invocation of extension.getViews(optional object fetchProperties): Error at parameter 'fetchProperties': Error at property 'type': Value must be one of popup, tab."
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$pageTab"
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$otherTab"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$noTab"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": -1
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "windowId": "$pageWindow"
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "windowId": "$otherWindow"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "windowId": "$noWindow"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "windowId": -1
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "windowId": -2
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$pageTab",
+            "type": "tab",
+            "windowId": "$pageWindow"
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$pageTab",
+            "type": "popup"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$otherTab",
+            "type": "tab"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "type": "tab",
+            "windowId": "$otherWindow"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$pageTab",
+            "windowId": "$otherWindow"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "1"
+          },
+          "views": {
+            "error": "Error in invocation of extension.getViews(optional object fetchProperties): Error at parameter 'fetchProperties': Error at property 'tabId': Invalid type: expected integer, found string."
+          }
+        },
+        {
+          "filter": {
+            "tab": 1
+          },
+          "views": {
+            "error": "Error in invocation of extension.getViews(optional object fetchProperties): Error at parameter 'fetchProperties': Unexpected property: 'tab'."
+          }
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "popup": "options.html"
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "action.openPopup",
+      "result": null
+    },
+    {
+      "note": "with a popup open",
+      "value": [
+        {
+          "filter": null,
+          "views": {
+            "count": 2,
+            "self": true
+          }
+        },
+        {
+          "filter": {},
+          "views": {
+            "count": 2,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "type": "tab"
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "type": "popup"
+          },
+          "views": {
+            "count": 1,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "type": "nope"
+          },
+          "views": {
+            "error": "Error in invocation of extension.getViews(optional object fetchProperties): Error at parameter 'fetchProperties': Error at property 'type': Value must be one of popup, tab."
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$pageTab"
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$otherTab"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$noTab"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": -1
+          },
+          "views": {
+            "count": 2,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "windowId": "$pageWindow"
+          },
+          "views": {
+            "count": 2,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "windowId": "$otherWindow"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "windowId": "$noWindow"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "windowId": -1
+          },
+          "views": {
+            "count": 2,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "windowId": -2
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$pageTab",
+            "type": "tab",
+            "windowId": "$pageWindow"
+          },
+          "views": {
+            "count": 1,
+            "self": true
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$pageTab",
+            "type": "popup"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$otherTab",
+            "type": "tab"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "type": "tab",
+            "windowId": "$otherWindow"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "$pageTab",
+            "windowId": "$otherWindow"
+          },
+          "views": {
+            "count": 0,
+            "self": false
+          }
+        },
+        {
+          "filter": {
+            "tabId": "1"
+          },
+          "views": {
+            "error": "Error in invocation of extension.getViews(optional object fetchProperties): Error at parameter 'fetchProperties': Error at property 'tabId': Invalid type: expected integer, found string."
+          }
+        },
+        {
+          "filter": {
+            "tab": 1
+          },
+          "views": {
+            "error": "Error in invocation of extension.getViews(optional object fetchProperties): Error at parameter 'fetchProperties': Unexpected property: 'tab'."
+          }
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "popup": ""
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    }
+  ]
+}

@@ -377,10 +377,50 @@ same top-level worker script (`harness/worker-script.ts`).
   (Chrome 153 resolved `true`). A due or past alarm fires on a later task, not inside `create()`. An
   alarm without `when`, `delayInMinutes` or `periodInMinutes` rejects with `Must set at
   least one of when, delayInMinutes, or periodInMinutes.` Unpacked extensions may use
-  delays under 30 seconds (`alarms/*`).
+  delays under 30 seconds (`alarms/*`). The name is the first argument or `alarmInfo.name`:
+  giving both, even the same or an empty one, rejects with `Cannot set alarm name in both
+  separate argument and object form.` (`alarms/name-in-info`).
 - A notification missing its icon or message, a `list` without items, or out-of-range
   `progress` still resolves with its ID, but it is never shown or listed. Generated IDs are
   UUIDs. `clear()` fires `onClosed` with `byUser: false` (`notifications/lifecycle`).
+- What a notification's type allows is the same on `create` and `update`: a `priority` below
+  0 (Chrome's docs say -2 and -1 "result in an error" on Windows, Linux and Mac), a picture
+  on anything but an `image`, `progress` on anything but a `progress` (or outside 0–100), and
+  items on anything but a `list`. `create` then resolves with the ID and shows nothing;
+  `update` resolves `false` and changes nothing, not even the `type` given in the same call.
+  A priority above 2 is accepted. An empty `items` list counts as no items. An `image`
+  notification needs its picture on `create`; a `progress` one doesn't need `progress`.
+  `update` may change the type without bringing what `create` requires for it
+  (`notifications/priority`, `notifications/update-fields`). `getAll()` lists IDs in sorted order.
+- Chrome loads a notification's images first: `iconUrl`, `imageUrl`, `appIconMaskUrl` and each
+  button's `iconUrl`. A file that isn't in the extension, one that isn't an image, or a `data:`
+  URL that isn't one rejects `create` and `update` with `Unable to download all specified
+  images.`, even an `update` of a notification that doesn't exist. An empty URL is no image.
+  The replica checks files when it knows the extension's folder (`extensionRoot`)
+  (`notifications/image-urls`).
+- `action.openPopup({windowId})` needs that window to exist (`No window with id: N.`) and to
+  have the focus (`Cannot show popup for an inactive window. …`), whether or not its tab has
+  a popup; then its active tab needs one. `WINDOW_ID_CURRENT` works, -1 is no window
+  (`action/open-popup-window`).
+- `i18n.getMessage(name, substitutions, {escapeLt: true})` writes `<` as `&lt;` in the message
+  and in what its `$PLACEHOLDERS$` hold, but not in the substitutions (Chrome's docs say "not
+  in the placeholders"). A substitution that is neither a string nor a list (a number, an
+  object) substitutes nothing (`i18n/escape-lt`).
+- Host access requests (`permissions.addHostAccessRequest`): exactly one of `tabId` and
+  `documentId`, and either finds the tab's one request. Removing with a `pattern` needs the
+  very pattern the request was made with (not one that matches the same site, and not when
+  it was made without); removing without a pattern removes any. Adding again replaces the
+  request and its pattern. An extension can change its request in a tab once a second: sooner
+  rejects with `… due to rate limiting.`, though a request that isn't there is reported
+  first. A pattern has to overlap the manifest's host permissions; one that doesn't match the
+  tab's site resolves, and drops the request that was there. On a site the manifest doesn't
+  ask for, adding resolves and there is no request. A request stays while the tab stays on
+  the site, and ends (with the rate limit's memory) when it goes to another site or the user
+  gives the extension access (`permissions/host-access-requests`, `permissions/host-access-minimal`).
+- `extension.getViews(fetchProperties)`, from an extension page: `type`, `tabId` and
+  `windowId` each narrow the list, and a view has to pass all three. An open popup is a
+  `popup` view of its window, with no tab. -1 means any tab or any window, and
+  `WINDOW_ID_CURRENT` (-2) matched nothing (`runtime/get-views`).
 - `chrome.action`: per-tab values override global ones, and clearing a per-tab value falls
   back to the global one. The title defaults to the manifest's `default_title`. `disable()`
   applies to every tab without its own setting. `getUserSettings()` reports
@@ -493,6 +533,16 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   run that could not be kept showed a second tab on the same host getting `onZoomChange` and
   the new factor too. `tabs/zoom-modes` uses one tab. A shared tab group can't be recorded:
   sharing needs a signed-in profile, so `shared: true` is recorded only as matching nothing.
+- **Notifications, popups and host access requests:** an image on the web is recorded
+  once, loading (`notifications/image-urls`); the replica can't know what a web address
+  serves, so it takes every one to load. Notification bitmaps (`iconBitmap` and the like)
+  aren't recorded. Nothing is recorded about `action.openPopup` while a popup is already
+  open: under the recorder's X server (no window manager) the popup takes the focus from
+  every browser window and a second popup can open beside the first, which a desktop
+  wouldn't show. A host access request from an extension whose manifest has no host
+  permissions isn't recorded (both recorder extensions have some): the replica throws
+  `UnverifiedError` there. Nor is what Chrome shows the user for a request, or the user
+  dismissing it.
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
 - **User scripts** run inline code on explicit execution and on matching top-level navigations.
@@ -600,12 +650,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.isEnabled` | verified | action/badge-title-popup |  |
 | `action.onClicked` | verified | commands/press |  |
 | `action.onUserSettingsChanged` | verified | action/user-settings |  |
-| `action.openPopup` | verified | action/icon-popup, runtime/get-contexts-filters |  |
+| `action.openPopup` | verified | action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
 | `action.setBadgeBackgroundColor` | verified | action/badge-title-popup |  |
 | `action.setBadgeText` | verified | action/badge-title-popup |  |
 | `action.setBadgeTextColor` | verified | action/badge-title-popup |  |
 | `action.setIcon` | verified | action/icon-popup |  |
-| `action.setPopup` | verified | action/badge-title-popup, action/icon-popup, runtime/get-contexts-filters |  |
+| `action.setPopup` | verified | action/badge-title-popup, action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
 | `action.setTitle` | verified | action/badge-title-popup |  |
 
 ### alarms
@@ -614,10 +664,10 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `alarms.clear` | verified | alarms/create-get-clear, alarms/fire, alarms/validation |  |
-| `alarms.clearAll` | verified | alarms/create-get-clear, alarms/validation, worker/restart-state |  |
-| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/validation, worker/restart-state |  |
-| `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/validation, worker/restart-state |  |
+| `alarms.clear` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation |  |
+| `alarms.clearAll` | verified | alarms/create-get-clear, alarms/name-in-info, alarms/validation, worker/restart-state |  |
+| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, worker/restart-state |  |
+| `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, worker/restart-state |  |
 | `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/disable-enable |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
@@ -828,7 +878,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `extension.getBackgroundPage` | verified | runtime/page-only |  |
-| `extension.getViews` | verified | runtime/page-only |  |
+| `extension.getViews` | verified | runtime/get-views, runtime/page-only |  |
 | `extension.isAllowedFileSchemeAccess` | verified | runtime/extension |  |
 | `extension.isAllowedIncognitoAccess` | verified | runtime/extension |  |
 | `extension.setUpdateUrlData` | verified | runtime/extension |  |
@@ -856,7 +906,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `i18n.detectLanguage` | unsupported | — | Runs Chrome's language-detection model on the text; the replica can't reproduce the model's answers. |
 | `i18n.getAcceptLanguages` | verified | i18n/messages |  |
-| `i18n.getMessage` | verified | i18n/messages |  |
+| `i18n.getMessage` | verified | i18n/escape-lt, i18n/messages |  |
 | `i18n.getUILanguage` | verified | i18n/messages |  |
 
 ### identity
@@ -914,15 +964,15 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `notifications.clear` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
-| `notifications.create` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
-| `notifications.getAll` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
+| `notifications.create` | verified | notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
+| `notifications.getAll` | verified | notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
 | `notifications.getPermissionLevel` | verified | notifications/lifecycle, notifications/settings |  |
 | `notifications.onButtonClicked` | verified | notifications/click |  |
 | `notifications.onClicked` | verified | notifications/click |  |
-| `notifications.onClosed` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
+| `notifications.onClosed` | verified | notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
 | `notifications.onPermissionLevelChanged` | verified | notifications/settings | Fires when the user changes the extension's notification permission in Chrome's settings. |
 | `notifications.onShowSettings` | unsupported | — | Chrome doesn't fire it: the popup's gear opens inline settings instead (notifications/settings records that path). |
-| `notifications.update` | verified | notifications/lifecycle |  |
+| `notifications.update` | verified | notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/update-fields |  |
 
 ### offscreen
 
@@ -955,13 +1005,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `permissions.addHostAccessRequest` | verified | permissions/host-access |  |
+| `permissions.addHostAccessRequest` | verified | permissions/host-access, permissions/host-access-minimal, permissions/host-access-requests |  |
 | `permissions.contains` | verified | permissions/basics, permissions/user-grant |  |
 | `permissions.getAll` | verified | permissions/basics, permissions/user-grant |  |
 | `permissions.onAdded` | verified | permissions/user-grant |  |
 | `permissions.onRemoved` | verified | permissions/user-grant |  |
 | `permissions.remove` | verified | permissions/basics, permissions/user-grant |  |
-| `permissions.removeHostAccessRequest` | verified | permissions/host-access |  |
+| `permissions.removeHostAccessRequest` | verified | permissions/host-access, permissions/host-access-minimal, permissions/host-access-requests |  |
 | `permissions.request` | verified | permissions/basics |  |
 
 ### privacy
@@ -1078,7 +1128,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.getManifest` | verified | runtime/manifest |  |
 | `runtime.getPackageDirectoryEntry` | verified | runtime/page-only |  |
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
-| `runtime.getURL` | verified | runtime/manifest, tabs/validation |  |
+| `runtime.getURL` | verified | notifications/image-urls, runtime/manifest, tabs/validation |  |
 | `runtime.getVersion` | verified | runtime/misc |  |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — | Deprecated; fires when a Chrome update is pending. |
 | `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |

@@ -97,6 +97,12 @@ const server = createServer((req, res) => {
       return;
     }
   }
+  // cases/notifications/image-urls: an image on the web (a 1x1 PNG).
+  if ((req.headers.host ?? '').startsWith('images.test')) {
+    res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'no-store' });
+    res.end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
+    return;
+  }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
   // cases/*/inject-immediately: a page that commits at once and takes a second to finish
   // parsing. (The padding gets Chrome past the bytes it buffers before it commits a page.)

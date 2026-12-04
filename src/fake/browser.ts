@@ -178,8 +178,11 @@ export class Browser {
   /** runtime.getContexts' contextId for the service worker. */
   workerContextId = crypto.randomUUID();
   uninstallUrl = '';
-  /** permissions.addHostAccessRequest entries: tab IDs. */
-  readonly hostAccessRequests = new Set<number>();
+  /**
+   * permissions.addHostAccessRequest state, by tab ID: the site it is for, the request (with
+   * its pattern, if it has one) and when the extension last changed it (permissions.ts).
+   */
+  readonly hostAccessRequests = new Map<number, { origin: string; request?: { pattern?: string }; changed?: number }>();
   /** Extension pages shown in a tab: context -> the tab and document (their sender carries them). */
   readonly pageTabs = new Map<string, { tabId: number; documentId: string }>();
   /** Loaders for extension pages by path (offscreen documents), like content script loaders. */

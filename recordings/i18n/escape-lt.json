@@ -1,0 +1,491 @@
+{
+  "case": "i18n/escape-lt",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        "lt_plain",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a &lt; b, &lt;b>bold&lt;/b> & <x>"
+    },
+    {
+      "args": [
+        "lt_plain",
+        "<x>",
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a &lt; b, &lt;b>bold&lt;/b> & <x>"
+    },
+    {
+      "args": [
+        "lt_placeholder",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "&lt;i>&lt;p>&lt;/i> &lt;u><x>&lt;/u>"
+    },
+    {
+      "args": [
+        "lt_plain",
+        null,
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a &lt; b, &lt;b>bold&lt;/b> & "
+    },
+    {
+      "args": [
+        "lt_plain",
+        [],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a &lt; b, &lt;b>bold&lt;/b> & "
+    },
+    {
+      "args": [
+        "hello",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello"
+    },
+    {
+      "args": [
+        "greet",
+        [
+          "<b>Ada</b>",
+          "<3"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello, <b>Ada</b>! You have <3 tabs."
+    },
+    {
+      "args": [
+        "dollar",
+        [
+          "<"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "Costs $5 and <"
+    },
+    {
+      "args": [
+        "nope",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": ""
+    },
+    {
+      "args": [
+        "@@extension_id",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "$ext1"
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & <x>"
+    },
+    {
+      "args": [
+        "lt_plain",
+        "<x>",
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & <x>"
+    },
+    {
+      "args": [
+        "lt_placeholder",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "<i><p></i> <u><x></u>"
+    },
+    {
+      "args": [
+        "lt_plain",
+        null,
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & "
+    },
+    {
+      "args": [
+        "lt_plain",
+        [],
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & "
+    },
+    {
+      "args": [
+        "hello",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello"
+    },
+    {
+      "args": [
+        "greet",
+        [
+          "<b>Ada</b>",
+          "<3"
+        ],
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello, <b>Ada</b>! You have <3 tabs."
+    },
+    {
+      "args": [
+        "dollar",
+        [
+          "<"
+        ],
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "Costs $5 and <"
+    },
+    {
+      "args": [
+        "nope",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": ""
+    },
+    {
+      "args": [
+        "@@extension_id",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": false
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "$ext1"
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          "<x>"
+        ],
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & <x>"
+    },
+    {
+      "args": [
+        "lt_plain",
+        "<x>",
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & <x>"
+    },
+    {
+      "args": [
+        "lt_placeholder",
+        [
+          "<x>"
+        ],
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "<i><p></i> <u><x></u>"
+    },
+    {
+      "args": [
+        "lt_plain",
+        null,
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & "
+    },
+    {
+      "args": [
+        "lt_plain",
+        [],
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & "
+    },
+    {
+      "args": [
+        "hello",
+        [
+          "<x>"
+        ],
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello"
+    },
+    {
+      "args": [
+        "greet",
+        [
+          "<b>Ada</b>",
+          "<3"
+        ],
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "Hello, <b>Ada</b>! You have <3 tabs."
+    },
+    {
+      "args": [
+        "dollar",
+        [
+          "<"
+        ],
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "Costs $5 and <"
+    },
+    {
+      "args": [
+        "nope",
+        [
+          "<x>"
+        ],
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": ""
+    },
+    {
+      "args": [
+        "@@extension_id",
+        [
+          "<x>"
+        ],
+        {}
+      ],
+      "call": "i18n.getMessage",
+      "result": "$ext1"
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          "<x>"
+        ]
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & <x>"
+    },
+    {
+      "args": [
+        "lt_placeholder",
+        [
+          "<x>"
+        ]
+      ],
+      "call": "i18n.getMessage",
+      "result": "<i><p></i> <u><x></u>"
+    },
+    {
+      "args": [
+        "lt_plain",
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & "
+    },
+    {
+      "args": [
+        "lt_plain",
+        5,
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a &lt; b, &lt;b>bold&lt;/b> & "
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          5,
+          true,
+          null,
+          "<"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": "a &lt; b, &lt;b>bold&lt;/b> & 5"
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          "<x>"
+        ],
+        {
+          "escapeLt": 1
+        }
+      ],
+      "call": "i18n.getMessage",
+      "error": "Error in invocation of i18n.getMessage(string messageName, optional any substitutions, optional object options): Error at parameter 'options': Error at property 'escapeLt': Invalid type: expected boolean, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          "<x>"
+        ],
+        {
+          "escapeGt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "error": "Error in invocation of i18n.getMessage(string messageName, optional any substitutions, optional object options): Error at parameter 'options': Unexpected property: 'escapeGt'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          "<x>"
+        ],
+        true
+      ],
+      "call": "i18n.getMessage",
+      "error": "Error in invocation of i18n.getMessage(string messageName, optional any substitutions, optional object options): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          "<x>"
+        ],
+        null
+      ],
+      "call": "i18n.getMessage",
+      "result": "a < b, <b>bold</b> & <x>"
+    },
+    {
+      "args": [
+        "lt_plain",
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        {
+          "escapeLt": true
+        }
+      ],
+      "call": "i18n.getMessage",
+      "result": null
+    }
+  ]
+}
