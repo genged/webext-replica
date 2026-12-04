@@ -28,6 +28,7 @@ export const VOLATILE_WINDOW_FIELDS = ['left', 'top', 'width', 'height'] as cons
 const KEY_KINDS: Record<string, Kind> = {
   tabId: 'tab',
   openerTabId: 'tab',
+  splitWithTabId: 'tab',
   sourceTabId: 'tab',
   addedTabId: 'tab',
   removedTabId: 'tab',

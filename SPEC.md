@@ -52,6 +52,8 @@ the data it changes is not observable behavior:
   different IDs on each run too) and missing-document errors reuse the placeholder for a
   previously observed ID.
 - Split view IDs (`tabs.createSplit`, `splitViewId`) become `$split1`, … like tab IDs (`tabs/split`).
+  `splitWithTabId` (`tabs.create`) is a tab ID like `openerTabId`: the recorder's runs of
+  `tabs/create-split-with` disagreed until it was named.
 - Bookmark IDs and session IDs (numeric strings that keep counting up across runs in one
   profile) become `$bm1`, `$session1`, … (`bookmarks/tree`, `sessions/recently-closed`).
   An ID of `0` is kept: it is never a real ID, and Chrome reports closed tabs with
@@ -124,6 +126,44 @@ Chrome behaviors that are easy to get wrong, each backed by a named case:
   filters match only accessible tabs. Namespaces such as `chrome.alarms` are `undefined`
   without their permission (`tabs/no-tabs-permission`).
 - The deprecated `selected` field mirrors `active`, not `highlighted` (`tabs/highlight`).
+- `tabs.create({ splitWithTabId })` puts the new tab in a split view with that tab, right
+  after it (or before it, when `index` is the tab's own index), pinned if that tab is.
+  `onUpdated` reports `splitViewId` for both tabs in tab order, and when the new tab is
+  active both tabs are highlighted. It fails for a tab in another window than the new
+  tab's (`Cannot create split view with tabs of mismatching 'windowId' states.`), a tab that
+  is already split (`Tab ID … is already in a split view.`), and an `index` that isn't next
+  to the tab (`Cannot create split view with non-adjacent tabs.`) (`tabs/create-split-with`).
+- `tabs.setZoom` fails in zoom mode `disabled` (`Cannot zoom a tab in disabled mode.`), and
+  switching to that mode puts the zoom back to 1. `setZoomSettings` fires `onZoomChange`
+  only when the mode or scope changes. `defaultZoomFactor` is accepted and ignored
+  (`tabs/zoom-modes`).
+
+**Windows and tab groups**
+- `windowTypes` filters `windows.get`, `getCurrent` and `getLastFocused`, as it does
+  `getAll`. `get` fails with `No window with id` for a window of another type. `getCurrent`
+  and `getLastFocused` give the window of a listed type that had focus most recently, even
+  while a window of another type has focus, and fail with `No current window` and
+  `No last-focused window` when there is none. An empty list is no filter
+  (`windows/window-types`).
+- `windows.create({ incognito: true })`, from an extension that isn't allowed in incognito,
+  opens the window but resolves with `null`. No `windows.onCreated` or tab event fires, and
+  `getAll` and `tabs.query` don't list it. The extension sees only focus leave:
+  `onFocusChanged(-1)`, twice when focus was in a window it can see, once when it was already
+  in an incognito window. When focus comes back, `onFocusChanged(id)` is followed by one more
+  `-1`, though the window stays focused. With `tabId` it fails: `Tabs can only be moved
+  between windows in the same profile.` (`windows/create-incognito`).
+- `tabGroups.move` with another window's `windowId` doesn't fire `tabGroups.onMoved` or
+  `tabs.onMoved`: the group is removed (`onRemoved`) and made again with the same ID, title
+  and color (`onCreated`, `onUpdated`). Its tabs are detached last to first, each first
+  reported with `groupId: -1` in a tab of no window (`index: -1`), then attached first to
+  last. A tab that was active in the old window is active in the new one. A popup window
+  fails with `Tabs can only be moved to and from normal windows.`, and a move to where the
+  group already is fires nothing (`tabGroups/move-window`).
+- `tabs.group` makes a new group in the current window unless `createProperties.windowId`
+  names one, and moves the tabs there, even when they were all in another window. A popup
+  fails with `Grouping is not supported by tabs in this window.` `tabGroups.query` lists the
+  groups of the most recently focused window first (`tabs/group-window`). No group is ever
+  `shared` here, so `tabGroups.query({ shared: true })` is empty (`tabGroups/query-shared`).
 
 **Storage**
 - `onChanged` doesn't fire when a value is set to a deep-equal value, or for removing a
@@ -443,6 +483,16 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   items' contexts; and the submenu Chrome puts the items under when an extension has several
   top-level ones. What the menu looks like (a greyed-out item, separators, check marks) can't
   be read back from Chrome: a recording only shows whether the item's letter picked it.
+- **Incognito windows are recorded only from outside.** The recorder's extensions aren't
+  allowed in incognito, so `windows.create({ incognito: true })` is recorded as what such an
+  extension sees (`windows/create-incognito`), and the replica has no incognito windows or
+  tabs. An incognito window made with `focused: false` isn't recorded: without a window
+  manager, Chrome's answers about the current window stopped following focus once an
+  unfocused window existed next to an incognito one.
+- **Zoom is per tab in the replica.** In Chrome, `automatic` zoom belongs to the origin: a
+  run that could not be kept showed a second tab on the same host getting `onZoomChange` and
+  the new factor too. `tabs/zoom-modes` uses one tab. A shared tab group can't be recorded:
+  sharing needs a signed-in profile, so `shared: true` is recorded only as matching nothing.
 - **Idle timing:** Chrome stops an idle worker after about 30 seconds. The replica stops
   it only when a test calls `replica.worker.idle()` or `crash()`.
 - **User scripts** run inline code on explicit execution and on matching top-level navigations.
@@ -1147,13 +1197,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `tabGroups.get` | verified | tabGroups/basics |  |
-| `tabGroups.move` | verified | tabGroups/basics |  |
-| `tabGroups.onCreated` | verified | tabGroups/basics |  |
+| `tabGroups.move` | verified | tabGroups/basics, tabGroups/move-window |  |
+| `tabGroups.onCreated` | verified | tabGroups/basics, tabGroups/move-window, tabs/group-window |  |
 | `tabGroups.onMoved` | verified | tabGroups/basics |  |
-| `tabGroups.onRemoved` | verified | tabGroups/basics |  |
-| `tabGroups.onUpdated` | verified | tabGroups/basics |  |
-| `tabGroups.query` | verified | tabGroups/basics |  |
-| `tabGroups.update` | verified | tabGroups/basics |  |
+| `tabGroups.onRemoved` | verified | tabGroups/basics, tabGroups/move-window |  |
+| `tabGroups.onUpdated` | verified | tabGroups/basics, tabGroups/move-window, tabs/group-window |  |
+| `tabGroups.query` | verified | tabGroups/basics, tabGroups/move-window, tabGroups/query-shared, tabs/group-window |  |
+| `tabGroups.update` | verified | tabGroups/basics, tabGroups/move-window, tabGroups/query-shared |  |
 
 ### tabs
 
@@ -1163,39 +1213,39 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
-| `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/split, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
+| `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/create-split-with, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/split, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
 | `tabs.createSplit` | verified | tabs/split |  |
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
 | `tabs.discard` | verified | tabs/discard-history-zoom |  |
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
 | `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-url, tabs/validation, webNavigation/events, webNavigation/page-script, webRequest/auth |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
-| `tabs.getZoom` | verified | tabs/discard-history-zoom |  |
-| `tabs.getZoomSettings` | verified | tabs/discard-history-zoom |  |
+| `tabs.getZoom` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
+| `tabs.getZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.goBack` | verified | tabs/discard-history-zoom |  |
 | `tabs.goForward` | verified | tabs/discard-history-zoom |  |
-| `tabs.group` | verified | tabGroups/basics |  |
+| `tabs.group` | verified | tabGroups/basics, tabGroups/move-window, tabGroups/query-shared, tabs/group-window |  |
 | `tabs.highlight` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-6, tabs/highlight, tabs/highlight-update, tabs/validation |  |
 | `tabs.move` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-errors, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/pin-events, tabs/update-pinned, tabs/validation |  |
-| `tabs.onActivated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active |  |
-| `tabs.onAttached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
-| `tabs.onCreated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, runtime/misc, tabs/create, tabs/create-events, tabs/duplicate |  |
-| `tabs.onDetached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-to-window |  |
-| `tabs.onHighlighted` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/create, tabs/create-events, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active |  |
-| `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
+| `tabs.onActivated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/move-window, tabs/create, tabs/create-events, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active, windows/create-incognito |  |
+| `tabs.onAttached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/move-window, tabs/group-window, tabs/move-to-window |  |
+| `tabs.onCreated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, runtime/misc, tabs/create, tabs/create-events, tabs/create-split-with, tabs/duplicate, windows/create-incognito |  |
+| `tabs.onDetached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/move-window, tabs/group-window, tabs/move-to-window |  |
+| `tabs.onHighlighted` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/move-window, tabs/create, tabs/create-events, tabs/create-split-with, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active |  |
+| `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/group-window, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
 | `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
 | `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
-| `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabs/create-events, tabs/discard-history-zoom, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
-| `tabs.onZoomChange` | verified | tabs/discard-history-zoom |  |
-| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabs/create, tabs/create-opener, tabs/duplicate, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/focus |  |
+| `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabGroups/move-window, tabs/create-events, tabs/create-split-with, tabs/discard-history-zoom, tabs/group-window, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
+| `tabs.onZoomChange` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
+| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabGroups/move-window, tabs/create, tabs/create-opener, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/create-incognito, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
 | `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/registered |  |
-| `tabs.setZoom` | verified | tabs/discard-history-zoom |  |
-| `tabs.setZoomSettings` | verified | tabs/discard-history-zoom |  |
+| `tabs.setZoom` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
+| `tabs.setZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.ungroup` | verified | tabGroups/basics |  |
 | `tabs.unsplit` | verified | tabs/split |  |
-| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events |  |
+| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabGroups/move-window, tabs/create-split-with, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events |  |
 
 ### topSites
 
@@ -1262,17 +1312,17 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `windows.create` | verified | tabs/create-events, tabs/default-urls, tabs/validation, windows/create-remove, windows/focus |  |
-| `windows.get` | verified | tabs/default-urls, tabs/remove-last-closes-window, tabs/validation, windows/create-remove |  |
-| `windows.getAll` | verified | windows/focus-state |  |
-| `windows.getCurrent` | verified | windows/focus |  |
-| `windows.getLastFocused` | verified | windows/focus |  |
+| `windows.create` | verified | tabs/create-events, tabs/default-urls, tabs/validation, windows/create-incognito, windows/create-remove, windows/focus, windows/window-types |  |
+| `windows.get` | verified | tabs/default-urls, tabs/remove-last-closes-window, tabs/validation, windows/create-remove, windows/window-types |  |
+| `windows.getAll` | verified | windows/create-incognito, windows/focus-state, windows/window-types |  |
+| `windows.getCurrent` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
+| `windows.getLastFocused` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.onBoundsChanged` | verified | windows/bounds |  |
-| `windows.onCreated` | verified | tabs/create-events, windows/create-remove |  |
-| `windows.onFocusChanged` | verified | windows/focus |  |
+| `windows.onCreated` | verified | tabs/create-events, windows/create-incognito, windows/create-remove |  |
+| `windows.onFocusChanged` | verified | windows/create-incognito, windows/focus |  |
 | `windows.onRemoved` | verified | tabs/remove-last-closes-window, windows/create-remove |  |
 | `windows.remove` | verified | windows/create-remove |  |
-| `windows.update` | verified | windows/bounds, windows/focus, windows/focus-state |  |
+| `windows.update` | verified | windows/bounds, windows/create-incognito, windows/focus, windows/focus-state, windows/window-types |  |
 
 <!-- END BEHAVIORS -->
 

@@ -1,0 +1,217 @@
+{
+  "case": "tabGroups/query-shared",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "tabIds": [
+            "$tab1"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group1"
+    },
+    {
+      "args": [
+        {
+          "tabIds": [
+            "$tab2"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group2"
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "collapsed": true,
+          "title": "one"
+        }
+      ],
+      "call": "tabGroups.update",
+      "result": {
+        "collapsed": true,
+        "color": "grey",
+        "id": "$group1",
+        "shared": false,
+        "title": "one",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group2",
+        {
+          "color": "cyan",
+          "title": "two"
+        }
+      ],
+      "call": "tabGroups.update",
+      "result": {
+        "collapsed": false,
+        "color": "cyan",
+        "id": "$group2",
+        "shared": false,
+        "title": "two",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        {
+          "shared": false
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": true,
+          "color": "grey",
+          "id": "$group1",
+          "shared": false,
+          "title": "one",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "cyan",
+          "id": "$group2",
+          "shared": false,
+          "title": "two",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "shared": true
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "shared": false,
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": true,
+          "color": "grey",
+          "id": "$group1",
+          "shared": false,
+          "title": "one",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "cyan",
+          "id": "$group2",
+          "shared": false,
+          "title": "two",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "shared": true,
+          "title": "one"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "collapsed": true
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": true,
+          "color": "grey",
+          "id": "$group1",
+          "shared": false,
+          "title": "one",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "collapsed": false
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": false,
+          "color": "cyan",
+          "id": "$group2",
+          "shared": false,
+          "title": "two",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "color": "cyan"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": false,
+          "color": "cyan",
+          "id": "$group2",
+          "shared": false,
+          "title": "two",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "color": "grey"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": true,
+          "color": "grey",
+          "id": "$group1",
+          "shared": false,
+          "title": "one",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "color": "pink"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": []
+    }
+  ]
+}

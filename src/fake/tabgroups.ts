@@ -8,7 +8,7 @@
  *  - a group whose last tab leaves is removed (tabGroups.onRemoved)
  *  - pinning a grouped tab takes it out of its group
  */
-import type { Browser, TabState } from './browser.js';
+import type { Browser, TabState, WindowState } from './browser.js';
 import type { TabStrip } from './tabs.js';
 
 export const COLORS = ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange'];
@@ -66,6 +66,46 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
     return moves;
   };
 
+  /**
+   * tabGroups/move-window: a group moved to another window is removed there and created
+   * here, not moved (no tabGroups.onMoved, no tabs.onMoved). Its tabs leave last to first,
+   * each reported out of its group in a tab that is in no window (index -1), and arrive
+   * first to last. If one was its window's active tab, it is the new window's active tab.
+   */
+  const moveToWindow = (g: GroupState, src: WindowState, target: WindowState, order: TabState[], index: number) => {
+    if (target.type !== 'normal') throw new Error('Tabs can only be moved to and from normal windows.');
+    b.event('tabGroups.onRemoved').dispatch(toGroup(g));
+    g.windowId = target.id;
+    store.groups.delete(g.id);
+    store.groups.set(g.id, g); // the newest group of its new window
+    let active: TabState | undefined;
+    for (const t of [...order].reverse()) {
+      const wasActive = strip.detach(t, () => {
+        t.groupId = -1;
+        b.event('tabs.onUpdated').dispatch(t.id, { groupId: -1 }, { ...strip.toTab(t), active: true, selected: true, highlighted: false, index: -1 });
+      });
+      if (wasActive) active = t;
+    }
+    const start = index === -1 ? target.tabs.length : Math.min(index, target.tabs.length);
+    order.forEach((t, i) => {
+      strip.attach(t, target, start + i);
+      t.groupId = g.id;
+      if (t === active) {
+        target.activeTabId = t.id;
+        for (const id of target.tabs) b.tabs.get(id)!.highlighted = id === t.id;
+      }
+      b.event('tabs.onUpdated').dispatch(t.id, { groupId: g.id }, strip.toTab(t));
+    });
+    if (active) {
+      b.event('tabs.onActivated').dispatch({ tabId: active.id, windowId: target.id });
+      strip.highlighted(target);
+    }
+    if (!src.tabs.length) strip.closeWindow(src, false);
+    b.event('tabGroups.onCreated').dispatch(toGroup(g));
+    b.event('tabGroups.onUpdated').dispatch(toGroup(g));
+    return toGroup(g);
+  };
+
   const tabs = {
     group: b.apiOr('tabs', 'group', (opts: { tabIds: number | number[]; groupId?: number; createProperties?: { windowId?: number } }) => {
       const ids = Array.isArray(opts.tabIds) ? opts.tabIds : [opts.tabIds];
@@ -74,7 +114,10 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
       let created = false;
       if (opts.groupId !== undefined) g = group(opts.groupId);
       else {
-        const w = opts.createProperties?.windowId !== undefined ? strip.window(opts.createProperties.windowId) : strip.window(list[0].windowId);
+        // tabs/group-window: without createProperties.windowId the group is made in the
+        // current window, and the tabs move there.
+        const w = strip.resolveWindow(opts.createProperties?.windowId);
+        if (w.type !== 'normal') throw new Error('Grouping is not supported by tabs in this window.');
         const used = new Set([...store.groups.values()].filter((x) => x.windowId === w.id).map((x) => x.color));
         g = { id: b.id(), windowId: w.id, color: COLORS.find((c) => !used.has(c)) ?? COLORS[0], collapsed: false };
         store.groups.set(g.id, g);
@@ -115,13 +158,20 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
   const tabGroups = {
     TAB_GROUP_ID_NONE: -1,
     get: b.apiOr('tabGroups', 'get', (id: number) => toGroup(group(id))),
-    query: b.apiOr('tabGroups', 'query', (q: { windowId?: number; title?: string; color?: string; collapsed?: boolean } = {}) => {
+    query: b.apiOr('tabGroups', 'query', (q: { windowId?: number; title?: string; color?: string; collapsed?: boolean; shared?: boolean } = {}) => {
       const current = b.lastFocusedWindowId;
+      // tabs/group-window: the window that had focus most recently comes first; within a
+      // window, groups are in the order they were made there.
+      const recency = [...b.focusHistory, b.lastFocusedWindowId];
+      const rank = (g: GroupState) => recency.lastIndexOf(g.windowId);
       return [...store.groups.values()]
+        .sort((x, y) => rank(y) - rank(x))
         .filter((g) => q.windowId === undefined || g.windowId === (q.windowId === -2 ? current : q.windowId))
         .filter((g) => q.title === undefined || (g.title ?? '') === q.title)
         .filter((g) => q.color === undefined || g.color === q.color)
         .filter((g) => q.collapsed === undefined || g.collapsed === q.collapsed)
+        // tabGroups/query-shared: no group here is shared, so `shared: true` finds none.
+        .filter((g) => q.shared === undefined || toGroup(g).shared === q.shared)
         .map(toGroup);
     }),
     update: b.apiOr('tabGroups', 'update', (id: number, u: { title?: string; color?: string; collapsed?: boolean }) => {
@@ -136,8 +186,12 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
       const g = group(id);
       const w = strip.window(g.windowId);
       const order = members(g).map((x) => b.tabs.get(x)!);
+      const target = m.windowId === undefined ? w : strip.resolveWindow(m.windowId);
+      if (target !== w) return moveToWindow(g, w, target, order, m.index);
       const at = m.index === -1 ? w.tabs.length - order.length : m.index;
       const moves = place(order, at);
+      // tabGroups/move-window: a group that is already there doesn't move, and fires nothing.
+      if (!moves.length) return toGroup(g);
       for (const [tid, info] of moves) b.event('tabs.onMoved').dispatch(tid, info);
       b.event('tabGroups.onMoved').dispatch(toGroup(g));
       return toGroup(g);

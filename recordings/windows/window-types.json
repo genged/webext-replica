@@ -1,0 +1,750 @@
+{
+  "case": "windows/window-types",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "type": "popup",
+          "url": "http://popup.test/"
+        }
+      ],
+      "call": "windows.create",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab1",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://popup.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win1"
+          }
+        ],
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "windowTypes": [
+            "normal"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "error": "No window with id: $win1."
+    },
+    {
+      "args": [
+        "$win2",
+        {
+          "windowTypes": [
+            "normal"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "normal"
+          ]
+        }
+      ],
+      "call": "windows.getCurrent",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "normal"
+          ]
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "normal"
+          ]
+        }
+      ],
+      "call": "windows.getAll",
+      "result": [
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win3",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win2",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        "$win2",
+        {
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "error": "No window with id: $win2."
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getCurrent",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getAll",
+      "result": [
+        {
+          "alwaysOnTop": false,
+          "focused": true,
+          "id": "$win1",
+          "incognito": false,
+          "state": "normal",
+          "type": "popup"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "windowTypes": [
+            "normal",
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        "$win2",
+        {
+          "windowTypes": [
+            "normal",
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "normal",
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getCurrent",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "normal",
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "normal",
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getAll",
+      "result": [
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win3",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win2",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": true,
+          "id": "$win1",
+          "incognito": false,
+          "state": "normal",
+          "type": "popup"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "windowTypes": [
+            "app",
+            "devtools",
+            "panel"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "error": "No window with id: $win1."
+    },
+    {
+      "args": [
+        "$win2",
+        {
+          "windowTypes": [
+            "app",
+            "devtools",
+            "panel"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "error": "No window with id: $win2."
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "app",
+            "devtools",
+            "panel"
+          ]
+        }
+      ],
+      "call": "windows.getCurrent",
+      "error": "No current window"
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "app",
+            "devtools",
+            "panel"
+          ]
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "error": "No last-focused window"
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "app",
+            "devtools",
+            "panel"
+          ]
+        }
+      ],
+      "call": "windows.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "windowTypes": []
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        "$win2",
+        {
+          "windowTypes": []
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": []
+        }
+      ],
+      "call": "windows.getCurrent",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": []
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": []
+        }
+      ],
+      "call": "windows.getAll",
+      "result": [
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win3",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win2",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": true,
+          "id": "$win1",
+          "incognito": false,
+          "state": "normal",
+          "type": "popup"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "populate": true,
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getCurrent",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab1",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "popup.test",
+            "url": "http://popup.test/",
+            "windowId": "$win1"
+          }
+        ],
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "populate": true,
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab1",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "popup.test",
+            "url": "http://popup.test/",
+            "windowId": "$win1"
+          }
+        ],
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "custom-tab"
+          ]
+        }
+      ],
+      "call": "windows.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "windowTypes": [
+            "app",
+            "custom-tab",
+            "devtools",
+            "normal",
+            "panel",
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "app",
+            "custom-tab",
+            "devtools",
+            "normal",
+            "panel",
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getCurrent",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "app",
+            "custom-tab",
+            "devtools",
+            "normal",
+            "panel",
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        "$win2",
+        {
+          "focused": true
+        }
+      ],
+      "call": "windows.update",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getCurrent",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "popup"
+          ]
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "normal"
+          ]
+        }
+      ],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    }
+  ]
+}

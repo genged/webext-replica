@@ -694,31 +694,20 @@
   "sidePanel.open": [
     "options.tabId"
   ],
-  "tabGroups.move": [
-    "moveProperties.windowId"
-  ],
   "tabGroups.query": [
-    "queryInfo.collapsed",
-    "queryInfo.color",
     "queryInfo.color=blue",
-    "queryInfo.color=cyan",
     "queryInfo.color=green",
-    "queryInfo.color=grey",
     "queryInfo.color=orange",
-    "queryInfo.color=pink",
     "queryInfo.color=purple",
     "queryInfo.color=red",
-    "queryInfo.color=yellow",
-    "queryInfo.shared"
+    "queryInfo.color=yellow"
   ],
   "tabGroups.update": [
-    "updateProperties.color=cyan",
     "updateProperties.color=green",
     "updateProperties.color=grey",
     "updateProperties.color=orange",
     "updateProperties.color=pink",
     "updateProperties.color=purple",
-    "updateProperties.color=red",
     "updateProperties.color=yellow"
   ],
   "tabs.captureVisibleTab": [
@@ -733,18 +722,13 @@
     "connectInfo.documentId"
   ],
   "tabs.create": [
-    "createProperties.selected",
-    "createProperties.splitWithTabId"
+    "createProperties.selected"
   ],
   "tabs.goBack": [
     "tabId"
   ],
   "tabs.goForward": [
     "tabId"
-  ],
-  "tabs.group": [
-    "options.createProperties",
-    "options.createProperties.windowId"
   ],
   "tabs.query": [
     "queryInfo.audible",
@@ -770,12 +754,6 @@
   ],
   "tabs.sendMessage": [
     "options.documentId"
-  ],
-  "tabs.setZoomSettings": [
-    "zoomSettings.defaultZoomFactor",
-    "zoomSettings.mode=disabled",
-    "zoomSettings.mode=manual",
-    "zoomSettings.scope=per-origin"
   ],
   "tabs.update": [
     "updateProperties.openerTabId",
@@ -818,7 +796,6 @@
   ],
   "windows.create": [
     "createData.height",
-    "createData.incognito",
     "createData.left",
     "createData.setSelfAsOpener",
     "createData.state",
@@ -829,53 +806,12 @@
     "createData.state=normal",
     "createData.tabId",
     "createData.top",
-    "createData.type",
     "createData.type=normal",
     "createData.type=panel",
-    "createData.type=popup",
     "createData.width"
   ],
-  "windows.get": [
-    "queryOptions.windowTypes",
-    "queryOptions.windowTypes[]=app",
-    "queryOptions.windowTypes[]=custom-tab",
-    "queryOptions.windowTypes[]=devtools",
-    "queryOptions.windowTypes[]=normal",
-    "queryOptions.windowTypes[]=panel",
-    "queryOptions.windowTypes[]=popup"
-  ],
   "windows.getAll": [
-    "queryOptions",
-    "queryOptions.populate",
-    "queryOptions.windowTypes",
-    "queryOptions.windowTypes[]=app",
-    "queryOptions.windowTypes[]=custom-tab",
-    "queryOptions.windowTypes[]=devtools",
-    "queryOptions.windowTypes[]=normal",
-    "queryOptions.windowTypes[]=panel",
-    "queryOptions.windowTypes[]=popup"
-  ],
-  "windows.getCurrent": [
-    "queryOptions",
-    "queryOptions.populate",
-    "queryOptions.windowTypes",
-    "queryOptions.windowTypes[]=app",
-    "queryOptions.windowTypes[]=custom-tab",
-    "queryOptions.windowTypes[]=devtools",
-    "queryOptions.windowTypes[]=normal",
-    "queryOptions.windowTypes[]=panel",
-    "queryOptions.windowTypes[]=popup"
-  ],
-  "windows.getLastFocused": [
-    "queryOptions",
-    "queryOptions.populate",
-    "queryOptions.windowTypes",
-    "queryOptions.windowTypes[]=app",
-    "queryOptions.windowTypes[]=custom-tab",
-    "queryOptions.windowTypes[]=devtools",
-    "queryOptions.windowTypes[]=normal",
-    "queryOptions.windowTypes[]=panel",
-    "queryOptions.windowTypes[]=popup"
+    "queryOptions.populate"
   ],
   "windows.update": [
     "updateInfo.drawAttention",
