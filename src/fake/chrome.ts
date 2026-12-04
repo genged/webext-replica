@@ -265,14 +265,37 @@ function enums(ns: string): Record<string, Record<string, string>> {
 
 /** chrome.extension, MV3's remains (cases/runtime/extension, runtime/page-only). */
 function createExtensionApi(b: Browser) {
+  const popupViews = new WeakMap<object, unknown>();
   return {
     inIncognitoContext: false,
     // runtime/extension: true for the recorder's unpacked extension (the user can turn it off).
     isAllowedFileSchemeAccess: b.api('extension', 'isAllowedFileSchemeAccess', () => b.options.fileSchemeAccess ?? true),
     isAllowedIncognitoAccess: b.api('extension', 'isAllowedIncognitoAccess', () => false),
     setUpdateUrlData: b.api('extension', 'setUpdateUrlData', () => undefined, { sync: true }),
-    // One realm here, so each open extension page's window is globalThis.
-    getViews: b.api('extension', 'getViews', () => [...b.pageTabs.values()].filter((info) => b.tabs.has(info.tabId)).map(() => globalThis), { sync: true }),
+    // runtime/get-views: the extension's pages in tabs and its open popup, narrowed by
+    // fetchProperties. A popup counts for its window but for no tab; -1 is "any" for tabId and
+    // windowId, and WINDOW_ID_CURRENT (-2) names no window here. (A side panel and an
+    // offscreen document aren't recorded, and aren't listed.)
+    // One realm here, so each page's window is globalThis; the popup's is an object of its own.
+    getViews: b.api(
+      'extension',
+      'getViews',
+      (fetch?: { type?: 'tab' | 'popup'; tabId?: number; windowId?: number }) => {
+        const views: Array<{ type: 'tab' | 'popup'; tabId: number; windowId: number; view: unknown }> = [];
+        for (const info of b.pageTabs.values()) {
+          const tab = b.tabs.get(info.tabId);
+          if (tab) views.push({ type: 'tab', tabId: tab.id, windowId: tab.windowId, view: globalThis });
+        }
+        const popup = b.popup;
+        if (popup && b.windows.has(popup.windowId)) {
+          if (!popupViews.has(popup)) popupViews.set(popup, { location: { href: popup.url } });
+          views.push({ type: 'popup', tabId: -1, windowId: popup.windowId, view: popupViews.get(popup) });
+        }
+        const wanted = (asked: number | undefined, has: number) => asked === undefined || asked === -1 || asked === has;
+        return views.filter((v) => (fetch?.type === undefined || fetch.type === v.type) && wanted(fetch?.tabId, v.tabId) && wanted(fetch?.windowId, v.windowId)).map((v) => v.view);
+      },
+      { sync: true },
+    ),
     getBackgroundPage: b.api('extension', 'getBackgroundPage', () => null, { sync: true }),
   };
 }

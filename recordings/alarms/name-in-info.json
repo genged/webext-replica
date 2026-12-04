@@ -1,0 +1,248 @@
+{
+  "case": "alarms/name-in-info",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "delayInMinutes": 5,
+          "name": "in-info"
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "note": "after alarmInfo.name",
+      "value": [
+        "in-info"
+      ]
+    },
+    {
+      "args": [
+        "in-info"
+      ],
+      "call": "alarms.get",
+      "result": {
+        "name": "in-info",
+        "persistAcrossSessions": true,
+        "scheduledTime": "$time"
+      }
+    },
+    {
+      "args": [],
+      "call": "alarms.get",
+      "result": null
+    },
+    {
+      "args": [
+        "argument",
+        {
+          "delayInMinutes": 5,
+          "name": "info"
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Cannot set alarm name in both separate argument and object form."
+    },
+    {
+      "note": "after both",
+      "value": [
+        "in-info"
+      ]
+    },
+    {
+      "args": [
+        "argument"
+      ],
+      "call": "alarms.get",
+      "result": null
+    },
+    {
+      "args": [
+        "info"
+      ],
+      "call": "alarms.get",
+      "result": null
+    },
+    {
+      "args": [
+        "same",
+        {
+          "delayInMinutes": 5,
+          "name": "same"
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Cannot set alarm name in both separate argument and object form."
+    },
+    {
+      "args": [
+        "",
+        {
+          "delayInMinutes": 5,
+          "name": "empty-argument"
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Cannot set alarm name in both separate argument and object form."
+    },
+    {
+      "args": [
+        "argument",
+        {
+          "delayInMinutes": 5,
+          "name": ""
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Cannot set alarm name in both separate argument and object form."
+    },
+    {
+      "args": [
+        {
+          "delayInMinutes": 5,
+          "name": "second"
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "delayInMinutes": 5
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "name": "",
+          "periodInMinutes": 3
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "args": [
+        ""
+      ],
+      "call": "alarms.get",
+      "result": {
+        "name": "",
+        "periodInMinutes": 3,
+        "persistAcrossSessions": true,
+        "scheduledTime": "$time"
+      }
+    },
+    {
+      "note": "all",
+      "value": [
+        "",
+        "in-info",
+        "second"
+      ]
+    },
+    {
+      "args": [
+        {
+          "delayInMinutes": 10,
+          "name": "in-info",
+          "persistAcrossSessions": false
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "note": "in-info replaced",
+      "value": {
+        "minutes": 10,
+        "persistAcrossSessions": false
+      }
+    },
+    {
+      "note": "after replacing",
+      "value": [
+        "",
+        "in-info",
+        "second"
+      ]
+    },
+    {
+      "args": [
+        null,
+        {
+          "delayInMinutes": 5,
+          "name": "after-undefined"
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "args": [
+        null,
+        {
+          "delayInMinutes": 5,
+          "name": "after-null"
+        }
+      ],
+      "call": "alarms.create",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "delayInMinutes": 5,
+          "name": 5
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): Error at parameter 'alarmInfo': Error at property 'name': Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "name": "only-a-name"
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Must set at least one of when, delayInMinutes, or periodInMinutes."
+    },
+    {
+      "note": "at the end",
+      "value": [
+        "",
+        "after-null",
+        "after-undefined",
+        "in-info",
+        "second"
+      ]
+    },
+    {
+      "args": [
+        "in-info"
+      ],
+      "call": "alarms.clear",
+      "result": true
+    },
+    {
+      "args": [
+        "info"
+      ],
+      "call": "alarms.clear",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "alarms.clearAll",
+      "result": null
+    }
+  ]
+}

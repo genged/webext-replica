@@ -1,0 +1,433 @@
+{
+  "case": "notifications/image-urls",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        "files",
+        {
+          "appIconMaskUrl": "icon.png",
+          "buttons": [
+            {
+              "iconUrl": "icon.png",
+              "title": "b"
+            }
+          ],
+          "iconUrl": "icon.png",
+          "imageUrl": "/icon.png",
+          "message": "m",
+          "title": "Images",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "files"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "files": true
+      }
+    },
+    {
+      "args": [
+        "icon.png"
+      ],
+      "call": "runtime.getURL",
+      "result": "chrome-extension://$ext1/icon.png"
+    },
+    {
+      "args": [
+        "absolute",
+        {
+          "iconUrl": "chrome-extension://$ext1/icon.png",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "absolute"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "absolute": true,
+        "files": true
+      }
+    },
+    {
+      "args": [
+        "web",
+        {
+          "iconUrl": "http://images.test/icon.png",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "web"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "absolute": true,
+        "files": true,
+        "web": true
+      }
+    },
+    {
+      "args": [
+        "other-data",
+        {
+          "iconUrl": "data:text/plain,hello",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "absolute",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "files",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "web",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "absolute": true,
+        "files": true,
+        "web": true
+      }
+    },
+    {
+      "args": [
+        "no-icon",
+        {
+          "iconUrl": "missing.png",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "no-image",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "imageUrl": "missing.png",
+          "message": "m",
+          "title": "Images",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "no-mask",
+        {
+          "appIconMaskUrl": "missing.png",
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "no-button-icon",
+        {
+          "buttons": [
+            {
+              "iconUrl": "missing.png",
+              "title": "b"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "not-an-image",
+        {
+          "iconUrl": "page.html",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "empty",
+        {
+          "iconUrl": "",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "empty"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Images",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "n"
+    },
+    {
+      "args": [
+        "n",
+        {
+          "appIconMaskUrl": "icon.png",
+          "buttons": [
+            {
+              "iconUrl": "icon.png",
+              "title": "b"
+            }
+          ],
+          "iconUrl": "icon.png"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "imageUrl": "icon.png",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconUrl": "missing.png"
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "imageUrl": "missing.png"
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "appIconMaskUrl": "missing.png"
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "buttons": [
+            {
+              "iconUrl": "missing.png",
+              "title": "b"
+            }
+          ]
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconUrl": "page.html"
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "title": "still here"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "missing",
+        {
+          "iconUrl": "missing.png"
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "n",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "n": true
+      }
+    }
+  ]
+}

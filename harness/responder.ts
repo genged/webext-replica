@@ -71,6 +71,20 @@ export function installResponder(c: typeof chrome) {
         });
         return true;
       }
+      case 'getViews':
+        // extension.getViews with each of msg.filters (null: no argument), from this page
+        // (cases/runtime/get-views): how many views, and whether this page is one of them.
+        sendResponse(
+          (msg.filters as unknown[]).map((f) => {
+            try {
+              const views = f === null ? (c.extension as any).getViews() : (c.extension as any).getViews(f);
+              return { count: views.length, self: views.includes(globalThis) };
+            } catch (e) {
+              return { error: (e as Error).message };
+            }
+          }),
+        );
+        return;
       case 'none':
       default:
         return;

@@ -2,5 +2,7 @@
   "hello": { "message": "Hello" },
   "greet": { "message": "Hello, $NAME$! You have $COUNT$ tabs.", "placeholders": { "name": { "content": "$1" }, "count": { "content": "$2" } } },
   "dollar": { "message": "Costs $$5 and $1" },
-  "only_en": { "message": "English only" }
+  "only_en": { "message": "English only" },
+  "lt_plain": { "message": "a < b, <b>bold</b> & $1" },
+  "lt_placeholder": { "message": "<i>$TAG$</i> $WHO$", "placeholders": { "tag": { "content": "<p>" }, "who": { "content": "<u>$1</u>" } } }
 }

@@ -8,23 +8,12 @@
   "action.getPopup": [
     "details.tabId"
   ],
-  "action.openPopup": [
-    "options",
-    "options.windowId"
-  ],
   "action.setBadgeBackgroundColor": [
     "details.tabId"
   ],
   "action.setIcon": [
     "details.path",
     "details.tabId"
-  ],
-  "action.setPopup": [
-    "details.tabId"
-  ],
-  "alarms.create": [
-    "alarmInfo.name",
-    "alarmInfo.persistAcrossSessions"
   ],
   "bookmarks.search": [
     "query.query",
@@ -477,20 +466,8 @@
     "query.danger=unwanted",
     "query.danger=url"
   ],
-  "extension.getViews": [
-    "fetchProperties",
-    "fetchProperties.tabId",
-    "fetchProperties.type",
-    "fetchProperties.type=popup",
-    "fetchProperties.type=tab",
-    "fetchProperties.windowId"
-  ],
   "history.search": [
     "query.endTime"
-  ],
-  "i18n.getMessage": [
-    "options",
-    "options.escapeLt"
   ],
   "identity.getAuthToken": [
     "details",
@@ -526,15 +503,10 @@
     "options.appIconMaskBitmap.data",
     "options.appIconMaskBitmap.height",
     "options.appIconMaskBitmap.width",
-    "options.appIconMaskUrl",
     "options.buttons[].iconBitmap",
     "options.buttons[].iconBitmap.data",
     "options.buttons[].iconBitmap.height",
     "options.buttons[].iconBitmap.width",
-    "options.buttons[].iconUrl",
-    "options.contextMessage",
-    "options.eventTime",
-    "options.expandedMessage",
     "options.iconBitmap",
     "options.iconBitmap.data",
     "options.iconBitmap.height",
@@ -542,56 +514,25 @@
     "options.imageBitmap",
     "options.imageBitmap.data",
     "options.imageBitmap.height",
-    "options.imageBitmap.width",
-    "options.imageUrl",
-    "options.isClickable",
-    "options.items",
-    "options.items[].message",
-    "options.items[].title",
-    "options.priority",
-    "options.silent",
-    "options.type=image"
+    "options.imageBitmap.width"
   ],
   "notifications.update": [
     "options.appIconMaskBitmap",
     "options.appIconMaskBitmap.data",
     "options.appIconMaskBitmap.height",
     "options.appIconMaskBitmap.width",
-    "options.appIconMaskUrl",
-    "options.buttons",
     "options.buttons[].iconBitmap",
     "options.buttons[].iconBitmap.data",
     "options.buttons[].iconBitmap.height",
     "options.buttons[].iconBitmap.width",
-    "options.buttons[].iconUrl",
-    "options.buttons[].title",
-    "options.contextMessage",
-    "options.eventTime",
-    "options.expandedMessage",
     "options.iconBitmap",
     "options.iconBitmap.data",
     "options.iconBitmap.height",
     "options.iconBitmap.width",
-    "options.iconUrl",
     "options.imageBitmap",
     "options.imageBitmap.data",
     "options.imageBitmap.height",
-    "options.imageBitmap.width",
-    "options.imageUrl",
-    "options.isClickable",
-    "options.items",
-    "options.items[].message",
-    "options.items[].title",
-    "options.message",
-    "options.priority",
-    "options.progress",
-    "options.requireInteraction",
-    "options.silent",
-    "options.type",
-    "options.type=basic",
-    "options.type=image",
-    "options.type=list",
-    "options.type=progress"
+    "options.imageBitmap.width"
   ],
   "offscreen.createDocument": [
     "parameters.reasons[]=AUDIO_PLAYBACK",
@@ -618,19 +559,9 @@
     "suggestion.descriptionStyles[].type=match",
     "suggestion.descriptionStyles[].type=url"
   ],
-  "permissions.addHostAccessRequest": [
-    "request.documentId",
-    "request.pattern",
-    "request.tabId"
-  ],
   "permissions.remove": [
     "permissions.origins",
     "permissions.permissions"
-  ],
-  "permissions.removeHostAccessRequest": [
-    "request.documentId",
-    "request.pattern",
-    "request.tabId"
   ],
   "permissions.request": [
     "permissions.origins",

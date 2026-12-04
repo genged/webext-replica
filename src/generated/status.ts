@@ -73,7 +73,9 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "action/icon-popup",
-      "runtime/get-contexts-filters"
+      "action/open-popup-window",
+      "runtime/get-contexts-filters",
+      "runtime/get-views"
     ]
   },
   "action.setBadgeBackgroundColor": {
@@ -105,7 +107,9 @@ export const behaviors = {
     "cases": [
       "action/badge-title-popup",
       "action/icon-popup",
-      "runtime/get-contexts-filters"
+      "action/open-popup-window",
+      "runtime/get-contexts-filters",
+      "runtime/get-views"
     ]
   },
   "action.setTitle": {
@@ -119,6 +123,7 @@ export const behaviors = {
     "cases": [
       "alarms/create-get-clear",
       "alarms/fire",
+      "alarms/name-in-info",
       "alarms/validation"
     ]
   },
@@ -126,6 +131,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "alarms/create-get-clear",
+      "alarms/name-in-info",
       "alarms/validation",
       "worker/restart-state"
     ]
@@ -135,6 +141,7 @@ export const behaviors = {
     "cases": [
       "alarms/create-get-clear",
       "alarms/fire",
+      "alarms/name-in-info",
       "alarms/validation",
       "worker/restart-state"
     ]
@@ -144,6 +151,7 @@ export const behaviors = {
     "cases": [
       "alarms/create-get-clear",
       "alarms/fire",
+      "alarms/name-in-info",
       "alarms/validation",
       "worker/restart-state"
     ]
@@ -1109,6 +1117,7 @@ export const behaviors = {
   "extension.getViews": {
     "status": "verified",
     "cases": [
+      "runtime/get-views",
       "runtime/page-only"
     ]
   },
@@ -1191,6 +1200,7 @@ export const behaviors = {
   "i18n.getMessage": {
     "status": "verified",
     "cases": [
+      "i18n/escape-lt",
       "i18n/messages"
     ]
   },
@@ -1369,16 +1379,22 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "notifications/click",
+      "notifications/image-urls",
       "notifications/lifecycle",
-      "notifications/settings"
+      "notifications/priority",
+      "notifications/settings",
+      "notifications/update-fields"
     ]
   },
   "notifications.getAll": {
     "status": "verified",
     "cases": [
       "notifications/click",
+      "notifications/image-urls",
       "notifications/lifecycle",
-      "notifications/settings"
+      "notifications/priority",
+      "notifications/settings",
+      "notifications/update-fields"
     ]
   },
   "notifications.getPermissionLevel": {
@@ -1404,8 +1420,11 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "notifications/click",
+      "notifications/image-urls",
       "notifications/lifecycle",
-      "notifications/settings"
+      "notifications/priority",
+      "notifications/settings",
+      "notifications/update-fields"
     ]
   },
   "notifications.onPermissionLevelChanged": {
@@ -1421,7 +1440,10 @@ export const behaviors = {
   "notifications.update": {
     "status": "verified",
     "cases": [
-      "notifications/lifecycle"
+      "notifications/image-urls",
+      "notifications/lifecycle",
+      "notifications/priority",
+      "notifications/update-fields"
     ]
   },
   "offscreen.closeDocument": {
@@ -1496,7 +1518,9 @@ export const behaviors = {
   "permissions.addHostAccessRequest": {
     "status": "verified",
     "cases": [
-      "permissions/host-access"
+      "permissions/host-access",
+      "permissions/host-access-minimal",
+      "permissions/host-access-requests"
     ]
   },
   "permissions.contains": {
@@ -1535,7 +1559,9 @@ export const behaviors = {
   "permissions.removeHostAccessRequest": {
     "status": "verified",
     "cases": [
-      "permissions/host-access"
+      "permissions/host-access",
+      "permissions/host-access-minimal",
+      "permissions/host-access-requests"
     ]
   },
   "permissions.request": {
@@ -2115,6 +2141,7 @@ export const behaviors = {
   "runtime.getURL": {
     "status": "verified",
     "cases": [
+      "notifications/image-urls",
       "runtime/manifest",
       "tabs/validation"
     ]

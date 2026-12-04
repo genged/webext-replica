@@ -1,0 +1,574 @@
+{
+  "case": "permissions/host-access-requests",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "the tab has a document",
+      "value": "string"
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Must specify either 'documentId' or 'tabId'."
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Must specify either 'documentId' or 'tabId'."
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://other.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "pattern": "*://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://ask.test/",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "pattern": "http://ask.test/*"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1",
+          "pattern": "http://other.test/*"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "pattern": "<all_urls>",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "pattern": "*://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "pattern": "*://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://other.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://other.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://other.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "pattern": "<all_urls>",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "<all_urls>",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "pattern": "nope",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Extension cannot add a request with an invalid value for 'pattern'."
+    },
+    {
+      "args": [
+        {
+          "pattern": "nope",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a request with an invalid value for 'pattern'."
+    },
+    {
+      "args": [
+        {
+          "pattern": "",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Extension cannot add a request with an invalid value for 'pattern'."
+    },
+    {
+      "args": [
+        {
+          "documentId": "nope"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "No document with ID 'nope'."
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc2"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "No document with ID '0123456789ABCDEF0123456789ABCDEF'."
+    },
+    {
+      "args": [
+        {
+          "documentId": "nope"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "No document with ID 'nope'."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "No tab with id: $tab2."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Extension cannot add a host access request due to rate limiting."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request due to rate limiting."
+    },
+    {
+      "args": [
+        {
+          "pattern": "http://ask.test/*",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Extension cannot add a host access request due to rate limiting."
+    },
+    {
+      "args": [
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Extension cannot add a host access request for a host it already has access to."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.removeHostAccessRequest",
+      "error": "Extension cannot remove a host access request that doesn't exist."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "permissions.addHostAccessRequest",
+      "error": "Extension cannot add a host access request for a host it already has access to."
+    }
+  ]
+}

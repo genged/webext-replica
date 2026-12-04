@@ -1,0 +1,978 @@
+{
+  "case": "notifications/update-fields",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        "n",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Update",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "n"
+    },
+    {
+      "args": [
+        "n",
+        {
+          "type": "list"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "type": "image"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "type": "nope"
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Error in invocation of notifications.update(string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'type': Value must be one of basic, image, list, progress.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "items": [
+            {
+              "message": "first",
+              "title": "one"
+            },
+            {
+              "message": "second",
+              "title": "two"
+            }
+          ],
+          "type": "list"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "items": []
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "imageUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "progress": 50,
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "progress": 100
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "progress": 0
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "progress": -1
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "progress": 101
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "progress": 50.5
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Error in invocation of notifications.update(string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'progress': Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Update",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "b"
+    },
+    {
+      "args": [
+        "b",
+        {
+          "progress": 50
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "progress": -1
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "progress": 101
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "items": [
+            {
+              "message": "first",
+              "title": "one"
+            }
+          ]
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "imageUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "progress": 101,
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "progress": 50
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "progress": 50,
+          "type": "list"
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "items": []
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "priority": -1,
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "progress": 50
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "title": ""
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "message": ""
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {
+          "iconUrl": ""
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "b",
+        {}
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "b",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "n",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "b": true,
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "look",
+        {
+          "buttons": [
+            {
+              "title": "First"
+            },
+            {
+              "title": "Second"
+            }
+          ],
+          "contextMessage": "context",
+          "eventTime": 1700000000000,
+          "expandedMessage": "expanded",
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "isClickable": true,
+          "message": "m",
+          "requireInteraction": true,
+          "silent": true,
+          "title": "Update",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "look"
+    },
+    {
+      "args": [
+        "look",
+        {
+          "buttons": [
+            {
+              "title": "Only"
+            }
+          ],
+          "contextMessage": "other",
+          "eventTime": 1700000000000,
+          "expandedMessage": "expanded",
+          "isClickable": false,
+          "message": "changed",
+          "requireInteraction": false,
+          "silent": false
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "look": true
+      }
+    },
+    {
+      "args": [
+        "look",
+        {
+          "buttons": []
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "look": true
+      }
+    },
+    {
+      "args": [
+        "look",
+        {
+          "buttons": [
+            {
+              "title": "1"
+            },
+            {
+              "title": "2"
+            },
+            {
+              "title": "3"
+            }
+          ]
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "look": true
+      }
+    },
+    {
+      "args": [
+        "list",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "items": [
+            {
+              "message": "first",
+              "title": "one"
+            }
+          ],
+          "message": "m",
+          "title": "Update",
+          "type": "list"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "list"
+    },
+    {
+      "args": [
+        "image",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "imageUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Update",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "image"
+    },
+    {
+      "args": [
+        "image-less",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Update",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "image-less"
+    },
+    {
+      "args": [
+        "progress",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "progress": 0,
+          "title": "Update",
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "progress"
+    },
+    {
+      "args": [
+        "progress-less",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Update",
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "progress-less"
+    },
+    {
+      "args": [
+        "progress-low",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "progress": -1,
+          "title": "Update",
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "progress-low"
+    },
+    {
+      "args": [
+        "basic-progress",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "progress": 150,
+          "title": "Update",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "basic-progress"
+    },
+    {
+      "args": [
+        "basic-items",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "items": [
+            {
+              "message": "first",
+              "title": "one"
+            }
+          ],
+          "message": "m",
+          "title": "Update",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "basic-items"
+    },
+    {
+      "args": [
+        "basic-image",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "imageUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Update",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "basic-image"
+    },
+    {
+      "args": [
+        "basic-no-items",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "items": [],
+          "message": "m",
+          "title": "Update",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "basic-no-items"
+    },
+    {
+      "args": [
+        "list-empty",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "items": [],
+          "message": "m",
+          "title": "Update",
+          "type": "list"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "list-empty"
+    },
+    {
+      "args": [
+        "progress-full",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "progress": 100,
+          "title": "Update",
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "progress-full"
+    },
+    {
+      "args": [
+        "progress-high",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "progress": 101,
+          "title": "Update",
+          "type": "progress"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "progress-high"
+    },
+    {
+      "args": [
+        "three-buttons",
+        {
+          "buttons": [
+            {
+              "title": "1"
+            },
+            {
+              "title": "2"
+            },
+            {
+              "title": "3"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Update",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "three-buttons"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "basic-no-items",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "image",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "list",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "look",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "progress",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "progress-full",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "progress-less",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "three-buttons",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "basic-no-items": true,
+        "image": true,
+        "list": true,
+        "look": true,
+        "progress": true,
+        "progress-full": true,
+        "progress-less": true,
+        "three-buttons": true
+      }
+    }
+  ]
+}

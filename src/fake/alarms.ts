@@ -9,6 +9,7 @@ interface Alarm {
 }
 
 interface CreateInfo {
+  name?: string;
   when?: number;
   delayInMinutes?: number;
   periodInMinutes?: number;
@@ -27,7 +28,10 @@ export function createAlarmsApi(b: Browser, s: AlarmState) {
       if (info.when === undefined && info.delayInMinutes === undefined && info.periodInMinutes === undefined) {
         throw new Error('Must set at least one of when, delayInMinutes, or periodInMinutes.');
       }
-      const key = name ?? '';
+      // alarms/name-in-info: the name is the argument or alarmInfo.name, never both (not even
+      // twice the same, or an empty one).
+      if (name != null && info.name !== undefined) throw new Error('Cannot set alarm name in both separate argument and object form.');
+      const key = name ?? info.name ?? '';
       const when = info.when ?? b.now + (info.delayInMinutes ?? info.periodInMinutes ?? 0) * 60_000;
       // alarms/create-get-clear: persistAcrossSessions defaults to true.
       const alarm: Alarm = { name: key, scheduledTime: when, persistAcrossSessions: info.persistAcrossSessions ?? true };

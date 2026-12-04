@@ -1,7 +1,7 @@
 /** chrome.notifications and chrome.action: what the user sees and clicks. */
 import type { Browser } from './browser.js';
 import { randomDocumentId, type TabStrip } from './tabs.js';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 type RGBA = [number, number, number, number];
@@ -25,25 +25,73 @@ export class UiState {
   popupOpen?: string;
 }
 
+type Options = chrome.notifications.NotificationOptions & { iconBitmap?: unknown; imageBitmap?: unknown; appIconMaskUrl?: string };
+
 /**
- * Whether Chrome would display a notification. notifications/lifecycle: an incomplete one
- * (no icon or message, a list without items, progress out of range) still resolves with
- * its ID but is never shown or listed.
+ * What a notification's type lets it have, on create and on update (notifications/priority,
+ * notifications/update-fields): no priority below 0, a picture only on an image notification,
+ * progress (0 to 100) only on a progress one, items only on a list. An empty list of items
+ * is no items.
  */
-function displayable(o: chrome.notifications.NotificationOptions): boolean {
-  if (!o.type || o.title === undefined || o.message === undefined || !(o.iconUrl || (o as any).iconBitmap)) return false;
-  if (o.type === 'list' && !o.items?.length) return false;
-  if (o.type === 'image' && !(o.imageUrl || (o as any).imageBitmap)) return false;
-  if (o.type === 'progress' && (o.progress === undefined || o.progress < 0 || o.progress > 100)) return false;
+function allowed(o: Options): boolean {
+  if (o.priority !== undefined && o.priority < 0) return false;
+  if ((o.imageUrl || o.imageBitmap) && o.type !== 'image') return false;
+  if (o.progress !== undefined && (o.type !== 'progress' || o.progress < 0 || o.progress > 100)) return false;
+  if (o.items?.length && o.type !== 'list') return false;
   return true;
+}
+
+/**
+ * Whether Chrome would display a new notification. notifications/lifecycle: an incomplete
+ * one (no icon or message, a list without items) still resolves with its ID but is never
+ * shown or listed. notifications/update-fields: nor is an image notification without a
+ * picture; a progress notification doesn't need its progress.
+ */
+function displayable(o: Options): boolean {
+  if (!o.type || o.title === undefined || o.message === undefined || !(o.iconUrl || o.iconBitmap)) return false;
+  if (o.type === 'list' && !o.items?.length) return false;
+  if (o.type === 'image' && !(o.imageUrl || o.imageBitmap)) return false;
+  return allowed(o);
+}
+
+/** Image files by their first bytes: PNG, JPEG, GIF, WebP, BMP, ICO; and SVG by its name. */
+function isImageFile(file: string): boolean {
+  if (/\.svg$/i.test(file)) return true;
+  const head = readFileSync(file).subarray(0, 12);
+  const starts = (...bytes: number[]) => bytes.every((x, i) => head[i] === x);
+  return starts(0x89, 0x50, 0x4e, 0x47) || starts(0xff, 0xd8, 0xff) || starts(0x47, 0x49, 0x46, 0x38) || (starts(0x52, 0x49, 0x46, 0x46) && head.subarray(8, 12).toString('latin1') === 'WEBP') || starts(0x42, 0x4d) || starts(0, 0, 1, 0);
+}
+
+/**
+ * Chrome loads every image a notification names before anything else (notifications/image-urls):
+ * iconUrl, imageUrl, appIconMaskUrl and each button's iconUrl. A file missing from the
+ * extension, a file that isn't an image and a data: URL that isn't one fail the call; an
+ * empty URL is no image. Files are checked when the replica knows the extension's folder
+ * (extensionRoot). An image on the web is taken to load: the replica can't know.
+ */
+function loadImages(b: Browser, o: Options) {
+  const own = `chrome-extension://${b.extensionId}/`;
+  for (const url of [o.iconUrl, o.imageUrl, o.appIconMaskUrl, ...(o.buttons ?? []).map((x) => x.iconUrl)]) {
+    if (!url) continue;
+    let ok = true;
+    if (url.startsWith('data:')) ok = url.startsWith('data:image/');
+    else if (url.startsWith(own) || !/^[a-z][a-z0-9+.-]*:/i.test(url)) {
+      if (!b.options.extensionRoot) continue;
+      const path = (url.startsWith(own) ? url.slice(own.length) : url).replace(/^\//, '').replace(/[?#].*$/, '');
+      const file = join(b.options.extensionRoot, decodeURIComponent(path));
+      ok = existsSync(file) && statSync(file).isFile() && isImageFile(file);
+    }
+    if (!ok) throw new Error('Unable to download all specified images.');
+  }
 }
 
 export function createNotificationsApi(b: Browser, s: UiState) {
   const api = b.api.bind(b);
   return {
-    create: api('notifications', 'create', (id: string | undefined, options: chrome.notifications.NotificationOptions) => {
+    create: api('notifications', 'create', (id: string | undefined, options: Options) => {
       // notifications/settings: while blocked, create quietly shows nothing and gives no ID.
       if (s.notificationsBlocked) return undefined;
+      loadImages(b, options);
       // notifications/lifecycle: a generated ID is a random UUID; reusing an ID replaces the notification.
       const nid = id || crypto.randomUUID();
       const o = structuredClone(options);
@@ -53,10 +101,18 @@ export function createNotificationsApi(b: Browser, s: UiState) {
       }
       return nid;
     }),
-    update: api('notifications', 'update', (id: string, options: chrome.notifications.NotificationOptions) => {
+    update: api('notifications', 'update', (id: string, options: Options) => {
+      // notifications/image-urls: an image that doesn't load fails the call even when there
+      // is no such notification.
+      loadImages(b, options);
       const cur = s.notifications.get(id);
       if (!cur) return false;
-      s.notifications.set(id, { ...cur, ...structuredClone(options) });
+      // notifications/update-fields, notifications/priority: the type changes first, then what
+      // the options bring has to fit it. A refused update is false and changes nothing. An
+      // update can leave a notification without what create needs (a list without items).
+      const next: Options = { ...cur, ...structuredClone(options) };
+      if (!allowed({ ...options, type: next.type })) return false;
+      s.notifications.set(id, next);
       return true;
     }),
     clear: api('notifications', 'clear', (id: string) => {
@@ -68,7 +124,8 @@ export function createNotificationsApi(b: Browser, s: UiState) {
     }),
     getAll: api('notifications', 'getAll', () => {
       if (s.notificationsBlocked) throw new Error('Unknown error.');
-      return Object.fromEntries([...s.notifications.keys()].map((k) => [k, true]));
+      // notifications/update-fields: listed in order of their IDs, not of creation.
+      return Object.fromEntries([...s.notifications.keys()].sort().map((k) => [k, true]));
     }),
     getPermissionLevel: api('notifications', 'getPermissionLevel', () => (s.notificationsBlocked ? 'denied' : 'granted')),
     onClicked: b.event('notifications.onClicked'),
@@ -190,8 +247,14 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
       },
       { [Symbol.for('webext-replica.unsupported')]: false },
     ),
-    openPopup: api('action', 'openPopup', () => {
-      const w = [...b.windows.values()].find((x) => x.focused);
+    openPopup: api('action', 'openPopup', (options?: { windowId?: number }) => {
+      let w = [...b.windows.values()].find((x) => x.focused);
+      // action/open-popup-window: with a windowId (WINDOW_ID_CURRENT too), that window has to
+      // exist and have the focus; it is its active tab that needs a popup.
+      if (options?.windowId !== undefined) {
+        w = options.windowId === -2 ? strip.resolveWindow(-2) : strip.window(options.windowId);
+        if (!w.focused) throw new Error('Cannot show popup for an inactive window. To show the popup for this window, first call `chrome.windows.update` with `focused` set to true.');
+      }
       if (!w) throw new Error('Could not find an active browser window.');
       const tabId = w.activeTabId;
       const popup = (tabId !== undefined && s.popup.get(tabId)) || s.popup.get('default') || popupUrl(manifestAction().default_popup ?? '');

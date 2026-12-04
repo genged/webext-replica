@@ -1,0 +1,195 @@
+{
+  "case": "action/open-popup-window",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "focus",
+      "value": {
+        "back": false,
+        "front": true
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "Extension does not have a popup on the active tab."
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "Cannot show popup for an inactive window. To show the popup for this window, first call `chrome.windows.update` with `focused` set to true."
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win3"
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "No window with id: $win3."
+    },
+    {
+      "args": [
+        {
+          "windowId": -1
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "No window with id: -1."
+    },
+    {
+      "args": [
+        {
+          "windowId": "1"
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "Error in invocation of action.openPopup(optional action.OpenPopupOptions options, optional function callback): Error at parameter 'options': Error at property 'windowId': Invalid type: expected integer, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "window": 1
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "Error in invocation of action.openPopup(optional action.OpenPopupOptions options, optional function callback): Error at parameter 'options': Unexpected property: 'window'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "popup": "options.html",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "Extension does not have a popup on the active tab."
+    },
+    {
+      "args": [],
+      "call": "action.openPopup",
+      "error": "Extension does not have a popup on the active tab."
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "Cannot show popup for an inactive window. To show the popup for this window, first call `chrome.windows.update` with `focused` set to true."
+    },
+    {
+      "note": "focus after asking for the unfocused window",
+      "value": {
+        "back": false,
+        "front": true
+      }
+    },
+    {
+      "note": "popups open",
+      "value": 0
+    },
+    {
+      "note": "focus after windows.update",
+      "value": {
+        "back": true,
+        "front": false
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "Cannot show popup for an inactive window. To show the popup for this window, first call `chrome.windows.update` with `focused` set to true."
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "action.openPopup",
+      "result": null
+    },
+    {
+      "note": "popups open",
+      "value": 1
+    },
+    {
+      "note": "popups open after closing the window",
+      "value": 0
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "No window with id: $win2."
+    },
+    {
+      "args": [
+        {
+          "windowId": -2
+        }
+      ],
+      "call": "action.openPopup",
+      "error": "Extension does not have a popup on the active tab."
+    },
+    {
+      "args": [
+        {
+          "popup": "options.html"
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "windowId": -2
+        }
+      ],
+      "call": "action.openPopup",
+      "result": null
+    },
+    {
+      "note": "popups open",
+      "value": 1
+    },
+    {
+      "args": [
+        {
+          "popup": ""
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    }
+  ]
+}
