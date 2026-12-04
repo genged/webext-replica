@@ -148,6 +148,10 @@ export class Browser {
   readonly tabs = new Map<number, TabState>();
   /** Window that most recently had focus, for currentWindow / lastFocusedWindow. */
   lastFocusedWindowId = -1;
+  /** Windows in the order they took focus, oldest first (windows/window-types). */
+  focusHistory: number[] = [];
+  /** Focus is in a window the extension can't see: an incognito one (windows/create-incognito). */
+  hiddenFocus = false;
 
   /** Virtual time for alarms and timestamps (ms since epoch). */
   now = Date.UTC(2026, 0, 1);

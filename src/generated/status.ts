@@ -2682,13 +2682,16 @@ export const behaviors = {
   "tabGroups.move": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/move-window"
     ]
   },
   "tabGroups.onCreated": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/move-window",
+      "tabs/group-window"
     ]
   },
   "tabGroups.onMoved": {
@@ -2700,25 +2703,33 @@ export const behaviors = {
   "tabGroups.onRemoved": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/move-window"
     ]
   },
   "tabGroups.onUpdated": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/move-window",
+      "tabs/group-window"
     ]
   },
   "tabGroups.query": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/move-window",
+      "tabGroups/query-shared",
+      "tabs/group-window"
     ]
   },
   "tabGroups.update": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/move-window",
+      "tabGroups/query-shared"
     ]
   },
   "tabs.captureVisibleTab": {
@@ -2761,6 +2772,7 @@ export const behaviors = {
       "tabs/create",
       "tabs/create-events",
       "tabs/create-opener",
+      "tabs/create-split-with",
       "tabs/default-urls",
       "tabs/on-updated-load",
       "tabs/pin-events",
@@ -2837,13 +2849,15 @@ export const behaviors = {
   "tabs.getZoom": {
     "status": "verified",
     "cases": [
-      "tabs/discard-history-zoom"
+      "tabs/discard-history-zoom",
+      "tabs/zoom-modes"
     ]
   },
   "tabs.getZoomSettings": {
     "status": "verified",
     "cases": [
-      "tabs/discard-history-zoom"
+      "tabs/discard-history-zoom",
+      "tabs/zoom-modes"
     ]
   },
   "tabs.goBack": {
@@ -2861,7 +2875,10 @@ export const behaviors = {
   "tabs.group": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/move-window",
+      "tabGroups/query-shared",
+      "tabs/group-window"
     ]
   },
   "tabs.highlight": {
@@ -2939,14 +2956,18 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "tabGroups/move-window",
       "tabs/create",
       "tabs/create-events",
+      "tabs/create-split-with",
       "tabs/duplicate",
+      "tabs/group-window",
       "tabs/highlight",
       "tabs/highlight-update",
       "tabs/remove-active",
       "tabs/remove-multiple",
-      "tabs/update-active"
+      "tabs/update-active",
+      "windows/create-incognito"
     ]
   },
   "tabs.onAttached": {
@@ -2958,6 +2979,8 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "tabGroups/move-window",
+      "tabs/group-window",
       "tabs/move-to-window"
     ]
   },
@@ -2985,7 +3008,9 @@ export const behaviors = {
       "runtime/misc",
       "tabs/create",
       "tabs/create-events",
-      "tabs/duplicate"
+      "tabs/create-split-with",
+      "tabs/duplicate",
+      "windows/create-incognito"
     ]
   },
   "tabs.onDetached": {
@@ -2997,6 +3022,8 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "tabGroups/move-window",
+      "tabs/group-window",
       "tabs/move-to-window"
     ]
   },
@@ -3021,8 +3048,11 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "tabGroups/move-window",
       "tabs/create",
       "tabs/create-events",
+      "tabs/create-split-with",
+      "tabs/group-window",
       "tabs/highlight",
       "tabs/highlight-update",
       "tabs/remove-active",
@@ -3051,6 +3081,7 @@ export const behaviors = {
       "generated/windows-seq-5",
       "generated/windows-seq-6",
       "tabGroups/basics",
+      "tabs/group-window",
       "tabs/move-multiple",
       "tabs/move-reindexes",
       "tabs/pin-events",
@@ -3096,8 +3127,11 @@ export const behaviors = {
     "cases": [
       "declarativeNetRequest/rules",
       "tabGroups/basics",
+      "tabGroups/move-window",
       "tabs/create-events",
+      "tabs/create-split-with",
       "tabs/discard-history-zoom",
+      "tabs/group-window",
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
       "tabs/pin-events"
@@ -3106,7 +3140,8 @@ export const behaviors = {
   "tabs.onZoomChange": {
     "status": "verified",
     "cases": [
-      "tabs/discard-history-zoom"
+      "tabs/discard-history-zoom",
+      "tabs/zoom-modes"
     ]
   },
   "tabs.query": {
@@ -3132,9 +3167,12 @@ export const behaviors = {
       "generated/windows-seq-6",
       "sessions/recently-closed",
       "tabGroups/basics",
+      "tabGroups/move-window",
       "tabs/create",
       "tabs/create-opener",
+      "tabs/create-split-with",
       "tabs/duplicate",
+      "tabs/group-window",
       "tabs/highlight",
       "tabs/highlight-update",
       "tabs/move-multiple",
@@ -3149,6 +3187,7 @@ export const behaviors = {
       "tabs/update-active",
       "tabs/update-pinned",
       "tabs/validation",
+      "windows/create-incognito",
       "windows/focus"
     ]
   },
@@ -3201,13 +3240,15 @@ export const behaviors = {
   "tabs.setZoom": {
     "status": "verified",
     "cases": [
-      "tabs/discard-history-zoom"
+      "tabs/discard-history-zoom",
+      "tabs/zoom-modes"
     ]
   },
   "tabs.setZoomSettings": {
     "status": "verified",
     "cases": [
-      "tabs/discard-history-zoom"
+      "tabs/discard-history-zoom",
+      "tabs/zoom-modes"
     ]
   },
   "tabs.ungroup": {
@@ -3245,6 +3286,8 @@ export const behaviors = {
       "generated/windows-seq-5",
       "generated/windows-seq-6",
       "tabGroups/basics",
+      "tabGroups/move-window",
+      "tabs/create-split-with",
       "tabs/discard-history-zoom",
       "tabs/get-errors",
       "tabs/highlight-update",
@@ -3467,8 +3510,10 @@ export const behaviors = {
       "tabs/create-events",
       "tabs/default-urls",
       "tabs/validation",
+      "windows/create-incognito",
       "windows/create-remove",
-      "windows/focus"
+      "windows/focus",
+      "windows/window-types"
     ]
   },
   "windows.get": {
@@ -3477,25 +3522,32 @@ export const behaviors = {
       "tabs/default-urls",
       "tabs/remove-last-closes-window",
       "tabs/validation",
-      "windows/create-remove"
+      "windows/create-remove",
+      "windows/window-types"
     ]
   },
   "windows.getAll": {
     "status": "verified",
     "cases": [
-      "windows/focus-state"
+      "windows/create-incognito",
+      "windows/focus-state",
+      "windows/window-types"
     ]
   },
   "windows.getCurrent": {
     "status": "verified",
     "cases": [
-      "windows/focus"
+      "windows/create-incognito",
+      "windows/focus",
+      "windows/window-types"
     ]
   },
   "windows.getLastFocused": {
     "status": "verified",
     "cases": [
-      "windows/focus"
+      "windows/create-incognito",
+      "windows/focus",
+      "windows/window-types"
     ]
   },
   "windows.onBoundsChanged": {
@@ -3508,12 +3560,14 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "tabs/create-events",
+      "windows/create-incognito",
       "windows/create-remove"
     ]
   },
   "windows.onFocusChanged": {
     "status": "verified",
     "cases": [
+      "windows/create-incognito",
       "windows/focus"
     ]
   },
@@ -3534,8 +3588,10 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "windows/bounds",
+      "windows/create-incognito",
       "windows/focus",
-      "windows/focus-state"
+      "windows/focus-state",
+      "windows/window-types"
     ]
   }
 } as const;

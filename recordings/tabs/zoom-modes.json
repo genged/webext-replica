@@ -1,0 +1,280 @@
+{
+  "case": "tabs/zoom-modes",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        "$tab1",
+        {
+          "mode": "manual"
+        }
+      ],
+      "call": "tabs.setZoomSettings",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 1,
+              "oldZoomFactor": 1,
+              "tabId": "$tab1",
+              "zoomSettings": {
+                "mode": "manual",
+                "scope": "per-tab"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoomSettings",
+      "result": {
+        "defaultZoomFactor": 1,
+        "mode": "manual",
+        "scope": "per-tab"
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        2
+      ],
+      "call": "tabs.setZoom",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 2,
+              "oldZoomFactor": 1,
+              "tabId": "$tab1",
+              "zoomSettings": {
+                "mode": "manual",
+                "scope": "per-tab"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoom",
+      "result": 2
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "mode": "disabled"
+        }
+      ],
+      "call": "tabs.setZoomSettings",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 1,
+              "oldZoomFactor": 2,
+              "tabId": "$tab1",
+              "zoomSettings": {
+                "mode": "disabled",
+                "scope": "per-tab"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoomSettings",
+      "result": {
+        "defaultZoomFactor": 1,
+        "mode": "disabled",
+        "scope": "per-tab"
+      }
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoom",
+      "result": 1
+    },
+    {
+      "args": [
+        "$tab1",
+        2
+      ],
+      "call": "tabs.setZoom",
+      "error": "Cannot zoom a tab in disabled mode."
+    },
+    {
+      "args": [
+        "$tab1",
+        1
+      ],
+      "call": "tabs.setZoom",
+      "error": "Cannot zoom a tab in disabled mode."
+    },
+    {
+      "args": [
+        "$tab1",
+        0
+      ],
+      "call": "tabs.setZoom",
+      "error": "Cannot zoom a tab in disabled mode."
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoom",
+      "result": 1
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "mode": "automatic"
+        }
+      ],
+      "call": "tabs.setZoomSettings",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 1,
+              "oldZoomFactor": 1,
+              "tabId": "$tab1",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-origin"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoomSettings",
+      "result": {
+        "defaultZoomFactor": 1,
+        "mode": "automatic",
+        "scope": "per-origin"
+      }
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoom",
+      "result": 1
+    },
+    {
+      "args": [
+        "$tab1",
+        1.25
+      ],
+      "call": "tabs.setZoom",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 1.25,
+              "oldZoomFactor": 1,
+              "tabId": "$tab1",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-origin"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoom",
+      "result": 1.25
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "mode": "automatic",
+          "scope": "per-origin"
+        }
+      ],
+      "call": "tabs.setZoomSettings",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "defaultZoomFactor": 1.5
+        }
+      ],
+      "call": "tabs.setZoomSettings",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoomSettings",
+      "result": {
+        "defaultZoomFactor": 1,
+        "mode": "automatic",
+        "scope": "per-origin"
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        0
+      ],
+      "call": "tabs.setZoom",
+      "events": [
+        {
+          "args": [
+            {
+              "newZoomFactor": 1,
+              "oldZoomFactor": 1.25,
+              "tabId": "$tab1",
+              "zoomSettings": {
+                "mode": "automatic",
+                "scope": "per-origin"
+              }
+            }
+          ],
+          "event": "tabs.onZoomChange"
+        }
+      ],
+      "result": null
+    }
+  ]
+}

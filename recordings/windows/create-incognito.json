@@ -1,0 +1,311 @@
+{
+  "case": "windows/create-incognito",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "incognito": true,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "windows.create",
+      "error": "Tabs can only be moved between windows in the same profile."
+    },
+    {
+      "args": [
+        {
+          "incognito": true,
+          "url": "http://secret.test/"
+        }
+      ],
+      "call": "windows.create",
+      "events": [
+        {
+          "args": [
+            -1
+          ],
+          "event": "windows.onFocusChanged"
+        },
+        {
+          "args": [
+            -1
+          ],
+          "event": "windows.onFocusChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "windows.getAll",
+      "result": [
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win1",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win2",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "args": [],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [],
+      "call": "windows.getCurrent",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": false,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "url": "*://secret.test/*"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "incognito": true
+        }
+      ],
+      "call": "windows.create",
+      "events": [
+        {
+          "args": [
+            -1
+          ],
+          "event": "windows.onFocusChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "windows.getAll",
+      "result": [
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win1",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win2",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$win2",
+        {
+          "focused": true
+        }
+      ],
+      "call": "windows.update",
+      "events": [
+        {
+          "args": [
+            "$win2"
+          ],
+          "event": "windows.onFocusChanged"
+        },
+        {
+          "args": [
+            -1
+          ],
+          "event": "windows.onFocusChanged"
+        }
+      ],
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [],
+      "call": "windows.getLastFocused",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "incognito": true,
+          "type": "popup",
+          "url": [
+            "http://secret.test/",
+            "http://other.test/"
+          ]
+        }
+      ],
+      "call": "windows.create",
+      "events": [
+        {
+          "args": [
+            -1
+          ],
+          "event": "windows.onFocusChanged"
+        },
+        {
+          "args": [
+            -1
+          ],
+          "event": "windows.onFocusChanged"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "incognito": false,
+          "url": "http://plain.test/"
+        }
+      ],
+      "call": "windows.create",
+      "events": [
+        {
+          "args": [
+            {
+              "alwaysOnTop": false,
+              "focused": false,
+              "id": "$win3",
+              "incognito": false,
+              "state": "normal",
+              "type": "normal"
+            }
+          ],
+          "event": "windows.onCreated"
+        },
+        {
+          "args": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pendingUrl": "http://plain.test/",
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "",
+              "url": "",
+              "windowId": "$win3"
+            }
+          ],
+          "event": "tabs.onCreated"
+        },
+        {
+          "args": [
+            {
+              "tabId": "$tab2",
+              "windowId": "$win3"
+            }
+          ],
+          "event": "tabs.onActivated"
+        },
+        {
+          "args": [
+            "$win3"
+          ],
+          "event": "windows.onFocusChanged"
+        },
+        {
+          "args": [
+            -1
+          ],
+          "event": "windows.onFocusChanged"
+        }
+      ],
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win3",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab2",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://plain.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win3"
+          }
+        ],
+        "type": "normal"
+      }
+    }
+  ]
+}

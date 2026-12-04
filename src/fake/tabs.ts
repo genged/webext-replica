@@ -68,6 +68,21 @@ export class TabStrip {
     return this.window(id);
   }
 
+  /**
+   * The window that had focus most recently, among those `match` accepts
+   * (windows/window-types: with a popup focused, ['normal'] gives the normal window that
+   * had focus before it).
+   */
+  lastFocused(match: (w: WindowState) => boolean): WindowState | undefined {
+    const b = this.b;
+    const order = [...b.focusHistory, b.lastFocusedWindowId].reverse();
+    for (const id of order) {
+      const w = b.windows.get(id);
+      if (w && match(w)) return w;
+    }
+    return [...b.windows.values()].find(match);
+  }
+
   indexOf(t: TabState): number {
     return this.window(t.windowId).tabs.indexOf(t.id);
   }
@@ -474,6 +489,19 @@ export class TabStrip {
   /** Move to another window (tabs/move-to-window): detach, attach, no onMoved. */
   moveAcross(t: TabState, target: WindowState, index: number): number {
     const src = this.window(t.windowId);
+    this.detach(t);
+    const pos = this.attach(t, target, index);
+    if (!src.tabs.length) this.closeWindow(src, false);
+    return pos;
+  }
+
+  /**
+   * Take a tab out of its window: onDetached, then the window's next active tab. `before`
+   * runs when the tab has left the strip and onDetached hasn't fired. Returns whether the
+   * tab was the active one.
+   */
+  detach(t: TabState, before?: () => void): boolean {
+    const src = this.window(t.windowId);
     const oldPosition = src.tabs.indexOf(t.id);
     const wasActive = src.activeTabId === t.id;
     const next = wasActive ? this.successor(src, t) : undefined;
@@ -482,12 +510,18 @@ export class TabStrip {
       src.tabs.splice(oldPosition, 1);
       if (wasActive) src.activeTabId = undefined;
       t.highlighted = false;
+      before?.();
       this.ev('tabs.onDetached', t.id, { oldWindowId: src.id, oldPosition });
     };
     if (wasActive) detach();
     else this.withSelectionGuard(src, detach);
     // generated/windows-seq-6: the source window picks its new active tab before onAttached.
     if (wasActive && src.tabs.length) this.activateSuccessor(src, next);
+    return wasActive;
+  }
+
+  /** Put a detached tab into a window: onAttached. The caller closes a window left empty. */
+  attach(t: TabState, target: WindowState, index: number): number {
     t.windowId = target.id;
     // generated/windows-seq-2: a tab moved to another window loses its pin and its opener.
     t.pinned = false;
@@ -495,15 +529,34 @@ export class TabStrip {
     const pos = this.clampIndex(target, t, index, true);
     target.tabs.splice(pos, 0, t.id);
     this.ev('tabs.onAttached', t.id, { newWindowId: target.id, newPosition: pos });
-    if (!src.tabs.length) this.closeWindow(src, false);
     return pos;
   }
 
   focusWindow(w: WindowState, opts: { silent?: boolean } = {}) {
     if (w.focused) return;
     for (const other of this.b.windows.values()) other.focused = other.id === w.id;
-    this.b.lastFocusedWindowId = w.id;
-    if (!opts.silent) this.ev('windows.onFocusChanged', w.id);
+    const b = this.b;
+    b.focusHistory = b.focusHistory.filter((id) => id !== w.id && id !== b.lastFocusedWindowId && b.windows.has(id));
+    if (b.lastFocusedWindowId !== w.id && b.windows.has(b.lastFocusedWindowId)) b.focusHistory.push(b.lastFocusedWindowId);
+    b.focusHistory.push(w.id);
+    b.lastFocusedWindowId = w.id;
+    const fromHidden = b.hiddenFocus;
+    b.hiddenFocus = false;
+    if (opts.silent) return;
+    this.ev('windows.onFocusChanged', w.id);
+    // windows/create-incognito: focus that comes back from an incognito window is followed by -1.
+    if (fromHidden) this.ev('windows.onFocusChanged', -1);
+  }
+
+  /**
+   * Focus goes to a window the extension can't see (windows/create-incognito): no window
+   * has focus, and onFocusChanged gives -1, twice when focus leaves a window it can see.
+   */
+  focusHidden() {
+    for (const other of this.b.windows.values()) other.focused = false;
+    this.ev('windows.onFocusChanged', -1);
+    if (!this.b.hiddenFocus) this.ev('windows.onFocusChanged', -1);
+    this.b.hiddenFocus = true;
   }
 
   resolveUrl(url: string): string {
@@ -594,12 +647,34 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
         if (opener.windowId !== w.id) throw new Error('Tab opener must be in the same window as the updated tab.');
       }
       const url = p.url === undefined ? NEW_TAB_URL : strip.resolveUrl(p.url);
-      const pinned = !!p.pinned;
+      // tabs/create-split-with: the new tab goes next to the tab it shares a split view with
+      // (after it, unless `index` is that tab's own index), and is pinned if that tab is.
+      const splitWith = (p as { splitWithTabId?: number }).splitWithTabId;
+      const partner = splitWith === undefined ? undefined : strip.tab(splitWith);
+      if (partner) {
+        if (partner.windowId !== w.id) throw new Error("Cannot create split view with tabs of mismatching 'windowId' states.");
+        if ((partner.splitViewId ?? -1) !== -1) throw new Error(`Tab ID ${partner.id} is already in a split view.`);
+      }
+      const pinned = partner ? partner.pinned : !!p.pinned;
       const draft = { pinned } as TabState;
-      const index = strip.clampIndex(w, draft, p.index ?? -1, true);
+      const at = partner ? w.tabs.indexOf(partner.id) : -1;
+      const index = strip.clampIndex(w, draft, p.index ?? (partner ? at + 1 : -1), true);
+      if (partner && index !== at && index !== at + 1) throw new Error('Cannot create split view with non-adjacent tabs.');
       const t = strip.newTab(w, index, { pinned, openerTabId: p.openerTabId });
       strip.navigate(t, url, 'create');
       const active = p.active ?? (p as any).selected ?? true;
+      const split = () => {
+        if (!partner) return;
+        const id = b.id();
+        partner.splitViewId = t.splitViewId = id;
+        if (w.activeTabId === t.id) {
+          // The active tab's split view is selected as a whole.
+          partner.highlighted = true;
+          strip.highlighted(w);
+        }
+        // onUpdated for both tabs, in tab strip order.
+        for (const x of index === at ? [t, partner] : [partner, t]) b.event('tabs.onUpdated').dispatch(x.id, { splitViewId: id }, toTab(x));
+      };
       if (active || w.tabs.length === 1) {
         // The created tab is reported already active (tabs/create).
         const prev = w.activeTabId;
@@ -610,10 +685,12 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
           b.event('tabs.onActivated').dispatch({ tabId: t.id, windowId: w.id });
           strip.highlighted(w);
         }
+        split();
         // generated/windows-seq-3/4: an active tab opens with SHOW_WINDOW, focusing its window.
         if (active) strip.focusWindow(w);
       } else {
         b.event('tabs.onCreated').dispatch(toTab(t));
+        split();
       }
       return toTab(t);
     }),
@@ -741,6 +818,8 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
     getZoom: api('tabs', 'getZoom', (tabId?: number) => activeOr(tabId).zoom ?? 1),
     setZoom: api('tabs', 'setZoom', (tabId: number | undefined, factor: number) => {
       const t = activeOr(tabId);
+      // tabs/zoom-modes
+      if (t.zoomSettings?.mode === 'disabled') throw new Error('Cannot zoom a tab in disabled mode.');
       const old = t.zoom ?? 1;
       // Chrome stores a zoom level and converts back (see libm.ts); 0 means the default.
       t.zoom = factor === 0 ? 1 : chromeZoomRoundTrip(factor);
@@ -757,9 +836,13 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       const mode = settings.mode ?? 'automatic';
       const scope = settings.scope ?? (mode === 'automatic' ? 'per-origin' : 'per-tab');
       if (scope === 'per-origin' && mode !== 'automatic') throw new Error('Can only set scope to "per-origin" in "automatic" mode.');
+      // tabs/zoom-modes: settings that don't change fire nothing; 'disabled' puts the zoom back to 1.
+      const was = t.zoomSettings ?? { mode: 'automatic', scope: 'per-origin' };
+      if (was.mode === mode && was.scope === scope) return undefined;
       t.zoomSettings = { mode, scope };
-      const z = t.zoom ?? 1;
-      b.event('tabs.onZoomChange').dispatch({ newZoomFactor: z, oldZoomFactor: z, tabId: t.id, zoomSettings: { mode, scope } });
+      const old = t.zoom ?? 1;
+      if (mode === 'disabled') t.zoom = 1;
+      b.event('tabs.onZoomChange').dispatch({ newZoomFactor: t.zoom ?? 1, oldZoomFactor: old, tabId: t.id, zoomSettings: { mode, scope } });
       return undefined;
     }),
 
@@ -843,20 +926,36 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
 export function createWindowsApi(b: Browser, strip: TabStrip) {
   const api = b.api.bind(b);
   const getInfo = (q: chrome.windows.QueryOptions | undefined) => ({ populate: !!q?.populate, types: q?.windowTypes });
-  const visible = (w: WindowState, types?: string[]) => (types ? types.includes(w.type) : w.type === 'normal' || w.type === 'popup' || w.type === 'panel' || w.type === 'app');
+  // windows/window-types: an empty windowTypes list is no filter.
+  const visible = (w: WindowState, types?: string[]) => (types?.length ? types.includes(w.type) : w.type === 'normal' || w.type === 'popup' || w.type === 'panel' || w.type === 'app');
 
   return {
     WINDOW_ID_NONE: -1,
     WINDOW_ID_CURRENT: -2,
 
-    get: api('windows', 'get', (id: number, q?: chrome.windows.QueryOptions) => strip.toWindow(strip.resolveWindow(id), getInfo(q).populate)),
+    // windows/window-types: windowTypes filters all three. A window of another type is as
+    // if it weren't there: get fails, and getCurrent and getLastFocused give the window of a
+    // listed type that had focus most recently.
+    get: api('windows', 'get', (id: number, q?: chrome.windows.QueryOptions) => {
+      const { populate, types } = getInfo(q);
+      const w = strip.resolveWindow(id);
+      if (types?.length && !visible(w, types)) throw new Error(`No window with id: ${w.id}.`);
+      return strip.toWindow(w, populate);
+    }),
 
-    getCurrent: api('windows', 'getCurrent', (q?: chrome.windows.QueryOptions) => strip.toWindow(strip.resolveWindow(undefined), getInfo(q).populate)),
+    getCurrent: api('windows', 'getCurrent', (q?: chrome.windows.QueryOptions) => {
+      const { populate, types } = getInfo(q);
+      if (!types?.length) return strip.toWindow(strip.resolveWindow(undefined), populate);
+      const w = strip.lastFocused((x) => visible(x, types));
+      if (!w) throw new Error('No current window');
+      return strip.toWindow(w, populate);
+    }),
 
     getLastFocused: api('windows', 'getLastFocused', (q?: chrome.windows.QueryOptions) => {
-      const w = b.windows.get(b.lastFocusedWindowId);
+      const { populate, types } = getInfo(q);
+      const w = types?.length ? strip.lastFocused((x) => visible(x, types)) : b.windows.get(b.lastFocusedWindowId);
       if (!w) throw new Error('No last-focused window');
-      return strip.toWindow(w, getInfo(q).populate);
+      return strip.toWindow(w, populate);
     }),
 
     getAll: api('windows', 'getAll', (q?: chrome.windows.QueryOptions) => {
@@ -870,6 +969,14 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
       }
       const urls = d.url === undefined ? [] : Array.isArray(d.url) ? d.url : [d.url];
       const moving = d.tabId !== undefined ? strip.tab(d.tabId) : undefined;
+      if (d.incognito) {
+        // windows/create-incognito: the extension isn't allowed in incognito. Chrome opens the
+        // window, but the extension gets null and no window or tab events, and can't find
+        // the window afterwards. It only sees focus leave.
+        if (moving) throw new Error('Tabs can only be moved between windows in the same profile.');
+        if (d.focused ?? true) strip.focusHidden();
+        return null;
+      }
       const type = (d.type as string | undefined) ?? 'normal';
       const w = strip.newWindow({
         type,
