@@ -114,6 +114,7 @@ features.
 | `replica.user.gesture(fn)` | Run code as if the user just clicked (`permissions.request` needs it). |
 | `replica.settle()` | Wait for page loads, woken workers and listener chains. |
 | `replica.events()` | Every event the replica dispatched, in order. |
+| `replica.takeBlocked()` | The calls the replica blocked (`UnverifiedError`, `UnsupportedError`), which it then forgets. A test that blocked one fails unless it takes it. |
 
 ## The service worker lifecycle
 
@@ -190,13 +191,28 @@ also acts in Chrome's own pages (site access and pinning on chrome://extensions,
 manager, policies), clicks extension pages for user gestures, messages from another extension,
 and runs a page's own script. The gate stays for whatever a new Chrome version adds.
 
-Status is per function, not per option. [`untested-options.json`](untested-options.json) lists
-the options and enum values no successful recorded call uses; those aren't blocked, so check it
-when a test depends on an unusual option.
+Options are checked too. A verified function can have options no recording uses yet: they're
+listed in [`untested-options.json`](https://github.com/genged/webext-replica/blob/main/untested-options.json).
+A call that uses one fails before it changes anything:
 
-One option does need opting in: `declarativeNetRequest` regexes. Chrome refuses a regex that is
-over 2KB once compiled, and the replica can't tell which ones are. Check yours in Chrome, then use
+```
+✗ chrome.windows.create is verified in webext-replica (Chrome 158.0.8127.91), but not with this option: state=maximized
+  No recording shows what Chrome does with it, so the replica's answer may be wrong. See https://github.com/genged/webext-replica/blob/main/untested-options.json
+  Allow with: replica({ allowUnverified: ['windows.create:state=maximized'] })
+```
+
+An option's name allows what is inside it (`'windows.create:state'` allows every state), and a
+function's name allows all its options. Allowing one doesn't make the answer right: if your test
+depends on it, check it in Chrome. What counts as using an option, and what isn't checked
+(combinations, numbers, URLs, `addListener` filters), is in
+[SPEC.md](SPEC.md#verified-functions-untested-options).
+
+`declarativeNetRequest` regexes need opting in as well. Chrome refuses a regex that is over 2KB
+once compiled, and the replica can't tell which ones are. Check yours in Chrome, then use
 `allowUnverified: ['declarativeNetRequest.regexFilter']`.
+
+A blocked call fails the test even when your code catches the error. A test that expects one
+takes it with `replica.takeBlocked()`.
 
 To list every API your extension calls and its status:
 

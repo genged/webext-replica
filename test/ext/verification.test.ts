@@ -8,6 +8,8 @@ test('unsupported APIs fail loudly with a pointer to SPEC.md', async () => {
   // runtime.reload stays unsupported: it would reload the extension under test.
   await expect(async () => chrome.runtime.reload()).rejects.toThrow(UnsupportedError);
   await expect(async () => chrome.runtime.reload()).rejects.toThrow(/see SPEC.md#runtime.reload/);
+  // The test expected both: without this, the setup fails it for the blocked calls.
+  expect(replica.takeBlocked()).toEqual([expect.any(UnsupportedError), expect.any(UnsupportedError)]);
 });
 
 test('unverified behaviors fail unless allowed', async () => {

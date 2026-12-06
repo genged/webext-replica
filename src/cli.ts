@@ -55,6 +55,8 @@ function report(dirs: string[]) {
   }
   const count = (s: string) => rows.filter((r) => r.raw === s).length;
   console.log(`\n  ${count('verified')} verified · ${count('unverified')} unverified (fail unless allowUnverified) · ${count('unsupported') + count('unknown')} unsupported or unknown`);
+  // The report reads names in the source, not the arguments calls get at run time.
+  console.log("  Options aren't listed: a call that uses an untested one fails when the tests run (SPEC.md).");
   if (count('unverified')) {
     const unverified = rows.filter((r) => r.raw === 'unverified').map((r) => `'${r.name}'`);
     console.log(`\n  To allow the unverified ones: replica({ allowUnverified: [${unverified.join(', ')}] })`);

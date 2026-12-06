@@ -4,7 +4,7 @@
  * Messages go from the sending context to listeners registered in every *other*
  * context (runtime/send-message-no-receiver: a context never receives its own message).
  */
-import type { Browser } from './browser.js';
+import { BROWSER, type Browser } from './browser.js';
 import { WORKER } from './context.js';
 import { isContentContext } from './content.js';
 import { FakePort, fireDisconnect, openPort } from './ports.js';
@@ -227,7 +227,7 @@ export function createRuntimeApi(b: Browser) {
         return undefined;
       }
       const w = b.strip.resolveWindow(undefined);
-      await b.runIn('browser', () => b.chrome.tabs.create({ url, windowId: w.id, active: true, openerTabId: w.activeTabId }));
+      await b.runIn(BROWSER, () => b.chrome.tabs.create({ url, windowId: w.id, active: true, openerTabId: w.activeTabId }));
       return undefined;
     }),
     connect: api('runtime', 'connect', (extensionId: string | undefined, info?: { name?: string }) => {

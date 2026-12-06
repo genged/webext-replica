@@ -3,7 +3,7 @@
  * history.pushState / replaceState, a fragment change, and window.open. The replica has no
  * page scripts, so tests trigger these through replica.inPage(tabId).
  */
-import type { Browser, TabState } from './browser.js';
+import { BROWSER, type Browser, type TabState } from './browser.js';
 import { defaultTitle } from './tabs.js';
 
 const navDetails = (b: Browser, t: TabState) => ({
@@ -38,7 +38,7 @@ export function fragment(b: Browser, t: TabState, hash: string) {
 /** window.open(url): a new foreground tab next to the opener, announced by onCreatedNavigationTarget. */
 export async function openFromPage(b: Browser, t: TabState, url: string) {
   const w = b.windows.get(t.windowId)!;
-  const tab = await b.runIn('browser', () =>
+  const tab = await b.runIn(BROWSER, () =>
     (b.chrome as typeof chrome).tabs.create({ windowId: t.windowId, index: w.tabs.indexOf(t.id) + 1, url, active: true, openerTabId: t.id }),
   );
   b.event('webNavigation.onCreatedNavigationTarget').dispatch({ sourceFrameId: 0, sourceProcessId: 1, sourceTabId: t.id, tabId: tab.id, timeStamp: b.now, url: new URL(url, t.url).href });

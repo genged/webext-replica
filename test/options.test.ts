@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'vitest';
-import { compareUntested, declaredOptions, functionSchema, misdeclared, pruneUntested, usedOptions } from '../tools/options.js';
+import { readFileSync } from 'node:fs';
+import { compareUntested, declaredOptions, functionSchema, misdeclared, pruneUntested, unlistedIgnored, usedOptions } from '../tools/options.js';
+import { align, optionAndParents, optionsIn, paths } from '../src/fake/options.js';
+import { untestedOptions } from '../src/generated/untested-options.js';
+import { recordingFiles } from '../tools/recordings-lib.js';
 
 const schemas = {
   demo: {
@@ -67,4 +71,36 @@ describe('option coverage', () => {
     expect(declare({ 'tabs.reload': ['tabId'] })).toEqual([]);
     expect(declare({ 'tabs.reload': ['typo'], 'tabs.nope': ['tabId'] })).toHaveLength(2);
   });
+
+  test('an option ignored-options.ts lists must be untested', () => {
+    expect(unlistedIgnored({ 'tabs.query': ['queryInfo.url'] }, { 'tabs.query': { 'queryInfo.url': 'x' } })).toEqual([]);
+    expect(unlistedIgnored({}, { 'tabs.query': { 'queryInfo.url': 'x' } })).toEqual([expect.stringContaining("lists queryInfo.url, which isn't in untested-options.json")]);
+  });
+
+  test('an option and the options it is inside', () => {
+    expect(optionAndParents('options.addRules[].condition.resourceTypes[]=script')).toEqual([
+      'options.addRules[].condition.resourceTypes[]=script', 'options.addRules[].condition.resourceTypes', 'options.addRules[].condition', 'options.addRules', 'options',
+    ]);
+    expect(optionAndParents('createData.type=popup')).toEqual(['createData.type=popup', 'createData.type', 'createData']);
+    expect(optionAndParents('tabId')).toEqual(['tabId']);
+  });
 });
+
+test('looking only where untested options can be finds the same ones, in every recorded call', () => {
+  // The runtime check skips the rest of a call (paths): it must not miss anything a full look finds.
+  let calls = 0;
+  for (const file of recordingFiles(new URL('../recordings', import.meta.url).pathname)) {
+    for (const e of JSON.parse(readFileSync(file, 'utf8')).trace) {
+      const f = e.call && functionSchema(e.call);
+      const gaps = f && untestedOptions[f.key];
+      if (!gaps) continue;
+      const values = align(f, e.args ?? []) ?? [];
+      const full = [...optionsIn(f, values)].filter((o) => gaps.includes(o));
+      const within = [...optionsIn(f, values, undefined, paths(gaps))].filter((o) => gaps.includes(o));
+      expect(within, `${e.call} in ${file}`).toEqual(full);
+      calls++;
+    }
+  }
+  expect(calls).toBeGreaterThan(100);
+});
+
