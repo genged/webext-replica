@@ -1,6 +1,6 @@
 /** Setup file added by `replica()` from 'webext-replica/jest' (setupFilesAfterEnv). */
 import { currentReplica, installChrome, resetReplica } from './index.js';
-import { ENV_KEY, listenerFailure, replicaOptions, type SetupConfig } from './runner.js';
+import { ENV_KEY, blockedFailure, listenerFailure, replicaOptions, type SetupConfig } from './runner.js';
 
 interface JestObject {
   isolateModules(fn: () => void): void;
@@ -49,6 +49,6 @@ beforeEach(async () => {
 afterEach(async () => {
   const r = currentReplica();
   await r.settle();
-  const failure = listenerFailure(r.listenerErrors());
+  const failure = listenerFailure(r.listenerErrors()) ?? blockedFailure(r.takeBlocked());
   if (failure) throw failure;
 });

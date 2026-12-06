@@ -2,7 +2,7 @@
  * `replica`: the test controls real Chrome doesn't have. Tests use `chrome` for the
  * extension API and `replica` to seed state and act as the user and the browser.
  */
-import { Browser, type BrowserOptions, type DownloadFixture, type TabState } from '../fake/browser.js';
+import { BROWSER, Browser, type BrowserOptions, type DownloadFixture, type TabState } from '../fake/browser.js';
 import { buildChrome, type FakeParts } from '../fake/chrome.js';
 import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
 import { convert } from '../fake/storage.js';
@@ -175,6 +175,18 @@ export class Replica {
   /** Errors thrown by chrome event listeners. The vitest plugin fails the test if any remain. */
   listenerErrors() {
     return this.browser.listenerErrors;
+  }
+
+  /**
+   * The calls the replica blocked so far (UnverifiedError, UnsupportedError), which it then
+   * forgets. The Vitest and Jest setups fail a test that blocked a call, even when the code
+   * under test caught the error. A test that expects a block takes it with this:
+   *
+   *   await expect(chrome.windows.create({ width: 400 })).rejects.toThrow(UnverifiedError);
+   *   expect(replica.takeBlocked()).toHaveLength(1);
+   */
+  takeBlocked(): Error[] {
+    return this.browser.blocked.splice(0);
   }
 
   /** Run code as an extension page (e.g. 'popup', 'options'). */
@@ -459,16 +471,11 @@ export class Replica {
     },
   };
 
-  /** Run an API call as the browser itself (no verification gate, no context). */
+  /** Run the replica's own calls as the browser: the verification checks skip that context (Browser.gate). */
   private async asBrowser<T>(fn: () => T | Promise<T>): Promise<T> {
-    const prev = this.browser.options.allowUnverified;
-    (this.browser.options as BrowserOptions).allowUnverified = '*';
-    try {
-      return await this.browser.runIn('browser', async () => await fn());
-    } finally {
-      (this.browser.options as BrowserOptions).allowUnverified = prev;
-    }
+    return this.browser.runIn(BROWSER, async () => await fn());
   }
+
 
   // ------------------------------------------------------------------ worker
 

@@ -102,6 +102,17 @@ export function replicaOptions(config: SetupConfig, freshImport: (src: string) =
   };
 }
 
+/** The error to fail a test with when the replica blocked calls during it, caught or not. */
+export function blockedFailure(blocked: Error[]): Error | undefined {
+  if (!blocked.length) return undefined;
+  const e = new Error(
+    `webext-replica blocked ${blocked.length === 1 ? 'a call' : `${blocked.length} calls`} during this test, even if the code caught the error. ` +
+      `A test that expects this can call replica.takeBlocked(). ${blocked.length === 1 ? 'The error' : 'The first'}:\n${blocked[0].message}`,
+  );
+  e.name = blocked[0].name;
+  return e;
+}
+
 /** The error to fail a test with when chrome event listeners threw during it. */
 export function listenerFailure(errors: Array<{ event: string; error: unknown }>): Error | undefined {
   if (!errors.length) return undefined;
