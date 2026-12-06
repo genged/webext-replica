@@ -1,6 +1,7 @@
 /** chrome.permissions and the user's answer to a permission prompt. Verified by cases/permissions/basics. */
 import { isOrigin, isValidPattern, matchPattern, type Browser, type TabState } from './browser.js';
 import { knownPermissions } from '../generated/type-data.js';
+import { permissionWarnings } from './permission-warnings.js';
 
 export class PermissionPrompt {
   /** How the simulated user answers chrome.permissions.request. */
@@ -20,6 +21,17 @@ export function revoke(b: Browser, perms: chrome.permissions.Permissions) {
   for (const p of perms.permissions ?? []) if (b.granted.delete(p)) removed.permissions!.push(p);
   for (const o of perms.origins ?? []) if (b.grantedOrigins.delete(o)) removed.origins!.push(o);
   if (removed.permissions!.length || removed.origins!.length) b.event('permissions.onRemoved').dispatch(removed);
+}
+
+/**
+ * The user allows one site on chrome://extensions ("Site access: on click", then the site),
+ * as recorded in permissions/user-grant. Only a site the manifest's required host
+ * permissions reach can be allowed there (permissions/host-access-requests: one under
+ * <all_urls>); an optional one isn't granted (permissions/request-gesture).
+ */
+export function allowSite(b: Browser, origin: string) {
+  if (!((b.manifest.host_permissions as string[] | undefined) ?? []).some((h) => patternsOverlap(h, origin))) return;
+  grant(b, { origins: [origin] });
 }
 
 /** Split a list like ['tabs', 'https://*.example.com/*'] into the Permissions shape. */
@@ -143,6 +155,12 @@ export function createPermissionsApi(b: Browser, prompt: PermissionPrompt) {
       declared(req);
       const missing = { permissions: (req.permissions ?? []).filter((p) => !b.granted.has(p)), origins: (req.origins ?? []).filter((o) => !b.grantedOrigins.has(o)) };
       if (!missing.permissions.length && !missing.origins.length) return true;
+      // permissions/request-gesture: what adds no install warning (alarms) is granted without a prompt.
+      const before = permissionWarnings(b.granted, b.grantedOrigins);
+      if (permissionWarnings([...b.granted, ...missing.permissions], [...b.grantedOrigins, ...missing.origins]).every((w) => before.includes(w))) {
+        grant(b, missing);
+        return true;
+      }
       prompt.requests.push(structuredClone(req));
       const yes = typeof prompt.answer === 'function' ? prompt.answer(req) : prompt.answer;
       if (yes) grant(b, req);

@@ -1,0 +1,217 @@
+{
+  "case": "downloads/download-options",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "filename": "opts.txt",
+          "saveAs": false,
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "result": "$dl1"
+    },
+    {
+      "note": "saveAs false",
+      "value": {
+        "bytes": 10,
+        "error": null,
+        "file": "opts.txt",
+        "state": "complete"
+      }
+    },
+    {
+      "args": [
+        {
+          "conflictAction": "uniquify",
+          "filename": "opts.txt",
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "result": "$dl2"
+    },
+    {
+      "note": "uniquify",
+      "value": {
+        "bytes": 10,
+        "error": null,
+        "file": "opts (1).txt",
+        "state": "complete"
+      }
+    },
+    {
+      "args": [
+        {
+          "conflictAction": "uniquify",
+          "filename": "opts.txt",
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "result": "$dl3"
+    },
+    {
+      "note": "uniquify again",
+      "value": {
+        "bytes": 10,
+        "error": null,
+        "file": "opts (2).txt",
+        "state": "complete"
+      }
+    },
+    {
+      "args": [
+        {
+          "filename": "get.txt",
+          "method": "GET",
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "result": "$dl4"
+    },
+    {
+      "note": "GET",
+      "value": {
+        "bytes": 10,
+        "error": null,
+        "file": "get.txt",
+        "state": "complete"
+      }
+    },
+    {
+      "args": [
+        {
+          "body": "a=1",
+          "filename": "post.txt",
+          "method": "POST",
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "result": "$dl5"
+    },
+    {
+      "note": "POST with a body",
+      "value": {
+        "bytes": 10,
+        "error": null,
+        "file": "post.txt",
+        "state": "complete"
+      }
+    },
+    {
+      "args": [
+        {
+          "filename": "headers.txt",
+          "headers": [
+            {
+              "name": "X-Replica",
+              "value": "1"
+            }
+          ],
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "result": "$dl6"
+    },
+    {
+      "note": "headers",
+      "value": {
+        "bytes": 10,
+        "error": null,
+        "file": "headers.txt",
+        "state": "complete"
+      }
+    },
+    {
+      "args": [
+        {
+          "headers": [
+            {
+              "name": "Cookie",
+              "value": "a=1"
+            }
+          ],
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "error": "Unsafe request header name"
+    },
+    {
+      "args": [
+        {
+          "headers": [
+            {
+              "name": "bad name",
+              "value": "1"
+            }
+          ],
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "error": "Invalid request header name"
+    },
+    {
+      "note": "refused headers",
+      "value": {
+        ": \"1\"": "Invalid request header name",
+        "Accept-Encoding: \"1\"": "Unsafe request header name",
+        "a(b: \"1\"": "Invalid request header name",
+        "a:b: \"1\"": "Invalid request header name",
+        "accept-charset: \"1\"": "Unsafe request header name",
+        "access-control-request-headers: \"1\"": "Unsafe request header name",
+        "access-control-request-method: \"1\"": "Unsafe request header name",
+        "connection: \"1\"": "Unsafe request header name",
+        "content-length: \"1\"": "Unsafe request header name",
+        "cookie2: \"1\"": "Unsafe request header name",
+        "date: \"1\"": "Unsafe request header name",
+        "dnt: \"1\"": "Unsafe request header name",
+        "expect: \"1\"": "Unsafe request header name",
+        "host: \"1\"": "Unsafe request header name",
+        "keep-alive: \"1\"": "Unsafe request header name",
+        "origin: \"1\"": "Unsafe request header name",
+        "proxy-authorization: \"1\"": "Unsafe request header name",
+        "proxy-x: \"1\"": "Unsafe request header name",
+        "referer: \"1\"": "Unsafe request header name",
+        "sec-fetch-mode: \"1\"": "Unsafe request header name",
+        "sec-x: \"1\"": "Unsafe request header name",
+        "set-cookie: \"1\"": "Unsafe request header name",
+        "te: \"1\"": "Unsafe request header name",
+        "trailer: \"1\"": "Unsafe request header name",
+        "transfer-encoding: \"1\"": "Unsafe request header name",
+        "upgrade: \"1\"": "Unsafe request header name",
+        "user-agent: \"1\"": "Unsafe request header name",
+        "via: \"1\"": "Unsafe request header name",
+        "x-a: \"a\\nb\"": "Invalid request header value",
+        "x-a: \"a\\rb\"": "Invalid request header value",
+        "x-a: \"a\\u0000b\"": "Invalid request header value",
+        "x-http-method-override: \"CONNECT\"": "Unsafe request header name",
+        "x-http-method-override: \"connect\"": "Unsafe request header name",
+        "x-http-method-override: \"get, connect\"": "Unsafe request header name",
+        "x-http-method-override: \"trace\"": "Unsafe request header name",
+        "x-http-method-override: \"track\"": "Unsafe request header name",
+        "x-http-method: \"connect\"": "Unsafe request header name",
+        "x-method-override: \"trace\"": "Unsafe request header name",
+        "é: \"1\"": "Invalid request header name"
+      }
+    },
+    {
+      "args": [
+        {
+          "method": "PUT",
+          "url": "http://files.test/apple.txt"
+        }
+      ],
+      "call": "downloads.download",
+      "error": "Error in invocation of downloads.download(downloads.DownloadOptions options, optional function callback): Error at parameter 'options': Error at property 'method': Value must be one of GET, POST.",
+      "sync": true
+    }
+  ]
+}

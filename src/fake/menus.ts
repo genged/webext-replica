@@ -186,7 +186,10 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
       if (!open.has(windowId)) {
         const path = panelPath(o.tabId);
         open.set(windowId, { path, documentId: randomDocumentId() });
-        b.event('sidePanel.onOpened').dispatch({ path, ...(o.tabId !== undefined ? { tabId: o.tabId } : {}), windowId });
+        // sidePanel/open-tab: a tab without a panel of its own (setOptions with its tabId) gets
+        // the window's panel, and the event has no tabId. A tab-specific panel isn't recorded.
+        const tabSpecific = o.tabId !== undefined && perTab.get(o.tabId)?.path !== undefined;
+        b.event('sidePanel.onOpened').dispatch({ path, ...(tabSpecific ? { tabId: o.tabId } : {}), windowId });
       }
       return undefined;
     }),

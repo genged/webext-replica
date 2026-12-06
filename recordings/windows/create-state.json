@@ -1,0 +1,734 @@
+{
+  "case": "windows/create-state",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "height": 400,
+          "left": 20,
+          "top": 30,
+          "url": "http://a.test/",
+          "width": 500
+        }
+      ],
+      "call": "windows.create",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab1",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://a.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win1"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "url": "http://a.test/",
+          "width": 600
+        }
+      ],
+      "call": "windows.create",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab2",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://a.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win2"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "type": "normal",
+          "url": "http://a.test/"
+        }
+      ],
+      "call": "windows.create",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win3",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab3",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://a.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win3"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "state": "normal",
+          "url": "http://a.test/"
+        }
+      ],
+      "call": "windows.create",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win4",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab4",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://a.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win4"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "state": "fullscreen",
+          "url": "http://a.test/"
+        }
+      ],
+      "call": "windows.create",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win5",
+        "incognito": false,
+        "state": "fullscreen",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab5",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://a.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win5"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "state": "maximized",
+          "url": "http://a.test/",
+          "width": 500
+        }
+      ],
+      "call": "windows.create",
+      "error": "Invalid value for state"
+    },
+    {
+      "args": [
+        {
+          "state": "locked-fullscreen",
+          "url": "http://a.test/"
+        }
+      ],
+      "call": "windows.create",
+      "error": "Cannot lock window to fullscreen or close a locked fullscreen window without lockWindowFullscreenPrivate manifest permission"
+    },
+    {
+      "args": [
+        {
+          "type": "panel",
+          "url": "http://a.test/"
+        }
+      ],
+      "call": "windows.create",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win6",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab6",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://a.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win6"
+          }
+        ],
+        "type": "popup"
+      }
+    },
+    {
+      "args": [
+        {
+          "height": 400,
+          "url": "http://a.test/",
+          "width": 500
+        }
+      ],
+      "call": "windows.create",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab7",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://a.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win7"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win7",
+        {
+          "state": "normal"
+        }
+      ],
+      "call": "windows.update",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win7"
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win7",
+        {
+          "state": "fullscreen"
+        }
+      ],
+      "call": "windows.update",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "fullscreen",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win7"
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "fullscreen",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win7",
+        {
+          "state": "normal"
+        }
+      ],
+      "call": "windows.update",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win7"
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win7",
+        {
+          "focused": true,
+          "state": "minimized"
+        }
+      ],
+      "call": "windows.update",
+      "error": "Invalid value for state"
+    },
+    {
+      "args": [
+        "$win7",
+        {
+          "state": "maximized",
+          "width": 300
+        }
+      ],
+      "call": "windows.update",
+      "error": "Invalid value for state"
+    },
+    {
+      "args": [
+        "$win7",
+        {
+          "drawAttention": true
+        }
+      ],
+      "call": "windows.update",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        "$win7",
+        {
+          "drawAttention": false
+        }
+      ],
+      "call": "windows.update",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win7",
+        "incognito": false,
+        "state": "normal",
+        "type": "normal"
+      }
+    },
+    {
+      "args": [
+        {
+          "populate": true
+        }
+      ],
+      "call": "windows.getAll",
+      "result": [
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win8",
+          "incognito": false,
+          "state": "normal",
+          "tabs": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab8",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "about:blank",
+              "url": "about:blank",
+              "windowId": "$win8"
+            }
+          ],
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win1",
+          "incognito": false,
+          "state": "normal",
+          "tabs": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab1",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "a.test",
+              "url": "http://a.test/",
+              "windowId": "$win1"
+            }
+          ],
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win2",
+          "incognito": false,
+          "state": "normal",
+          "tabs": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "a.test",
+              "url": "http://a.test/",
+              "windowId": "$win2"
+            }
+          ],
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win3",
+          "incognito": false,
+          "state": "normal",
+          "tabs": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab3",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "a.test",
+              "url": "http://a.test/",
+              "windowId": "$win3"
+            }
+          ],
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win6",
+          "incognito": false,
+          "state": "normal",
+          "tabs": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab6",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "a.test",
+              "url": "http://a.test/",
+              "windowId": "$win6"
+            }
+          ],
+          "type": "popup"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": true,
+          "id": "$win7",
+          "incognito": false,
+          "state": "normal",
+          "tabs": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab7",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "complete",
+              "title": "a.test",
+              "url": "http://a.test/",
+              "windowId": "$win7"
+            }
+          ],
+          "type": "normal"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "populate": false
+        }
+      ],
+      "call": "windows.getAll",
+      "result": [
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win8",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win1",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win2",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win3",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": false,
+          "id": "$win6",
+          "incognito": false,
+          "state": "normal",
+          "type": "popup"
+        },
+        {
+          "alwaysOnTop": false,
+          "focused": true,
+          "id": "$win7",
+          "incognito": false,
+          "state": "normal",
+          "type": "normal"
+        }
+      ]
+    }
+  ]
+}

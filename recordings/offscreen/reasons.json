@@ -1,0 +1,320 @@
+{
+  "case": "offscreen/reasons",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "TESTING"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "error": "The `TESTING` reason is only available with the --offscreen-document-testing commandline switch applied."
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "AUDIO_PLAYBACK"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "IFRAME_SCRIPTING"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "DOM_SCRAPING"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "BLOBS"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "DOM_PARSER"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "USER_MEDIA"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "DISPLAY_MEDIA"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "WEB_RTC"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "CLIPBOARD"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "LOCAL_STORAGE"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "WORKERS"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "BATTERY_STATUS"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "MATCH_MEDIA"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "GEOLOCATION"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "CLIPBOARD",
+            "DOM_PARSER"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [
+            "CLIPBOARD",
+            "CLIPBOARD"
+          ],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "offscreen.closeDocument",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "justification": "test",
+          "reasons": [],
+          "url": "page.html"
+        }
+      ],
+      "call": "offscreen.createDocument",
+      "error": "A `reason` must be provided."
+    }
+  ]
+}

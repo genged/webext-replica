@@ -1,0 +1,103 @@
+{
+  "case": "scripting/files",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "before"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "content.js"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "after"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "after",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "target": {
+            "tabId": "$tab1"
+          },
+          "world": "ISOLATED"
+        }
+      ],
+      "call": "scripting.executeScript",
+      "result": [
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "result": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "files": [
+            "content.js",
+            "missing.js"
+          ],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "Could not load file: 'missing.js'."
+    },
+    {
+      "args": [
+        {
+          "files": [],
+          "target": {
+            "tabId": "$tab1"
+          }
+        }
+      ],
+      "call": "scripting.executeScript",
+      "error": "At least one file must be specified."
+    }
+  ]
+}

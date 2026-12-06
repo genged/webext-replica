@@ -1,0 +1,48 @@
+{
+  "case": "identity/profile-status",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "accountStatus": "SYNC"
+        }
+      ],
+      "call": "identity.getProfileUserInfo",
+      "result": {
+        "email": "",
+        "id": ""
+      }
+    },
+    {
+      "args": [
+        {
+          "accountStatus": "ANY"
+        }
+      ],
+      "call": "identity.getProfileUserInfo",
+      "result": {
+        "email": "",
+        "id": ""
+      }
+    },
+    {
+      "args": [],
+      "call": "identity.getProfileUserInfo",
+      "result": {
+        "email": "",
+        "id": ""
+      }
+    },
+    {
+      "args": [
+        {
+          "accountStatus": "NOPE"
+        }
+      ],
+      "call": "identity.getProfileUserInfo",
+      "error": "Error in invocation of identity.getProfileUserInfo(optional identity.ProfileDetails details, optional function callback): Error at parameter 'details': Error at property 'accountStatus': Value must be one of ANY, SYNC.",
+      "sync": true
+    }
+  ]
+}

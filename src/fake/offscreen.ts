@@ -18,6 +18,9 @@ export function createOffscreenApi(b: Browser) {
   const origin = () => `chrome-extension://${b.extensionId}`;
   return {
     createDocument: b.api('offscreen', 'createDocument', async (p: { url: string; reasons: string[]; justification: string }) => {
+      // offscreen/reasons: the reasons are checked first. TESTING needs a command-line switch.
+      if (!p.reasons.length) throw new Error('A `reason` must be provided.');
+      if (p.reasons.includes('TESTING')) throw new Error('The `TESTING` reason is only available with the --offscreen-document-testing commandline switch applied.');
       if (b.offscreen) throw new Error('Only a single offscreen document may be created.');
       let url: URL;
       try {
