@@ -8,7 +8,10 @@ import { FakeEvent } from './events.js';
 import { signature, validate } from './schema.js';
 import { schemas } from '../generated/schemas.js';
 import { statusOf, type BehaviorStatus } from '../status.js';
-import { UnsupportedError, UnverifiedError } from '../errors.js';
+import { UnsupportedError, UnverifiedError, UnverifiedOptionsError } from '../errors.js';
+import { functionSchema, optionAndParents, optionsIn, paths, shortName, type FunctionSchema } from './options.js';
+import { untestedOptions } from '../generated/untested-options.js';
+import { ignoredOptions } from './ignored-options.js';
 import { ContextTracker } from './context.js';
 import { WorkerHost } from './worker.js';
 import { ContentScripts } from './content.js';
@@ -104,6 +107,10 @@ export interface BrowserOptions {
   uiLocale?: string;
   /** @internal Where behavior statuses come from (default: SPEC.md's table). Tests of the gate replace it. */
   statusOf?: (behavior: string) => BehaviorStatus | undefined;
+  /** @internal Untested options by function (default: untested-options.json). Tests of the option check replace it. */
+  untestedOptions?: Readonly<Record<string, readonly string[]>>;
+  /** @internal Options the replica ignores (default: ignored-options.ts). Tests of the option check replace it. */
+  ignoredOptions?: Readonly<Record<string, Readonly<Record<string, string>>>>;
   /** Hosts that answer 401 until a webRequest.onAuthRequired listener gives credentials. */
   authHosts?: Record<string, { realm: string; scheme?: string; username?: string; password?: string }>;
   /** Static DNR rules by ruleset id, when the extension's files aren't on disk. */
@@ -127,6 +134,27 @@ export interface BrowserOptions {
 
 /** Timers captured at load, so vi.useFakeTimers() in a test cannot freeze the fake. */
 const realSetTimeout = globalThis.setTimeout.bind(globalThis);
+
+/** The context the replica's own calls run in (setup, replica.* controls): the checks below skip it. */
+export const BROWSER = 'browser';
+
+/** A function's untested and ignored options, for Browser.checkOptions. */
+interface OptionCheck {
+  f: FunctionSchema;
+  untested: ReadonlySet<string>;
+  ignored: Readonly<Record<string, string>>;
+  /** Where in a call those options can be (options.ts `paths`): the rest isn't looked at. */
+  within: ReadonlySet<string>;
+}
+
+/**
+ * Opt-in names that differ from `function:option`. A dynamic rule's regex needs the same
+ * opt-in as Chrome's 2KB limit on regexes does (network.ts), so one name allows both.
+ */
+function optInAlias(key: string, option: string): string | undefined {
+  if (key.startsWith('declarativeNetRequest.') && /(^|\.)condition\.regexFilter$/.test(option)) return 'declarativeNetRequest.regexFilter';
+  return undefined;
+}
 const macrotask = () => new Promise<void>((r) => realSetTimeout(r, 0));
 
 export class Browser {
@@ -334,30 +362,104 @@ export class Browser {
 
   // ---------------------------------------------------------------- verification
 
+  /**
+   * Calls the replica blocked (UnverifiedError, UnsupportedError), in order, including ones the
+   * code under test caught. The Vitest and Jest setups fail a test that leaves any here
+   * (replica.takeBlocked() takes them, for a test that expects one).
+   */
+  readonly blocked: Error[] = [];
+
+  private block<E extends Error>(e: E): E {
+    this.blocked.push(e);
+    return e;
+  }
+
   /** Throw unless `behavior` is verified or explicitly allowed. */
   gate(behavior: string) {
     const status = (this.options.statusOf ?? statusOf)(behavior);
     if (status === 'verified') return;
-    if (this.allowed(behavior)) return;
+    if (this.allowed(behavior) || this.currentContext() === BROWSER) return;
     if (status === 'unsupported' || status === undefined) throw this.unsupported(behavior);
-    throw new UnverifiedError(behavior, status);
+    throw this.block(new UnverifiedError(behavior, status));
   }
 
   /** Throw unless an option of a verified function, which the fake only partly models, is allowed. */
   gateOption(option: string, reason: string) {
-    if (!this.allowed(option)) throw new UnverifiedError(option, 'unverified', undefined, reason);
+    if (this.allowed(option) || this.currentContext() === BROWSER) return;
+    throw this.block(new UnverifiedError(option, 'unverified', undefined, reason));
   }
 
+  /**
+   * Whether allowUnverified allows a behavior: its exact name, its namespace ('downloads' or
+   * 'downloads.*'), '*', or, for an option ('windows.create:width'), the function's name.
+   */
   allowed(behavior: string): boolean {
     const a = this.options.allowUnverified;
     if (a === '*') return true;
     if (!a) return false;
     const ns = behavior.split('.')[0];
-    return a.includes(behavior) || a.includes(ns) || a.includes(`${ns}.*`);
+    const colon = behavior.indexOf(':');
+    return a.includes(behavior) || a.includes(ns) || a.includes(`${ns}.*`) || (colon !== -1 && a.includes(behavior.slice(0, colon)));
   }
 
-  unsupported(behavior: string): UnsupportedError {
-    return new UnsupportedError(behavior);
+  private optionChecks = new Map<string, OptionCheck | undefined>();
+
+  private optionCheck(behavior: string): OptionCheck | undefined {
+    if (!this.optionChecks.has(behavior)) {
+      const f = functionSchema(behavior);
+      const untested = f && (this.options.untestedOptions ?? untestedOptions)[f.key];
+      const ignored = f && (this.options.ignoredOptions ?? ignoredOptions)[f.key];
+      this.optionChecks.set(behavior, f && (untested || ignored) ? { f, untested: new Set(untested ?? []), ignored: ignored ?? {}, within: paths([...(untested ?? []), ...Object.keys(ignored ?? {})]) } : undefined);
+    }
+    return this.optionChecks.get(behavior);
+  }
+
+  /** The name that allows an option: 'windows.create:width'. */
+  optInName(behavior: string, f: FunctionSchema, option: string): string {
+    return optInAlias(f.key, option) ?? `${behavior}:${shortName(f, option)}`;
+  }
+
+  /**
+   * Throw before a call does anything if it uses an option no recording uses
+   * (untested-options.json), unless allowUnverified allows it, or one the replica is known to
+   * ignore (ignored-options.ts), whatever allowUnverified says. `values` has one entry per
+   * schema parameter, after Chrome's argument validation. Rules: src/fake/options.ts.
+   */
+  checkOptions(behavior: string, values: readonly unknown[]) {
+    const check = this.optionCheck(behavior);
+    if (!check || this.currentContext() === BROWSER) return;
+    // Allowed as a whole: only an ignored option could fail.
+    if (this.allowed(behavior) && !Object.keys(check.ignored).length) return;
+    const used = optionsIn(check.f, values, undefined, check.within);
+    for (const o of used) {
+      for (const at of optionAndParents(o)) {
+        const reason = check.ignored[at];
+        if (reason) throw this.unsupported(`${behavior}:${shortName(check.f, at)}`, reason);
+      }
+    }
+    const gaps = [...used].filter((o) => check.untested.has(o));
+    if (!gaps.length) return;
+    const gapSet = new Set(gaps);
+    // Name the outermost untested option: allowing it allows what is inside it.
+    const outer = gaps.filter((o) => !optionAndParents(o).slice(1).some((p) => gapSet.has(p)));
+    const names = [...new Set(outer.filter((o) => !this.optionAllowed(behavior, check.f, o)).map((o) => this.optInName(behavior, check.f, o)))];
+    if (names.length) throw this.block(new UnverifiedOptionsError(behavior, names));
+  }
+
+  /** Whether allowUnverified allows this option: by its name, an option it is inside, or the function's. */
+  private optionAllowed(behavior: string, f: FunctionSchema, option: string): boolean {
+    if (this.allowed(behavior)) return true;
+    for (const at of optionAndParents(option)) {
+      const alias = optInAlias(f.key, at);
+      if (alias && this.allowed(alias)) return true;
+      // The short name the error gives, and the full path `npm run options` prints.
+      if (this.allowed(`${behavior}:${shortName(f, at)}`) || this.allowed(`${behavior}:${at}`) || this.allowed(`${behavior}:${at.replaceAll('[]', '')}`)) return true;
+    }
+    return false;
+  }
+
+  unsupported(behavior: string, reason?: string): UnsupportedError {
+    return this.block(new UnsupportedError(behavior, reason));
   }
 
   status(behavior: string): BehaviorStatus | undefined {
@@ -379,6 +481,7 @@ export class Browser {
     const f = function (this: unknown, ...raw: unknown[]) {
       browser.gate(behavior);
       const { args, callback } = validate(sig, raw);
+      browser.checkOptions(behavior, args);
       if (opts.sync || !sig.async) return impl(...args);
       const context = browser.currentContext();
       const p = (async () => {

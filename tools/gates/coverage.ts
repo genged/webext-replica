@@ -5,6 +5,7 @@
  *  - an unimplemented behavior is `unsupported`, an implemented one is not
  *  - every option and enum value of a verified function is used by a recorded call that
  *    succeeds, or is listed in untested-options.json, which lists nothing else (tools/options.ts)
+ *  - options the replica is known to ignore (src/fake/ignored-options.ts) are untested ones
  *  - generated files (cases/index.ts, src/generated/*) are up to date
  *  - SPEC.md and README.md name the recorded Chrome version (tools/chrome-stamp.ts)
  */
@@ -13,7 +14,8 @@ import { readFileSync } from 'node:fs';
 import { evidence, inventory } from '../behaviors.js';
 import { parseSpec, renderStatus } from '../gen-status.js';
 import { readVersion } from '../recordings-lib.js';
-import { compareUntested, misdeclared, optionCoverage, readUntested } from '../options.js';
+import { compareUntested, misdeclared, optionCoverage, readUntested, unlistedIgnored } from '../options.js';
+import { UNTESTED_MODULE, renderUntested } from '../gen-untested.js';
 import { STAMPED_DOCS, stampChromeVersion } from '../chrome-stamp.js';
 
 const MIN_CASES = Number(process.env.MIN_CASES ?? 1);
@@ -42,11 +44,12 @@ for (const b of inv) {
 for (const name of rows.keys()) if (!inv.some((b) => b.name === name)) problems.push(`${name}: SPEC.md row for a behavior the fake doesn't expose`);
 
 const options = optionCoverage();
-problems.push(...misdeclared(options), ...compareUntested(options, readUntested()));
+problems.push(...misdeclared(options), ...compareUntested(options, readUntested()), ...unlistedIgnored(readUntested()));
 
 const check = (file: string, expected: string, fix: string) => {
   if (readFileSync(`${root}${file}`, 'utf8') !== expected) problems.push(`${file} is stale (run: ${fix})`);
 };
+check(UNTESTED_MODULE, renderUntested(readFileSync(`${root}untested-options.json`, 'utf8')), 'npx tsx tools/gen-untested.ts');
 check('src/generated/status.ts', renderStatus(parseSpec(), readVersion(`${root}recordings`).chrome), 'npx tsx tools/gen-status.ts');
 for (const file of STAMPED_DOCS) {
   const text = readFileSync(`${root}${file}`, 'utf8');

@@ -31,11 +31,53 @@ Verified against **Chrome for Testing 158.0.8127.91** (see `recordings/chrome-ve
 
 "Verified" is per function: a recording calls it, and the fake reproduces that recording. It
 doesn't mean every option was recorded. `untested-options.json` lists each option and enum
-value that no successful recorded call uses. They are **not** blocked at test time, and what the fake does
-with them may be wrong. `npm run options` shows the totals, and `npm run options -- tabs.query`
-shows one function's. The coverage gate fails when an untested option isn't in the file, or
-when the file lists one that is now tested. Combinations of options, numeric limits and
-`addListener` arguments aren't tracked (`tools/options.ts`).
+value that no successful recorded call uses. `npm run options` shows the totals, and
+`npm run options -- tabs.query` shows one function's. The coverage gate fails when an untested
+option isn't in the file, or when the file lists one that is now tested.
+
+**A call that uses an untested option fails** with `UnverifiedError`, before it changes
+anything, unless `allowUnverified` allows it. The error names each option and the opt-in to
+copy:
+
+```
+chrome.windows.create is verified in webext-replica (Chrome 158.0.8127.91), but not with this option: state=maximized
+  No recording shows what Chrome does with it, so the replica's answer may be wrong. See https://github.com/genged/webext-replica/blob/main/untested-options.json
+  Allow with: replica({ allowUnverified: ['windows.create:state=maximized'] })
+```
+
+- **Names:** the function as the code called it, a colon, and the option's path without `[]`
+  or the parameter's name: `windows.create:width`,
+  `declarativeNetRequest.updateDynamicRules:addRules.condition.tabIds`, and `=value` for an
+  enum value. When the rest would read as another parameter, the parameter's name stays
+  (`alarms.create:alarmInfo.name`). The full path `npm run options` prints works too
+  (`windows.create:createData.width`).
+- **What a name allows:** an option allows the options and values inside it
+  (`windows.create:type` allows every type). A function allows all its options, a namespace
+  (`'windows'`, `'windows.*'`) all of its functions, and `'*'` everything. The error names the
+  outermost untested option. A function shared by several objects is named as called:
+  `storage.local.get` and `storage.sync.get`, or `privacy.network.networkPredictionEnabled.set`,
+  are allowed separately. `declarativeNetRequest.regexFilter` allows a regex in any rule
+  (the regex opt-in, below).
+- **What counts as using an option:** any value that is present, `false`, defaults, `{}` and
+  `[]` included. An empty object or array uses the option, not what could be inside it.
+  `null` and `undefined` are absent. Where Chrome keeps a `null` (`storage` values,
+  `contextMenus.update`), it is still treated as absent.
+- **Order:** Chrome's argument errors come first (`TypeError`), then this check, then the
+  function. So a call Chrome would refuse later, for a reason a recording shows, still needs the
+  opt-in when it uses an untested option.
+- **The replica's own calls** (setup, and `replica.*` controls acting as the browser) aren't
+  checked. Extension code a control runs, such as a listener or `replica.user.gesture(fn)`, is.
+- **Options the replica is known to ignore** (`src/fake/ignored-options.ts`) fail with
+  `UnsupportedError` whatever `allowUnverified` says: opting in can't make the replica honor
+  them. The list is empty: each entry needs evidence, and must be an untested option.
+- **Blocked calls fail the test** in the Vitest and Jest setups even when the code caught the
+  error, as unverified functions and events and unsupported APIs do.
+  `replica.takeBlocked()` returns them and forgets them, for a test that expects one.
+
+Not checked, so never blocked: combinations of options, values other than enum values (a
+number, or a string such as a URL), numeric limits, and arguments to `addListener`
+(`webRequest` filters), none of which the list tracks. `npx webext-replica report` lists the
+functions a project calls, not their options: the options are checked when tests run.
 
 ### Normalization
 
@@ -503,12 +545,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   needs a window manager is not verified: which window gets focus after the focused one
   closes, and minimize or maximize (Xvfb has no window manager, so `state` changes are
   ignored). So `windows.create` and `windows.update` with `state: 'maximized'` or
-  `'minimized'` stay untested (`windows/create-state` records the rest:
+  `'minimized'` stay untested and need an opt-in (`windows/create-state` records the rest:
   `normal`, `fullscreen`, and the errors for bounds with a state and for a minimized window
   taking focus). A window created fullscreen reports `normal` in Chrome once other windows
   open; the case closes it at once, and the replica keeps it fullscreen.
-- **Options that can't be recorded here**, so they stay in `untested-options.json`:
-  `identity.getAuthToken` and `launchWebAuthFlow` succeed only for a signed-in profile
+- **Options that can't be recorded here**, so they stay in `untested-options.json` and need an
+  opt-in: `identity.getAuthToken` and `launchWebAuthFlow` succeed only for a signed-in profile
   with an `oauth2` manifest key or a reachable sign-in page, which the recorder doesn't have
   (`identity/basics` records their errors); the `TESTING` offscreen reason needs a command-line
   switch (`offscreen/reasons` records the refusal); `downloads.download` with `saveAs: true`
@@ -582,7 +624,9 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   `allowUnverified` has `'declarativeNetRequest.regexFilter'`: adding a rule with one,
   `isRegexSupported` answering that one is supported, and a request that gets as far as a static
   rule's regex. A regex with syntax Chrome is recorded refusing gets Chrome's own answer, without
-  the opt-in. Opting in doesn't add the memory limit: check your regexes in Chrome.
+  the opt-in. Opting in doesn't add the memory limit: check your regexes in Chrome. The same
+  name allows `regexFilter` where it is an untested option (the error for an untested option
+  suggests it), so one opt-in covers both checks.
 - **declarativeNetRequest ties:** when rules of one ruleset have the same priority and action,
   the replica picks the one added last. That is recorded for up to three rules with the same
   condition (`declarativeNetRequest/priority`). With more rules, or different kinds of

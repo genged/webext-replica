@@ -1,7 +1,7 @@
 /** Setup file injected by the vitest plugin. */
 import { afterEach, beforeEach, vi } from 'vitest';
 import { currentReplica, installChrome, resetReplica } from './index.js';
-import { ENV_KEY, listenerFailure, replicaOptions, type SetupConfig } from './runner.js';
+import { ENV_KEY, blockedFailure, listenerFailure, replicaOptions, type SetupConfig } from './runner.js';
 
 const config: SetupConfig = JSON.parse(process.env[ENV_KEY] ?? '{"startWorker":false}');
 
@@ -25,6 +25,6 @@ beforeEach(async () => {
 afterEach(async (ctx) => {
   const r = currentReplica();
   await r.settle();
-  const failure = listenerFailure(r.listenerErrors());
+  const failure = listenerFailure(r.listenerErrors()) ?? blockedFailure(r.takeBlocked());
   if (failure && ctx.task.result?.state !== 'fail') throw failure;
 });
