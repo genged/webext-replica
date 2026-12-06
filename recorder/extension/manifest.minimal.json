@@ -15,6 +15,13 @@
   "host_permissions": [
     "http://a.test/*"
   ],
+  "optional_permissions": [
+    "alarms",
+    "bookmarks"
+  ],
+  "optional_host_permissions": [
+    "http://opt.test/*"
+  ],
   "homepage_url": "https://home.test/",
   "icons": {
     "48": "icon.png",

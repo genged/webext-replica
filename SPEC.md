@@ -502,7 +502,18 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   doesn't take it, and `currentWindow` and `lastFocusedWindow` follow it. Anything that
   needs a window manager is not verified: which window gets focus after the focused one
   closes, and minimize or maximize (Xvfb has no window manager, so `state` changes are
-  ignored).
+  ignored). So `windows.create` and `windows.update` with `state: 'maximized'` or
+  `'minimized'` stay untested (`windows/create-state` records the rest:
+  `normal`, `fullscreen`, and the errors for bounds with a state and for a minimized window
+  taking focus). A window created fullscreen reports `normal` in Chrome once other windows
+  open; the case closes it at once, and the replica keeps it fullscreen.
+- **Options that can't be recorded here**, so they stay in `untested-options.json`:
+  `identity.getAuthToken` and `launchWebAuthFlow` succeed only for a signed-in profile
+  with an `oauth2` manifest key or a reachable sign-in page, which the recorder doesn't have
+  (`identity/basics` records their errors); the `TESTING` offscreen reason needs a command-line
+  switch (`offscreen/reasons` records the refusal); `downloads.download` with `saveAs: true`
+  opens a file dialog; and a tab-specific side panel needs `sidePanel.setOptions` with that tab,
+  which `sidePanel/open-tab` doesn't do (`open({ tabId })` without one opens the window's panel).
 - **What a person does is recorded through Chrome's own input and pages:** real key presses
   and clicks go through the X server's XTEST extension (`recorder/xinput.ts`: shortcuts, the
   context menu, notification popups), and chrome://extensions, chrome://bookmarks and
@@ -641,7 +652,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `action.disable` | verified | action/badge-title-popup |  |
 | `action.enable` | verified | action/badge-title-popup |  |
-| `action.getBadgeBackgroundColor` | verified | action/badge-title-popup |  |
+| `action.getBadgeBackgroundColor` | verified | action/badge-title-popup, action/icon-path |  |
 | `action.getBadgeText` | verified | action/badge-title-popup, declarativeNetRequest/feedback |  |
 | `action.getBadgeTextColor` | verified | action/badge-title-popup |  |
 | `action.getPopup` | verified | action/badge-title-popup |  |
@@ -651,10 +662,10 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.onClicked` | verified | commands/press |  |
 | `action.onUserSettingsChanged` | verified | action/user-settings |  |
 | `action.openPopup` | verified | action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
-| `action.setBadgeBackgroundColor` | verified | action/badge-title-popup |  |
+| `action.setBadgeBackgroundColor` | verified | action/badge-title-popup, action/icon-path |  |
 | `action.setBadgeText` | verified | action/badge-title-popup |  |
 | `action.setBadgeTextColor` | verified | action/badge-title-popup |  |
-| `action.setIcon` | verified | action/icon-popup |  |
+| `action.setIcon` | verified | action/icon-path, action/icon-popup |  |
 | `action.setPopup` | verified | action/badge-title-popup, action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
 | `action.setTitle` | verified | action/badge-title-popup |  |
 
@@ -833,17 +844,17 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `declarativeNetRequest.getAvailableStaticRuleCount` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
 | `declarativeNetRequest.getDisabledRuleIds` | verified | declarativeNetRequest/static |  |
-| `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/rules |  |
+| `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/rules |  |
 | `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
 | `declarativeNetRequest.getMatchedRules` | verified | declarativeNetRequest/feedback |  |
-| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation, runtime/disable-enable |  |
+| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation, runtime/disable-enable |  |
 | `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/regex, declarativeNetRequest/rules |  |
 | `declarativeNetRequest.onRuleMatchedDebug` | verified | declarativeNetRequest/feedback |  |
 | `declarativeNetRequest.setExtensionActionOptions` | verified | declarativeNetRequest/feedback |  |
-| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/conditions, declarativeNetRequest/priority, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/static |  |
-| `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation |  |
+| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions, declarativeNetRequest/conditions-dynamic, declarativeNetRequest/priority, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/static, declarativeNetRequest/types-methods |  |
+| `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions-dynamic, declarativeNetRequest/priority, declarativeNetRequest/redirects-dynamic, declarativeNetRequest/rules, declarativeNetRequest/types-methods, declarativeNetRequest/validation |  |
 | `declarativeNetRequest.updateEnabledRulesets` | verified | declarativeNetRequest/static |  |
-| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/conditions, declarativeNetRequest/feedback, declarativeNetRequest/priority, declarativeNetRequest/redirects, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/validation |  |
+| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions, declarativeNetRequest/feedback, declarativeNetRequest/priority, declarativeNetRequest/redirects, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/types-methods, declarativeNetRequest/validation |  |
 | `declarativeNetRequest.updateStaticRules` | verified | declarativeNetRequest/static |  |
 
 ### downloads
@@ -854,7 +865,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `downloads.acceptDanger` | verified | downloads/extras | Needs a dangerous download and a user prompt. |
 | `downloads.cancel` | verified | downloads/basics |  |
-| `downloads.download` | verified | downloads/basics, downloads/extras |  |
+| `downloads.download` | verified | downloads/basics, downloads/download-options, downloads/extras |  |
 | `downloads.erase` | verified | downloads/basics |  |
 | `downloads.getFileIcon` | verified | downloads/extras | Returns an OS icon image. |
 | `downloads.onChanged` | verified | downloads/basics |  |
@@ -918,7 +929,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `identity.clearAllCachedAuthTokens` | verified | identity/basics |  |
 | `identity.getAccounts` | verified | identity/accounts | Needs signed-in accounts (and is behind a flag). |
 | `identity.getAuthToken` | verified | identity/basics |  |
-| `identity.getProfileUserInfo` | verified | identity/basics |  |
+| `identity.getProfileUserInfo` | verified | identity/basics, identity/profile-status |  |
 | `identity.getRedirectURL` | verified | identity/basics |  |
 | `identity.launchWebAuthFlow` | verified | identity/basics |  |
 | `identity.onSignInChanged` | unsupported | — | Needs a user signing in to Chrome. |
@@ -980,8 +991,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `offscreen.closeDocument` | verified | offscreen/document, runtime/get-contexts-filters |  |
-| `offscreen.createDocument` | verified | offscreen/document, runtime/get-contexts-filters |  |
+| `offscreen.closeDocument` | verified | offscreen/document, offscreen/reasons, runtime/get-contexts-filters |  |
+| `offscreen.createDocument` | verified | offscreen/document, offscreen/reasons, runtime/get-contexts-filters |  |
 | `offscreen.hasDocument` | verified | offscreen/document |  |
 
 ### omnibox
@@ -1006,11 +1017,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `permissions.addHostAccessRequest` | verified | permissions/host-access, permissions/host-access-minimal, permissions/host-access-requests |  |
-| `permissions.contains` | verified | permissions/basics, permissions/user-grant |  |
-| `permissions.getAll` | verified | permissions/basics, permissions/user-grant |  |
-| `permissions.onAdded` | verified | permissions/user-grant |  |
-| `permissions.onRemoved` | verified | permissions/user-grant |  |
-| `permissions.remove` | verified | permissions/basics, permissions/user-grant |  |
+| `permissions.contains` | verified | permissions/basics, permissions/request-gesture, permissions/user-grant |  |
+| `permissions.getAll` | verified | permissions/basics, permissions/request-gesture, permissions/user-grant |  |
+| `permissions.onAdded` | verified | permissions/request-gesture, permissions/user-grant |  |
+| `permissions.onRemoved` | verified | permissions/request-gesture, permissions/user-grant |  |
+| `permissions.remove` | verified | permissions/basics, permissions/request-gesture, permissions/user-grant |  |
 | `permissions.removeHostAccessRequest` | verified | permissions/host-access, permissions/host-access-minimal, permissions/host-access-requests |  |
 | `permissions.request` | verified | permissions/basics |  |
 
@@ -1165,7 +1176,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `scripting.executeScript` | verified | scripting/execute, scripting/inject-immediately, scripting/targets |  |
+| `scripting.executeScript` | verified | scripting/execute, scripting/files, scripting/inject-immediately, scripting/targets |  |
 | `scripting.getRegisteredContentScripts` | verified | scripting/registered |  |
 | `scripting.insertCSS` | verified | scripting/execute, scripting/targets |  |
 | `scripting.registerContentScripts` | verified | scripting/registered |  |
@@ -1190,12 +1201,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `sidePanel.close` | verified | runtime/get-contexts-filters, sidePanel/close, sidePanel/open-close | Not recorded yet. |
+| `sidePanel.close` | verified | runtime/get-contexts-filters, sidePanel/close, sidePanel/open-close, sidePanel/open-tab | Not recorded yet. |
 | `sidePanel.getLayout` | verified | sidePanel/options |  |
 | `sidePanel.getOptions` | verified | sidePanel/options |  |
 | `sidePanel.getPanelBehavior` | verified | sidePanel/options |  |
-| `sidePanel.onClosed` | verified | sidePanel/open-close | Fires when the user closes the panel; open() itself needs a user gesture. |
-| `sidePanel.onOpened` | verified | sidePanel/open-close | Fires when the panel opens; open() needs a user gesture. |
+| `sidePanel.onClosed` | verified | sidePanel/open-close, sidePanel/open-tab | Fires when the user closes the panel; open() itself needs a user gesture. |
+| `sidePanel.onOpened` | verified | sidePanel/open-close, sidePanel/open-tab | Fires when the panel opens; open() needs a user gesture. |
 | `sidePanel.open` | verified | sidePanel/options |  |
 | `sidePanel.setOptions` | verified | sidePanel/options |  |
 | `sidePanel.setPanelBehavior` | verified | sidePanel/options |  |
@@ -1285,12 +1296,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/group-window, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
 | `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
 | `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
-| `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabGroups/move-window, tabs/create-events, tabs/create-split-with, tabs/discard-history-zoom, tabs/group-window, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events |  |
+| `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabGroups/move-window, tabs/create-events, tabs/create-split-with, tabs/discard-history-zoom, tabs/group-window, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/reload-bypass |  |
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabGroups/move-window, tabs/create, tabs/create-opener, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/create-incognito, windows/focus |  |
-| `tabs.reload` | verified | tabs/on-updated-load, webNavigation/events |  |
+| `tabs.reload` | verified | tabs/on-updated-load, tabs/reload-bypass, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
-| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/registered |  |
+| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/registered |  |
 | `tabs.setZoom` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.ungroup` | verified | tabGroups/basics |  |
@@ -1347,11 +1358,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `webRequest.handlerBehaviorChanged` | verified | webRequest/events |  |
 | `webRequest.onActionIgnored` | unsupported | — | Fires when another extension's change to the same request wins; needs two extensions with webRequest. |
 | `webRequest.onAuthRequired` | verified | webRequest/auth | Needs a server asking for HTTP authentication; not recorded yet. |
-| `webRequest.onBeforeRedirect` | verified | declarativeNetRequest/redirects, declarativeNetRequest/rules |  |
+| `webRequest.onBeforeRedirect` | verified | declarativeNetRequest/redirects, declarativeNetRequest/redirects-dynamic, declarativeNetRequest/rules |  |
 | `webRequest.onBeforeRequest` | verified | declarativeNetRequest/rules, webRequest/events |  |
 | `webRequest.onBeforeSendHeaders` | verified | webRequest/events |  |
 | `webRequest.onCompleted` | verified | webRequest/auth, webRequest/events |  |
-| `webRequest.onErrorOccurred` | verified | declarativeNetRequest/redirects, webRequest/events |  |
+| `webRequest.onErrorOccurred` | verified | declarativeNetRequest/redirects, declarativeNetRequest/redirects-dynamic, webRequest/events |  |
 | `webRequest.onHeadersReceived` | verified | webRequest/events |  |
 | `webRequest.onResponseStarted` | verified | webRequest/events |  |
 | `webRequest.onSendHeaders` | verified | webRequest/events |  |
@@ -1362,9 +1373,9 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `windows.create` | verified | tabs/create-events, tabs/default-urls, tabs/validation, windows/create-incognito, windows/create-remove, windows/focus, windows/window-types |  |
-| `windows.get` | verified | tabs/default-urls, tabs/remove-last-closes-window, tabs/validation, windows/create-remove, windows/window-types |  |
-| `windows.getAll` | verified | windows/create-incognito, windows/focus-state, windows/window-types |  |
+| `windows.create` | verified | tabs/create-events, tabs/default-urls, tabs/validation, windows/create-incognito, windows/create-remove, windows/create-state, windows/focus, windows/window-types |  |
+| `windows.get` | verified | tabs/default-urls, tabs/remove-last-closes-window, tabs/validation, windows/create-remove, windows/create-state, windows/window-types |  |
+| `windows.getAll` | verified | windows/create-incognito, windows/create-state, windows/focus-state, windows/window-types |  |
 | `windows.getCurrent` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.getLastFocused` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.onBoundsChanged` | verified | windows/bounds |  |
@@ -1372,7 +1383,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `windows.onFocusChanged` | verified | windows/create-incognito, windows/focus |  |
 | `windows.onRemoved` | verified | tabs/remove-last-closes-window, windows/create-remove |  |
 | `windows.remove` | verified | windows/create-remove |  |
-| `windows.update` | verified | windows/bounds, windows/create-incognito, windows/focus, windows/focus-state, windows/window-types |  |
+| `windows.update` | verified | windows/bounds, windows/create-incognito, windows/create-state, windows/focus, windows/focus-state, windows/window-types |  |
 
 <!-- END BEHAVIORS -->
 

@@ -1,0 +1,151 @@
+{
+  "case": "action/icon-path",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "path": "icon.png"
+        }
+      ],
+      "call": "action.setIcon",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "path": "/icon.png"
+        }
+      ],
+      "call": "action.setIcon",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "path": {
+            "16": "icon.png",
+            "32": "icon.png"
+          }
+        }
+      ],
+      "call": "action.setIcon",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "path": "icon.png",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.setIcon",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "path": "icon.png",
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "action.setIcon",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "path": {
+            "16": "missing.png"
+          }
+        }
+      ],
+      "call": "action.setIcon",
+      "error": "Failed to set icon 'missing.png': Failed to fetch"
+    },
+    {
+      "args": [
+        {
+          "color": "#ff0000",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.setBadgeBackgroundColor",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "color": [
+            0,
+            0,
+            255,
+            255
+          ]
+        }
+      ],
+      "call": "action.setBadgeBackgroundColor",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeBackgroundColor",
+      "result": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "action.getBadgeBackgroundColor",
+      "result": [
+        0,
+        0,
+        255,
+        255
+      ]
+    },
+    {
+      "args": [
+        {
+          "color": "#00ff00",
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "action.setBadgeBackgroundColor",
+      "error": "No tab with id: $tab2."
+    },
+    {
+      "args": [
+        {
+          "color": "#00ff00",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.setBadgeBackgroundColor",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeBackgroundColor",
+      "result": [
+        0,
+        255,
+        0,
+        255
+      ]
+    }
+  ]
+}

@@ -16,7 +16,8 @@ export const behaviors = {
   "action.getBadgeBackgroundColor": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/icon-path"
     ]
   },
   "action.getBadgeText": {
@@ -81,7 +82,8 @@ export const behaviors = {
   "action.setBadgeBackgroundColor": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/icon-path"
     ]
   },
   "action.setBadgeText": {
@@ -99,6 +101,7 @@ export const behaviors = {
   "action.setIcon": {
     "status": "verified",
     "cases": [
+      "action/icon-path",
       "action/icon-popup"
     ]
   },
@@ -910,6 +913,7 @@ export const behaviors = {
   "declarativeNetRequest.getDynamicRules": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/actions",
       "declarativeNetRequest/rules"
     ]
   },
@@ -929,6 +933,7 @@ export const behaviors = {
   "declarativeNetRequest.getSessionRules": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/actions",
       "declarativeNetRequest/priority",
       "declarativeNetRequest/rules",
       "declarativeNetRequest/validation",
@@ -957,18 +962,25 @@ export const behaviors = {
   "declarativeNetRequest.testMatchOutcome": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/actions",
       "declarativeNetRequest/conditions",
+      "declarativeNetRequest/conditions-dynamic",
       "declarativeNetRequest/priority",
       "declarativeNetRequest/regex",
       "declarativeNetRequest/rules",
-      "declarativeNetRequest/static"
+      "declarativeNetRequest/static",
+      "declarativeNetRequest/types-methods"
     ]
   },
   "declarativeNetRequest.updateDynamicRules": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/actions",
+      "declarativeNetRequest/conditions-dynamic",
       "declarativeNetRequest/priority",
+      "declarativeNetRequest/redirects-dynamic",
       "declarativeNetRequest/rules",
+      "declarativeNetRequest/types-methods",
       "declarativeNetRequest/validation"
     ]
   },
@@ -981,12 +993,14 @@ export const behaviors = {
   "declarativeNetRequest.updateSessionRules": {
     "status": "verified",
     "cases": [
+      "declarativeNetRequest/actions",
       "declarativeNetRequest/conditions",
       "declarativeNetRequest/feedback",
       "declarativeNetRequest/priority",
       "declarativeNetRequest/redirects",
       "declarativeNetRequest/regex",
       "declarativeNetRequest/rules",
+      "declarativeNetRequest/types-methods",
       "declarativeNetRequest/validation"
     ]
   },
@@ -1012,6 +1026,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "downloads/basics",
+      "downloads/download-options",
       "downloads/extras"
     ]
   },
@@ -1231,7 +1246,8 @@ export const behaviors = {
   "identity.getProfileUserInfo": {
     "status": "verified",
     "cases": [
-      "identity/basics"
+      "identity/basics",
+      "identity/profile-status"
     ]
   },
   "identity.getRedirectURL": {
@@ -1450,6 +1466,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "offscreen/document",
+      "offscreen/reasons",
       "runtime/get-contexts-filters"
     ]
   },
@@ -1457,6 +1474,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "offscreen/document",
+      "offscreen/reasons",
       "runtime/get-contexts-filters"
     ]
   },
@@ -1527,6 +1545,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "permissions/basics",
+      "permissions/request-gesture",
       "permissions/user-grant"
     ]
   },
@@ -1534,18 +1553,21 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "permissions/basics",
+      "permissions/request-gesture",
       "permissions/user-grant"
     ]
   },
   "permissions.onAdded": {
     "status": "verified",
     "cases": [
+      "permissions/request-gesture",
       "permissions/user-grant"
     ]
   },
   "permissions.onRemoved": {
     "status": "verified",
     "cases": [
+      "permissions/request-gesture",
       "permissions/user-grant"
     ]
   },
@@ -1553,6 +1575,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "permissions/basics",
+      "permissions/request-gesture",
       "permissions/user-grant"
     ]
   },
@@ -2332,6 +2355,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "scripting/execute",
+      "scripting/files",
       "scripting/inject-immediately",
       "scripting/targets"
     ]
@@ -2403,7 +2427,8 @@ export const behaviors = {
     "cases": [
       "runtime/get-contexts-filters",
       "sidePanel/close",
-      "sidePanel/open-close"
+      "sidePanel/open-close",
+      "sidePanel/open-tab"
     ]
   },
   "sidePanel.getLayout": {
@@ -2427,13 +2452,15 @@ export const behaviors = {
   "sidePanel.onClosed": {
     "status": "verified",
     "cases": [
-      "sidePanel/open-close"
+      "sidePanel/open-close",
+      "sidePanel/open-tab"
     ]
   },
   "sidePanel.onOpened": {
     "status": "verified",
     "cases": [
-      "sidePanel/open-close"
+      "sidePanel/open-close",
+      "sidePanel/open-tab"
     ]
   },
   "sidePanel.open": {
@@ -3161,7 +3188,8 @@ export const behaviors = {
       "tabs/group-window",
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
-      "tabs/pin-events"
+      "tabs/pin-events",
+      "tabs/reload-bypass"
     ]
   },
   "tabs.onZoomChange": {
@@ -3222,6 +3250,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "tabs/on-updated-load",
+      "tabs/reload-bypass",
       "webNavigation/events"
     ]
   },
@@ -3261,6 +3290,7 @@ export const behaviors = {
       "content/send-message",
       "content/sender-and-navigation",
       "ports/content-script",
+      "scripting/files",
       "scripting/registered"
     ]
   },
@@ -3483,6 +3513,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "declarativeNetRequest/redirects",
+      "declarativeNetRequest/redirects-dynamic",
       "declarativeNetRequest/rules"
     ]
   },
@@ -3510,6 +3541,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "declarativeNetRequest/redirects",
+      "declarativeNetRequest/redirects-dynamic",
       "webRequest/events"
     ]
   },
@@ -3539,6 +3571,7 @@ export const behaviors = {
       "tabs/validation",
       "windows/create-incognito",
       "windows/create-remove",
+      "windows/create-state",
       "windows/focus",
       "windows/window-types"
     ]
@@ -3550,6 +3583,7 @@ export const behaviors = {
       "tabs/remove-last-closes-window",
       "tabs/validation",
       "windows/create-remove",
+      "windows/create-state",
       "windows/window-types"
     ]
   },
@@ -3557,6 +3591,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "windows/create-incognito",
+      "windows/create-state",
       "windows/focus-state",
       "windows/window-types"
     ]
@@ -3616,6 +3651,7 @@ export const behaviors = {
     "cases": [
       "windows/bounds",
       "windows/create-incognito",
+      "windows/create-state",
       "windows/focus",
       "windows/focus-state",
       "windows/window-types"

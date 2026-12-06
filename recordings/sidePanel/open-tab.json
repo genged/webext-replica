@@ -1,0 +1,100 @@
+{
+  "case": "sidePanel/open-tab",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "path": "/panel.html",
+          "windowId": "$win1"
+        }
+      ],
+      "event": "sidePanel.onOpened"
+    },
+    {
+      "note": "open for a tab",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No active tab-specific side panel for tabId: $tab1"
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open for a tab and its window",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No active tab-specific side panel for tabId: $tab1"
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open for a missing tab",
+      "value": {
+        "error": "No tab with id: 987654."
+      }
+    }
+  ]
+}

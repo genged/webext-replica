@@ -26,6 +26,22 @@ const mimeFromName = (path: string) => {
 /** downloads/query-states: paused downloads and these failures can be resumed. */
 const RESUMABLE = ['SERVER_FAILED', 'NETWORK_FAILED'];
 
+/**
+ * downloads/download-options: the request headers downloads.download refuses. A name that
+ * isn't an HTTP token is invalid; these are unsafe, as are proxy-* and sec-*, and a method
+ * override naming CONNECT, TRACE or TRACK; a value can't hold NUL, CR or LF.
+ */
+const UNSAFE_HEADERS = new Set(['accept-charset', 'accept-encoding', 'access-control-request-headers', 'access-control-request-method', 'connection', 'content-length', 'cookie', 'cookie2', 'date', 'dnt', 'expect', 'host', 'keep-alive', 'origin', 'referer', 'set-cookie', 'te', 'trailer', 'transfer-encoding', 'upgrade', 'user-agent', 'via']);
+const METHOD_OVERRIDES = new Set(['x-http-method', 'x-http-method-override', 'x-method-override']);
+
+function checkHeader(name: string, value: string) {
+  if (!/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(name)) throw new Error('Invalid request header name');
+  const n = name.toLowerCase();
+  const unsafeMethod = METHOD_OVERRIDES.has(n) && value.split(',').some((m) => ['connect', 'trace', 'track'].includes(m.trim().toLowerCase()));
+  if (UNSAFE_HEADERS.has(n) || n.startsWith('proxy-') || n.startsWith('sec-') || unsafeMethod) throw new Error('Unsafe request header name');
+  if (/[\0\r\n]/.test(value)) throw new Error('Invalid request header value');
+}
+
 export function createDownloadsApi(b: Browser) {
   const items = new Map<number, Item>();
   let next = 1;
@@ -79,7 +95,7 @@ export function createDownloadsApi(b: Browser) {
     },
   };
   return {
-    download: b.api('downloads', 'download', (o: { url: string; filename?: string; conflictAction?: string }) => {
+    download: b.api('downloads', 'download', (o: { url: string; filename?: string; conflictAction?: string; headers?: Array<{ name: string; value: string }> }) => {
       let url: URL;
       try {
         url = new URL(o.url);
@@ -89,6 +105,7 @@ export function createDownloadsApi(b: Browser) {
       if (o.filename !== undefined && (o.filename.startsWith('/') || o.filename.split(/[\\/]/).some((p) => p === '..' || p === '.') || o.filename === '')) {
         throw new Error('Invalid filename');
       }
+      for (const h of o.headers ?? []) checkHeader(h.name, h.value);
       const body = b.options.downloads?.[url.href] ?? PAGE;
       const d: Item = {
         id: next++,

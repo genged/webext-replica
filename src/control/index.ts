@@ -7,7 +7,7 @@ import { buildChrome, type FakeParts } from '../fake/chrome.js';
 import { NEW_TAB_URL, defaultTitle } from '../fake/tabs.js';
 import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
-import { grant, revoke, toPermissions } from '../fake/permissions.js';
+import { allowSite, grant, revoke, toPermissions } from '../fake/permissions.js';
 import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../fake/ui.js';
 import { disableExtension, enableExtension } from '../fake/worker.js';
 import { clickMenuItem, menuItemBlocked, type MenuClickOptions } from '../fake/menus.js';
@@ -395,9 +395,13 @@ export class Replica {
     enableExtension: async () => {
       await enableExtension(this.browser);
     },
-    /** Grant the extension a site on chrome://extensions (permissions.onAdded). */
+    /**
+     * Allow the extension a site on chrome://extensions (permissions.onAdded). As in Chrome,
+     * only a site its required host permissions reach: an optional one isn't granted
+     * (permissions/request-gesture). For any other, use replica.permissions.grant.
+     */
     grantSite: async (origin: string) => {
-      grant(this.browser, { origins: [origin] });
+      allowSite(this.browser, origin);
       await this.settle();
     },
     /** Pin or unpin the toolbar button (action.onUserSettingsChanged). */

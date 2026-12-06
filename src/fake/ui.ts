@@ -200,8 +200,8 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     else m.set(k, v);
   };
   const manifestAction = () => (b.manifest.action ?? {}) as { default_title?: string; default_popup?: string };
+  // action/icon-path: setIcon doesn't check the tab (a missing one succeeds), unlike the badge setters.
   const setIcon = api('action', 'setIcon', (d: { path?: string | Record<string, string>; imageData?: unknown; tabId?: number }) => {
-    if (d.tabId !== undefined) strip.tab(d.tabId);
     if (d.path !== undefined && b.options.extensionRoot) {
       const paths = typeof d.path === 'string' ? [d.path] : Object.values(d.path);
       for (const p of paths) {

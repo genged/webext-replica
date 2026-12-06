@@ -1,0 +1,184 @@
+{
+  "case": "permissions/request-gesture",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "note": "request a required permission",
+      "value": {
+        "result": true
+      }
+    },
+    {
+      "note": "request a required site",
+      "value": {
+        "result": true
+      }
+    },
+    {
+      "note": "request both",
+      "value": {
+        "result": true
+      }
+    },
+    {
+      "args": [
+        {
+          "origins": [],
+          "permissions": [
+            "alarms"
+          ]
+        }
+      ],
+      "event": "permissions.onAdded"
+    },
+    {
+      "note": "request an optional permission without a warning",
+      "value": {
+        "result": true
+      }
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "alarms"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "permissions.getAll",
+      "result": {
+        "origins": [
+          "http://a.test/*"
+        ],
+        "permissions": [
+          "alarms",
+          "storage"
+        ]
+      }
+    },
+    {
+      "note": "request it again",
+      "value": {
+        "result": true
+      }
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "alarms"
+          ]
+        }
+      ],
+      "call": "permissions.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "origins": [],
+              "permissions": [
+                "alarms"
+              ]
+            }
+          ],
+          "event": "permissions.onRemoved"
+        }
+      ],
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "alarms"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": false
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "alarms"
+          ]
+        }
+      ],
+      "call": "permissions.remove",
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "permissions": [
+            "storage"
+          ]
+        }
+      ],
+      "call": "permissions.remove",
+      "error": "You cannot remove required permissions."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://a.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.remove",
+      "error": "You cannot remove required permissions."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://opt.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": false
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://opt.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.remove",
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://opt.test/*"
+          ]
+        }
+      ],
+      "call": "permissions.contains",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "permissions.getAll",
+      "result": {
+        "origins": [
+          "http://a.test/*"
+        ],
+        "permissions": [
+          "storage"
+        ]
+      }
+    }
+  ]
+}

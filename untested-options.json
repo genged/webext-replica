@@ -2,17 +2,7 @@
   "action.disable": [
     "tabId"
   ],
-  "action.getBadgeBackgroundColor": [
-    "details.tabId"
-  ],
   "action.getPopup": [
-    "details.tabId"
-  ],
-  "action.setBadgeBackgroundColor": [
-    "details.tabId"
-  ],
-  "action.setIcon": [
-    "details.path",
     "details.tabId"
   ],
   "bookmarks.search": [
@@ -218,201 +208,30 @@
     "filter",
     "filter.ruleIds"
   ],
-  "declarativeNetRequest.testMatchOutcome": [
-    "request.method=connect",
-    "request.method=delete",
-    "request.method=head",
-    "request.method=options",
-    "request.method=other",
-    "request.method=patch",
-    "request.method=put",
-    "request.type=csp_report",
-    "request.type=font",
-    "request.type=media",
-    "request.type=object",
-    "request.type=other",
-    "request.type=ping",
-    "request.type=stylesheet",
-    "request.type=webbundle",
-    "request.type=webtransport",
-    "request.type=xmlhttprequest"
-  ],
   "declarativeNetRequest.updateDynamicRules": [
-    "options.addRules[].action.redirect.extensionPath",
-    "options.addRules[].action.redirect.regexSubstitution",
-    "options.addRules[].action.redirect.transform",
-    "options.addRules[].action.redirect.transform.fragment",
-    "options.addRules[].action.redirect.transform.host",
-    "options.addRules[].action.redirect.transform.password",
-    "options.addRules[].action.redirect.transform.path",
-    "options.addRules[].action.redirect.transform.port",
-    "options.addRules[].action.redirect.transform.query",
-    "options.addRules[].action.redirect.transform.queryTransform",
-    "options.addRules[].action.redirect.transform.queryTransform.addOrReplaceParams",
-    "options.addRules[].action.redirect.transform.queryTransform.addOrReplaceParams[].key",
-    "options.addRules[].action.redirect.transform.queryTransform.addOrReplaceParams[].replaceOnly",
-    "options.addRules[].action.redirect.transform.queryTransform.addOrReplaceParams[].value",
-    "options.addRules[].action.redirect.transform.queryTransform.removeParams",
     "options.addRules[].action.redirect.transform.scheme",
-    "options.addRules[].action.redirect.transform.username",
     "options.addRules[].action.requestHeaders[].operation=append",
-    "options.addRules[].action.requestHeaders[].operation=remove",
-    "options.addRules[].action.requestHeaders[].regexFilter",
     "options.addRules[].action.requestHeaders[].regexOptions",
     "options.addRules[].action.requestHeaders[].regexOptions.matchAll",
     "options.addRules[].action.requestHeaders[].regexSubstitution",
-    "options.addRules[].action.responseHeaders",
-    "options.addRules[].action.responseHeaders[].header",
-    "options.addRules[].action.responseHeaders[].operation",
-    "options.addRules[].action.responseHeaders[].operation=append",
-    "options.addRules[].action.responseHeaders[].operation=remove",
-    "options.addRules[].action.responseHeaders[].operation=set",
     "options.addRules[].action.responseHeaders[].regexFilter",
     "options.addRules[].action.responseHeaders[].regexOptions",
     "options.addRules[].action.responseHeaders[].regexOptions.matchAll",
     "options.addRules[].action.responseHeaders[].regexSubstitution",
-    "options.addRules[].action.responseHeaders[].value",
-    "options.addRules[].action.type=allow",
-    "options.addRules[].action.type=allowAllRequests",
-    "options.addRules[].action.type=upgradeScheme",
-    "options.addRules[].condition.domainType",
-    "options.addRules[].condition.domainType=firstParty",
-    "options.addRules[].condition.domainType=thirdParty",
-    "options.addRules[].condition.domains",
-    "options.addRules[].condition.excludedDomains",
-    "options.addRules[].condition.excludedInitiatorDomains",
-    "options.addRules[].condition.excludedRequestDomains",
-    "options.addRules[].condition.excludedRequestMethods",
-    "options.addRules[].condition.excludedRequestMethods[]=connect",
-    "options.addRules[].condition.excludedRequestMethods[]=delete",
-    "options.addRules[].condition.excludedRequestMethods[]=get",
-    "options.addRules[].condition.excludedRequestMethods[]=head",
-    "options.addRules[].condition.excludedRequestMethods[]=options",
-    "options.addRules[].condition.excludedRequestMethods[]=other",
-    "options.addRules[].condition.excludedRequestMethods[]=patch",
-    "options.addRules[].condition.excludedRequestMethods[]=post",
-    "options.addRules[].condition.excludedRequestMethods[]=put",
-    "options.addRules[].condition.excludedResourceTypes",
-    "options.addRules[].condition.excludedResourceTypes[]=csp_report",
-    "options.addRules[].condition.excludedResourceTypes[]=font",
-    "options.addRules[].condition.excludedResourceTypes[]=image",
-    "options.addRules[].condition.excludedResourceTypes[]=main_frame",
-    "options.addRules[].condition.excludedResourceTypes[]=media",
-    "options.addRules[].condition.excludedResourceTypes[]=object",
-    "options.addRules[].condition.excludedResourceTypes[]=other",
-    "options.addRules[].condition.excludedResourceTypes[]=ping",
-    "options.addRules[].condition.excludedResourceTypes[]=script",
-    "options.addRules[].condition.excludedResourceTypes[]=stylesheet",
-    "options.addRules[].condition.excludedResourceTypes[]=sub_frame",
-    "options.addRules[].condition.excludedResourceTypes[]=webbundle",
-    "options.addRules[].condition.excludedResourceTypes[]=websocket",
-    "options.addRules[].condition.excludedResourceTypes[]=webtransport",
-    "options.addRules[].condition.excludedResourceTypes[]=xmlhttprequest",
-    "options.addRules[].condition.excludedResponseHeaders",
-    "options.addRules[].condition.excludedResponseHeaders[].excludedValues",
-    "options.addRules[].condition.excludedResponseHeaders[].header",
-    "options.addRules[].condition.excludedResponseHeaders[].values",
     "options.addRules[].condition.excludedTabIds",
-    "options.addRules[].condition.excludedTopDomains",
-    "options.addRules[].condition.initiatorDomains",
-    "options.addRules[].condition.isUrlFilterCaseSensitive",
-    "options.addRules[].condition.regexFilter",
-    "options.addRules[].condition.requestDomains",
-    "options.addRules[].condition.requestMethods",
-    "options.addRules[].condition.requestMethods[]=connect",
-    "options.addRules[].condition.requestMethods[]=delete",
-    "options.addRules[].condition.requestMethods[]=get",
-    "options.addRules[].condition.requestMethods[]=head",
-    "options.addRules[].condition.requestMethods[]=options",
-    "options.addRules[].condition.requestMethods[]=other",
-    "options.addRules[].condition.requestMethods[]=patch",
-    "options.addRules[].condition.requestMethods[]=post",
-    "options.addRules[].condition.requestMethods[]=put",
-    "options.addRules[].condition.resourceTypes[]=csp_report",
-    "options.addRules[].condition.resourceTypes[]=font",
-    "options.addRules[].condition.resourceTypes[]=image",
-    "options.addRules[].condition.resourceTypes[]=media",
-    "options.addRules[].condition.resourceTypes[]=object",
-    "options.addRules[].condition.resourceTypes[]=other",
-    "options.addRules[].condition.resourceTypes[]=ping",
-    "options.addRules[].condition.resourceTypes[]=script",
-    "options.addRules[].condition.resourceTypes[]=stylesheet",
-    "options.addRules[].condition.resourceTypes[]=webbundle",
-    "options.addRules[].condition.resourceTypes[]=websocket",
-    "options.addRules[].condition.resourceTypes[]=webtransport",
-    "options.addRules[].condition.resourceTypes[]=xmlhttprequest",
-    "options.addRules[].condition.responseHeaders",
-    "options.addRules[].condition.responseHeaders[].excludedValues",
-    "options.addRules[].condition.responseHeaders[].header",
-    "options.addRules[].condition.responseHeaders[].values",
-    "options.addRules[].condition.tabIds",
-    "options.addRules[].condition.topDomains"
+    "options.addRules[].condition.tabIds"
   ],
   "declarativeNetRequest.updateSessionRules": [
-    "options.addRules[].action.requestHeaders[].operation=remove",
-    "options.addRules[].action.requestHeaders[].regexFilter",
     "options.addRules[].action.requestHeaders[].regexOptions",
     "options.addRules[].action.requestHeaders[].regexOptions.matchAll",
     "options.addRules[].action.requestHeaders[].regexSubstitution",
-    "options.addRules[].action.responseHeaders[].operation=remove",
-    "options.addRules[].action.responseHeaders[].operation=set",
     "options.addRules[].action.responseHeaders[].regexFilter",
     "options.addRules[].action.responseHeaders[].regexOptions",
     "options.addRules[].action.responseHeaders[].regexOptions.matchAll",
-    "options.addRules[].action.responseHeaders[].regexSubstitution",
-    "options.addRules[].condition.excludedRequestMethods[]=connect",
-    "options.addRules[].condition.excludedRequestMethods[]=delete",
-    "options.addRules[].condition.excludedRequestMethods[]=head",
-    "options.addRules[].condition.excludedRequestMethods[]=options",
-    "options.addRules[].condition.excludedRequestMethods[]=other",
-    "options.addRules[].condition.excludedRequestMethods[]=patch",
-    "options.addRules[].condition.excludedRequestMethods[]=put",
-    "options.addRules[].condition.excludedResourceTypes[]=csp_report",
-    "options.addRules[].condition.excludedResourceTypes[]=font",
-    "options.addRules[].condition.excludedResourceTypes[]=image",
-    "options.addRules[].condition.excludedResourceTypes[]=main_frame",
-    "options.addRules[].condition.excludedResourceTypes[]=media",
-    "options.addRules[].condition.excludedResourceTypes[]=object",
-    "options.addRules[].condition.excludedResourceTypes[]=other",
-    "options.addRules[].condition.excludedResourceTypes[]=ping",
-    "options.addRules[].condition.excludedResourceTypes[]=stylesheet",
-    "options.addRules[].condition.excludedResourceTypes[]=sub_frame",
-    "options.addRules[].condition.excludedResourceTypes[]=webbundle",
-    "options.addRules[].condition.excludedResourceTypes[]=websocket",
-    "options.addRules[].condition.excludedResourceTypes[]=webtransport",
-    "options.addRules[].condition.excludedResourceTypes[]=xmlhttprequest",
-    "options.addRules[].condition.excludedResponseHeaders[].excludedValues",
-    "options.addRules[].condition.requestMethods[]=connect",
-    "options.addRules[].condition.requestMethods[]=delete",
-    "options.addRules[].condition.requestMethods[]=head",
-    "options.addRules[].condition.requestMethods[]=options",
-    "options.addRules[].condition.requestMethods[]=other",
-    "options.addRules[].condition.requestMethods[]=patch",
-    "options.addRules[].condition.requestMethods[]=put",
-    "options.addRules[].condition.resourceTypes[]=csp_report",
-    "options.addRules[].condition.resourceTypes[]=font",
-    "options.addRules[].condition.resourceTypes[]=media",
-    "options.addRules[].condition.resourceTypes[]=object",
-    "options.addRules[].condition.resourceTypes[]=other",
-    "options.addRules[].condition.resourceTypes[]=ping",
-    "options.addRules[].condition.resourceTypes[]=script",
-    "options.addRules[].condition.resourceTypes[]=stylesheet",
-    "options.addRules[].condition.resourceTypes[]=webbundle",
-    "options.addRules[].condition.resourceTypes[]=websocket",
-    "options.addRules[].condition.resourceTypes[]=webtransport",
-    "options.addRules[].condition.resourceTypes[]=xmlhttprequest"
+    "options.addRules[].action.responseHeaders[].regexSubstitution"
   ],
   "downloads.download": [
-    "options.body",
-    "options.conflictAction=prompt",
-    "options.conflictAction=uniquify",
-    "options.headers",
-    "options.headers[].name",
-    "options.headers[].value",
-    "options.method",
-    "options.method=GET",
-    "options.method=POST",
-    "options.saveAs"
+    "options.conflictAction=prompt"
   ],
   "downloads.erase": [
     "query.danger=accepted",
@@ -477,11 +296,6 @@
     "details.interactive",
     "details.scopes"
   ],
-  "identity.getProfileUserInfo": [
-    "details.accountStatus",
-    "details.accountStatus=ANY",
-    "details.accountStatus=SYNC"
-  ],
   "identity.launchWebAuthFlow": [
     "details.abortOnLoadForNonInteractive",
     "details.interactive",
@@ -535,20 +349,7 @@
     "options.imageBitmap.width"
   ],
   "offscreen.createDocument": [
-    "parameters.reasons[]=AUDIO_PLAYBACK",
-    "parameters.reasons[]=BATTERY_STATUS",
-    "parameters.reasons[]=BLOBS",
-    "parameters.reasons[]=CLIPBOARD",
-    "parameters.reasons[]=DISPLAY_MEDIA",
-    "parameters.reasons[]=DOM_SCRAPING",
-    "parameters.reasons[]=GEOLOCATION",
-    "parameters.reasons[]=IFRAME_SCRIPTING",
-    "parameters.reasons[]=LOCAL_STORAGE",
-    "parameters.reasons[]=MATCH_MEDIA",
-    "parameters.reasons[]=TESTING",
-    "parameters.reasons[]=USER_MEDIA",
-    "parameters.reasons[]=WEB_RTC",
-    "parameters.reasons[]=WORKERS"
+    "parameters.reasons[]=TESTING"
   ],
   "omnibox.setDefaultSuggestion": [
     "suggestion.descriptionStyles",
@@ -558,14 +359,6 @@
     "suggestion.descriptionStyles[].type=dim",
     "suggestion.descriptionStyles[].type=match",
     "suggestion.descriptionStyles[].type=url"
-  ],
-  "permissions.remove": [
-    "permissions.origins",
-    "permissions.permissions"
-  ],
-  "permissions.request": [
-    "permissions.origins",
-    "permissions.permissions"
   ],
   "runtime.connect": [
     "connectInfo.includeTlsChannelId",
@@ -582,10 +375,6 @@
   "runtime.sendNativeMessage": [
     "application.androidCertificates",
     "application.application"
-  ],
-  "scripting.executeScript": [
-    "injection.files",
-    "injection.world=ISOLATED"
   ],
   "scripting.registerContentScripts": [
     "scripts[].allFrames",
@@ -620,9 +409,6 @@
     "filter.maxResults"
   ],
   "sidePanel.close": [
-    "options.tabId"
-  ],
-  "sidePanel.open": [
     "options.tabId"
   ],
   "tabGroups.query": [
@@ -679,10 +465,6 @@
     "queryInfo.windowType=panel",
     "queryInfo.windowType=popup"
   ],
-  "tabs.reload": [
-    "reloadProperties",
-    "reloadProperties.bypassCache"
-  ],
   "tabs.sendMessage": [
     "options.documentId"
   ],
@@ -726,31 +508,15 @@
     "scripts[].worldId"
   ],
   "windows.create": [
-    "createData.height",
-    "createData.left",
     "createData.setSelfAsOpener",
-    "createData.state",
-    "createData.state=fullscreen",
     "createData.state=locked-fullscreen",
     "createData.state=maximized",
     "createData.state=minimized",
-    "createData.state=normal",
-    "createData.tabId",
-    "createData.top",
-    "createData.type=normal",
-    "createData.type=panel",
-    "createData.width"
-  ],
-  "windows.getAll": [
-    "queryOptions.populate"
+    "createData.tabId"
   ],
   "windows.update": [
-    "updateInfo.drawAttention",
-    "updateInfo.state",
-    "updateInfo.state=fullscreen",
     "updateInfo.state=locked-fullscreen",
     "updateInfo.state=maximized",
-    "updateInfo.state=minimized",
-    "updateInfo.state=normal"
+    "updateInfo.state=minimized"
   ]
 }

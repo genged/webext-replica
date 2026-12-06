@@ -923,6 +923,10 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
 
 // ---------------------------------------------------------------------------- chrome.windows
 
+/** A state that sets the window's size (maximized, minimized, fullscreen) together with bounds. */
+const stateWithBounds = (d: { state?: string; left?: number; top?: number; width?: number; height?: number }) =>
+  (d.state === 'maximized' || d.state === 'minimized' || d.state === 'fullscreen') && (d.width !== undefined || d.height !== undefined || d.left !== undefined || d.top !== undefined);
+
 export function createWindowsApi(b: Browser, strip: TabStrip) {
   const api = b.api.bind(b);
   const getInfo = (q: chrome.windows.QueryOptions | undefined) => ({ populate: !!q?.populate, types: q?.windowTypes });
@@ -964,9 +968,9 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
     }),
 
     create: api('windows', 'create', (d: chrome.windows.CreateData = {}) => {
-      if ((d.state === 'maximized' || d.state === 'minimized' || d.state === 'fullscreen') && (d.width !== undefined || d.height !== undefined || d.left !== undefined || d.top !== undefined)) {
-        throw new Error('Invalid value for state');
-      }
+      if (stateWithBounds(d)) throw new Error('Invalid value for state');
+      // windows/create-state: locking needs a permission only allowlisted extensions get.
+      if ((d.state as string | undefined) === 'locked-fullscreen') throw new Error('Cannot lock window to fullscreen or close a locked fullscreen window without lockWindowFullscreenPrivate manifest permission');
       const urls = d.url === undefined ? [] : Array.isArray(d.url) ? d.url : [d.url];
       const moving = d.tabId !== undefined ? strip.tab(d.tabId) : undefined;
       if (d.incognito) {
@@ -977,7 +981,8 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
         if (d.focused ?? true) strip.focusHidden();
         return null;
       }
-      const type = (d.type as string | undefined) ?? 'normal';
+      // windows/create-state: Chrome has no panels any more; one is made a popup.
+      const type = (d.type as string | undefined) === 'panel' ? 'popup' : ((d.type as string | undefined) ?? 'normal');
       const w = strip.newWindow({
         type,
         state: (d.state as string | undefined) ?? 'normal',
@@ -1019,6 +1024,9 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
 
     update: api('windows', 'update', (id: number, u: chrome.windows.UpdateInfo) => {
       const w = strip.resolveWindow(id);
+      // windows/create-state: as in create, a state other than normal takes no bounds, and a
+      // minimized window can't take focus.
+      if (stateWithBounds(u) || (u.state === 'minimized' && u.focused === true)) throw new Error('Invalid value for state');
       if (u.state !== undefined) {
         w.state = u.state as string;
         // windows/focus-state: minimizing drops focus, restoring takes it.

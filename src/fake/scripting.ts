@@ -101,6 +101,8 @@ export function createScriptingApi(b: Browser) {
   return {
     executeScript: b.api('scripting', 'executeScript', async (inj: { target: InjectionTarget; func?: (...a: unknown[]) => unknown; files?: string[]; args?: unknown[]; world?: string; injectImmediately?: boolean }) => {
       exactlyOne(inj.func, inj.files, "'func' and 'files'", false);
+      // scripting/files: an empty list is refused, as insertCSS refuses one.
+      if (inj.files && !inj.files.length) throw new Error('At least one file must be specified.');
       // scripting/targets: a missing file is reported before anything about the target.
       if (inj.files) checkFiles(inj.files);
       // scripting/execute: validate the whole target list before invoking a loader or function.

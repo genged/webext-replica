@@ -11,7 +11,7 @@ import { installContentScript } from './content-script.js';
 import { downloadFixtures } from './download-files.js';
 import { recordingFile } from './normalize.js';
 import { disableExtension, enableExtension } from '../src/fake/worker.js';
-import { grant, setSiteAccess } from '../src/fake/permissions.js';
+import { allowSite, setSiteAccess } from '../src/fake/permissions.js';
 import { managedSchema, setManagedPolicy } from '../src/fake/storage.js';
 import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../src/fake/ui.js';
 import { contextMenuKeys } from '../src/fake/menus.js';
@@ -68,7 +68,7 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
     // The same actions through the replica's controls (HostAction).
     async host(action) {
       if (action.op === 'siteAccess') setSiteAccess(b, action.access);
-      else if (action.op === 'grantHost') grant(b, { origins: [action.origin] });
+      else if (action.op === 'grantHost') allowSite(b, action.origin);
       else if (action.op === 'pinAction') pinAction(b, parts.ui, action.pinned);
       else if (action.op === 'sortBookmarks') b.sortBookmarks!(action.folderId);
       else if (action.op === 'notificationSettings') {
