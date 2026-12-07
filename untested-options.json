@@ -155,39 +155,10 @@
     "details.scope=regular"
   ],
   "contextMenus.create": [
-    "createProperties.contexts[]=action",
-    "createProperties.contexts[]=audio",
-    "createProperties.contexts[]=browser_action",
-    "createProperties.contexts[]=editable",
-    "createProperties.contexts[]=frame",
-    "createProperties.contexts[]=image",
-    "createProperties.contexts[]=launcher",
-    "createProperties.contexts[]=page_action",
-    "createProperties.contexts[]=tab",
-    "createProperties.contexts[]=video",
-    "createProperties.type=normal",
-    "createProperties.type=radio"
+    "createProperties.contexts[]=launcher"
   ],
   "contextMenus.update": [
-    "updateProperties.checked",
-    "updateProperties.contexts[]=action",
-    "updateProperties.contexts[]=all",
-    "updateProperties.contexts[]=audio",
-    "updateProperties.contexts[]=browser_action",
-    "updateProperties.contexts[]=editable",
-    "updateProperties.contexts[]=frame",
-    "updateProperties.contexts[]=image",
-    "updateProperties.contexts[]=launcher",
-    "updateProperties.contexts[]=page_action",
-    "updateProperties.contexts[]=selection",
-    "updateProperties.contexts[]=tab",
-    "updateProperties.contexts[]=video",
-    "updateProperties.parentId",
-    "updateProperties.type",
-    "updateProperties.type=checkbox",
-    "updateProperties.type=normal",
-    "updateProperties.type=radio",
-    "updateProperties.type=separator"
+    "updateProperties.contexts[]=launcher"
   ],
   "cookies.getAll": [
     "details.path",
