@@ -65,6 +65,24 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
 }
 const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
 
+/** A WAV file of `samples` samples of silence, mono 8-bit at 8 kHz. */
+function silentWav(samples: number) {
+  const b = Buffer.alloc(44 + samples, 0x80);
+  b.write('RIFF', 0);
+  b.writeUInt32LE(36 + samples, 4);
+  b.write('WAVEfmt ', 8);
+  b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20); // PCM
+  b.writeUInt16LE(1, 22); // mono
+  b.writeUInt32LE(8000, 24);
+  b.writeUInt32LE(8000, 28);
+  b.writeUInt16LE(1, 32);
+  b.writeUInt16LE(8, 34);
+  b.write('data', 36);
+  b.writeUInt32LE(samples, 40);
+  return b;
+}
+
 let authChallenged = false;
 // Every http:// request goes through this proxy and gets an empty page.
 const server = createServer((req, res) => {
@@ -101,6 +119,16 @@ const server = createServer((req, res) => {
   if ((req.headers.host ?? '').startsWith('images.test')) {
     res.writeHead(200, { 'content-type': 'image/png', 'cache-control': 'no-store' });
     res.end(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64'));
+    return;
+  }
+  // cases/contextMenus/targets-media: a video (one gray 16x16 frame, VP8 in WebM, made with
+  // ffmpeg -f lavfi -i color=c=gray:s=16x16:d=1:r=1 -c:v libvpx -b:v 5k -an) and audio
+  // (a second of silence, 8 kHz 8-bit WAV), for a right-click on a player.
+  if ((req.headers.host ?? '') === 'media.test') {
+    const path = new URL(req.url!, 'http://media.test').pathname;
+    const body = path.endsWith('.webm') ? Buffer.from('GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAHhEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggEeTbuMU6uEHFO7a1OsggHL7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjAuMTYuMTAwV0GNTGF2ZjYwLjE2LjEwMESJiECPQAAAAAAAFlSua8GuAQAAAAAAADjXgQFzxYiURwsVPaWM3ZyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhDuaygDgibCBELqBEJqBAhJUw2f8c3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY2MC4xNi4xMDBzc9ZjwItjxYiURwsVPaWM3WfIoUWjh0VOQ09ERVJEh5RMYXZjNjAuMzEuMTAyIGxpYnZweGfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDEuMDAwMDAwMDAwAB9DtnWn54EAo6KBAACAEAIAnQEqEAAQAABHCIWFiJmEiAICAAwNYAD+w+AAHFO7a5G7j7OBALeK94EB8YIBn/CBAw==', 'base64') : silentWav(8000);
+    res.writeHead(200, { 'content-type': path.endsWith('.webm') ? 'video/webm' : 'audio/wav', 'content-length': body.length, 'cache-control': 'no-store' });
+    res.end(body);
     return;
   }
   res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
@@ -316,6 +344,11 @@ async function setUserScripts(extensionName: string, allowed: boolean) {
  * private APIs (developerPrivate, bookmarkManagerPrivate) back those buttons.
  */
 let xinput: XInput | undefined;
+/** Where a 'contextMenu' host action right-clicks the toolbar button and the tab strip, from the window's top left. */
+const ACTION_BUTTON_FROM_RIGHT = 142;
+const TOOLBAR_Y = 73;
+const FIRST_TAB_X = 100;
+const TAB_STRIP_Y = 30;
 /** The focused Chrome window's bounds on screen, as the case's extension sees them. */
 async function focusedWindow(extensionName: string) {
   const worker = await workerOf(extensionName);
@@ -389,42 +422,87 @@ async function hostAction(extensionName: string, action: { op: string; [k: strin
   if (action.op === 'contextMenu') {
     xinput ??= await XInput.open();
     const w = await focusedWindow(extensionName);
-    // With `link`, the page is covered by a link to that URL for the click (a "link" context).
-    const cover = async (url: string | null) => {
+    // With `link` or an `on` in the page, the page is covered by that element for the click
+    // (harness/case.ts MenuTarget).
+    const on = (action.on ?? (action.link !== undefined ? { kind: 'link', src: action.link } : undefined)) as { kind: string; src?: string; text?: string } | undefined;
+    const inPage = on !== undefined && on.kind !== 'action' && on.kind !== 'tab';
+    const cover = async (spec: typeof on | null) => {
       const worker = await workerOf(extensionName);
       // (As source text: tsx's helpers don't exist in the worker or the page.)
       await worker.evaluate(`(async () => {
         const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
         await chrome.scripting.executeScript({
           target: { tabId: tab.id },
-          args: [${JSON.stringify(url)}],
-          func: function (u) {
-            document.getElementById('replica-link')?.remove();
-            if (!u) return;
-            const a = document.createElement('a');
-            a.id = 'replica-link';
-            a.href = u;
-            a.textContent = 'link';
-            a.style.cssText = 'position:fixed;inset:0;display:block';
-            document.body.append(a);
+          args: [${JSON.stringify(spec)}],
+          func: async function (o) {
+            document.getElementById('replica-cover')?.remove();
+            getSelection().removeAllRanges();
+            if (!o) return;
+            const tag = { link: 'a', image: 'img', video: 'video', audio: 'audio', frame: 'iframe', editable: 'textarea', selection: 'p' }[o.kind];
+            const e = document.createElement(tag);
+            e.id = 'replica-cover';
+            e.style.cssText = 'position:fixed;inset:0;display:block;width:100%;height:100%;margin:0;border:0;font-size:120px';
+            if (o.kind === 'link') { e.href = o.src; e.textContent = 'link'; }
+            else if (o.kind === 'selection') e.textContent = o.text;
+            else if (o.src) e.src = o.src;
+            if (o.kind === 'audio') e.controls = true;
+            document.body.append(e);
+            if (o.kind === 'selection') getSelection().selectAllChildren(e);
+            if (o.kind === 'image' || o.kind === 'frame') await new Promise((r) => { e.onload = r; e.onerror = r; setTimeout(r, 2000); });
+            // A cross-site frame draws in its own process after load: the first click could reach the page under it.
+            if (o.kind === 'frame') await new Promise((r) => setTimeout(r, 700));
+            if (o.kind === 'video' || o.kind === 'audio') await new Promise((r) => { e.onloadedmetadata = r; e.onerror = r; setTimeout(r, 2000); });
           },
         });
       })()`);
     };
-    if (action.link !== undefined) await cover(action.link as string);
-    // The middle of the page area (below the toolbar): a right-click there is a "page" context.
-    await xinput.click(w.left + w.width / 2, w.top + w.height * 0.6, 3);
-    await new Promise((r) => setTimeout(r, 500));
+    if (inPage) await cover(on);
+    // Menus are override-redirect windows: wait for them rather than for a fixed time (with
+    // two Chromes per core, a fixed wait lost picks in contextMenus/link and targets-page).
+    const x11 = xinput;
+    const menus = async () => (await x11.windows()).filter((x) => x.overrideRedirect).length;
+    const until = async (done: () => Promise<boolean>, ms: number) => {
+      for (const end = Date.now() + ms; Date.now() < end && !(await done()); ) await new Promise((r) => setTimeout(r, 50));
+    };
+    const before = await menus();
+    if (on?.kind === 'action') {
+      // The extension's pinned toolbar button: the one left of the extensions menu, near the
+      // right end of the toolbar (measured on a screenshot of the recorder's windows).
+      await xinput.click(w.left + w.width - ACTION_BUTTON_FROM_RIGHT, w.top + TOOLBAR_Y, 3);
+    } else if (on?.kind === 'tab') {
+      // The window's first tab in the tab strip.
+      await xinput.click(w.left + FIRST_TAB_X, w.top + TAB_STRIP_Y, 3);
+    } else {
+      // In the page area, a third of the way down (below the toolbar): a right-click there is a
+      // "page" context. Lower, a long submenu runs off the screen, and a letter for an item
+      // there closes the menu without picking it (contextMenus/radio).
+      await xinput.click(w.left + w.width / 2, w.top + w.height * 0.3, 3);
+    }
+    await until(async () => (await menus()) > before, 3000);
+    await new Promise((r) => setTimeout(r, 200));
+    // The menu opens at the pointer: leave it hovering over an item and that item's submenu
+    // may open (or another close) while keys are pressed (contextMenus/radio lost picks).
+    await xinput.move(w.left + 10, w.top + w.height * 0.95);
     if (process.env.SHOT_DIR) {
       // Writing a case: capture the open menu to see what it shows.
       writeFileSync(join(process.env.SHOT_DIR, `menu-${Date.now()}.png`), await xinput.screenshot(0, 0, xinput.width, xinput.height));
     }
     for (const k of action.keys as string[]) {
+      const open = await menus();
       await xinput.press(k);
+      // A submenu opens a moment after its key; a pick closes the menu.
+      await until(async () => (await menus()) !== open, 1000);
+      await new Promise((r) => setTimeout(r, 150));
+      if (process.env.SHOT_DIR) writeFileSync(join(process.env.SHOT_DIR, `menu-${Date.now()}-after-${k}.png`), await xinput.screenshot(0, 0, xinput.width, xinput.height));
+    }
+    // Escape closes one level of menu: a submenu with nothing to pick ("(empty)") left the
+    // menu open for the next right-click (contextMenus/update-type).
+    for (let i = 0; i < 5 && (await menus()) > before; i++) {
+      await xinput.press('Escape');
       await new Promise((r) => setTimeout(r, 150));
     }
-    await new Promise((r) => setTimeout(r, 500));
-    if (action.link !== undefined) await cover(null);
+    await new Promise((r) => setTimeout(r, 300));
+    if (inPage) await cover(null);
     return null;
   }
   if (action.op === 'setPolicy') {

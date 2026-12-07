@@ -1,0 +1,566 @@
+{
+  "case": "contextMenus/targets-page",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "contexts": [
+            "all"
+          ],
+          "id": "all",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "all"
+    },
+    {
+      "note": "[all] on the page",
+      "value": [
+        {
+          "info": {
+            "editable": false,
+            "frameId": 0,
+            "frameUrl": "http://menu.test/",
+            "menuItemId": "all",
+            "pageUrl": "http://menu.test/"
+          },
+          "tabUrl": "http://menu.test/"
+        }
+      ]
+    },
+    {
+      "note": "[all] on a link",
+      "value": [
+        {
+          "info": {
+            "editable": false,
+            "frameId": 0,
+            "frameUrl": "http://menu.test/",
+            "linkUrl": "http://link.test/a",
+            "menuItemId": "all",
+            "pageUrl": "http://menu.test/"
+          },
+          "tabUrl": "http://menu.test/"
+        }
+      ]
+    },
+    {
+      "note": "[all] on selected text",
+      "value": [
+        {
+          "info": {
+            "editable": false,
+            "frameId": 0,
+            "frameUrl": "http://menu.test/",
+            "menuItemId": "all",
+            "pageUrl": "http://menu.test/",
+            "selectionText": "Selected words"
+          },
+          "tabUrl": "http://menu.test/"
+        }
+      ]
+    },
+    {
+      "note": "[all] on a text field",
+      "value": [
+        {
+          "info": {
+            "editable": true,
+            "frameId": 0,
+            "frameUrl": "http://menu.test/",
+            "menuItemId": "all",
+            "pageUrl": "http://menu.test/"
+          },
+          "tabUrl": "http://menu.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        "all"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "page"
+          ],
+          "id": "page",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "page"
+    },
+    {
+      "note": "[page] on the page",
+      "value": [
+        {
+          "info": {
+            "editable": false,
+            "frameId": 0,
+            "frameUrl": "http://menu.test/",
+            "menuItemId": "page",
+            "pageUrl": "http://menu.test/"
+          },
+          "tabUrl": "http://menu.test/"
+        }
+      ]
+    },
+    {
+      "note": "[page] on a link",
+      "value": []
+    },
+    {
+      "note": "[page] on selected text",
+      "value": []
+    },
+    {
+      "note": "[page] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "page"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "frame"
+          ],
+          "id": "frame",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "frame"
+    },
+    {
+      "note": "[frame] on the page",
+      "value": []
+    },
+    {
+      "note": "[frame] on a link",
+      "value": []
+    },
+    {
+      "note": "[frame] on selected text",
+      "value": []
+    },
+    {
+      "note": "[frame] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "frame"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "selection"
+          ],
+          "id": "selection",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "selection"
+    },
+    {
+      "note": "[selection] on the page",
+      "value": []
+    },
+    {
+      "note": "[selection] on a link",
+      "value": []
+    },
+    {
+      "note": "[selection] on selected text",
+      "value": [
+        {
+          "info": {
+            "editable": false,
+            "frameId": 0,
+            "frameUrl": "http://menu.test/",
+            "menuItemId": "selection",
+            "pageUrl": "http://menu.test/",
+            "selectionText": "Selected words"
+          },
+          "tabUrl": "http://menu.test/"
+        }
+      ]
+    },
+    {
+      "note": "[selection] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "selection"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "link"
+          ],
+          "id": "link",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "link"
+    },
+    {
+      "note": "[link] on the page",
+      "value": []
+    },
+    {
+      "note": "[link] on a link",
+      "value": [
+        {
+          "info": {
+            "editable": false,
+            "frameId": 0,
+            "frameUrl": "http://menu.test/",
+            "linkUrl": "http://link.test/a",
+            "menuItemId": "link",
+            "pageUrl": "http://menu.test/"
+          },
+          "tabUrl": "http://menu.test/"
+        }
+      ]
+    },
+    {
+      "note": "[link] on selected text",
+      "value": []
+    },
+    {
+      "note": "[link] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "link"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "editable"
+          ],
+          "id": "editable",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "editable"
+    },
+    {
+      "note": "[editable] on the page",
+      "value": []
+    },
+    {
+      "note": "[editable] on a link",
+      "value": []
+    },
+    {
+      "note": "[editable] on selected text",
+      "value": []
+    },
+    {
+      "note": "[editable] on a text field",
+      "value": [
+        {
+          "info": {
+            "editable": true,
+            "frameId": 0,
+            "frameUrl": "http://menu.test/",
+            "menuItemId": "editable",
+            "pageUrl": "http://menu.test/"
+          },
+          "tabUrl": "http://menu.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        "editable"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "image"
+          ],
+          "id": "image",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "image"
+    },
+    {
+      "note": "[image] on the page",
+      "value": []
+    },
+    {
+      "note": "[image] on a link",
+      "value": []
+    },
+    {
+      "note": "[image] on selected text",
+      "value": []
+    },
+    {
+      "note": "[image] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "image"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "video"
+          ],
+          "id": "video",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "video"
+    },
+    {
+      "note": "[video] on the page",
+      "value": []
+    },
+    {
+      "note": "[video] on a link",
+      "value": []
+    },
+    {
+      "note": "[video] on selected text",
+      "value": []
+    },
+    {
+      "note": "[video] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "video"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "audio"
+          ],
+          "id": "audio",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "audio"
+    },
+    {
+      "note": "[audio] on the page",
+      "value": []
+    },
+    {
+      "note": "[audio] on a link",
+      "value": []
+    },
+    {
+      "note": "[audio] on selected text",
+      "value": []
+    },
+    {
+      "note": "[audio] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "audio"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "browser_action"
+          ],
+          "id": "browser_action",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "browser_action"
+    },
+    {
+      "note": "[browser_action] on the page",
+      "value": []
+    },
+    {
+      "note": "[browser_action] on a link",
+      "value": []
+    },
+    {
+      "note": "[browser_action] on selected text",
+      "value": []
+    },
+    {
+      "note": "[browser_action] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "browser_action"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "page_action"
+          ],
+          "id": "page_action",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "page_action"
+    },
+    {
+      "note": "[page_action] on the page",
+      "value": []
+    },
+    {
+      "note": "[page_action] on a link",
+      "value": []
+    },
+    {
+      "note": "[page_action] on selected text",
+      "value": []
+    },
+    {
+      "note": "[page_action] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "page_action"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "action"
+          ],
+          "id": "action",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "action"
+    },
+    {
+      "note": "[action] on the page",
+      "value": []
+    },
+    {
+      "note": "[action] on a link",
+      "value": []
+    },
+    {
+      "note": "[action] on selected text",
+      "value": []
+    },
+    {
+      "note": "[action] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "action"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "tab"
+          ],
+          "id": "tab",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "tab"
+    },
+    {
+      "note": "[tab] on the page",
+      "value": []
+    },
+    {
+      "note": "[tab] on a link",
+      "value": []
+    },
+    {
+      "note": "[tab] on selected text",
+      "value": []
+    },
+    {
+      "note": "[tab] on a text field",
+      "value": []
+    },
+    {
+      "args": [
+        "tab"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    }
+  ]
+}

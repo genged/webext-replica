@@ -1,0 +1,506 @@
+{
+  "case": "contextMenus/radio",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "id": "zebra",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "zebra"
+    },
+    {
+      "args": [
+        {
+          "id": "a",
+          "parentId": "zebra",
+          "title": "Apple",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "a"
+    },
+    {
+      "args": [
+        {
+          "id": "b",
+          "parentId": "zebra",
+          "title": "Banana",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "b"
+    },
+    {
+      "args": [
+        {
+          "id": "c",
+          "parentId": "zebra",
+          "title": "Cherry",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "c"
+    },
+    {
+      "note": "none created checked: Banana",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "b",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "note": "then Apple",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "a",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "note": "Apple again",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "a",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "d",
+          "parentId": "zebra",
+          "title": "Date",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "d"
+    },
+    {
+      "note": "after a checked Date joined the run: Apple",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "a",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "note": "then Date",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "d",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s",
+          "parentId": "zebra",
+          "type": "separator"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s"
+    },
+    {
+      "args": [
+        {
+          "id": "e",
+          "parentId": "zebra",
+          "title": "Elder",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "e"
+    },
+    {
+      "args": [
+        {
+          "id": "f",
+          "parentId": "zebra",
+          "title": "Fig",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "f"
+    },
+    {
+      "note": "second run: Fig",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "f",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "note": "first run unchanged: Date",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "d",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "g",
+          "parentId": "zebra",
+          "title": "Grape",
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "g"
+    },
+    {
+      "args": [
+        {
+          "id": "h",
+          "parentId": "zebra",
+          "title": "Hazel",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "h"
+    },
+    {
+      "note": "radio after a normal item: Hazel",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "h",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "note": "a normal item: Grape",
+      "value": [
+        {
+          "checked": null,
+          "menuItemId": "g",
+          "parentMenuItemId": "zebra",
+          "wasChecked": null
+        }
+      ]
+    },
+    {
+      "args": [
+        "b",
+        {
+          "checked": true
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated Banana checked: Banana",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "b",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "note": "then Apple",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "a",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        "a",
+        {
+          "checked": false
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated Apple unchecked: Cherry",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "c",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "note": "then Apple",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "a",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        "a",
+        {
+          "checked": false
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "updated Apple unchecked again: Apple",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "a",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        "c",
+        {
+          "checked": true
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "c"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "note": "removed the checked Cherry: Apple",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "a",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "i",
+          "parentId": "zebra",
+          "title": "Iris",
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "i"
+    },
+    {
+      "args": [
+        "i",
+        {
+          "checked": false
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "checkbox updated unchecked: Iris",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "i",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "note": "Iris again",
+      "value": [
+        {
+          "checked": false,
+          "menuItemId": "i",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        "i",
+        {
+          "checked": true,
+          "title": "Ivy"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "checkbox updated checked and renamed: Ivy",
+      "value": [
+        {
+          "checked": false,
+          "menuItemId": "i",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "j",
+          "parentId": "zebra",
+          "title": "Juniper"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "j"
+    },
+    {
+      "note": "create a normal item checked",
+      "value": null
+    },
+    {
+      "note": "normal item created checked: Juniper",
+      "value": [
+        {
+          "checked": null,
+          "menuItemId": "j",
+          "parentMenuItemId": "zebra",
+          "wasChecked": null
+        }
+      ]
+    },
+    {
+      "args": [
+        "j",
+        {
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "then made a checkbox: Juniper",
+      "value": [
+        {
+          "checked": false,
+          "menuItemId": "j",
+          "parentMenuItemId": "zebra",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "k",
+          "parentId": "zebra",
+          "title": "Kale"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "k"
+    },
+    {
+      "args": [
+        "k",
+        {
+          "checked": true,
+          "title": "Lime"
+        }
+      ],
+      "call": "contextMenus.update",
+      "error": "Only items with type \"radio\" or \"checkbox\" can be checked"
+    },
+    {
+      "note": "normal item renamed and checked (rejected): Lime?",
+      "value": [
+        {
+          "checked": null,
+          "menuItemId": "k",
+          "parentMenuItemId": "zebra",
+          "wasChecked": null
+        }
+      ]
+    },
+    {
+      "args": [
+        "k",
+        {
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "then made a checkbox (the rejected update kept its title): Lime",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "k",
+          "parentMenuItemId": "zebra",
+          "wasChecked": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+  "case": "contextMenus/contexts",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "contexts": [
+            "all"
+          ],
+          "id": "c-all",
+          "title": "all"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-all"
+    },
+    {
+      "note": "create contexts [all]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "page"
+          ],
+          "id": "c-page",
+          "title": "page"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-page"
+    },
+    {
+      "note": "create contexts [page]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "frame"
+          ],
+          "id": "c-frame",
+          "title": "frame"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-frame"
+    },
+    {
+      "note": "create contexts [frame]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "selection"
+          ],
+          "id": "c-selection",
+          "title": "selection"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-selection"
+    },
+    {
+      "note": "create contexts [selection]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "link"
+          ],
+          "id": "c-link",
+          "title": "link"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-link"
+    },
+    {
+      "note": "create contexts [link]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "editable"
+          ],
+          "id": "c-editable",
+          "title": "editable"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-editable"
+    },
+    {
+      "note": "create contexts [editable]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "image"
+          ],
+          "id": "c-image",
+          "title": "image"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-image"
+    },
+    {
+      "note": "create contexts [image]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "video"
+          ],
+          "id": "c-video",
+          "title": "video"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-video"
+    },
+    {
+      "note": "create contexts [video]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "audio"
+          ],
+          "id": "c-audio",
+          "title": "audio"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-audio"
+    },
+    {
+      "note": "create contexts [audio]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "launcher"
+          ],
+          "id": "c-launcher",
+          "title": "launcher"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-launcher"
+    },
+    {
+      "note": "create contexts [launcher]",
+      "value": "Only packaged apps are allowed to use 'launcher' context"
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "browser_action"
+          ],
+          "id": "c-browser_action",
+          "title": "browser_action"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-browser_action"
+    },
+    {
+      "note": "create contexts [browser_action]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "page_action"
+          ],
+          "id": "c-page_action",
+          "title": "page_action"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-page_action"
+    },
+    {
+      "note": "create contexts [page_action]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "action"
+          ],
+          "id": "c-action",
+          "title": "action"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-action"
+    },
+    {
+      "note": "create contexts [action]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "tab"
+          ],
+          "id": "c-tab",
+          "title": "tab"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-tab"
+    },
+    {
+      "note": "create contexts [tab]",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "page",
+            "launcher"
+          ],
+          "id": "c-mixed",
+          "title": "mixed"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-mixed"
+    },
+    {
+      "note": "create contexts [page, launcher]",
+      "value": "Only packaged apps are allowed to use 'launcher' context"
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "launcher"
+          ],
+          "id": "c-page",
+          "title": "x"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-page"
+    },
+    {
+      "note": "launcher and a duplicate id",
+      "value": "Cannot create item with duplicate id c-page"
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "launcher"
+          ],
+          "documentUrlPatterns": [
+            "nope"
+          ],
+          "id": "c-x1",
+          "title": "x"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-x1"
+    },
+    {
+      "note": "launcher and an invalid pattern",
+      "value": "Only packaged apps are allowed to use 'launcher' context"
+    },
+    {
+      "args": [
+        {
+          "contexts": [
+            "launcher"
+          ],
+          "id": "c-x2",
+          "parentId": "gone",
+          "title": "x"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "c-x2"
+    },
+    {
+      "note": "launcher and a missing parent",
+      "value": "Only packaged apps are allowed to use 'launcher' context"
+    },
+    {
+      "args": [
+        "c-launcher"
+      ],
+      "call": "contextMenus.remove",
+      "error": "Cannot find menu item with id c-launcher"
+    },
+    {
+      "args": [
+        "c-mixed"
+      ],
+      "call": "contextMenus.remove",
+      "error": "Cannot find menu item with id c-mixed"
+    },
+    {
+      "args": [],
+      "call": "contextMenus.removeAll",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "id": "t-normal",
+          "title": "normal",
+          "type": "normal"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "t-normal"
+    },
+    {
+      "note": "create type normal",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "id": "t-checkbox",
+          "title": "checkbox",
+          "type": "checkbox"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "t-checkbox"
+    },
+    {
+      "note": "create type checkbox",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "id": "t-radio",
+          "title": "radio",
+          "type": "radio"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "t-radio"
+    },
+    {
+      "note": "create type radio",
+      "value": null
+    },
+    {
+      "args": [
+        {
+          "id": "t-separator",
+          "title": "separator",
+          "type": "separator"
+        },
+        "$function"
+      ],
+      "call": "contextMenus.create",
+      "result": "t-separator"
+    },
+    {
+      "note": "create type separator",
+      "value": null
+    },
+    {
+      "args": [],
+      "call": "contextMenus.removeAll",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "id": "u",
+          "title": "u"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "u"
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "all"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "page"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "frame"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "selection"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "link"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "editable"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "image"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "video"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "audio"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "launcher"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "error": "Only packaged apps are allowed to use 'launcher' context"
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "browser_action"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "page_action"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "action"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "tab"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "page",
+            "launcher"
+          ],
+          "title": "changed"
+        }
+      ],
+      "call": "contextMenus.update",
+      "error": "Only packaged apps are allowed to use 'launcher' context"
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "launcher"
+          ],
+          "parentId": "gone"
+        }
+      ],
+      "call": "contextMenus.update",
+      "error": "Only packaged apps are allowed to use 'launcher' context"
+    },
+    {
+      "args": [
+        "u",
+        {
+          "contexts": [
+            "launcher"
+          ],
+          "documentUrlPatterns": [
+            "nope"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "error": "Only packaged apps are allowed to use 'launcher' context"
+    },
+    {
+      "args": [
+        "u",
+        {
+          "checked": true,
+          "contexts": [
+            "launcher"
+          ]
+        }
+      ],
+      "call": "contextMenus.update",
+      "error": "Only items with type \"radio\" or \"checkbox\" can be checked"
+    }
+  ]
+}
