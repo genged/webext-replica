@@ -76,7 +76,7 @@ function cookieFor(display: string): Buffer | undefined {
 export class XInput {
   private socket!: Socket;
   private buffered = Buffer.alloc(0);
-  private waiting: Array<(reply: Buffer) => void> = [];
+  private waiting: Array<{ resolve: (reply: Buffer) => void; reject: (e: Error) => void }> = [];
   private setupDone?: (b: Buffer) => void;
   private xtest = 0;
   private minKeycode = 8;
@@ -172,15 +172,22 @@ export class XInput {
       if (this.buffered.length < total) return;
       const packet = this.buffered.subarray(0, total);
       this.buffered = this.buffered.subarray(total);
-      if (kind === 0) throw new Error(`xinput: X error ${packet[1]} for request ${packet[10]}`);
-      if (kind === 1) this.waiting.shift()?.(packet);
+      // An error takes the place of the reply to the request that caused it. (Only requests
+      // with replies are expected to fail: a window that closed while windows() asked about it.)
+      if (kind === 0) {
+        const e = new Error(`xinput: X error ${packet[1]} for request ${packet[10]}`);
+        const w = this.waiting.shift();
+        if (!w) throw e;
+        w.reject(e);
+      }
+      if (kind === 1) this.waiting.shift()?.resolve(packet);
       // Events (kind >= 2) aren't selected, so none should arrive.
     }
   }
 
   private request(req: Buffer): Promise<Buffer> {
-    return new Promise((resolve) => {
-      this.waiting.push(resolve);
+    return new Promise((resolve, reject) => {
+      this.waiting.push({ resolve, reject });
       this.socket.write(req);
     });
   }
@@ -257,9 +264,11 @@ export class XInput {
     const out = [];
     for (let i = 0; i < n; i++) {
       const id = tree.readUInt32LE(32 + i * 4);
-      const attrs = await this.small(3, id);
-      if (attrs[26] !== 2) continue; // not viewable
-      const g = await this.small(14, id);
+      // BadWindow (3): it closed since QueryTree (a menu, while recorder/run.ts waits for one).
+      const attrs = await this.small(3, id).catch(() => undefined);
+      if (!attrs || attrs[26] !== 2) continue; // gone, or not viewable
+      const g = await this.small(14, id).catch(() => undefined);
+      if (!g) continue;
       out.push({ id, x: g.readInt16LE(12), y: g.readInt16LE(14), width: g.readUInt16LE(16), height: g.readUInt16LE(18), overrideRedirect: attrs[27] === 1 });
     }
     return out;

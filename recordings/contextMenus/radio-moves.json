@@ -1,0 +1,375 @@
+{
+  "case": "contextMenus/radio-moves",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "id": "zebra",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "zebra"
+    },
+    {
+      "args": [
+        {
+          "id": "s1",
+          "parentId": "zebra",
+          "title": "A1"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s1"
+    },
+    {
+      "args": [
+        {
+          "id": "s1-p",
+          "parentId": "s1",
+          "title": "Pine",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s1-p"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s1-q",
+          "parentId": "s1",
+          "title": "Quince",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s1-q"
+    },
+    {
+      "args": [
+        {
+          "id": "s2",
+          "parentId": "zebra",
+          "title": "B2"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s2"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s2-f",
+          "parentId": "s2",
+          "title": "Fern",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s2-f"
+    },
+    {
+      "args": [
+        {
+          "id": "s2-g",
+          "parentId": "s2",
+          "title": "Gorse",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s2-g"
+    },
+    {
+      "args": [
+        "s1-q",
+        {
+          "parentId": "s2"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "moved in checked, then Fern",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s2-f",
+          "parentMenuItemId": "s2",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s3",
+          "parentId": "zebra",
+          "title": "C3"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s3"
+    },
+    {
+      "args": [
+        {
+          "id": "s3-p",
+          "parentId": "s3",
+          "title": "Pine",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s3-p"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s3-q",
+          "parentId": "s3",
+          "title": "Quince",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s3-q"
+    },
+    {
+      "args": [
+        {
+          "id": "s4",
+          "parentId": "zebra",
+          "title": "D4"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s4"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s4-f",
+          "parentId": "s4",
+          "title": "Fern",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s4-f"
+    },
+    {
+      "args": [
+        {
+          "id": "s4-g",
+          "parentId": "s4",
+          "title": "Gorse",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s4-g"
+    },
+    {
+      "args": [
+        "s3-q",
+        {
+          "parentId": "s4"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "moved in checked, then Gorse",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s4-g",
+          "parentMenuItemId": "s4",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s5",
+          "parentId": "zebra",
+          "title": "E5"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s5"
+    },
+    {
+      "args": [
+        {
+          "id": "s5-p",
+          "parentId": "s5",
+          "title": "Pine",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s5-p"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s5-q",
+          "parentId": "s5",
+          "title": "Quince",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s5-q"
+    },
+    {
+      "args": [
+        {
+          "id": "s6",
+          "parentId": "zebra",
+          "title": "F6"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s6"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s6-f",
+          "parentId": "s6",
+          "title": "Fern",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s6-f"
+    },
+    {
+      "args": [
+        {
+          "id": "s6-g",
+          "parentId": "s6",
+          "title": "Gorse",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s6-g"
+    },
+    {
+      "args": [
+        "s5-q",
+        {
+          "parentId": "s6"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "moved in checked, then Quince",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s5-q",
+          "parentMenuItemId": "s6",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s7",
+          "parentId": "zebra",
+          "title": "G7"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s7"
+    },
+    {
+      "args": [
+        {
+          "id": "s7-p",
+          "parentId": "s7",
+          "title": "Pine",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s7-p"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s7-q",
+          "parentId": "s7",
+          "title": "Quince",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s7-q"
+    },
+    {
+      "args": [
+        {
+          "id": "s8",
+          "parentId": "zebra",
+          "title": "H8"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s8"
+    },
+    {
+      "args": [
+        {
+          "id": "s8-f",
+          "parentId": "s8",
+          "title": "Fern",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s8-f"
+    },
+    {
+      "args": [
+        "s7-q",
+        {
+          "parentId": "s8"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "checked item moved out, then Pine",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s7-p",
+          "parentMenuItemId": "s7",
+          "wasChecked": true
+        }
+      ]
+    }
+  ]
+}

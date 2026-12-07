@@ -1,0 +1,101 @@
+name: refresh-prs
+
+# After every push to main, brings open pull requests up to date when the only conflicts are
+# in generated files (recordings/chrome-version.json, cases/index.ts, src/generated/,
+# untested-options.json): merges main in, rewrites those files with the tools
+# (tools/refresh-pr.sh), runs the gates and pushes the merge commit. CI, including the
+# real-Chrome check, then runs on the PR again. A PR with any other conflict gets a comment
+# instead, and nothing is pushed. Nothing is ever recorded here.
+#
+# Skipped: PRs from forks, PRs not targeting main, and PRs labelled no-refresh.
+# Run it by hand for one PR from the Actions tab ("Run workflow").
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'Pull request number (default: every open PR)'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-prs
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          # Pushing with CHROME_UPDATE_TOKEN (a GitHub App or PAT) lets CI run on the PR;
+          # pushes made with the default GITHUB_TOKEN don't trigger workflows.
+          token: ${{ secrets.CHROME_UPDATE_TOKEN || github.token }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Refresh pull requests
+        env:
+          GH_TOKEN: ${{ secrets.CHROME_UPDATE_TOKEN || secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.inputs.pr }}
+        run: |
+          git config user.name "webext-replica-recorder[bot]"
+          git config user.email "webext-replica-recorder[bot]@users.noreply.github.com"
+          # The script lives on main; PR branches may not have it yet.
+          cp tools/refresh-pr.sh "$RUNNER_TEMP/refresh-pr.sh"
+          MARKER='<!-- refresh-prs -->'
+
+          if [ -n "$PR" ]; then
+            prs=$(gh pr view "$PR" --json number,headRefName,baseRefName,isCrossRepository,labels \
+              --jq '[.] | .[] | select(.baseRefName == "main" and (.isCrossRepository | not)) | "\(.number) \(.headRefName)"')
+          else
+            prs=$(gh pr list --state open --base main --limit 100 --json number,headRefName,isCrossRepository,labels \
+              --jq '.[] | select((.isCrossRepository | not) and ([.labels[].name] | index("no-refresh") | not)) | "\(.number) \(.headRefName)"')
+          fi
+
+          # The bot's earlier comment on a PR, if any, so it edits that instead of adding more.
+          comment_id() {
+            gh api "repos/$GITHUB_REPOSITORY/issues/$1/comments" --paginate \
+              --jq ".[] | select(.body | startswith(\"$MARKER\")) | .id" | tail -1
+          }
+
+          status=0
+          while read -r number branch; do
+            [ -n "$number" ] || continue
+            echo "::group::#$number ($branch)"
+            git checkout -q -B "$branch" "origin/$branch"
+            # The generators run with this PR's dependencies.
+            lock=$(git hash-object package-lock.json)
+            [ "$lock" = "${installed:-}" ] || { npm ci; installed=$lock; }
+            report="$RUNNER_TEMP/report-$number.md"
+            id=$(comment_id "$number")
+            if REFRESH_REPORT="$report" bash "$RUNNER_TEMP/refresh-pr.sh" origin/main; then
+              if [ "$(git rev-parse HEAD)" != "$(git rev-parse "origin/$branch")" ]; then
+                # Rejected if someone pushed meanwhile: the next push to main tries again.
+                git push origin "HEAD:refs/heads/$branch" || status=1
+              fi
+              [ -z "$id" ] || gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/comments/$id"
+            elif [ -f "$report" ]; then
+              body=$(printf '%s\n%s\n\n%s\n' "$MARKER" "$(cat "$report")" \
+                "_From the [refresh-prs]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) workflow after \`main\` moved to ${GITHUB_SHA:0:8}. Label the PR \`no-refresh\` to stop it._")
+              if [ -n "$id" ]; then
+                gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+              else
+                gh pr comment "$number" --body "$body"
+              fi
+            else
+              status=1
+            fi
+            git merge --abort 2> /dev/null || true
+            git reset -q --hard
+            git clean -qfd
+            echo "::endgroup::"
+          done <<< "$prs"
+          exit $status

@@ -27,7 +27,12 @@ npx tsx tools/first-diff.ts <case>   # first divergence, with context
 npm run options -- <function-prefix> # options no recording tests
 npm run gen                          # refresh cases/index.ts, SPEC.md table, status
 npm run check && npx vitest run      # everything CI runs
+tools/refresh-pr.sh                  # merge main in when only generated files conflict
 ```
+
+After a push to main, the `refresh-prs` workflow runs `tools/refresh-pr.sh` on every open
+PR: it pushes a merge commit when only generated files conflict, and comments otherwise.
+Label a PR `no-refresh` to keep it out.
 
 ## Layout
 

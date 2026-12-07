@@ -108,3 +108,36 @@ test('i18n reads messages given in the options', () => {
   const r = createReplica({ manifest, messages: { en: { greet: { message: 'Hi, $1!' } } } } as any);
   expect(r.chrome.i18n.getMessage('greet', 'Ada')).toBe('Hi, Ada!');
 });
+
+test('menu clicks on media, a frame, the toolbar button and a tab, and radio items', async () => {
+  const r = createReplica({ manifest });
+  const win = await r.seed.window([{ url: 'https://a.test/' }]);
+  const clicks: unknown[] = [];
+  r.chrome.contextMenus.onClicked.addListener((info) => void clicks.push(info));
+  const create = (props: object) => r.chrome.contextMenus.create({ title: 'x', ...props } as chrome.contextMenus.CreateProperties);
+  create({ id: 'img', contexts: ['image'], targetUrlPatterns: ['https://img.test/*'] });
+  create({ id: 'frame', contexts: ['frame'], documentUrlPatterns: ['https://f.test/*'] });
+  create({ id: 'action', contexts: ['action'] });
+  create({ id: 'tab', contexts: ['tab'] });
+  create({ id: 'r1', type: 'radio' });
+  create({ id: 'r2', type: 'radio' });
+  await r.user.clickMenuItem('img', { mediaType: 'image', srcUrl: 'https://img.test/a.png' });
+  await expect(r.user.clickMenuItem('img', { mediaType: 'image', srcUrl: 'https://other.test/a.png' })).rejects.toThrow("targetUrlPatterns that don't match the image https://other.test/a.png");
+  await expect(r.user.clickMenuItem('img')).rejects.toThrow('which a right-click on the page itself doesn\'t show');
+  await r.user.clickMenuItem('frame', { frame: { frameId: 3, url: 'https://f.test/inner' } });
+  await r.user.clickMenuItem('action', { on: 'action' });
+  await expect(r.user.clickMenuItem('action', { on: 'tab' })).rejects.toThrow('which a right-click on a tab doesn\'t show');
+  await r.user.clickMenuItem('tab', { on: 'tab' });
+  await r.user.clickMenuItem('r2');
+  await r.user.clickMenuItem('r1');
+  expect(clicks).toEqual([
+    { editable: false, frameId: 0, frameUrl: 'https://a.test/', mediaType: 'image', menuItemId: 'img', pageUrl: 'https://a.test/', srcUrl: 'https://img.test/a.png' },
+    { editable: false, frameId: 3, frameUrl: 'https://f.test/inner', menuItemId: 'frame', pageUrl: 'https://a.test/' },
+    { editable: false, menuItemId: 'action' },
+    { editable: false, menuItemId: 'tab', pageUrl: 'https://a.test/' },
+    // The first radio item of a run starts checked; a click checks one and unchecks the rest.
+    { checked: true, editable: false, frameId: 0, frameUrl: 'https://a.test/', menuItemId: 'r2', pageUrl: 'https://a.test/', wasChecked: false },
+    { checked: true, editable: false, frameId: 0, frameUrl: 'https://a.test/', menuItemId: 'r1', pageUrl: 'https://a.test/', wasChecked: false },
+  ]);
+  void win;
+});

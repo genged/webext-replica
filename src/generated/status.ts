@@ -821,10 +821,20 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "contextMenus/click",
+      "contextMenus/contexts",
       "contextMenus/items",
       "contextMenus/link",
       "contextMenus/patterns",
-      "contextMenus/shown"
+      "contextMenus/radio",
+      "contextMenus/radio-moves",
+      "contextMenus/radio-runs",
+      "contextMenus/shown",
+      "contextMenus/targets-frame",
+      "contextMenus/targets-media",
+      "contextMenus/targets-page",
+      "contextMenus/targets-ui",
+      "contextMenus/update-parent",
+      "contextMenus/update-type"
     ]
   },
   "contextMenus.onClicked": {
@@ -832,21 +842,39 @@ export const behaviors = {
     "cases": [
       "contextMenus/click",
       "contextMenus/link",
-      "contextMenus/shown"
+      "contextMenus/radio",
+      "contextMenus/radio-moves",
+      "contextMenus/radio-runs",
+      "contextMenus/shown",
+      "contextMenus/targets-frame",
+      "contextMenus/targets-media",
+      "contextMenus/targets-page",
+      "contextMenus/targets-ui",
+      "contextMenus/update-parent",
+      "contextMenus/update-type"
     ]
   },
   "contextMenus.remove": {
     "status": "verified",
     "cases": [
+      "contextMenus/contexts",
       "contextMenus/items",
       "contextMenus/link",
       "contextMenus/patterns",
-      "contextMenus/shown"
+      "contextMenus/radio",
+      "contextMenus/radio-runs",
+      "contextMenus/shown",
+      "contextMenus/targets-frame",
+      "contextMenus/targets-media",
+      "contextMenus/targets-page",
+      "contextMenus/targets-ui",
+      "contextMenus/update-parent"
     ]
   },
   "contextMenus.removeAll": {
     "status": "verified",
     "cases": [
+      "contextMenus/contexts",
       "contextMenus/items",
       "contextMenus/patterns"
     ]
@@ -854,10 +882,16 @@ export const behaviors = {
   "contextMenus.update": {
     "status": "verified",
     "cases": [
+      "contextMenus/contexts",
       "contextMenus/items",
       "contextMenus/link",
       "contextMenus/patterns",
-      "contextMenus/shown"
+      "contextMenus/radio",
+      "contextMenus/radio-moves",
+      "contextMenus/radio-runs",
+      "contextMenus/shown",
+      "contextMenus/update-parent",
+      "contextMenus/update-type"
     ]
   },
   "cookies.get": {
