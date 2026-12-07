@@ -1,0 +1,338 @@
+{
+  "case": "browsingData/filters-effects",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "originTypes": {}
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "cookies after removeCookies with originTypes {}",
+      "value": [
+        "bde1.test k",
+        "bde2.test k",
+        "bde3.test k"
+      ]
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "cookies after removeCookies with originTypes {\"unprotectedWeb\":true,\"protectedWeb\":true,\"extension\":true}",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "cookies after removeCookies with originTypes {\"unprotectedWeb\":true,\"extension\":false}",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "cookies after removeCookies with originTypes {\"protectedWeb\":true,\"extension\":true}",
+      "value": [
+        "bde1.test k",
+        "bde2.test k",
+        "bde3.test k"
+      ]
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bde1.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "after removeCookies since mid for bde1",
+      "value": [
+        "bde1.test old",
+        "bde2.test new",
+        "bde2.test old",
+        "bde3.test new",
+        "bde3.test old"
+      ]
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bde3.test"
+          ],
+          "since": "$time"
+        },
+        {
+          "appcache": true,
+          "cookies": true,
+          "pluginData": true,
+          "serverBoundCertificates": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "note": "after remove since mid, all but bde3, with deprecated types",
+      "value": [
+        "bde1.test old",
+        "bde2.test old",
+        "bde3.test new",
+        "bde3.test old"
+      ]
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bde2.test:8080/some/path"
+          ]
+        },
+        {
+          "cache": true,
+          "cookies": true,
+          "passwords": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "note": "after remove for bde2 with a port and path, with passwords and cache",
+      "value": [
+        "bde1.test old",
+        "bde3.test new",
+        "bde3.test old"
+      ]
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "file:///tmp/x",
+            "http://bde3.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "after removeCookies excluding a file origin and bde3",
+      "value": [
+        "bde3.test new",
+        "bde3.test old"
+      ]
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "file:///tmp/x"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "after removeCookies for a file origin",
+      "value": [
+        "bde3.test new",
+        "bde3.test old"
+      ]
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bde3.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "after removeCookies for bde3, protectedWeb only",
+      "value": [
+        "bde3.test new",
+        "bde3.test old"
+      ]
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bde1.test"
+          ],
+          "originTypes": {
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "note": "after removeCookies unprotectedWeb, all but bde1",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true
+          },
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "result": null
+    },
+    {
+      "note": "history after removeHistory since mid, extension only",
+      "value": [
+        "http://bde1.test/",
+        "http://bde2.test/"
+      ]
+    },
+    {
+      "args": [
+        {
+          "originTypes": {}
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "result": null
+    },
+    {
+      "note": "history after removeHistory with no originTypes",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "result": null
+    },
+    {
+      "note": "downloads after removeDownloads since an hour from now",
+      "value": [
+        "replica-bde-new.html",
+        "replica-bde-old.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "result": null
+    },
+    {
+      "note": "downloads after removeDownloads since mid, protectedWeb only",
+      "value": [
+        "replica-bde-old.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          },
+          "since": "$time"
+        },
+        {
+          "downloads": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "note": "downloads after remove since mid, unprotectedWeb only",
+      "value": [
+        "replica-bde-old.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "originTypes": {}
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "result": null
+    },
+    {
+      "note": "downloads after removeDownloads with no originTypes",
+      "value": []
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "browsingData.removeDownloads",
+      "result": null
+    },
+    {
+      "note": "downloads after removeDownloads",
+      "value": []
+    }
+  ]
+}

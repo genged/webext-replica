@@ -280,92 +280,111 @@ export const behaviors = {
   "browsingData.remove": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each",
+      "browsingData/filters-effects"
     ]
   },
   "browsingData.removeAppcache": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removeCache": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removeCacheStorage": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removeCookies": {
     "status": "verified",
     "cases": [
       "browsingData/basics",
+      "browsingData/filters-each",
+      "browsingData/filters-effects",
       "browsingData/public-suffix"
     ]
   },
   "browsingData.removeDownloads": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each",
+      "browsingData/filters-effects"
     ]
   },
   "browsingData.removeFileSystems": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removeFormData": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removeHistory": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each",
+      "browsingData/filters-effects"
     ]
   },
   "browsingData.removeIndexedDB": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removeLocalStorage": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removePasswords": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removePluginData": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removeServiceWorkers": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.removeWebSQL": {
     "status": "verified",
     "cases": [
-      "browsingData/basics"
+      "browsingData/basics",
+      "browsingData/filters-each"
     ]
   },
   "browsingData.settings": {

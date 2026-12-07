@@ -11,129 +11,19 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "query.query",
     "query.title"
   ],
-  "browsingData.remove": [
-    "dataToRemove.appcache",
-    "dataToRemove.downloads",
-    "dataToRemove.pluginData",
-    "dataToRemove.serverBoundCertificates",
+  "browsingData.removeDownloads": [
     "options.excludeOrigins",
     "options.origins"
   ],
-  "browsingData.removeAppcache": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removeCache": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removeCacheStorage": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removeCookies": [
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb"
-  ],
-  "browsingData.removeDownloads": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removeFileSystems": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
   "browsingData.removeFormData": [
     "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
+    "options.origins"
   ],
   "browsingData.removeHistory": [
     "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removeIndexedDB": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removeLocalStorage": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
+    "options.origins"
   ],
   "browsingData.removePasswords": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removePluginData": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removeServiceWorkers": [
-    "options.excludeOrigins",
-    "options.originTypes",
-    "options.originTypes.extension",
-    "options.originTypes.protectedWeb",
-    "options.originTypes.unprotectedWeb",
-    "options.origins",
-    "options.since"
-  ],
-  "browsingData.removeWebSQL": [
     "options.excludeOrigins",
     "options.originTypes",
     "options.originTypes.extension",
