@@ -560,22 +560,32 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   and clicks go through the X server's XTEST extension (`recorder/xinput.ts`: shortcuts, the
   context menu, notification popups), and chrome://extensions, chrome://bookmarks and
   chrome://policy actions through the private APIs behind their buttons. Positions are
-  the recorded Chrome's layout: the toolbar button is clicked through its shortcut, a menu item is
+  the recorded Chrome's layout: the toolbar button is clicked through its shortcut and
+  right-clicked by its place (`contextMenus/targets-ui`), a menu item is
   chosen by its first letter, and a notification button by its place in the popup's
   bottom row (`notifications/click` checks each).
 - **Incognito's cookie store (`storeId: "1"`) isn't recorded.** It exists only while an
   incognito window is open and the extension is allowed in incognito; the recorder's
   extensions aren't, so Chrome answers `"1"` like any unknown store (`cookies/store-id`), and so
   does the replica. `storeId` itself is recorded with `"0"` and `""`.
-- **Context menus** are recorded for a right-click on a page and on a link, with one top-level
-  item (`contextMenus/shown`, `contextMenus/link`): `enabled`, `visible`, `documentUrlPatterns`,
-  `targetUrlPatterns` and the `page`, `link` and `all` contexts decide whether the item can be
-  picked, and `replica.user.clickMenuItem` throws when it can't. Not recorded, so not checked:
-  the other contexts (selection, image, editable, frame, the toolbar button…), for which
-  `clickMenuItem` trusts the test's `selectionText`, `srcUrl`, `mediaType` or `editable`; child
-  items' contexts; and the submenu Chrome puts the items under when an extension has several
-  top-level ones. What the menu looks like (a greyed-out item, separators, check marks) can't
-  be read back from Chrome: a recording only shows whether the item's letter picked it.
+- **Context menus** are recorded for a right-click on the page, a link, selected text, a text
+  field, an image, a video, an audio player and a frame, and on the toolbar button and a tab
+  (`contextMenus/targets-*`; the recorder covers the page with that element for the click, and
+  clicks the pinned toolbar button and the first tab by their place in the recorded Chrome's
+  layout). Each context is recorded alone on each target: `enabled`, `visible`,
+  `documentUrlPatterns`, `targetUrlPatterns` and the contexts decide whether the item can be
+  picked, and `replica.user.clickMenuItem` throws when it can't. Items in submenus are picked
+  letter by letter (`contextMenus/radio`, `radio-runs`, `radio-moves`, `update-type`,
+  `update-parent`), which is how radio runs, `checked`, type changes and moves are recorded:
+  through `wasChecked` and `parentMenuItemId`. Not recorded, so not checked: a target that is
+  two things at once (a link in a frame, an image in a link), for which the replica offers
+  every context that applies; children's own contexts (every recorded child has the default);
+  the submenu Chrome puts the items under when an extension has several top-level ones; and
+  where a move to the parent an item already has puts it. The `launcher` context is refused
+  in MV3 (`contextMenus/contexts`), so what it shows can't be recorded: only packaged apps,
+  which Chrome no longer loads, may use it. What the menu looks like (a greyed-out item,
+  separators, check marks) can't be read back from Chrome: a recording only shows whether the
+  item's letter picked it.
 - **Incognito windows are recorded only from outside.** The recorder's extensions aren't
   allowed in incognito, so `windows.create({ incognito: true })` is recorded as what such an
   extension sees (`windows/create-incognito`), and the replica has no incognito windows or
@@ -860,11 +870,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `contextMenus.create` | verified | contextMenus/click, contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/shown |  |
-| `contextMenus.onClicked` | verified | contextMenus/click, contextMenus/link, contextMenus/shown | Fired by `replica.user.clickMenuItem`. |
-| `contextMenus.remove` | verified | contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/shown |  |
-| `contextMenus.removeAll` | verified | contextMenus/items, contextMenus/patterns |  |
-| `contextMenus.update` | verified | contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/shown |  |
+| `contextMenus.create` | verified | contextMenus/click, contextMenus/contexts, contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/radio, contextMenus/radio-moves, contextMenus/radio-runs, contextMenus/shown, contextMenus/targets-frame, contextMenus/targets-media, contextMenus/targets-page, contextMenus/targets-ui, contextMenus/update-parent, contextMenus/update-type |  |
+| `contextMenus.onClicked` | verified | contextMenus/click, contextMenus/link, contextMenus/radio, contextMenus/radio-moves, contextMenus/radio-runs, contextMenus/shown, contextMenus/targets-frame, contextMenus/targets-media, contextMenus/targets-page, contextMenus/targets-ui, contextMenus/update-parent, contextMenus/update-type | Fired by `replica.user.clickMenuItem`. |
+| `contextMenus.remove` | verified | contextMenus/contexts, contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/radio, contextMenus/radio-runs, contextMenus/shown, contextMenus/targets-frame, contextMenus/targets-media, contextMenus/targets-page, contextMenus/targets-ui, contextMenus/update-parent |  |
+| `contextMenus.removeAll` | verified | contextMenus/contexts, contextMenus/items, contextMenus/patterns |  |
+| `contextMenus.update` | verified | contextMenus/contexts, contextMenus/items, contextMenus/link, contextMenus/patterns, contextMenus/radio, contextMenus/radio-moves, contextMenus/radio-runs, contextMenus/shown, contextMenus/update-parent, contextMenus/update-type |  |
 
 ### cookies
 

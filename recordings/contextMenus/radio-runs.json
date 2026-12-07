@@ -1,0 +1,1554 @@
+{
+  "case": "contextMenus/radio-runs",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "id": "zebra",
+          "title": "Zebra replica"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "zebra"
+    },
+    {
+      "args": [
+        {
+          "id": "s1",
+          "parentId": "zebra",
+          "title": "A1"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s1"
+    },
+    {
+      "args": [
+        {
+          "id": "s1-b",
+          "parentId": "s1",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s1-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s1-c",
+          "parentId": "s1",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s1-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s1-d",
+          "parentId": "s1",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s1-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s1-e",
+          "parentId": "s1",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s1-e"
+    },
+    {
+      "args": [
+        "s1-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Bay",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s1-b",
+          "parentMenuItemId": "s1",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s2",
+          "parentId": "zebra",
+          "title": "B2"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s2"
+    },
+    {
+      "args": [
+        {
+          "id": "s2-b",
+          "parentId": "s2",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s2-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s2-c",
+          "parentId": "s2",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s2-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s2-d",
+          "parentId": "s2",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s2-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s2-e",
+          "parentId": "s2",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s2-e"
+    },
+    {
+      "args": [
+        "s2-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s2-d",
+          "parentMenuItemId": "s2",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s3",
+          "parentId": "zebra",
+          "title": "C3"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s3"
+    },
+    {
+      "args": [
+        {
+          "id": "s3-b",
+          "parentId": "s3",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s3-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s3-c",
+          "parentId": "s3",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s3-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s3-d",
+          "parentId": "s3",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s3-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s3-e",
+          "parentId": "s3",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s3-e"
+    },
+    {
+      "args": [
+        "s3-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Elm",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s3-e",
+          "parentMenuItemId": "s3",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s4",
+          "parentId": "zebra",
+          "title": "D4"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s4"
+    },
+    {
+      "args": [
+        {
+          "id": "s4-b",
+          "parentId": "s4",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s4-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s4-c",
+          "parentId": "s4",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s4-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s4-d",
+          "parentId": "s4",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s4-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s4-e",
+          "parentId": "s4",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s4-e"
+    },
+    {
+      "args": [
+        "s4-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "s4-e",
+        {
+          "title": "Elder"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Elm updated (title), then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s4-d",
+          "parentMenuItemId": "s4",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s5",
+          "parentId": "zebra",
+          "title": "E5"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s5"
+    },
+    {
+      "args": [
+        {
+          "id": "s5-b",
+          "parentId": "s5",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s5-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s5-c",
+          "parentId": "s5",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s5-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s5-d",
+          "parentId": "s5",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s5-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s5-e",
+          "parentId": "s5",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s5-e"
+    },
+    {
+      "args": [
+        "s5-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "s5-e",
+        {
+          "checked": false
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Elm updated (checked false), then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s5-d",
+          "parentMenuItemId": "s5",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s6",
+          "parentId": "zebra",
+          "title": "F6"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s6"
+    },
+    {
+      "args": [
+        {
+          "id": "s6-b",
+          "parentId": "s6",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s6-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s6-c",
+          "parentId": "s6",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s6-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s6-d",
+          "parentId": "s6",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s6-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s6-e",
+          "parentId": "s6",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s6-e"
+    },
+    {
+      "args": [
+        "s6-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "s6-e",
+        {
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Elm updated (type radio again), then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s6-d",
+          "parentMenuItemId": "s6",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s7",
+          "parentId": "zebra",
+          "title": "G7"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s7"
+    },
+    {
+      "args": [
+        {
+          "id": "s7-b",
+          "parentId": "s7",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s7-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s7-c",
+          "parentId": "s7",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s7-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s7-d",
+          "parentId": "s7",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s7-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s7-e",
+          "parentId": "s7",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s7-e"
+    },
+    {
+      "args": [
+        "s7-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "s7-e",
+        {
+          "checked": true
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Elm updated (checked true), then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s7-d",
+          "parentMenuItemId": "s7",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s8",
+          "parentId": "zebra",
+          "title": "H8"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s8"
+    },
+    {
+      "args": [
+        {
+          "id": "s8-b",
+          "parentId": "s8",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s8-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s8-c",
+          "parentId": "s8",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s8-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s8-d",
+          "parentId": "s8",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s8-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s8-e",
+          "parentId": "s8",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s8-e"
+    },
+    {
+      "args": [
+        "s8-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "s8-b",
+        {
+          "checked": true
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Bay updated checked, then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s8-d",
+          "parentMenuItemId": "s8",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s9",
+          "parentId": "zebra",
+          "title": "I9"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s9"
+    },
+    {
+      "args": [
+        {
+          "id": "s9-b",
+          "parentId": "s9",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s9-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s9-c",
+          "parentId": "s9",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s9-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s9-d",
+          "parentId": "s9",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s9-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s9-e",
+          "parentId": "s9",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s9-e"
+    },
+    {
+      "args": [
+        "s9-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "s9-b"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "note": "split, then Bay removed, then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s9-d",
+          "parentMenuItemId": "s9",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s10",
+          "parentId": "zebra",
+          "title": "J10"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s10"
+    },
+    {
+      "args": [
+        {
+          "id": "s10-b",
+          "parentId": "s10",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s10-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s10-c",
+          "parentId": "s10",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s10-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s10-d",
+          "parentId": "s10",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s10-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s10-e",
+          "parentId": "s10",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s10-e"
+    },
+    {
+      "args": [
+        "s10-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "id": "s10-g",
+          "parentId": "s10",
+          "title": "Gorse"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s10-g"
+    },
+    {
+      "args": [
+        {
+          "id": "s10-h",
+          "parentId": "s10",
+          "title": "Hazel",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s10-h"
+    },
+    {
+      "note": "split, then a new run created after, then Bay",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s10-b",
+          "parentMenuItemId": "s10",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s11",
+          "parentId": "zebra",
+          "title": "K11"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s11"
+    },
+    {
+      "args": [
+        {
+          "id": "s11-b",
+          "parentId": "s11",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s11-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s11-c",
+          "parentId": "s11",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s11-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s11-d",
+          "parentId": "s11",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s11-d"
+    },
+    {
+      "args": [
+        {
+          "id": "s11-e",
+          "parentId": "s11",
+          "title": "Elm",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s11-e"
+    },
+    {
+      "args": [
+        "s11-c",
+        {
+          "type": "normal"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "args": [
+        "s11-e",
+        {
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "split, then Elm made a checkbox, then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s11-d",
+          "parentMenuItemId": "s11",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s12",
+          "parentId": "zebra",
+          "title": "L12"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s12"
+    },
+    {
+      "args": [
+        {
+          "id": "s12-b",
+          "parentId": "s12",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s12-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s12-c",
+          "parentId": "s12",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s12-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s12-d",
+          "parentId": "s12",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s12-d"
+    },
+    {
+      "args": [
+        "s12-c",
+        {
+          "checked": false
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "the checked one updated unchecked, then Bay",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s12-b",
+          "parentMenuItemId": "s12",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s13",
+          "parentId": "zebra",
+          "title": "M13"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s13"
+    },
+    {
+      "args": [
+        {
+          "id": "s13-b",
+          "parentId": "s13",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s13-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s13-c",
+          "parentId": "s13",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s13-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s13-d",
+          "parentId": "s13",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s13-d"
+    },
+    {
+      "args": [
+        "s13-c",
+        {
+          "checked": false
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "the checked one updated unchecked, then Cumin",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s13-c",
+          "parentMenuItemId": "s13",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s14",
+          "parentId": "zebra",
+          "title": "N14"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s14"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s14-b",
+          "parentId": "s14",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s14-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s14-c",
+          "parentId": "s14",
+          "title": "Cumin",
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s14-c"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s14-d",
+          "parentId": "s14",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s14-d"
+    },
+    {
+      "args": [
+        "s14-c",
+        {
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "checked checkbox joins two runs, then Bay",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s14-b",
+          "parentMenuItemId": "s14",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s15",
+          "parentId": "zebra",
+          "title": "O15"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s15"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s15-b",
+          "parentId": "s15",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s15-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s15-c",
+          "parentId": "s15",
+          "title": "Cumin",
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s15-c"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s15-d",
+          "parentId": "s15",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s15-d"
+    },
+    {
+      "args": [
+        "s15-c",
+        {
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "checked checkbox joins two runs, then Cumin",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s15-c",
+          "parentMenuItemId": "s15",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s16",
+          "parentId": "zebra",
+          "title": "P16"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s16"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s16-b",
+          "parentId": "s16",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s16-b"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s16-c",
+          "parentId": "s16",
+          "title": "Cumin",
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s16-c"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s16-d",
+          "parentId": "s16",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s16-d"
+    },
+    {
+      "args": [
+        "s16-c",
+        {
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "checked checkbox joins two runs, then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s16-d",
+          "parentMenuItemId": "s16",
+          "wasChecked": false
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s17",
+          "parentId": "zebra",
+          "title": "Q17"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s17"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s17-b",
+          "parentId": "s17",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s17-b"
+    },
+    {
+      "args": [
+        {
+          "id": "s17-c",
+          "parentId": "s17",
+          "title": "Cumin",
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s17-c"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s17-d",
+          "parentId": "s17",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s17-d"
+    },
+    {
+      "args": [
+        "s17-c",
+        {
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "unchecked checkbox joins two runs, then Bay",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s17-b",
+          "parentMenuItemId": "s17",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s18",
+          "parentId": "zebra",
+          "title": "R18"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s18"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s18-b",
+          "parentId": "s18",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s18-b"
+    },
+    {
+      "args": [
+        {
+          "id": "s18-c",
+          "parentId": "s18",
+          "title": "Cumin",
+          "type": "checkbox"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s18-c"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s18-d",
+          "parentId": "s18",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s18-d"
+    },
+    {
+      "args": [
+        "s18-c",
+        {
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.update",
+      "result": null
+    },
+    {
+      "note": "unchecked checkbox joins two runs, then Dill",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s18-d",
+          "parentMenuItemId": "s18",
+          "wasChecked": true
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "id": "s19",
+          "parentId": "zebra",
+          "title": "S19"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s19"
+    },
+    {
+      "args": [
+        {
+          "checked": true,
+          "id": "s19-b",
+          "parentId": "s19",
+          "title": "Bay",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s19-b"
+    },
+    {
+      "args": [
+        {
+          "id": "s19-c",
+          "parentId": "s19",
+          "title": "Cumin",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s19-c"
+    },
+    {
+      "args": [
+        {
+          "id": "s19-d",
+          "parentId": "s19",
+          "title": "Dill",
+          "type": "radio"
+        }
+      ],
+      "call": "contextMenus.create",
+      "result": "s19-d"
+    },
+    {
+      "args": [
+        "s19-b"
+      ],
+      "call": "contextMenus.remove",
+      "result": null
+    },
+    {
+      "note": "first and checked removed, then Cumin",
+      "value": [
+        {
+          "checked": true,
+          "menuItemId": "s19-c",
+          "parentMenuItemId": "s19",
+          "wasChecked": true
+        }
+      ]
+    }
+  ]
+}

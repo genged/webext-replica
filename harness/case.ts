@@ -113,6 +113,19 @@ export interface World {
  */
 export type LifecycleWake = 'tab' | 'disableEnable';
 
+/**
+ * What a 'contextMenu' host action right-clicks instead of the page itself. For the ones in the
+ * page, the recorder covers the page with that element for the click: an image, a video or
+ * audio player, or a frame, loading `src`; a text field; `text` selected. 'action' is the
+ * extension's toolbar button (pinned), 'tab' the active tab in the tab strip.
+ */
+export type MenuTarget =
+  | { kind: 'image' | 'video' | 'audio' | 'frame'; src: string }
+  | { kind: 'editable' }
+  | { kind: 'selection'; text: string }
+  | { kind: 'action' }
+  | { kind: 'tab' };
+
 export type HostAction =
   | { op: 'siteAccess'; access: 'ON_CLICK' | 'ON_ALL_SITES' } // chrome://extensions: "Site access"
   | { op: 'grantHost'; origin: string } // chrome://extensions: allow one site (with site access "on click")
@@ -125,7 +138,7 @@ export type HostAction =
   | { op: 'setPolicy'; values: Record<string, unknown> | null } // an administrator sets the extension's policy (storage.managed); null removes it
   | { op: 'keys'; keys: string } // real key presses (XTEST) in the focused window: 'Control+Shift+y'
   | { op: 'type'; text: string } // real key presses (XTEST) typing lowercase text, digits and spaces into what has focus
-  | { op: 'contextMenu'; keys: string[]; link?: string } // a real right-click in the focused window's page (on a link to `link`, if given), then keys in the menu
+  | { op: 'contextMenu'; keys: string[]; link?: string; on?: MenuTarget } // a real right-click in the focused window's page (on a link to `link`, or on `on`, if given), then keys in the menu
   | { op: 'clickNotification'; at: 'body' | { button: number } } // a real click on the notification popup
   | { op: 'notificationSettings'; choices: Array<'block' | 'allow'> }; // the popup's gear, then its inline settings, then Done
 
@@ -183,6 +196,9 @@ const EVENT_PATH = Symbol.for('webext-replica.eventPath');
 /** Deep-copy a value into plain JSON, the way it would cross a structured-clone boundary. */
 export function toJson(value: unknown): Json {
   if (value === undefined) return null;
+  // A callback argument (contextMenus.create reports errors only through one's lastError).
+  // Functions inside objects are left out, as JSON.stringify does.
+  if (typeof value === 'function') return '$function';
   return JSON.parse(
     JSON.stringify(value, (_k, v) => {
       if (v === undefined) return null;

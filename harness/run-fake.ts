@@ -5,7 +5,7 @@ import { buildChrome } from '../src/fake/chrome.js';
 import { WORKER, pageContext } from '../src/fake/context.js';
 import { installResponder } from './responder.js';
 import { advanceClock } from '../src/fake/alarms.js';
-import { phaseCount, runCase, type CaseDef, type TraceEntry, type World } from './case.js';
+import { phaseCount, runCase, type CaseDef, type HostAction, type TraceEntry, type World } from './case.js';
 import { workerTopLevel, type WorkerInstance } from './worker-script.js';
 import { installContentScript } from './content-script.js';
 import { downloadFixtures } from './download-files.js';
@@ -14,7 +14,7 @@ import { disableExtension, enableExtension } from '../src/fake/worker.js';
 import { allowSite, setSiteAccess } from '../src/fake/permissions.js';
 import { managedSchema, setManagedPolicy } from '../src/fake/storage.js';
 import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../src/fake/ui.js';
-import { contextMenuKeys } from '../src/fake/menus.js';
+import { contextMenuKeys, type MenuTarget as FakeMenuTarget } from '../src/fake/menus.js';
 import { OTHER_EXTENSION_ID, connectExternal, sendExternalMessage } from '../src/fake/external.js';
 import { fragment, historyState, openFromPage } from '../src/fake/pagescript.js';
 
@@ -82,7 +82,7 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
         if (id !== undefined) clickNotification(b, id, action.at === 'body' ? undefined : action.at.button);
         await b.settle();
       } else if (action.op === 'contextMenu') {
-        contextMenuKeys(b, parts.menus, parts.strip, action.keys, action.link !== undefined ? { linkUrl: action.link } : {});
+        contextMenuKeys(b, parts.menus, parts.strip, action.keys, menuTarget(action));
         await b.settle();
       } else if (action.op === 'keys') {
         // Ctrl+L focuses the address bar; keys then go to it (omnibox/input).
@@ -165,4 +165,19 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
     trace.push(...run.trace);
   }
   return recordingFile(def.name, chromeVersion, trace, def.options);
+}
+
+/**
+ * What a 'contextMenu' host action right-clicks, as the replica's MenuTarget. A frame the
+ * recorder adds to the page gets frameId 1: the replica has no subframes, and the cases
+ * record a subframe's ID only as nonzero (cases/contextMenus/targets.ts).
+ */
+function menuTarget(action: Extract<HostAction, { op: 'contextMenu' }>): FakeMenuTarget {
+  const on = action.on;
+  if (on === undefined) return action.link !== undefined ? { linkUrl: action.link } : {};
+  if (on.kind === 'action' || on.kind === 'tab') return { on: on.kind };
+  if (on.kind === 'editable') return { editable: true };
+  if (on.kind === 'selection') return { selectionText: on.text };
+  if (on.kind === 'frame') return { frame: { frameId: 1, url: on.src } };
+  return { mediaType: on.kind, srcUrl: on.src };
 }
