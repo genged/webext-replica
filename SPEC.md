@@ -563,6 +563,15 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   the recorded Chrome's layout: the toolbar button is clicked through its shortcut, a menu item is
   chosen by its first letter, and a notification button by its place in the popup's
   bottom row (`notifications/click` checks each).
+- **Notification bitmaps are recorded from the service worker only** (`notifications/bitmaps`).
+  There, a bitmap with data (`iconBitmap`, `imageBitmap`, `appIconMaskBitmap`, a button's
+  `iconBitmap`) makes `create` and `update` resolve `undefined` and change nothing, whatever its
+  size, unless the URL of the same image is beside it. So its size limits can't be observed,
+  and neither can what a notification built from one looks like. From an extension page, the same
+  calls with a bitmap (with or without data) don't return: the service worker is restarted
+  under the recorder, so no case can record them. The replica treats a page like the worker.
+  An `ImageData` isn't a `NotificationBitmap`: only its `data` is an own property, so
+  the bindings refuse it ("Missing required property 'height'"); pass `{ width, height, data }`.
 - **Incognito's cookie store (`storeId: "1"`) isn't recorded.** It exists only while an
   incognito window is open and the extension is allowed in incognito; the recorder's
   extensions aren't, so Chrome answers `"1"` like any unknown store (`cookies/store-id`), and so
@@ -1019,15 +1028,15 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `notifications.clear` | verified | notifications/click, notifications/lifecycle, notifications/settings |  |
-| `notifications.create` | verified | notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
-| `notifications.getAll` | verified | notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
+| `notifications.create` | verified | notifications/bitmaps, notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
+| `notifications.getAll` | verified | notifications/bitmaps, notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
 | `notifications.getPermissionLevel` | verified | notifications/lifecycle, notifications/settings |  |
 | `notifications.onButtonClicked` | verified | notifications/click |  |
 | `notifications.onClicked` | verified | notifications/click |  |
-| `notifications.onClosed` | verified | notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
+| `notifications.onClosed` | verified | notifications/bitmaps, notifications/click, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/settings, notifications/update-fields |  |
 | `notifications.onPermissionLevelChanged` | verified | notifications/settings | Fires when the user changes the extension's notification permission in Chrome's settings. |
 | `notifications.onShowSettings` | unsupported | — | Chrome doesn't fire it: the popup's gear opens inline settings instead (notifications/settings records that path). |
-| `notifications.update` | verified | notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/update-fields |  |
+| `notifications.update` | verified | notifications/bitmaps, notifications/image-urls, notifications/lifecycle, notifications/priority, notifications/update-fields |  |
 
 ### offscreen
 

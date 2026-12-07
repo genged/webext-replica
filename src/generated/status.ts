@@ -1394,6 +1394,7 @@ export const behaviors = {
   "notifications.create": {
     "status": "verified",
     "cases": [
+      "notifications/bitmaps",
       "notifications/click",
       "notifications/image-urls",
       "notifications/lifecycle",
@@ -1405,6 +1406,7 @@ export const behaviors = {
   "notifications.getAll": {
     "status": "verified",
     "cases": [
+      "notifications/bitmaps",
       "notifications/click",
       "notifications/image-urls",
       "notifications/lifecycle",
@@ -1435,6 +1437,7 @@ export const behaviors = {
   "notifications.onClosed": {
     "status": "verified",
     "cases": [
+      "notifications/bitmaps",
       "notifications/click",
       "notifications/image-urls",
       "notifications/lifecycle",
@@ -1456,6 +1459,7 @@ export const behaviors = {
   "notifications.update": {
     "status": "verified",
     "cases": [
+      "notifications/bitmaps",
       "notifications/image-urls",
       "notifications/lifecycle",
       "notifications/priority",
