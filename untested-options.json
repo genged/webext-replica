@@ -283,42 +283,6 @@
     "options",
     "options.showConfirmDialog"
   ],
-  "notifications.create": [
-    "options.appIconMaskBitmap",
-    "options.appIconMaskBitmap.data",
-    "options.appIconMaskBitmap.height",
-    "options.appIconMaskBitmap.width",
-    "options.buttons[].iconBitmap",
-    "options.buttons[].iconBitmap.data",
-    "options.buttons[].iconBitmap.height",
-    "options.buttons[].iconBitmap.width",
-    "options.iconBitmap",
-    "options.iconBitmap.data",
-    "options.iconBitmap.height",
-    "options.iconBitmap.width",
-    "options.imageBitmap",
-    "options.imageBitmap.data",
-    "options.imageBitmap.height",
-    "options.imageBitmap.width"
-  ],
-  "notifications.update": [
-    "options.appIconMaskBitmap",
-    "options.appIconMaskBitmap.data",
-    "options.appIconMaskBitmap.height",
-    "options.appIconMaskBitmap.width",
-    "options.buttons[].iconBitmap",
-    "options.buttons[].iconBitmap.data",
-    "options.buttons[].iconBitmap.height",
-    "options.buttons[].iconBitmap.width",
-    "options.iconBitmap",
-    "options.iconBitmap.data",
-    "options.iconBitmap.height",
-    "options.iconBitmap.width",
-    "options.imageBitmap",
-    "options.imageBitmap.data",
-    "options.imageBitmap.height",
-    "options.imageBitmap.width"
-  ],
   "offscreen.createDocument": [
     "parameters.reasons[]=TESTING"
   ],

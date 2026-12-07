@@ -25,7 +25,45 @@ export class UiState {
   popupOpen?: string;
 }
 
-type Options = chrome.notifications.NotificationOptions & { iconBitmap?: unknown; imageBitmap?: unknown; appIconMaskUrl?: string };
+interface Bitmap {
+  width: number;
+  height: number;
+  data?: ArrayBuffer | ArrayBufferView;
+}
+type Options = Omit<chrome.notifications.NotificationOptions, 'buttons'> & {
+  iconBitmap?: Bitmap;
+  imageBitmap?: Bitmap;
+  appIconMaskBitmap?: Bitmap;
+  appIconMaskUrl?: string;
+  buttons?: Array<{ title: string; iconUrl?: string; iconBitmap?: Bitmap }>;
+};
+
+/** A caller's bitmaps that no URL of the same image replaces (Chrome loads the URL into it). */
+function ownBitmaps(o: Options): Bitmap[] {
+  const own = [!o.iconUrl && o.iconBitmap, !o.imageUrl && o.imageBitmap, !o.appIconMaskUrl && o.appIconMaskBitmap, ...(o.buttons ?? []).map((x) => !x.iconUrl && x.iconBitmap)];
+  return own.filter((x): x is Bitmap => !!x);
+}
+
+/**
+ * notifications/bitmaps, from the service worker: a bitmap with data (an ArrayBuffer or any
+ * view, of any size) makes create and update resolve undefined and change nothing, even
+ * for a notification that isn't there. Chrome never shows it.
+ */
+const bitmapWithData = (o: Options) => ownBitmaps(o).some((x) => x.data !== undefined);
+
+/** notifications/bitmaps: without data, an iconBitmap or appIconMaskBitmap makes update false. */
+const refusedOnUpdate = (o: Options) => (!o.iconUrl && !!o.iconBitmap) || (!o.appIconMaskUrl && !!o.appIconMaskBitmap);
+
+/**
+ * notifications/bitmaps: otherwise a bitmap is no image. On create, a notification whose
+ * only icon is an iconBitmap without data has no icon (not shown); one with an imageBitmap
+ * without data has no picture.
+ */
+function withoutBitmaps(o: Options): Options {
+  const { iconBitmap: _i, imageBitmap: _m, appIconMaskBitmap: _a, ...rest } = o;
+  if (rest.buttons) rest.buttons = rest.buttons.map(({ iconBitmap: _b, ...x }) => x);
+  return rest;
+}
 
 /**
  * What a notification's type lets it have, on create and on update (notifications/priority,
@@ -35,7 +73,7 @@ type Options = chrome.notifications.NotificationOptions & { iconBitmap?: unknown
  */
 function allowed(o: Options): boolean {
   if (o.priority !== undefined && o.priority < 0) return false;
-  if ((o.imageUrl || o.imageBitmap) && o.type !== 'image') return false;
+  if (o.imageUrl && o.type !== 'image') return false;
   if (o.progress !== undefined && (o.type !== 'progress' || o.progress < 0 || o.progress > 100)) return false;
   if (o.items?.length && o.type !== 'list') return false;
   return true;
@@ -48,9 +86,9 @@ function allowed(o: Options): boolean {
  * picture; a progress notification doesn't need its progress.
  */
 function displayable(o: Options): boolean {
-  if (!o.type || o.title === undefined || o.message === undefined || !(o.iconUrl || o.iconBitmap)) return false;
+  if (!o.type || o.title === undefined || o.message === undefined || !o.iconUrl) return false;
   if (o.type === 'list' && !o.items?.length) return false;
-  if (o.type === 'image' && !(o.imageUrl || o.imageBitmap)) return false;
+  if (o.type === 'image' && !o.imageUrl) return false;
   return allowed(o);
 }
 
@@ -92,9 +130,10 @@ export function createNotificationsApi(b: Browser, s: UiState) {
       // notifications/settings: while blocked, create quietly shows nothing and gives no ID.
       if (s.notificationsBlocked) return undefined;
       loadImages(b, options);
+      if (bitmapWithData(options)) return undefined;
       // notifications/lifecycle: a generated ID is a random UUID; reusing an ID replaces the notification.
       const nid = id || crypto.randomUUID();
-      const o = structuredClone(options);
+      const o = structuredClone(withoutBitmaps(options));
       if (displayable(o)) {
         s.notifications.set(nid, o);
         s.shown.push({ id: nid, options: structuredClone(o) });
@@ -105,8 +144,10 @@ export function createNotificationsApi(b: Browser, s: UiState) {
       // notifications/image-urls: an image that doesn't load fails the call even when there
       // is no such notification.
       loadImages(b, options);
+      if (bitmapWithData(options)) return undefined;
       const cur = s.notifications.get(id);
-      if (!cur) return false;
+      if (!cur || refusedOnUpdate(options)) return false;
+      options = withoutBitmaps(options);
       // notifications/update-fields, notifications/priority: the type changes first, then what
       // the options bring has to fit it. A refused update is false and changes nothing. An
       // update can leave a notification without what create needs (a list without items).
