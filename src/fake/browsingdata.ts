@@ -14,8 +14,13 @@ interface RemovalOptions {
 }
 type DataTypeSet = Record<string, boolean | undefined>;
 
-/** Types that can be filtered by origin (Chromium's filterable set; measured: history can't). */
-const FILTERABLE = new Set(['cookies', 'cache', 'cacheStorage', 'fileSystems', 'indexedDB', 'localStorage', 'serviceWorkers', 'webSQL']);
+/**
+ * Types that can't be filtered by origin: `origins` or `excludeOrigins` with one of them fails,
+ * in remove() and in its shortcut alike. Every other type takes them, the deprecated ones
+ * (appcache, pluginData, serverBoundCertificates, and passwords through remove()) included
+ * (browsingData/filters-each).
+ */
+const UNFILTERABLE = new Set(['downloads', 'formData', 'history']);
 
 /**
  * The site an origin's cookies are removed by: http://sub.bd1.test/ removes the cookies of
@@ -25,10 +30,15 @@ const FILTERABLE = new Set(['cookies', 'cache', 'cacheStorage', 'fileSystems', '
  */
 const site = siteOf;
 
+/**
+ * The host of an origin in `origins`/`excludeOrigins`, or undefined if Chrome refuses it. A URL
+ * with a host counts, path and port included, and so does a file: URL (whose host is empty);
+ * about:, data: and a scheme alone don't (browsingData/filters-each).
+ */
 function originHost(origin: string): string | undefined {
   try {
     const u = new URL(origin);
-    return u.host ? u.hostname : undefined;
+    return u.host || u.protocol === 'file:' ? u.hostname : undefined;
   } catch {
     return undefined;
   }
@@ -40,20 +50,21 @@ export function createBrowsingDataApi(b: Browser) {
     const sites = (list: string[] | undefined) =>
       list?.map((origin) => {
         const host = originHost(origin);
-        if (!host) throw new Error(`'${origin}' is not a valid origin.`);
+        if (host === undefined) throw new Error(`'${origin}' is not a valid origin.`);
         return site(host);
       });
     const only = sites(o.origins);
     const except = sites(o.excludeOrigins);
-    if ((only || except) && Object.entries(types).some(([k, v]) => v && !FILTERABLE.has(k))) {
+    if ((only || except) && Object.entries(types).some(([k, v]) => v && UNFILTERABLE.has(k))) {
       throw new Error("At least one data type doesn't support filtering by origin.");
     }
     // `since` is compared with the replica's clock (replica.clock), which starts at
     // 2026-01-01, not with the real one: use replica.clock.now() rather than Date.now().
     const since = o.since ?? 0;
     const matches = (domain: string) => (only ? only.includes(site(domain)) : except ? !except.includes(site(domain)) : true);
-    // Cookies are web data: only originTypes.unprotectedWeb (the default) removes them.
-    // History ignores originTypes (browsingData/basics).
+    // Cookies are web data: only originTypes.unprotectedWeb (the default) removes them, and
+    // originTypes: {} none. History and downloads ignore originTypes (browsingData/basics,
+    // browsingData/filters-effects).
     const unprotectedWeb = o.originTypes ? !!o.originTypes.unprotectedWeb : true;
     if (types.cookies && unprotectedWeb) b.cookieStore?.removeWhere((c) => c.created >= since && matches(c.domain));
     if (types.history) b.historyStore?.removeSince(since);

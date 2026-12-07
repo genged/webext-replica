@@ -1,0 +1,1943 @@
+{
+  "case": "browsingData/filters-each",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeAppcache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeAppcache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeAppcache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeAppcache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeAppcache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeAppcache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeCache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeCache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCache",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCacheStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeCacheStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeCacheStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCacheStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCacheStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCacheStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeDownloads",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeFileSystems",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeFileSystems",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeFileSystems",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeFileSystems",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeFileSystems",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeFileSystems",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeFormData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeFormData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeFormData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeFormData",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeFormData",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeFormData",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeHistory",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeIndexedDB",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeIndexedDB",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeIndexedDB",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeIndexedDB",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeIndexedDB",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeIndexedDB",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeLocalStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeLocalStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeLocalStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeLocalStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeLocalStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeLocalStorage",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removePasswords",
+      "error": "Requested data type is deprecated."
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removePasswords",
+      "error": "Requested data type is deprecated."
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removePasswords",
+      "error": "Requested data type is deprecated."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removePasswords",
+      "error": "Requested data type is deprecated."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removePasswords",
+      "error": "Requested data type is deprecated."
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removePasswords",
+      "error": "Requested data type is deprecated."
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removePluginData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removePluginData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removePluginData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removePluginData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removePluginData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removePluginData",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeServiceWorkers",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeServiceWorkers",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeServiceWorkers",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeServiceWorkers",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeServiceWorkers",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeServiceWorkers",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeWebSQL",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": true,
+            "protectedWeb": true,
+            "unprotectedWeb": false
+          }
+        }
+      ],
+      "call": "browsingData.removeWebSQL",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "extension": false,
+            "protectedWeb": false,
+            "unprotectedWeb": true
+          }
+        }
+      ],
+      "call": "browsingData.removeWebSQL",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeWebSQL",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeWebSQL",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "protectedWeb": true
+          },
+          "origins": [
+            "http://bdf.test"
+          ],
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeWebSQL",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "appcache": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "appcache": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "appcache": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "cache": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "cache": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "cache": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "cacheStorage": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "cacheStorage": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "cacheStorage": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "cookies": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "cookies": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "cookies": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "downloads": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "downloads": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "downloads": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "fileSystems": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "fileSystems": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "fileSystems": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "formData": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "formData": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "formData": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "history": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "error": "At least one data type doesn't support filtering by origin."
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "indexedDB": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "indexedDB": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "indexedDB": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "localStorage": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "localStorage": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "localStorage": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "passwords": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "passwords": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "passwords": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "pluginData": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "pluginData": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "pluginData": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "serverBoundCertificates": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "serverBoundCertificates": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "serverBoundCertificates": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "serviceWorkers": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "serviceWorkers": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "serviceWorkers": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        },
+        {
+          "webSQL": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "webSQL": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "webSQL": true
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "cookies": true,
+          "history": false
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test"
+          ]
+        },
+        {
+          "history": false
+        }
+      ],
+      "call": "browsingData.remove",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test:8080"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test:8080"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://bdf.test/path?q=1"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://bdf.test/path?q=1"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "https://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "https://bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "file:///tmp/x"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "file:///tmp/x"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "chrome-extension://$ext1"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "chrome-extension://$ext1"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "about:blank"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'about:blank' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "about:blank"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'about:blank' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "data:text/plain,x"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'data:text/plain,x' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "data:text/plain,x"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'data:text/plain,x' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'http://' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'http://' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'bdf.test' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "bdf.test"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "'bdf.test' is not a valid origin."
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://[::1]"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://[::1]"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "origins": [
+            "http://127.0.0.1"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": [
+            "http://127.0.0.1"
+          ]
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "since": "$time"
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {}
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "originTypes": {
+            "bogus": true
+          }
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "Error in invocation of browsingData.removeCookies(browsingData.RemovalOptions options, optional function callback): Error at parameter 'options': Error at property 'originTypes': Unexpected property: 'bogus'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "excludeOrigins": []
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "bogus": 1
+        }
+      ],
+      "call": "browsingData.removeCookies",
+      "error": "Error in invocation of browsingData.removeCookies(browsingData.RemovalOptions options, optional function callback): Error at parameter 'options': Unexpected property: 'bogus'.",
+      "sync": true
+    }
+  ]
+}

@@ -275,6 +275,17 @@ same top-level worker script (`harness/worker-script.ts`).
   one `remove()` varies between runs in Chrome.
   Filtering history by origin fails with `At least one data type doesn't support filtering by
   origin.`; both lists at once fail too (`browsingData/basics`).
+- Every `remove*` shortcut takes the filters as `remove()` does with its one data type
+  (`browsingData/filters-each`). `origins` and `excludeOrigins` fail for history, downloads and
+  form data only: the deprecated types (`appcache`, `pluginData`, `serverBoundCertificates`, and
+  `passwords` through `remove()`) take them and remove nothing. A `false` data type doesn't
+  count. An origin may carry a port and a path (it still covers its whole site), and a `file:`
+  URL is an origin that covers no cookie; `about:`, `data:`, `http://` and a bare host are
+  refused with `'…' is not a valid origin.`. `excludeOrigins: []` is accepted (and excludes
+  nothing); `origins: []` is not.
+- `originTypes` decide only for cookies, which need `unprotectedWeb`: `originTypes: {}`
+  removes none. History and downloads ignore `originTypes` and honor `since`
+  (`browsingData/filters-effects`).
 
 **Downloads: `search` and `erase`**
 - Both take the same query and pick the same downloads in every recorded query. `erase`
@@ -556,6 +567,11 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   switch (`offscreen/reasons` records the refusal); `downloads.download` with `saveAs: true`
   opens a file dialog; and a tab-specific side panel needs `sidePanel.setOptions` with that tab,
   which `sidePanel/open-tab` doesn't do (`open({ tabId })` without one opens the window's panel).
+- **browsingData options Chrome always refuses** stay untested, since a recording counts an
+  option only in a call that succeeds: `origins` and `excludeOrigins` of `removeDownloads`,
+  `removeFormData` and `removeHistory` (`At least one data type doesn't support filtering by
+  origin.`), and every option of `removePasswords` (`Requested data type is deprecated.`). The
+  replica refuses them the same way (`browsingData/filters-each`).
 - **What a person does is recorded through Chrome's own input and pages:** real key presses
   and clicks go through the X server's XTEST extension (`recorder/xinput.ts`: shortcuts, the
   context menu, notification popups), and chrome://extensions, chrome://bookmarks and
@@ -757,21 +773,21 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `browsingData.remove` | verified | browsingData/basics | Removes cookies, history and downloads; other types succeed with nothing to remove. An origin covers its site (registrable domain, from the Public Suffix List with its private section). |
-| `browsingData.removeAppcache` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeCache` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeCacheStorage` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeCookies` | verified | browsingData/basics, browsingData/public-suffix | Only with `originTypes.unprotectedWeb` (the default). Each cookie: `onChanged` with `cause: "explicit"`, in creation order. |
-| `browsingData.removeDownloads` | verified | browsingData/basics | Erases downloads started since `since` (`downloads.onErased`). |
-| `browsingData.removeFileSystems` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeFormData` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeHistory` | verified | browsingData/basics | Ignores `originTypes`. `since` 0: `onVisitRemoved {allHistory: true}`; otherwise the URLs left without visits, and no event if none. |
-| `browsingData.removeIndexedDB` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeLocalStorage` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removePasswords` | verified | browsingData/basics | Refused: "Requested data type is deprecated." |
-| `browsingData.removePluginData` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeServiceWorkers` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
-| `browsingData.removeWebSQL` | verified | browsingData/basics | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.remove` | verified | browsingData/basics, browsingData/filters-each, browsingData/filters-effects | Removes cookies, history and downloads; other types succeed with nothing to remove. An origin covers its site (registrable domain, from the Public Suffix List with its private section). |
+| `browsingData.removeAppcache` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeCache` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeCacheStorage` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeCookies` | verified | browsingData/basics, browsingData/filters-each, browsingData/filters-effects, browsingData/public-suffix | Only with `originTypes.unprotectedWeb` (the default). Each cookie: `onChanged` with `cause: "explicit"`, in creation order. |
+| `browsingData.removeDownloads` | verified | browsingData/basics, browsingData/filters-each, browsingData/filters-effects | Erases downloads started since `since` (`downloads.onErased`), whatever `originTypes` say. |
+| `browsingData.removeFileSystems` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeFormData` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeHistory` | verified | browsingData/basics, browsingData/filters-each, browsingData/filters-effects | Ignores `originTypes`. `since` 0: `onVisitRemoved {allHistory: true}`; otherwise the URLs left without visits, and no event if none. |
+| `browsingData.removeIndexedDB` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeLocalStorage` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removePasswords` | verified | browsingData/basics, browsingData/filters-each | Refused: "Requested data type is deprecated." |
+| `browsingData.removePluginData` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeServiceWorkers` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
+| `browsingData.removeWebSQL` | verified | browsingData/basics, browsingData/filters-each | The replica holds no such data: succeeds and removes nothing. |
 | `browsingData.settings` | verified | browsingData/basics | The Clear browsing data dialog's defaults: the last hour, form data, passwords and plugin data off. |
 
 ### commands
