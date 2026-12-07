@@ -156,6 +156,11 @@ function parse(ns: string, spec: Spec, v: unknown): unknown {
     case 'function':
       if (typeof v !== 'function') throw typeErr();
       return v;
+    // notifications/bitmaps: an ArrayBuffer or any view of one (a typed array, a DataView);
+    // an array of numbers is refused.
+    case 'binary':
+      if (!(v instanceof ArrayBuffer || ArrayBuffer.isView(v))) throw typeErr();
+      return v;
     case 'array': {
       if (!Array.isArray(v)) throw typeErr();
       // tabGroups/basics: tabs.group({tabIds: []}) fails the array choice's minItems (the
@@ -175,6 +180,9 @@ function parse(ns: string, spec: Spec, v: unknown): unknown {
     case 'object': {
       if (typeof v !== 'object' || v === null || Array.isArray(v)) {
         if (Array.isArray(v) && !s.properties && s.additionalProperties) return v;
+        // notifications/bitmaps: a property declared as a named type reports that name
+        // ("expected notifications.NotificationBitmap, found string").
+        if (spec.$ref) throw new ParseError(`Invalid type: expected ${typeName(ns, spec)}, found ${foundType(v)}.`);
         throw typeErr();
       }
       const props: Record<string, Spec> = s.properties ?? {};

@@ -1,0 +1,1309 @@
+{
+  "case": "notifications/bitmaps",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        "icon",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "icon-view",
+        {
+          "iconBitmap": {
+            "data": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "height": 1,
+            "width": 1
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "icon-dataview",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 1,
+            "width": 1
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "icon-wrong-size",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "icon-empty",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 0,
+            "width": 0
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "icon-large",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 500,
+            "width": 500
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "image",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "imageBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "mask",
+        {
+          "appIconMaskBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "button",
+        {
+          "buttons": [
+            {
+              "iconBitmap": {
+                "data": {},
+                "height": 2,
+                "width": 2
+              },
+              "title": "b"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "image-on-basic",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "imageBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "icon-empty-url",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "iconUrl": "",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "icon-no-data",
+        {
+          "iconBitmap": {
+            "height": 1,
+            "width": 1
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "icon-no-data"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "image-no-data",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "imageBitmap": {
+            "height": 1,
+            "width": 1
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "image-no-data"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "mask-no-data",
+        {
+          "appIconMaskBitmap": {
+            "height": 1,
+            "width": 1
+          },
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "mask-no-data"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "mask-no-data": true
+      }
+    },
+    {
+      "args": [
+        "button-no-data",
+        {
+          "buttons": [
+            {
+              "iconBitmap": {
+                "height": 1,
+                "width": 1
+              },
+              "title": "b"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "button-no-data"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "button-no-data": true,
+        "mask-no-data": true
+      }
+    },
+    {
+      "args": [
+        "icon-and-url",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "icon-and-url"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "button-no-data": true,
+        "icon-and-url": true,
+        "mask-no-data": true
+      }
+    },
+    {
+      "args": [
+        "image-and-url",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "imageBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "imageUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "image-and-url"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "button-no-data": true,
+        "icon-and-url": true,
+        "image-and-url": true,
+        "mask-no-data": true
+      }
+    },
+    {
+      "args": [
+        "mask-and-url",
+        {
+          "appIconMaskBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "appIconMaskUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "mask-and-url"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "button-no-data": true,
+        "icon-and-url": true,
+        "image-and-url": true,
+        "mask-and-url": true,
+        "mask-no-data": true
+      }
+    },
+    {
+      "args": [
+        "button-and-url",
+        {
+          "buttons": [
+            {
+              "iconBitmap": {
+                "data": {},
+                "height": 2,
+                "width": 2
+              },
+              "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+              "title": "b"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "button-and-url"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "button-and-url": true,
+        "button-no-data": true,
+        "icon-and-url": true,
+        "image-and-url": true,
+        "mask-and-url": true,
+        "mask-no-data": true
+      }
+    },
+    {
+      "args": [
+        "icon-no-data-and-url",
+        {
+          "iconBitmap": {
+            "height": 1,
+            "width": 1
+          },
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "icon-no-data-and-url"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "button-and-url": true,
+        "button-no-data": true,
+        "icon-and-url": true,
+        "icon-no-data-and-url": true,
+        "image-and-url": true,
+        "mask-and-url": true,
+        "mask-no-data": true
+      }
+    },
+    {
+      "args": [
+        "mask-no-data-and-url",
+        {
+          "appIconMaskBitmap": {
+            "height": 1,
+            "width": 1
+          },
+          "appIconMaskUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "mask-no-data-and-url"
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "button-and-url": true,
+        "button-no-data": true,
+        "icon-and-url": true,
+        "icon-no-data-and-url": true,
+        "image-and-url": true,
+        "mask-and-url": true,
+        "mask-no-data": true,
+        "mask-no-data-and-url": true
+      }
+    },
+    {
+      "args": [
+        "missing-url",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "iconUrl": "missing.png",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Unable to download all specified images."
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "button-and-url",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "button-no-data",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "icon-and-url",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "icon-no-data-and-url",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "image-and-url",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "mask-and-url",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "mask-no-data",
+            false
+          ],
+          "event": "notifications.onClosed"
+        },
+        {
+          "args": [
+            "mask-no-data-and-url",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "button-and-url": true,
+        "button-no-data": true,
+        "icon-and-url": true,
+        "icon-no-data-and-url": true,
+        "image-and-url": true,
+        "mask-and-url": true,
+        "mask-no-data": true,
+        "mask-no-data-and-url": true
+      }
+    },
+    {
+      "args": [
+        "imagedata",
+        {
+          "iconBitmap": {
+            "data": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 0,
+              "6": 0,
+              "7": 0,
+              "8": 0,
+              "9": 0,
+              "10": 0,
+              "11": 0,
+              "12": 0,
+              "13": 0,
+              "14": 0,
+              "15": 0
+            }
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'iconBitmap': Missing required property 'height'.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "array",
+        {
+          "iconBitmap": {
+            "data": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "height": 1,
+            "width": 1
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'iconBitmap': Error at property 'data': Invalid type: expected binary, found array.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "no-width",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 1
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'iconBitmap': Missing required property 'width'.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "fraction",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 1,
+            "width": 1.5
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'iconBitmap': Error at property 'width': Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "string",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 1,
+            "width": "1"
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'iconBitmap': Error at property 'width': Invalid type: expected integer, found string.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "extra",
+        {
+          "iconBitmap": {
+            "colorSpace": "srgb",
+            "data": {},
+            "height": 1,
+            "width": 1
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'iconBitmap': Unexpected property: 'colorSpace'.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "image-array",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "imageBitmap": {
+            "data": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "height": 1,
+            "width": 1
+          },
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "image"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'imageBitmap': Error at property 'data': Invalid type: expected binary, found array.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "mask-no-height",
+        {
+          "appIconMaskBitmap": {
+            "width": 1
+          },
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'appIconMaskBitmap': Missing required property 'height'.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "button-string",
+        {
+          "buttons": [
+            {
+              "iconBitmap": "icon.png",
+              "title": "b"
+            }
+          ],
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "error": "Error in invocation of notifications.create(optional string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'buttons': Error at index 0: Error at property 'iconBitmap': Invalid type: expected notifications.NotificationBitmap, found string.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {}
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+          "message": "m",
+          "title": "Bitmaps",
+          "type": "basic"
+        }
+      ],
+      "call": "notifications.create",
+      "result": "n"
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconBitmap": {
+            "data": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0
+            },
+            "height": 1,
+            "width": 1
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "imageBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "imageBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "type": "image"
+        }
+      ],
+      "call": "notifications.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "appIconMaskBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "buttons": [
+            {
+              "iconBitmap": {
+                "data": {},
+                "height": 2,
+                "width": 2
+              },
+              "title": "b"
+            }
+          ]
+        }
+      ],
+      "call": "notifications.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "title": "still"
+        }
+      ],
+      "call": "notifications.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconBitmap": {
+            "height": 1,
+            "width": 1
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "imageBitmap": {
+            "height": 1,
+            "width": 1
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "imageBitmap": {
+            "height": 1,
+            "width": 1
+          },
+          "type": "image"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "appIconMaskBitmap": {
+            "height": 1,
+            "width": 1
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "buttons": [
+            {
+              "iconBitmap": {
+                "height": 1,
+                "width": 1
+              },
+              "title": "b"
+            }
+          ]
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          },
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconBitmap": {
+            "height": 1,
+            "width": 1
+          },
+          "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "buttons": [
+            {
+              "iconBitmap": {
+                "height": 1,
+                "width": 1
+              },
+              "iconUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+              "title": "b"
+            }
+          ]
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "iconBitmap": {
+            "data": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "height": 1,
+            "width": 1
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "error": "Error in invocation of notifications.update(string notificationId, notifications.NotificationOptions options, optional function callback): Error at parameter 'options': Error at property 'iconBitmap': Error at property 'data': Invalid type: expected binary, found array.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "n",
+        {
+          "title": "still here"
+        }
+      ],
+      "call": "notifications.update",
+      "result": true
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "missing",
+        {
+          "iconBitmap": {
+            "data": {},
+            "height": 2,
+            "width": 2
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "result": {
+        "n": true
+      }
+    },
+    {
+      "args": [
+        "missing",
+        {
+          "iconBitmap": {
+            "height": 1,
+            "width": 1
+          }
+        }
+      ],
+      "call": "notifications.update",
+      "result": false
+    },
+    {
+      "args": [],
+      "call": "notifications.getAll",
+      "events": [
+        {
+          "args": [
+            "n",
+            false
+          ],
+          "event": "notifications.onClosed"
+        }
+      ],
+      "result": {
+        "n": true
+      }
+    }
+  ]
+}
