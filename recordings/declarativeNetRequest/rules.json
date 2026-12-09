@@ -1,6 +1,6 @@
 {
   "case": "declarativeNetRequest/rules",
-  "chrome": "158.0.8127.91",
+  "chrome": "160.0.8195.19",
   "trace": [
     {
       "args": [
@@ -730,6 +730,7 @@
               "documentLifecycle": "active",
               "frameId": 0,
               "frameType": "outermost_frame",
+              "initiator": "chrome-extension://$ext1",
               "method": "GET",
               "parentFrameId": -1,
               "requestId": "$req1",
@@ -748,6 +749,7 @@
               "frameId": 0,
               "frameType": "outermost_frame",
               "fromCache": false,
+              "initiator": "chrome-extension://$ext1",
               "method": "GET",
               "parentFrameId": -1,
               "redirectUrl": "http://target.test/landing",
@@ -768,6 +770,7 @@
               "documentLifecycle": "active",
               "frameId": 0,
               "frameType": "outermost_frame",
+              "initiator": "chrome-extension://$ext1",
               "method": "GET",
               "parentFrameId": -1,
               "requestId": "$req1",

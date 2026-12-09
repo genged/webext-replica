@@ -1,6 +1,6 @@
 {
   "case": "runtime/namespaces-page",
-  "chrome": "158.0.8127.91",
+  "chrome": "160.0.8195.19",
   "trace": [
     {
       "note": "page surface",
@@ -382,6 +382,7 @@
             "getURL",
             "getVersion",
             "id",
+            "markListenerRegistrationComplete",
             "onBrowserUpdateAvailable",
             "onConnect",
             "onConnectExternal",

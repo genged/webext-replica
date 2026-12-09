@@ -1,5 +1,5 @@
 {
- "source": "Chrome 158.0.8127.91 (compiled API schemas)",
+ "source": "Chrome 160.0.8195.19 (compiled API schemas)",
  "schema": [
   {
    "namespace": "webRequest",
@@ -172,6 +172,12 @@
       },
       {
        "name": "extraHeaders"
+      },
+      {
+       "name": "securityInfo"
+      },
+      {
+       "name": "securityInfoRawDer"
       }
      ]
     },
@@ -305,6 +311,14 @@
          }
         }
        }
+      },
+      "cipherSuite": {
+       "type": "string",
+       "optional": true
+      },
+      "protocolVersion": {
+       "type": "string",
+       "optional": true
       },
       "state": {
        "type": "string"
@@ -1036,6 +1050,10 @@
         },
         "statusLine": {
          "type": "string"
+        },
+        "securityInfo": {
+         "$ref": "SecurityInfo",
+         "optional": true
         }
        }
       }
