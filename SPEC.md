@@ -10,7 +10,7 @@ the status the fake checks at runtime.
 | **unverified** | Implemented from Chrome's docs or by analogy, but no recording covers it yet. | Throws `UnverifiedError` unless allowed with `allowUnverified`. |
 | **unsupported** | Not implemented. The function or event still exists, so feature detection behaves as in Chrome. | Throws `UnsupportedError` unless allowed. Even if allowed, unsupported functions still throw and unsupported events never fire. |
 
-Verified against **Chrome for Testing 158.0.8127.91** (see `recordings/chrome-version.json`).
+Verified against **Chrome for Testing 159.0.8154.59** (see `recordings/chrome-version.json`).
 
 ## How evidence is produced
 
@@ -40,7 +40,7 @@ anything, unless `allowUnverified` allows it. The error names each option and th
 copy:
 
 ```
-chrome.windows.create is verified in webext-replica (Chrome 158.0.8127.91), but not with this option: state=maximized
+chrome.windows.create is verified in webext-replica (Chrome 159.0.8154.59), but not with this option: state=maximized
   No recording shows what Chrome does with it, so the replica's answer may be wrong. See https://github.com/genged/webext-replica/blob/main/untested-options.json
   Allow with: replica({ allowUnverified: ['windows.create:state=maximized'] })
 ```

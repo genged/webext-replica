@@ -1,6 +1,6 @@
 {
   "case": "tabGroups/query-shared",
-  "chrome": "158.0.8127.91",
+  "chrome": "159.0.8154.59",
   "trace": [
     {
       "args": [
@@ -35,7 +35,7 @@
       "call": "tabGroups.update",
       "result": {
         "collapsed": true,
-        "color": "grey",
+        "color": "blue",
         "id": "$group1",
         "shared": false,
         "title": "one",
@@ -70,7 +70,7 @@
       "result": [
         {
           "collapsed": true,
-          "color": "grey",
+          "color": "blue",
           "id": "$group1",
           "shared": false,
           "title": "one",
@@ -106,7 +106,7 @@
       "result": [
         {
           "collapsed": true,
-          "color": "grey",
+          "color": "blue",
           "id": "$group1",
           "shared": false,
           "title": "one",
@@ -142,7 +142,7 @@
       "result": [
         {
           "collapsed": true,
-          "color": "grey",
+          "color": "blue",
           "id": "$group1",
           "shared": false,
           "title": "one",
@@ -193,16 +193,7 @@
         }
       ],
       "call": "tabGroups.query",
-      "result": [
-        {
-          "collapsed": true,
-          "color": "grey",
-          "id": "$group1",
-          "shared": false,
-          "title": "one",
-          "windowId": "$win1"
-        }
-      ]
+      "result": []
     },
     {
       "args": [

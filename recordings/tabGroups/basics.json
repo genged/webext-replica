@@ -1,6 +1,6 @@
 {
   "case": "tabGroups/basics",
-  "chrome": "158.0.8127.91",
+  "chrome": "159.0.8154.59",
   "trace": [
     {
       "args": [
@@ -79,7 +79,7 @@
           "args": [
             {
               "collapsed": false,
-              "color": "grey",
+              "color": "blue",
               "id": "$group1",
               "shared": false,
               "title": "",
@@ -92,7 +92,7 @@
           "args": [
             {
               "collapsed": false,
-              "color": "grey",
+              "color": "blue",
               "id": "$group1",
               "shared": false,
               "title": "",
@@ -242,7 +242,7 @@
       "call": "tabGroups.get",
       "result": {
         "collapsed": false,
-        "color": "grey",
+        "color": "blue",
         "id": "$group1",
         "shared": false,
         "title": "",
@@ -407,7 +407,7 @@
           "args": [
             {
               "collapsed": false,
-              "color": "grey",
+              "color": "purple",
               "id": "$group2",
               "shared": false,
               "title": "",
@@ -420,7 +420,7 @@
           "args": [
             {
               "collapsed": false,
-              "color": "grey",
+              "color": "purple",
               "id": "$group2",
               "shared": false,
               "title": "",
@@ -456,7 +456,7 @@
           "args": [
             {
               "collapsed": false,
-              "color": "grey",
+              "color": "purple",
               "id": "$group2",
               "shared": false,
               "title": "",
@@ -468,7 +468,7 @@
       ],
       "result": {
         "collapsed": false,
-        "color": "grey",
+        "color": "purple",
         "id": "$group2",
         "shared": false,
         "title": "",
@@ -678,7 +678,7 @@
           "args": [
             {
               "collapsed": false,
-              "color": "grey",
+              "color": "purple",
               "id": "$group2",
               "shared": false,
               "title": "",
