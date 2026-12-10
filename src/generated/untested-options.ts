@@ -274,24 +274,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "tabs.goForward": [
     "tabId"
   ],
-  "tabs.query": [
-    "queryInfo.audible",
-    "queryInfo.autoDiscardable",
-    "queryInfo.discarded",
-    "queryInfo.frozen",
-    "queryInfo.groupId",
-    "queryInfo.muted",
-    "queryInfo.splitViewId",
-    "queryInfo.status=loading",
-    "queryInfo.status=unloaded",
-    "queryInfo.windowType",
-    "queryInfo.windowType=app",
-    "queryInfo.windowType=custom-tab",
-    "queryInfo.windowType=devtools",
-    "queryInfo.windowType=normal",
-    "queryInfo.windowType=panel",
-    "queryInfo.windowType=popup"
-  ],
   "tabs.sendMessage": [
     "options.documentId"
   ],

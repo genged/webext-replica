@@ -865,6 +865,13 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       const tabs = tabIds.map((id) => strip.tab(id));
       const id = b.id();
       for (const t of tabs) t.splitViewId = id;
+      // tabs/query-state: a split view holding the active tab is selected as a whole, so its
+      // other tab becomes highlighted (as with tabs.create({ splitWithTabId })).
+      const w = b.windows.get(tabs[0].windowId)!;
+      if (tabs.some((t) => t.id === w.activeTabId)) {
+        for (const t of tabs) t.highlighted = true;
+        strip.highlighted(w);
+      }
       return id;
     }),
     unsplit: b.apiOr('tabs', 'unsplit', (splitViewId: number) => {

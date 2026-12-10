@@ -1,0 +1,225 @@
+{
+  "case": "tabs/query-window-type",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "windowId": "$win1",
+          "windowType": "normal"
+        }
+      ],
+      "call": "tabs.query",
+      "result": [
+        {
+          "active": true,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": true,
+          "id": "$tab1",
+          "incognito": false,
+          "index": 0,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": true,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "normal.test",
+          "url": "http://normal.test/",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2",
+          "windowType": "normal"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "note": "normal",
+      "value": {
+        "normal": 1,
+        "popup": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1",
+          "windowType": "popup"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2",
+          "windowType": "popup"
+        }
+      ],
+      "call": "tabs.query",
+      "result": [
+        {
+          "active": true,
+          "audible": false,
+          "autoDiscardable": true,
+          "discarded": false,
+          "frozen": false,
+          "groupId": -1,
+          "highlighted": true,
+          "id": "$tab2",
+          "incognito": false,
+          "index": 0,
+          "mutedInfo": {
+            "muted": false
+          },
+          "pinned": false,
+          "selected": true,
+          "splitViewId": -1,
+          "status": "complete",
+          "title": "popup.test",
+          "url": "http://popup.test/",
+          "windowId": "$win2"
+        }
+      ]
+    },
+    {
+      "note": "popup",
+      "value": {
+        "normal": 0,
+        "popup": 1
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1",
+          "windowType": "panel"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2",
+          "windowType": "panel"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "note": "panel",
+      "value": {
+        "normal": 0,
+        "popup": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1",
+          "windowType": "app"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2",
+          "windowType": "app"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "note": "app",
+      "value": {
+        "normal": 0,
+        "popup": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1",
+          "windowType": "devtools"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2",
+          "windowType": "devtools"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "note": "devtools",
+      "value": {
+        "normal": 0,
+        "popup": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1",
+          "windowType": "custom-tab"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2",
+          "windowType": "custom-tab"
+        }
+      ],
+      "call": "tabs.query",
+      "result": []
+    },
+    {
+      "note": "custom-tab",
+      "value": {
+        "normal": 0,
+        "popup": 0
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1",
+          "windowType": "bogus"
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'windowType': Value must be one of app, custom-tab, devtools, normal, panel, popup.",
+      "sync": true
+    }
+  ]
+}
