@@ -198,7 +198,8 @@ Chrome behaviors that are easy to get wrong, each backed by a named case:
   `tabs.onMoved`: the group is removed (`onRemoved`) and made again with the same ID, title
   and color (`onCreated`, `onUpdated`). Its tabs are detached last to first, each first
   reported with `groupId: -1` in a tab of no window (`index: -1`), then attached first to
-  last. A tab that was active in the old window is active in the new one. A popup window
+  last. The tab of no window is `active` and, since Chrome 160, `highlighted`. A tab that
+  was active in the old window is active in the new one. A popup window
   fails with `Tabs can only be moved to and from normal windows.`, and a move to where the
   group already is fires nothing (`tabGroups/move-window`).
 - `tabs.group` makes a new group in the current window unless `createProperties.windowId`
@@ -518,6 +519,15 @@ same top-level worker script (`harness/worker-script.ts`).
 - A `regexSubstitution` replaces only the text that matched, and one that gives an invalid
   URL doesn't redirect. A redirect back to where the request has been ends it with
   `net::ERR_ABORTED` (`declarativeNetRequest/redirects`).
+
+**webRequest**
+- A page load the extension started has its origin as `initiator`, in webRequest events and
+  `onRuleMatchedDebug`: `tabs.update` with a `url`, and, since Chrome 160, the first load of
+  a tab opened with `tabs.create` (`webRequest/events`, `declarativeNetRequest/feedback`,
+  `declarativeNetRequest/rules`).
+- Since Chrome 160 `onErrorOccurred` reports `ip` when the server was reached
+  (`net::ERR_EMPTY_RESPONSE`, `webRequest/events`), but not for a request that a rule
+  blocked or a redirect loop ended (`declarativeNetRequest/redirects`).
 
 **Argument validation** uses Chromium's own schemas (vendored in `schemas/`, compiled into
 `src/generated/schemas.ts`). Messages match Chrome's bindings, including enum lists sorted

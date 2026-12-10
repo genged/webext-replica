@@ -71,6 +71,8 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
    * here, not moved (no tabGroups.onMoved, no tabs.onMoved). Its tabs leave last to first,
    * each reported out of its group in a tab that is in no window (index -1), and arrive
    * first to last. If one was its window's active tab, it is the new window's active tab.
+   * The tab in no window is active and selected; since Chrome 160 also highlighted
+   * (tabGroups/move-window).
    */
   const moveToWindow = (g: GroupState, src: WindowState, target: WindowState, order: TabState[], index: number) => {
     if (target.type !== 'normal') throw new Error('Tabs can only be moved to and from normal windows.');
@@ -82,7 +84,7 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
     for (const t of [...order].reverse()) {
       const wasActive = strip.detach(t, () => {
         t.groupId = -1;
-        b.event('tabs.onUpdated').dispatch(t.id, { groupId: -1 }, { ...strip.toTab(t), active: true, selected: true, highlighted: false, index: -1 });
+        b.event('tabs.onUpdated').dispatch(t.id, { groupId: -1 }, { ...strip.toTab(t), active: true, selected: true, highlighted: true, index: -1 });
       });
       if (wasActive) active = t;
     }

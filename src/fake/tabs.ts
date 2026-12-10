@@ -205,7 +205,7 @@ export class TabStrip {
   }
 
   /** Begin loading `url` in a tab; the load commits and completes on later browser tasks. */
-  navigate(t: TabState, url: string, kind: 'create' | 'navigate' | 'reload' | 'history' = 'navigate', opts: { user?: boolean } = {}) {
+  navigate(t: TabState, url: string, kind: 'create' | 'navigate' | 'reload' | 'history' = 'navigate', opts: { user?: boolean; tabsCreate?: boolean } = {}) {
     // Session history: a new navigation drops forward entries; reload and back/forward don't add one.
     if (kind === 'create' || kind === 'navigate') {
       const h = (t.history ??= { entries: [], index: -1 });
@@ -214,7 +214,9 @@ export class TabStrip {
       h.index = h.entries.length - 1;
     }
     // webRequest/events: a navigation the extension started (tabs.update) has it as initiator.
-    const initiator = kind === 'navigate' && !opts.user ? `chrome-extension://${this.b.extensionId}` : undefined;
+    // Since Chrome 160 so does the first load of a tab it opened with tabs.create
+    // (webRequest/events, declarativeNetRequest/feedback, declarativeNetRequest/rules).
+    const initiator = (kind === 'navigate' && !opts.user) || (kind === 'create' && opts.tabsCreate) ? `chrome-extension://${this.b.extensionId}` : undefined;
     if (kind === 'history') kind = 'navigate';
     if (kind === 'create') {
       t.url = '';
@@ -661,7 +663,7 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       const index = strip.clampIndex(w, draft, p.index ?? (partner ? at + 1 : -1), true);
       if (partner && index !== at && index !== at + 1) throw new Error('Cannot create split view with non-adjacent tabs.');
       const t = strip.newTab(w, index, { pinned, openerTabId: p.openerTabId });
-      strip.navigate(t, url, 'create');
+      strip.navigate(t, url, 'create', { tabsCreate: true });
       const active = p.active ?? (p as any).selected ?? true;
       const split = () => {
         if (!partner) return;
