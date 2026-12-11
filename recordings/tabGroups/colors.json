@@ -1,0 +1,440 @@
+{
+  "case": "tabGroups/colors",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab1"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group1"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab2"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group2"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab3"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group3"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab4"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group4"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab5"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group5"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab6"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group6"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab7"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group7"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab8"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group8"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab9"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group9"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab10"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group10"
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": false,
+          "color": "blue",
+          "id": "$group1",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "purple",
+          "id": "$group2",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "pink",
+          "id": "$group3",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "red",
+          "id": "$group4",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "orange",
+          "id": "$group5",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "yellow",
+          "id": "$group6",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "green",
+          "id": "$group7",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "cyan",
+          "id": "$group8",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "grey",
+          "id": "$group9",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "blue",
+          "id": "$group10",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$tab3"
+      ],
+      "call": "tabs.ungroup",
+      "result": null
+    },
+    {
+      "args": [
+        "$group5",
+        {
+          "color": "blue"
+        }
+      ],
+      "call": "tabGroups.update",
+      "result": {
+        "collapsed": false,
+        "color": "blue",
+        "id": "$group5",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab11"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group11"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab12"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group12"
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": false,
+          "color": "blue",
+          "id": "$group1",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "purple",
+          "id": "$group2",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "red",
+          "id": "$group4",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "blue",
+          "id": "$group5",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "yellow",
+          "id": "$group6",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "green",
+          "id": "$group7",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "cyan",
+          "id": "$group8",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "grey",
+          "id": "$group9",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "blue",
+          "id": "$group10",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "pink",
+          "id": "$group11",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "orange",
+          "id": "$group12",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win2"
+          },
+          "tabIds": [
+            "$tab13"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group13"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win2"
+          },
+          "tabIds": [
+            "$tab14"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group14"
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": false,
+          "color": "blue",
+          "id": "$group13",
+          "shared": false,
+          "title": "",
+          "windowId": "$win2"
+        },
+        {
+          "collapsed": false,
+          "color": "purple",
+          "id": "$group14",
+          "shared": false,
+          "title": "",
+          "windowId": "$win2"
+        }
+      ]
+    }
+  ]
+}

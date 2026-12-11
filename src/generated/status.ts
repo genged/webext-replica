@@ -2232,6 +2232,10 @@ export const behaviors = {
       "runtime/misc"
     ]
   },
+  "runtime.markListenerRegistrationComplete": {
+    "status": "unsupported",
+    "cases": []
+  },
   "runtime.onBrowserUpdateAvailable": {
     "status": "unsupported",
     "cases": []
@@ -2830,6 +2834,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "tabGroups/basics",
+      "tabGroups/colors",
       "tabGroups/move-window",
       "tabGroups/query-shared",
       "tabs/group-window"
@@ -2839,6 +2844,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "tabGroups/basics",
+      "tabGroups/colors",
       "tabGroups/move-window",
       "tabGroups/query-shared"
     ]
@@ -2988,6 +2994,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "tabGroups/basics",
+      "tabGroups/colors",
       "tabGroups/move-window",
       "tabGroups/query-shared",
       "tabs/group-window"
@@ -3371,7 +3378,8 @@ export const behaviors = {
   "tabs.ungroup": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/colors"
     ]
   },
   "tabs.unsplit": {

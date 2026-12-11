@@ -1,7 +1,7 @@
 /**
  * Tab groups: tabs.group / tabs.ungroup and chrome.tabGroups. Verified by cases/tabGroups/basics.
  *
- *  - a new group takes the first color no other group in its window uses (grey first)
+ *  - a new group takes the first color no other group in its window uses, in COLORS order
  *  - grouping moves the tabs next to each other, after the first one; the events come
  *    after the change, in this order: tabs.onUpdated {groupId} for each tab,
  *    tabGroups.onCreated, tabGroups.onUpdated, then tabs.onMoved for the tabs that moved
@@ -11,7 +11,12 @@
 import type { Browser, TabState, WindowState } from './browser.js';
 import type { TabStrip } from './tabs.js';
 
-export const COLORS = ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange'];
+/**
+ * The order a new group's color is picked in: the first one no other group in the window
+ * uses, or the first when all are in use. Since Chrome 159 it starts with blue
+ * (tabGroups/colors, tabGroups/basics, tabs/group-window); before, grey first.
+ */
+export const COLORS = ['blue', 'purple', 'pink', 'red', 'orange', 'yellow', 'green', 'cyan', 'grey'];
 
 export interface GroupState {
   id: number;
