@@ -52,11 +52,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "contextMenus.update": [
     "updateProperties.contexts[]=launcher"
   ],
-  "cookies.getAll": [
-    "details.path",
-    "details.secure",
-    "details.session"
-  ],
   "cookies.getPartitionKey": [
     "details.documentId"
   ],

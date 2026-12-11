@@ -1,0 +1,729 @@
+{
+  "case": "cookies/get-all-filters",
+  "chrome": "158.0.8127.91",
+  "trace": [
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": "/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "root",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "kept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "2"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sec",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "5"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "secKept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": false,
+          "storeId": "0",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": "/deep"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "deep",
+          "path": "/deep",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": "/deep/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "slash",
+          "path": "/deep/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": "/dee"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": "/deep/page"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": "deep"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": ""
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": "/nope"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "path": "/deep",
+          "url": "http://filter.test/deep/x"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "deep",
+          "path": "/deep",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "path": "/deep",
+          "url": "http://filter.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "secure": true
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sec",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "5"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "secKept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": false,
+          "storeId": "0",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "secure": true,
+          "url": "http://filter.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "secure": true,
+          "url": "https://filter.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sec",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "5"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "secKept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": false,
+          "storeId": "0",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "secure": false
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "slash",
+          "path": "/deep/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "4"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "deep",
+          "path": "/deep",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "3"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "root",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "kept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "secure": false,
+          "url": "http://filter.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "root",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "kept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "secure": false,
+          "url": "https://filter.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "root",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "kept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "session": true
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "slash",
+          "path": "/deep/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "4"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "deep",
+          "path": "/deep",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "3"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "root",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sec",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "session": false
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "kept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "2"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "secKept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": false,
+          "storeId": "0",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "secure": true,
+          "session": false
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "secKept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": false,
+          "storeId": "0",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "path": "/",
+          "session": true
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "root",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sec",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "kept",
+          "session": false
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "kept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "domain": "filter.test",
+          "secure": true,
+          "session": true
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sec",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "path": 1
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Error in invocation of cookies.getAll(object details, optional function callback): Error at parameter 'details': Error at property 'path': Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "secure": "yes"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Error in invocation of cookies.getAll(object details, optional function callback): Error at parameter 'details': Error at property 'secure': Invalid type: expected boolean, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "session": 1
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Error in invocation of cookies.getAll(object details, optional function callback): Error at parameter 'details': Error at property 'session': Invalid type: expected boolean, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "secure": null
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "slash",
+          "path": "/deep/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "4"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "deep",
+          "path": "/deep",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "3"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "root",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "kept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": false,
+          "storeId": "0",
+          "value": "2"
+        },
+        {
+          "domain": "filter.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "sec",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "5"
+        },
+        {
+          "domain": "filter.test",
+          "expirationDate": "$time",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "secKept",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": false,
+          "storeId": "0",
+          "value": "6"
+        }
+      ]
+    }
+  ]
+}
