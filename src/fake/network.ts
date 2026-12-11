@@ -252,7 +252,10 @@ export function pageRequest(b: Browser, t: TabState, url: string, initiator: str
   fire('onSendHeaders');
   const failure = failingHostError(b, url);
   if (failure) {
-    fire('onErrorOccurred', { error: failure, fromCache: false });
+    // webRequest/events: since Chrome 159 a request that reached the server and failed
+    // (net::ERR_EMPTY_RESPONSE) reports its ip; blocked and aborted ones still don't
+    // (declarativeNetRequest/redirects).
+    fire('onErrorOccurred', { error: failure, fromCache: false, ip: '127.0.0.1' });
     return { url, error: failure };
   }
   const host = (() => {

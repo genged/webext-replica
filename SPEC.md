@@ -206,6 +206,10 @@ Chrome behaviors that are easy to get wrong, each backed by a named case:
   fails with `Grouping is not supported by tabs in this window.` `tabGroups.query` lists the
   groups of the most recently focused window first (`tabs/group-window`). No group is ever
   `shared` here, so `tabGroups.query({ shared: true })` is empty (`tabGroups/query-shared`).
+- A new group takes the first color that no other group in its window uses, in the order
+  blue, purple, pink, red, orange, yellow, green, cyan, grey, and blue when all are in use.
+  A color given up by `tabGroups.update` or by a removed group is free again. Before
+  Chrome 159 the order began with grey (`tabGroups/colors`).
 
 **Storage**
 - `onChanged` doesn't fire when a value is set to a deep-equal value, or for removing a
@@ -518,6 +522,11 @@ same top-level worker script (`harness/worker-script.ts`).
 - A `regexSubstitution` replaces only the text that matched, and one that gives an invalid
   URL doesn't redirect. A redirect back to where the request has been ends it with
   `net::ERR_ABORTED` (`declarativeNetRequest/redirects`).
+
+**webRequest**
+- Since Chrome 159 `onErrorOccurred` reports `ip` when the server was reached
+  (`net::ERR_EMPTY_RESPONSE`, `webRequest/events`), but not for a request that a rule
+  blocked or a redirect loop ended (`declarativeNetRequest/redirects`).
 
 **Argument validation** uses Chromium's own schemas (vendored in `schemas/`, compiled into
 `src/generated/schemas.ts`). Messages match Chrome's bindings, including enum lists sorted
@@ -1207,7 +1216,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### runtime
 
-29 verified · 0 unverified · 8 unsupported
+29 verified · 0 unverified · 9 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -1220,6 +1229,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
 | `runtime.getURL` | verified | notifications/image-urls, runtime/manifest, tabs/validation |  |
 | `runtime.getVersion` | verified | runtime/misc |  |
+| `runtime.markListenerRegistrationComplete` | unsupported | — | New in Chrome 159 (`runtime/namespaces`): present, not modeled. |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — | Deprecated; fires when a Chrome update is pending. |
 | `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.onConnectExternal` | verified | runtime/external |  |
@@ -1342,8 +1352,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabGroups.onMoved` | verified | tabGroups/basics |  |
 | `tabGroups.onRemoved` | verified | tabGroups/basics, tabGroups/move-window |  |
 | `tabGroups.onUpdated` | verified | tabGroups/basics, tabGroups/move-window, tabs/group-window |  |
-| `tabGroups.query` | verified | tabGroups/basics, tabGroups/move-window, tabGroups/query-shared, tabs/group-window |  |
-| `tabGroups.update` | verified | tabGroups/basics, tabGroups/move-window, tabGroups/query-shared |  |
+| `tabGroups.query` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared, tabs/group-window |  |
+| `tabGroups.update` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared |  |
 
 ### tabs
 
@@ -1364,7 +1374,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.getZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.goBack` | verified | tabs/discard-history-zoom |  |
 | `tabs.goForward` | verified | tabs/discard-history-zoom |  |
-| `tabs.group` | verified | tabGroups/basics, tabGroups/move-window, tabGroups/query-shared, tabs/group-window |  |
+| `tabs.group` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared, tabs/group-window |  |
 | `tabs.highlight` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-6, tabs/highlight, tabs/highlight-update, tabs/validation |  |
 | `tabs.move` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-errors, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/pin-events, tabs/update-pinned, tabs/validation |  |
 | `tabs.onActivated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/move-window, tabs/create, tabs/create-events, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active, windows/create-incognito |  |
@@ -1383,7 +1393,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/registered |  |
 | `tabs.setZoom` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
-| `tabs.ungroup` | verified | tabGroups/basics |  |
+| `tabs.ungroup` | verified | tabGroups/basics, tabGroups/colors |  |
 | `tabs.unsplit` | verified | tabs/split |  |
 | `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabGroups/move-window, tabs/create-split-with, tabs/discard-history-zoom, tabs/get-errors, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-pinned, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events |  |
 
