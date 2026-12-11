@@ -153,6 +153,8 @@ export function createCookiesApi(b: Browser) {
           return cd === dom || cd.endsWith('.' + dom);
         });
       }
+      // cookies/get-all-filters: path matches exactly ('/deep' is not '/deep/', '' matches nothing), and
+      // url still applies on top of it. secure and session match the cookie's own flags; null is no filter.
       if (d.path !== undefined) list = list.filter((c) => c.path === d.path);
       if (d.secure !== undefined) list = list.filter((c) => c.secure === d.secure);
       if (d.session !== undefined) list = list.filter((c) => c.session === d.session);

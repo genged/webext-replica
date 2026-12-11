@@ -906,6 +906,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "cookies/basics",
+      "cookies/get-all-filters",
       "cookies/partitioned",
       "cookies/store-id"
     ]

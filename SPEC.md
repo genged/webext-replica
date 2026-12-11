@@ -917,7 +917,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `cookies.get` | verified | cookies/basics, cookies/partitioned, cookies/store-id |  |
-| `cookies.getAll` | verified | cookies/basics, cookies/partitioned, cookies/store-id |  |
+| `cookies.getAll` | verified | cookies/basics, cookies/get-all-filters, cookies/partitioned, cookies/store-id |  |
 | `cookies.getAllCookieStores` | verified | cookies/basics, cookies/store-id |  |
 | `cookies.getPartitionKey` | verified | cookies/partition-key, cookies/public-suffix | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
 | `cookies.onChanged` | verified | browsingData/basics, cookies/basics, cookies/partitioned, cookies/store-id |  |

@@ -50,11 +50,6 @@
   "contextMenus.update": [
     "updateProperties.contexts[]=launcher"
   ],
-  "cookies.getAll": [
-    "details.path",
-    "details.secure",
-    "details.session"
-  ],
   "cookies.getPartitionKey": [
     "details.documentId"
   ],
