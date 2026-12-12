@@ -1,6 +1,7 @@
 /**
  * chrome.scripting, measured by cases/scripting/execute, scripting/targets,
- * scripting/inject-immediately and scripting/registered.
+ * scripting/inject-immediately, scripting/registered, scripting/register-options,
+ * scripting/register-injects and scripting/update-validates.
  * An injected function runs in the tab's content-script context (so its chrome calls come
  * from the tab); `files` run the content script loader registered for that path.
  */
@@ -8,6 +9,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Browser, TabState } from './browser.js';
 import type { ContentDoc, RegisteredScript } from './content.js';
+import { canonicalPattern } from './match-pattern.js';
 
 export interface InjectionTarget {
   tabId: number;
@@ -93,9 +95,52 @@ export function createScriptingApi(b: Browser) {
     runAt: r.runAt ?? 'document_idle',
     world: r.world ?? 'ISOLATED',
   });
-  const validateScript = (s: RegisteredScript) => {
-    if (s.id.startsWith('_')) throw new Error(`Script's ID '${s.id}' must not start with '_'`);
+  /**
+   * scripting/register-options, scripting/update-validates: the whole list's IDs are checked
+   * first, then each script (normalizeScript), then that every file is there (checkScriptFiles).
+   * Nothing changes unless all of it passes.
+   */
+  const checkIds = (scripts: RegisteredScript[], checkId: (id: string) => void) => {
+    const ids = new Set<string>();
+    for (const { id } of scripts) {
+      if (!id) throw new Error("Script's ID must not be empty");
+      if (id.startsWith('_')) throw new Error(`Script's ID '${id}' must not start with '_'`);
+      if (ids.has(id)) throw new Error(`Duplicate script ID '${id}'`);
+      checkId(id);
+      ids.add(id);
+    }
+  };
+  /** The script as the registry keeps it: patterns rewritten, sorted and without duplicates, empty lists dropped. */
+  const normalizeScript = (s: RegisteredScript): RegisteredScript => {
+    if (!s.matches) throw new Error(`Script with ID '${s.id}' must specify 'matches'.`);
     if (!s.js?.length && !s.css?.length) throw new Error(`Script with ID '${s.id}' must specify at least one js or css file.`);
+    if (!s.matches.length) throw new Error(`Script with ID '${s.id}' must specify at least one match.`);
+    const patterns = (key: string, list: string[]) => {
+      const parsed = list.map((p, i) => {
+        try {
+          return canonicalPattern(p);
+        } catch (e) {
+          throw new Error(`Script with ID '${s.id}' has invalid value for ${key}[${i}]: ${(e as Error).message}`);
+        }
+      });
+      return [...new Set(parsed)].sort();
+    };
+    const matches = patterns('matches', s.matches);
+    const excludeMatches = patterns('exclude_matches', s.excludeMatches ?? []);
+    if (s.matchOriginAsFallback && matches.some((p) => p !== '<all_urls>' && !/^[^/]*\/\/[^/]*\/\*$/.test(p))) {
+      throw new Error("The path component for scripts with 'match_origin_as_fallback' must be '*'.");
+    }
+    // scripting/register-options: one leading slash is dropped; a path that climbs ('..'), has a
+    // query or still starts with a slash is accepted and comes back empty.
+    const files = (list?: string[]) =>
+      list?.length ? list.map((f) => f.replace(/^\//, '')).map((f) => (f.startsWith('/') || f.includes('?') || f.split('/').includes('..') ? '' : f)) : undefined;
+    return { ...s, matches, excludeMatches: excludeMatches.length ? excludeMatches : undefined, js: files(s.js), css: files(s.css) };
+  };
+  const checkScriptFiles = (scripts: RegisteredScript[]) => {
+    for (const s of scripts) {
+      for (const f of s.js ?? []) if (f && !extensionFileExists(b, f)) throw new Error(`Could not load javascript '${f}' for script.`);
+      for (const f of s.css ?? []) if (f && !extensionFileExists(b, f)) throw new Error(`Could not load css '${f}' for script.`);
+    }
   };
 
   return {
@@ -147,28 +192,29 @@ export function createScriptingApi(b: Browser) {
       return undefined;
     }),
     registerContentScripts: b.api('scripting', 'registerContentScripts', (scripts: RegisteredScript[]) => {
-      const ids = new Set<string>();
-      for (const s of scripts) {
-        if (reg.has(s.id) || ids.has(s.id)) throw new Error(`Duplicate script ID '${s.id}'`);
-        ids.add(s.id);
-        validateScript(s);
-        for (const f of [...(s.js ?? []), ...(s.css ?? [])]) checkFiles([f]);
-      }
-      for (const s of scripts) reg.set(s.id, structuredClone(s));
+      checkIds(scripts, (id) => {
+        if (reg.has(id)) throw new Error(`Duplicate script ID '${id}'`);
+      });
+      const next = scripts.map(normalizeScript);
+      checkScriptFiles(next);
+      for (const s of next) reg.set(s.id, structuredClone(s));
       return undefined;
     }),
     getRegisteredContentScripts: b.api('scripting', 'getRegisteredContentScripts', (filter: { ids?: string[] } = {}) =>
       [...reg.values()].filter((r) => !filter?.ids || filter.ids.includes(r.id)).map(publicView),
     ),
     updateContentScripts: b.api('scripting', 'updateContentScripts', (scripts: RegisteredScript[]) => {
-      for (const s of scripts) if (!reg.has(s.id)) throw new Error(`Nonexistent script ID '${s.id}'`);
-      const next = scripts.map((s) => {
-        // scripting/registered: an update that doesn't mention persistAcrossSessions turns it off.
-        const merged = { ...reg.get(s.id)!, ...structuredClone(s), persistAcrossSessions: s.persistAcrossSessions ?? false };
-        validateScript(merged);
-        return merged;
+      checkIds(scripts, (id) => {
+        if (!reg.has(id)) throw new Error(`Script with ID '${id}' does not exist or is not fully registered`);
       });
-      for (const s of next) reg.set(s.id, s);
+      // scripting/registered: an update that doesn't mention persistAcrossSessions turns it off.
+      const next = scripts.map((s) => normalizeScript({ ...reg.get(s.id)!, ...structuredClone(s), persistAcrossSessions: s.persistAcrossSessions ?? false }));
+      checkScriptFiles(next);
+      // scripting/update-validates: an updated script moves to the end of the list.
+      for (const s of next) {
+        reg.delete(s.id);
+        reg.set(s.id, s);
+      }
       return undefined;
     }),
     unregisterContentScripts: b.api('scripting', 'unregisterContentScripts', (filter?: { ids?: string[] }) => {

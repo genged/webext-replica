@@ -262,14 +262,14 @@ export class TabStrip {
       t.status = 'loading';
       // tabs/no-tabs-permission: without access to the new URL, changeInfo has no url.
       const change = kind === 'reload' || !this.canSeeUrl(t) ? { status: 'loading' } : { status: 'loading', url };
-      // The old document (and its content scripts) is gone; document_start/end scripts run now.
+      // The old document (and its content scripts) is gone; document_start scripts run now.
       this.b.content.destroy(t.id);
       this.ev('tabs.onUpdated', t.id, change, this.toTab(t));
       // tabs/discard-history-zoom: every new document reports its zoom, even when it didn't change.
       const z = t.zoom ?? 1;
       const zs = t.zoomSettings ?? { mode: 'automatic', scope: 'per-origin' };
       this.ev('tabs.onZoomChange', { newZoomFactor: z, oldZoomFactor: z, tabId: t.id, zoomSettings: { ...zs } });
-      if (!t.navError) this.b.content.inject(t, 'commit');
+      if (!t.navError) this.b.content.inject(t, 'document_start');
       this.b.network(() => {
         if (t.loading !== token || !this.b.tabs.has(t.id)) return;
         delete t.loading;
@@ -278,11 +278,13 @@ export class TabStrip {
         t.status = 'complete';
         if (!t.navError) {
           for (const name of ['onDOMContentLoaded', 'onCompleted']) {
+            // scripting/register-injects: document_end scripts wait until the page has parsed.
+            if (name === 'onCompleted') this.b.content.inject(t, 'document_end');
             this.ev(`webNavigation.${name}`, { documentId: t.documentId, documentLifecycle: 'active', frameId: 0, frameType: 'outermost_frame', parentFrameId: -1, processId: 1, tabId: t.id, timeStamp: this.b.now, url: t.url });
           }
         }
         this.ev('tabs.onUpdated', t.id, { status: 'complete' }, this.toTab(t));
-        if (!t.navError) this.b.content.inject(t, 'complete');
+        if (!t.navError) this.b.content.inject(t, 'document_idle');
         // scripting/inject-immediately: injections that waited for the document run after it has parsed.
         for (const run of token.idle ?? []) run();
         if (!t.navError) faviconRequest(this.b, t);

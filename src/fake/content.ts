@@ -1,7 +1,7 @@
 /**
  * Content scripts. Each document a manifest content script matches gets its own context,
  * `content:<tabId>:<documentId>`, created when the page finishes loading (document_idle;
- * document_start/document_end when it commits) and destroyed when the tab navigates away
+ * document_start when it commits, document_end when it has parsed) and destroyed when the tab navigates away
  * or closes (cases/content/sender-and-navigation). The script itself is a loader the test
  * registers for the manifest's js path (the vitest plugin's `contentScripts` option).
  */
@@ -25,9 +25,10 @@ interface ManifestContentScript {
   exclude_matches?: string[];
   js?: string[];
   run_at?: 'document_start' | 'document_end' | 'document_idle';
+  world?: 'ISOLATED' | 'MAIN';
 }
 
-/** A script registered with scripting.registerContentScripts (cases/scripting/registered). */
+/** A script registered with scripting.registerContentScripts (cases/scripting/registered, scripting/register-options). */
 export interface RegisteredScript {
   id: string;
   matches?: string[];
@@ -57,6 +58,9 @@ export interface UserScript {
 
 export const isContentContext = (c: string) => c.startsWith('content:');
 
+/** Whether code runs in the page's own world, which has none of the extension's chrome.* (scripting/register-injects). */
+export const isMainWorld = (c: string) => c.startsWith('main:');
+
 export class ContentScripts {
   readonly loaders = new Map<string, ContentLoader>();
   readonly docs = new Map<string, ContentDoc>();
@@ -74,7 +78,7 @@ export class ContentScripts {
 
   private scripts(): ManifestContentScript[] {
     const fromManifest = (this.b.manifest.content_scripts as ManifestContentScript[] | undefined) ?? [];
-    const dynamic = [...this.registered.values()].map((r) => ({ matches: r.matches, exclude_matches: r.excludeMatches, js: r.js, run_at: r.runAt }));
+    const dynamic = [...this.registered.values()].map((r) => ({ matches: r.matches, exclude_matches: r.excludeMatches, js: r.js, run_at: r.runAt, world: r.world }));
     return [...fromManifest, ...dynamic];
   }
 
@@ -108,19 +112,23 @@ export class ContentScripts {
     }
   }
 
-  /** Inject the content scripts that match the tab's URL for this point in the load. */
-  inject(t: TabState, phase: 'commit' | 'complete') {
-    const atPhase = (at = 'document_idle') => (phase === 'commit') === (at !== 'document_idle');
+  /**
+   * Inject the content scripts that match the tab's URL for this point in the load.
+   * scripting/register-injects: only a document_start script runs while the page is parsing.
+   */
+  inject(t: TabState, phase: 'document_start' | 'document_end' | 'document_idle') {
+    const atPhase = (at = 'document_idle') => at === phase;
     const matches = (patterns?: string[]) => patterns?.some((p) => matchPattern(p, t.url));
-    const loadFile = (file: string) => {
+    const loadFile = (file: string, world?: string) => {
       const loader = this.loaders.get(file.replace(/^\.?\//, ''));
       if (!loader) return;
-      const ctx = this.docFor(t).context;
+      const doc = this.docFor(t).context;
+      const ctx = world === 'MAIN' ? `main:${doc}` : doc;
       this.b.track(Promise.resolve(this.b.runIn(ctx, async () => await loader())));
     };
     for (const cs of this.scripts()) {
       if (!atPhase(cs.run_at) || !matches(cs.matches) || matches(cs.exclude_matches)) continue;
-      for (const file of cs.js ?? []) loadFile(file);
+      for (const file of cs.js ?? []) loadFile(file, cs.world);
     }
     // userScripts/navigation: either inclusion selects the URL and either exclusion vetoes it.
     const globMatches = (globs?: string[]) => globs?.some((glob) => {

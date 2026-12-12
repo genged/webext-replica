@@ -1,0 +1,3387 @@
+{
+  "case": "scripting/register-options",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "style.css"
+            ],
+            "id": "css",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "css": [
+            "style.css"
+          ],
+          "id": "css",
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "style.css"
+            ],
+            "id": "both",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "css": [
+            "style.css"
+          ],
+          "id": "both",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [],
+            "id": "emptyCss",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "emptyCss",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "style.css"
+            ],
+            "id": "emptyJs",
+            "js": [],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "css": [
+            "style.css"
+          ],
+          "id": "emptyJs",
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://reg-options.test/no*",
+              "https://*/*"
+            ],
+            "id": "exclude",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeMatches": [
+            "http://reg-options.test/no*",
+            "https://*/*"
+          ],
+          "id": "exclude",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [],
+            "id": "emptyExclude",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "emptyExclude",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "frames",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "id": "frames",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": false,
+            "id": "frames",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "frames",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "fallback",
+            "js": [
+              "content.js"
+            ],
+            "matchOriginAsFallback": true,
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "fallback",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "fallback",
+            "js": [
+              "content.js"
+            ],
+            "matchOriginAsFallback": false,
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "fallback",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "persist",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "persistAcrossSessions": true
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "persist",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "persist",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "persistAcrossSessions": false
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "persist",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "runAt",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "runAt": "document_start"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "runAt",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_start",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "runAt",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "runAt",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_end",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "runAt",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "runAt": "document_idle"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "runAt",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "world",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "world": "ISOLATED"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "world",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "world",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "world",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "b",
+            "js": [
+              "content.js",
+              "content.js"
+            ],
+            "matches": [
+              "https://b.test/*",
+              "*://a.test/x",
+              "https://b.test/*"
+            ]
+          },
+          {
+            "id": "a",
+            "js": [
+              "/content.js"
+            ],
+            "matches": [
+              "<all_urls>"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            "content.js",
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "*://a.test/x",
+            "https://b.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "<all_urls>"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script's ID must not be empty"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "noMatches",
+            "js": [
+              "content.js"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'noMatches' must specify 'matches'."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "emptyMatches",
+            "js": [
+              "content.js"
+            ],
+            "matches": []
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'emptyMatches' must specify at least one match."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "badMatch",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'badMatch' has invalid value for matches[0]: Empty path."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "badScheme",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*",
+              "nope://x/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'badScheme' has invalid value for matches[1]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://ok.test/*",
+              "bad"
+            ],
+            "id": "badExclude",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'badExclude' has invalid value for exclude_matches[1]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "fallbackPath",
+            "js": [
+              "content.js"
+            ],
+            "matchOriginAsFallback": true,
+            "matches": [
+              "http://reg-options.test/path"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "The path component for scripts with 'match_origin_as_fallback' must be '*'."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "missingJs",
+            "js": [
+              "content.js",
+              "missing.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Could not load javascript 'missing.js' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "missing.css"
+            ],
+            "id": "missingCss",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Could not load css 'missing.css' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "jsIsCss",
+            "js": [
+              "style.css"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "jsIsCss",
+          "js": [
+            "style.css"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "content.js"
+            ],
+            "id": "cssIsJs",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "css": [
+            "content.js"
+          ],
+          "id": "cssIsJs",
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [],
+            "id": "emptyBoth",
+            "js": [],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'emptyBoth' must specify at least one js or css file."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "badRunAt",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "runAt": "document_later"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Error in invocation of scripting.registerContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'runAt': Value must be one of document_end, document_idle, document_start.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "badWorld",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ],
+            "world": "USER_SCRIPT"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Error in invocation of scripting.registerContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'world': Value must be one of ISOLATED, MAIN.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Error in invocation of scripting.registerContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Missing required property 'id'.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "twice",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "twice",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Duplicate script ID 'twice'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "good",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "bad",
+            "js": [
+              "missing.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Could not load javascript 'missing.js' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "missingFirst",
+            "js": [
+              "missing.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "_bad",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script's ID '_bad' must not start with '_'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "missingThenMatch",
+            "js": [
+              "missing.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "badMatch",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'badMatch' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "_x",
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script's ID '_x' must not start with '_'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "noFilesBadMatch",
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'noFilesBadMatch' must specify at least one js or css file."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "noFilesNoMatches"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'noFilesNoMatches' must specify 'matches'."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "worse"
+            ],
+            "id": "excludeAndMatch",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'excludeAndMatch' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "missing.css"
+            ],
+            "id": "missingBoth",
+            "js": [
+              "missing.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Could not load javascript 'missing.js' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "twice",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "bad"
+            ]
+          },
+          {
+            "id": "twice",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Duplicate script ID 'twice'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "_x",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "_x",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script's ID '_x' must not start with '_'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "noFiles",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "_bad",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script's ID '_bad' must not start with '_'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "noFiles",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "noMatches",
+            "js": [
+              "content.js"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'noFiles' must specify at least one js or css file."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "badMatch",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "bad"
+            ]
+          },
+          {
+            "id": "noFiles",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'badMatch' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "noFilesEmptyMatches",
+            "matches": []
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'noFilesEmptyMatches' must specify at least one js or css file."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "noFilesBadExclude",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'noFilesBadExclude' must specify at least one js or css file."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "fallbackBadExclude",
+            "js": [
+              "content.js"
+            ],
+            "matchOriginAsFallback": true,
+            "matches": [
+              "http://reg-options.test/path"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'fallbackBadExclude' has invalid value for exclude_matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "fallbackBadMatch",
+            "js": [
+              "content.js"
+            ],
+            "matchOriginAsFallback": true,
+            "matches": [
+              "http://reg-options.test/path",
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'fallbackBadMatch' has invalid value for matches[1]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "fallbackMissing",
+            "js": [
+              "missing.js"
+            ],
+            "matchOriginAsFallback": true,
+            "matches": [
+              "http://reg-options.test/path"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "The path component for scripts with 'match_origin_as_fallback' must be '*'."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "emptyBadExclude",
+            "js": [
+              "content.js"
+            ],
+            "matches": []
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'emptyBadExclude' must specify at least one match."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "missing.css"
+            ],
+            "id": "css1",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "js2",
+            "js": [
+              "missing.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Could not load css 'missing.css' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "new",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "bad"
+            ]
+          },
+          {
+            "id": "taken",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Duplicate script ID 'taken'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "taken",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "taken",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          },
+          {
+            "id": "_bad",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Duplicate script ID 'taken'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "taken",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              ""
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http:/x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Wrong scheme type."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Host can not be empty."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http:///*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Host can not be empty."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://*x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid host wildcard."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://x.*/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid host wildcard."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://a.*.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid host wildcard."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://*.x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://*.x.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://*./*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Host can not be empty."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://x.test:80/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://x.test:80/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://x.test:*/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://x.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://x.test:99999/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid port."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://x.test:/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid port."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://X.Test/Path"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://x.test/Path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "HTTP://x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "*://*/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "*://*/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://*/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://*/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://x.test/a?b#c"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://x.test/a?b#c"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://x y.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://x%20y.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://bücher.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://xn--bcher-kva.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://[::1]/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://[::1]/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://user@x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid host."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "about:blank"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "data:*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "javascript:*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "file:///*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "file:///*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "file://x/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "file:///*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "ftp://x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "ftp://x.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "ws://x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "chrome://settings/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "chrome-extension://*/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "urn:*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "uuid-in-package:*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "uuid-in-package:*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "*://x.test"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Empty path."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              " http://x.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid scheme."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://*:81/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://*:81/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://x.*:bad/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid port."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://*.X.test:0080/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://*.x.test:0080/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "https://x.test:443/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "https://x.test:443/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "*://x.test:80/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid port."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "file://x"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "file:///x"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "file:///a/b.html"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "p",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "file:///a/b.html"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "file:/a"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Wrong scheme type."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "p",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://%/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Script with ID 'p' has invalid value for matches[0]: Invalid host."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://z.test/*",
+              "http://a.test/*",
+              "http://z.test/*"
+            ],
+            "id": "sorted",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://b.test/*",
+              "http://a.test/b",
+              "http://a.test/B",
+              "http://*.a.test/*",
+              "<all_urls>",
+              "http://a.test:80/*",
+              "http://a.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeMatches": [
+            "http://a.test/*",
+            "http://z.test/*"
+          ],
+          "id": "sorted",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "<all_urls>",
+            "http://*.a.test/*",
+            "http://a.test/*",
+            "http://a.test/B",
+            "http://a.test/b",
+            "http://a.test:80/*",
+            "http://b.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "f",
+            "js": [
+              "./content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "f",
+          "js": [
+            "./content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "f",
+            "js": [
+              "rules/../content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "f",
+          "js": [
+            ""
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "f",
+            "js": [
+              "../content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "f",
+          "js": [
+            ""
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "f",
+            "js": [
+              "content.js?x"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "f",
+          "js": [
+            ""
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "f",
+            "js": [
+              "//content.js"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "f",
+          "js": [
+            ""
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "f",
+            "js": [
+              "CONTENT.JS"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Could not load javascript 'CONTENT.JS' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "f",
+            "js": [
+              ""
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "f",
+          "js": [
+            ""
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "f",
+            "js": [
+              "rules"
+            ],
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "f",
+          "js": [
+            "rules"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "/style.css",
+              "./style.css"
+            ],
+            "id": "cssPath",
+            "matches": [
+              "http://reg-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "css": [
+            "style.css",
+            "./style.css"
+          ],
+          "id": "cssPath",
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://reg-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    }
+  ]
+}

@@ -571,7 +571,7 @@ export interface PlainOpts {
 /** Chrome extension match patterns: <all_urls>, scheme://host/path with * wildcards. */
 export function matchPattern(pattern: string, url: string): boolean {
   if (pattern === '<all_urls>') return /^(https?|wss?|ftp|file|data|urn):/.test(url);
-  const m = /^(\*|https?|wss?|file|ftp|urn|chrome-extension):\/\/(\*|\*\.[^/*]+|[^/*]*)(\/.*)$/.exec(pattern);
+  const m = /^(\*|https?|wss?|file|ftp|urn|chrome-extension):\/\/(\*|(?:\*\.)?(?:\[[^\]]*\]|[^/*:]*))(?::(\d+|\*))?(\/.*)$/.exec(pattern);
   if (!m) return false;
   let u: URL;
   try {
@@ -579,7 +579,7 @@ export function matchPattern(pattern: string, url: string): boolean {
   } catch {
     return false;
   }
-  const [, scheme, host, path] = m;
+  const [, scheme, host, port, path] = m;
   const uScheme = u.protocol.slice(0, -1);
   if (scheme === '*' ? !['http', 'https', 'ws', 'wss'].includes(uScheme) : scheme !== uScheme) return false;
   if (host !== '*') {
@@ -588,9 +588,13 @@ export function matchPattern(pattern: string, url: string): boolean {
       if (u.hostname !== base && !u.hostname.endsWith('.' + base)) return false;
     } else if (u.hostname !== host) return false;
   }
+  // scripting/register-injects: a port in the pattern is the URL's port, or its scheme's default.
+  if (port && port !== '*' && Number(port) !== Number(u.port || DEFAULT_PORTS[uScheme])) return false;
   const re = new RegExp('^' + path.split('*').map(escapeRe).join('.*') + '$');
   return re.test(u.pathname + u.search);
 }
+
+const DEFAULT_PORTS: Record<string, number> = { http: 80, ws: 80, https: 443, wss: 443, ftp: 21 };
 
 export const isOrigin = (p: string) => p === '<all_urls>' || p.includes('://');
 

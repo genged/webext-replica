@@ -648,6 +648,16 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   DOM or browser isolation for user scripts (`userScripts/execute`, `userScripts/navigation`).
   The navigation case covers URL globs supplied at registration. Changing glob filters on an
   existing registration via `userScripts.update` needs separate coverage.
+- **Registered content scripts** (`scripting.registerContentScripts`) are recorded through the
+  registry (`scripting/register-options`) and the messages the script answers
+  (`scripting/register-injects`). So what `allFrames` and `matchOriginAsFallback` do in a page is
+  not recorded: the pages have one frame, and the replica keeps both values and injects only into
+  the top document. Nor is what `persistAcrossSessions` does, since the recorder can't restart the
+  browser with its extension installed, or what a registered style sheet looks like. A
+  `document_end` and a `document_idle` script are only told apart from `document_start`, not from
+  each other: both answer nothing while the page is parsing. A `world: 'MAIN'` script has no
+  `chrome.runtime` to listen with; the replica hides every extension API from it, but it still
+  shares the test's globals.
 - **Injection targets** are recorded on pages with one frame (`scripting/targets`,
   `userScripts/targets`, `webNavigation/get-frame`): a document ID list, `frameIds` and
   `allFrames` are verified for the top frame, a frame that isn't there and a document that is
@@ -1266,12 +1276,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `scripting.executeScript` | verified | scripting/execute, scripting/files, scripting/inject-immediately, scripting/targets |  |
-| `scripting.getRegisteredContentScripts` | verified | scripting/registered |  |
+| `scripting.getRegisteredContentScripts` | verified | scripting/register-options, scripting/registered, scripting/update-validates |  |
 | `scripting.insertCSS` | verified | scripting/execute, scripting/targets |  |
-| `scripting.registerContentScripts` | verified | scripting/registered |  |
+| `scripting.registerContentScripts` | verified | scripting/register-injects, scripting/register-options, scripting/registered |  |
 | `scripting.removeCSS` | verified | scripting/execute, scripting/targets |  |
-| `scripting.unregisterContentScripts` | verified | scripting/registered |  |
-| `scripting.updateContentScripts` | verified | scripting/registered |  |
+| `scripting.unregisterContentScripts` | verified | scripting/register-injects, scripting/registered |  |
+| `scripting.updateContentScripts` | verified | scripting/registered, scripting/update-validates |  |
 
 ### sessions
 
@@ -1390,7 +1400,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabGroups/move-window, tabs/create, tabs/create-opener, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/query-state, tabs/query-window-type, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-pinned, tabs/validation, windows/create-incognito, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, tabs/reload-bypass, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/validation |  |
-| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/registered |  |
+| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/register-injects, scripting/registered |  |
 | `tabs.setZoom` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.ungroup` | verified | tabGroups/basics, tabGroups/colors |  |
