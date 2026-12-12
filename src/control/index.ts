@@ -265,8 +265,7 @@ export class Replica {
   private injectSeeded(tabId: number) {
     const t = this.browser.tabs.get(tabId)!;
     if (t.status !== 'complete') return;
-    this.browser.content.inject(t, 'commit');
-    this.browser.content.inject(t, 'complete');
+    for (const phase of ['document_start', 'document_end', 'document_idle'] as const) this.browser.content.inject(t, phase);
   }
 
   /** Content scripts running in a tab, as page contexts you can run code in. */

@@ -1,0 +1,691 @@
+{
+  "case": "scripting/update-validates",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [
+        [
+          {
+            "id": "u",
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script with ID 'u' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "u",
+            "matches": []
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script with ID 'u' must specify at least one match."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "u"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script with ID 'u' has invalid value for exclude_matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "u",
+            "js": []
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script with ID 'u' must specify at least one js or css file."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "u",
+            "js": [
+              "missing.js"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Could not load javascript 'missing.js' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "missing.css"
+            ],
+            "id": "u"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Could not load css 'missing.css' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "v",
+            "matchOriginAsFallback": true
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "The path component for scripts with 'match_origin_as_fallback' must be '*'."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": ""
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script's ID must not be empty"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "_u"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script's ID '_u' must not start with '_'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "u",
+            "matches": [
+              "bad"
+            ]
+          },
+          {
+            "id": "nope"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script with ID 'nope' does not exist or is not fully registered"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "u"
+          },
+          {
+            "allFrames": false,
+            "id": "u"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Duplicate script ID 'u'"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "u"
+          },
+          {
+            "id": "v",
+            "js": [
+              "missing.js"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Could not load javascript 'missing.js' for script."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://z.test/no",
+              "http://a.test/*"
+            ],
+            "id": "u",
+            "js": [
+              "/content.js"
+            ],
+            "matches": [
+              "http://z.test/*",
+              "http://UPD.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "excludeMatches": [
+            "http://a.test/*",
+            "http://z.test/no"
+          ],
+          "id": "u",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*",
+            "http://z.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "style.css"
+            ],
+            "excludeMatches": [],
+            "id": "u",
+            "js": []
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "v",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/path"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "css": [
+            "style.css"
+          ],
+          "id": "u",
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd.test/*",
+            "http://z.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    }
+  ]
+}

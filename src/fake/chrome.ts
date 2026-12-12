@@ -11,6 +11,7 @@ import { schemas } from '../generated/schemas.js';
 import { namespaceSurface } from '../generated/type-data.js';
 import { manifestV2Members, manifestV2Namespaces, pageOnlyMembers, permissionGatedMembers, recordedMembers } from '../generated/surface.js';
 import { ManifestV2Error } from '../errors.js';
+import { isMainWorld } from './content.js';
 import { TabStrip, createTabsApi, createWindowsApi } from './tabs.js';
 import { StorageState, createStorageApi } from './storage.js';
 import { createRuntimeApi } from './runtime.js';
@@ -153,6 +154,8 @@ function conformToRecorded(b: Browser, c: Record<string, unknown>) {
     const mv2 = new Set(manifestV2Members.filter((n) => n.startsWith(ns + '.')).map((n) => n.slice(ns.length + 1)));
     const gated = Object.entries(permissionGatedMembers).filter(([name]) => name.startsWith(ns + '.'));
     const hidden = (k: string | symbol) =>
+      // scripting/register-injects: a script in the page's own world can't reach the extension's APIs.
+      isMainWorld(b.currentContext()) ||
       (typeof k === 'string' && pageOnly.has(k) && !b.currentContext().startsWith('page:')) ||
       gated.some(([name, perm]) => name === `${ns}.${String(k)}` && !b.hasPermission(perm) && !!b.options.manifest);
     c[ns] = new Proxy(obj, {
