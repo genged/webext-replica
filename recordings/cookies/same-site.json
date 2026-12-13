@@ -1,0 +1,1168 @@
+{
+  "case": "cookies/same-site",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [
+        {
+          "name": "omitted",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "omitted",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "omitted",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "unspecified",
+          "sameSite": "unspecified",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "unspecified",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "unspecified",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "unspecified-secure",
+          "sameSite": "unspecified",
+          "secure": true,
+          "url": "https://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "unspecified-secure",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "unspecified-secure",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "lax",
+          "sameSite": "lax",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "lax",
+                "path": "/",
+                "sameSite": "lax",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "lax",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "lax-secure",
+          "sameSite": "lax",
+          "secure": true,
+          "url": "https://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "lax-secure",
+                "path": "/",
+                "sameSite": "lax",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "lax-secure",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "strict",
+          "sameSite": "strict",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict",
+                "path": "/",
+                "sameSite": "strict",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "strict",
+        "path": "/",
+        "sameSite": "strict",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "strict-secure",
+          "sameSite": "strict",
+          "secure": true,
+          "url": "https://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict-secure",
+                "path": "/",
+                "sameSite": "strict",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "strict-secure",
+        "path": "/",
+        "sameSite": "strict",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "no_restriction",
+          "sameSite": "no_restriction",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"no_restriction\"."
+    },
+    {
+      "args": [
+        {
+          "name": "no_restriction-secure",
+          "sameSite": "no_restriction",
+          "secure": true,
+          "url": "https://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "no_restriction-secure",
+                "path": "/",
+                "sameSite": "no_restriction",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "no_restriction-secure",
+        "path": "/",
+        "sameSite": "no_restriction",
+        "secure": true,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "none-https",
+          "sameSite": "no_restriction",
+          "url": "https://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"none-https\"."
+    },
+    {
+      "args": [
+        {
+          "domain": "samesite.test"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": [
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "omitted",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "unspecified",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "unspecified-secure",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "lax",
+          "path": "/",
+          "sameSite": "lax",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "lax-secure",
+          "path": "/",
+          "sameSite": "lax",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "strict",
+          "path": "/",
+          "sameSite": "strict",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "strict-secure",
+          "path": "/",
+          "sameSite": "strict",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "no_restriction-secure",
+          "path": "/",
+          "sameSite": "no_restriction",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "name": "strict",
+          "url": "http://samesite.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "strict",
+        "path": "/",
+        "sameSite": "strict",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "strict",
+          "sameSite": "lax",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict",
+                "path": "/",
+                "sameSite": "strict",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict",
+                "path": "/",
+                "sameSite": "lax",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "strict",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "strict",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict",
+                "path": "/",
+                "sameSite": "lax",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "strict",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "strict",
+          "sameSite": "strict",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "overwrite",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict",
+                "path": "/",
+                "sameSite": "strict",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "strict",
+        "path": "/",
+        "sameSite": "strict",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "strict",
+          "sameSite": "no_restriction",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Failed to parse or set cookie named \"strict\"."
+    },
+    {
+      "args": [
+        {
+          "name": "strict",
+          "url": "http://samesite.test/"
+        }
+      ],
+      "call": "cookies.get",
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "strict",
+        "path": "/",
+        "sameSite": "strict",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "name": "bad",
+          "sameSite": "none",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Error in invocation of cookies.set(object details, optional function callback): Error at parameter 'details': Error at property 'sameSite': Value must be one of lax, no_restriction, strict, unspecified.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "name": "bad",
+          "sameSite": "Strict",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Error in invocation of cookies.set(object details, optional function callback): Error at parameter 'details': Error at property 'sameSite': Value must be one of lax, no_restriction, strict, unspecified.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "name": "bad",
+          "sameSite": "",
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Error in invocation of cookies.set(object details, optional function callback): Error at parameter 'details': Error at property 'sameSite': Value must be one of lax, no_restriction, strict, unspecified.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "name": "bad",
+          "sameSite": 1,
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Error in invocation of cookies.set(object details, optional function callback): Error at parameter 'details': Error at property 'sameSite': Invalid type: expected cookies.SameSiteStatus, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "name": "null",
+          "sameSite": null,
+          "url": "http://samesite.test/",
+          "value": "1"
+        }
+      ],
+      "call": "cookies.set",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "null",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": false
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": {
+        "domain": "samesite.test",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "null",
+        "path": "/",
+        "sameSite": "unspecified",
+        "secure": false,
+        "session": true,
+        "storeId": "0",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        {
+          "domain": "samesite.test"
+        }
+      ],
+      "call": "cookies.getAll",
+      "events": [
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "omitted",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "unspecified",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "unspecified-secure",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "lax",
+                "path": "/",
+                "sameSite": "lax",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "lax-secure",
+                "path": "/",
+                "sameSite": "lax",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict",
+                "path": "/",
+                "sameSite": "strict",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "strict-secure",
+                "path": "/",
+                "sameSite": "strict",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "no_restriction-secure",
+                "path": "/",
+                "sameSite": "no_restriction",
+                "secure": true,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        },
+        {
+          "args": [
+            {
+              "cause": "explicit",
+              "cookie": {
+                "domain": "samesite.test",
+                "hostOnly": true,
+                "httpOnly": false,
+                "name": "null",
+                "path": "/",
+                "sameSite": "unspecified",
+                "secure": false,
+                "session": true,
+                "storeId": "0",
+                "value": "1"
+              },
+              "removed": true
+            }
+          ],
+          "event": "cookies.onChanged"
+        }
+      ],
+      "result": [
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "omitted",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "unspecified",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "unspecified-secure",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "lax",
+          "path": "/",
+          "sameSite": "lax",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "lax-secure",
+          "path": "/",
+          "sameSite": "lax",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "strict",
+          "path": "/",
+          "sameSite": "strict",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "strict-secure",
+          "path": "/",
+          "sameSite": "strict",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "no_restriction-secure",
+          "path": "/",
+          "sameSite": "no_restriction",
+          "secure": true,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        },
+        {
+          "domain": "samesite.test",
+          "hostOnly": true,
+          "httpOnly": false,
+          "name": "null",
+          "path": "/",
+          "sameSite": "unspecified",
+          "secure": false,
+          "session": true,
+          "storeId": "0",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}

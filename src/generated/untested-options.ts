@@ -55,10 +55,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "cookies.getPartitionKey": [
     "details.documentId"
   ],
-  "cookies.set": [
-    "details.sameSite=strict",
-    "details.sameSite=unspecified"
-  ],
   "declarativeNetRequest.getMatchedRules": [
     "filter.minTimeStamp"
   ],
