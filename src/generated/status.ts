@@ -2429,7 +2429,9 @@ export const behaviors = {
   "scripting.getRegisteredContentScripts": {
     "status": "verified",
     "cases": [
-      "scripting/registered"
+      "scripting/register-options",
+      "scripting/registered",
+      "scripting/update-validates"
     ]
   },
   "scripting.insertCSS": {
@@ -2442,6 +2444,8 @@ export const behaviors = {
   "scripting.registerContentScripts": {
     "status": "verified",
     "cases": [
+      "scripting/register-injects",
+      "scripting/register-options",
       "scripting/registered"
     ]
   },
@@ -2455,13 +2459,15 @@ export const behaviors = {
   "scripting.unregisterContentScripts": {
     "status": "verified",
     "cases": [
+      "scripting/register-injects",
       "scripting/registered"
     ]
   },
   "scripting.updateContentScripts": {
     "status": "verified",
     "cases": [
-      "scripting/registered"
+      "scripting/registered",
+      "scripting/update-validates"
     ]
   },
   "sessions.getDevices": {
@@ -3363,6 +3369,7 @@ export const behaviors = {
       "content/sender-and-navigation",
       "ports/content-script",
       "scripting/files",
+      "scripting/register-injects",
       "scripting/registered"
     ]
   },

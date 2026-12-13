@@ -194,27 +194,9 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "application.androidCertificates",
     "application.application"
   ],
-  "scripting.registerContentScripts": [
-    "scripts[].allFrames",
-    "scripts[].css",
-    "scripts[].excludeMatches",
-    "scripts[].matchOriginAsFallback",
-    "scripts[].persistAcrossSessions",
-    "scripts[].runAt",
-    "scripts[].runAt=document_end",
-    "scripts[].runAt=document_idle",
-    "scripts[].runAt=document_start",
-    "scripts[].world",
-    "scripts[].world=ISOLATED",
-    "scripts[].world=MAIN"
-  ],
   "scripting.updateContentScripts": [
     "scripts[].allFrames",
-    "scripts[].css",
-    "scripts[].excludeMatches",
-    "scripts[].js",
     "scripts[].matchOriginAsFallback",
-    "scripts[].matches",
     "scripts[].persistAcrossSessions",
     "scripts[].runAt=document_idle",
     "scripts[].runAt=document_start",

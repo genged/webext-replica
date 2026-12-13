@@ -1,0 +1,436 @@
+{
+  "case": "scripting/register-injects",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://inj.test/no*",
+              "http://other.test/*"
+            ],
+            "id": "ex",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://inj.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/yes"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "inj.test/yes",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/no"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/nothing"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/yes?no"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "inj.test/yes?no",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "css": [
+              "style.css"
+            ],
+            "id": "css",
+            "matches": [
+              "http://inj.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/css"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "world",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://inj.test/*"
+            ],
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/MAIN"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "world",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://inj.test/*"
+            ],
+            "world": "ISOLATED"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/ISOLATED"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "inj.test/ISOLATED",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "port",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://inj.test:80/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/port-80"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "inj.test/port-80",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "port",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://inj.test:81/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "inj.test/port-81"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "when",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://slow.test/*"
+            ],
+            "runAt": "document_start"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "note": "answered while the page was parsing",
+      "value": {
+        "answered": true,
+        "runAt": "document_start"
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "document_start, loaded"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "document_start, loaded",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "when",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://slow.test/*"
+            ],
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "note": "answered while the page was parsing",
+      "value": {
+        "answered": false,
+        "runAt": "document_end"
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "document_end, loaded"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "document_end, loaded",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "when",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://slow.test/*"
+            ],
+            "runAt": "document_idle"
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "note": "answered while the page was parsing",
+      "value": {
+        "answered": false,
+        "runAt": "document_idle"
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "document_idle, loaded"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "document_idle, loaded",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [],
+      "call": "scripting.unregisterContentScripts",
+      "result": null
+    }
+  ]
+}
