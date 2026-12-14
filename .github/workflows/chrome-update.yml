@@ -31,6 +31,8 @@ jobs:
           cache: npm
       - name: Latest stable Chrome for Testing
         id: version
+        env:
+          GH_TOKEN: ${{ secrets.CHROME_UPDATE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           LATEST="${{ inputs.version }}"
           if [ -z "$LATEST" ]; then
@@ -40,8 +42,21 @@ jobs:
           echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
           echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "Stamped: $CURRENT  Latest stable: $LATEST"
+          # Record only when there is something new to open: a version that differs from the
+          # stamp and has no open pull request yet. Checking the open PR (not the branch) means a
+          # closed, unmerged update PR doesn't block its version for good.
+          RUN=false
+          if [ "$LATEST" != "$CURRENT" ]; then
+            OPEN=$(gh pr list --state open --head "chrome-update/$LATEST" --json number --jq '.[0].number // empty')
+            if [ -n "$OPEN" ]; then
+              echo "chrome-update/$LATEST already has an open pull request: #$OPEN"
+            else
+              RUN=true
+            fi
+          fi
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
       - name: Re-record with the new Chrome
-        if: steps.version.outputs.latest != steps.version.outputs.current
+        if: steps.version.outputs.run == 'true'
         run: |
           npm ci
           sudo apt-get install -y xvfb
@@ -55,21 +70,39 @@ jobs:
           # The API schemas compiled into that Chrome (no network, exact version).
           npx tsx tools/extract-schemas.ts "${{ steps.version.outputs.latest }}"
           npx tsx tools/gen-schemas.ts
-          npm run record || echo "unstable cases: see the PR body"
+          # The recorder exits 1 both for unstable cases (every case recorded, some vary: the PR
+          # body lists them) and for a crashed shard (some cases not recorded at all). Only a run
+          # that recorded every case rewrites chrome-version.json, so the stamp tells them apart.
+          # A crash gets one retry; if it crashes again, no pull request is opened: a partial
+          # re-record mixes two Chrome versions and no replica change can make it pass (#36).
+          recorded() { node -e "process.exit(JSON.parse(require('fs').readFileSync('recordings/chrome-version.json','utf8')).chrome === process.argv[1] ? 0 : 1)" "$1"; }
+          for attempt in 1 2; do
+            npm run record || true
+            recorded "${{ steps.version.outputs.latest }}" && break
+            echo "::warning::Recording attempt $attempt did not record every case with Chrome ${{ steps.version.outputs.latest }}"
+            git checkout -- recordings && git clean -fdq recordings
+          done
+          if ! recorded "${{ steps.version.outputs.latest }}"; then
+            echo "::error::The recorder did not record every case with Chrome ${{ steps.version.outputs.latest }} (a shard crashed twice). No pull request was opened."
+            exit 1
+          fi
           npx tsx tools/spec-sync.ts
           npx tsx tools/gen-status.ts
           npx tsx tools/chrome-update-summary.ts "${{ steps.version.outputs.current }}" "${{ steps.version.outputs.latest }}" > "$RUNNER_TEMP/summary.md"
       - name: Open the pull request
-        if: steps.version.outputs.latest != steps.version.outputs.current
+        if: steps.version.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ secrets.CHROME_UPDATE_TOKEN || secrets.GITHUB_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           VERSION="${{ steps.version.outputs.latest }}"
           BRANCH="chrome-update/$VERSION"
-          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
-            echo "$BRANCH already exists: its pull request is already open or was handled."
-            exit 0
+          # The version step skipped this run if the branch has an open PR. A branch that still
+          # exists belongs to a closed one: record afresh over it. Its old commits stay reachable
+          # from that PR, which the new PR body links to.
+          PREVIOUS=$(gh pr list --state closed --head "$BRANCH" --json number --jq '.[0].number // empty')
+          if [ -n "$PREVIOUS" ]; then
+            printf '\n_Re-recorded after #%s was closed without merging; its commits are still on that PR._\n' "$PREVIOUS" >> "$RUNNER_TEMP/summary.md"
           fi
           git config user.name "webext-replica-recorder[bot]"
           git config user.email "webext-replica-recorder[bot]@users.noreply.github.com"
@@ -77,6 +110,6 @@ jobs:
           git add -A recordings schemas src/generated SPEC.md README.md
           TITLE=$(head -1 "$RUNNER_TEMP/summary.md" | sed 's/^# //')
           git commit -m "$TITLE" -m "Recorded by the recorder." -m "Recorded-By: $RUN_URL"
-          git push -u origin "$BRANCH"
+          git push --force -u origin "$BRANCH"
           gh label create agent-task --color 5319e7 --description "Task opened by the Chrome update workflow" 2>/dev/null || true
           gh pr create --title "$TITLE" --body-file "$RUNNER_TEMP/summary.md" --label agent-task --head "$BRANCH"
