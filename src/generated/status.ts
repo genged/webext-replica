@@ -2958,6 +2958,7 @@ export const behaviors = {
       "tabs/get-errors",
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
+      "tabs/update-opener",
       "tabs/update-url",
       "tabs/validation",
       "webNavigation/events",
@@ -3093,6 +3094,8 @@ export const behaviors = {
       "tabs/remove-active",
       "tabs/remove-multiple",
       "tabs/update-active",
+      "tabs/update-opener",
+      "tabs/update-selected",
       "windows/create-incognito"
     ]
   },
@@ -3182,7 +3185,8 @@ export const behaviors = {
       "tabs/highlight",
       "tabs/highlight-update",
       "tabs/remove-active",
-      "tabs/update-active"
+      "tabs/update-active",
+      "tabs/update-selected"
     ]
   },
   "tabs.onMoved": {
@@ -3261,7 +3265,8 @@ export const behaviors = {
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
       "tabs/pin-events",
-      "tabs/reload-bypass"
+      "tabs/reload-bypass",
+      "tabs/update-opener"
     ]
   },
   "tabs.onZoomChange": {
@@ -3314,7 +3319,9 @@ export const behaviors = {
       "tabs/remove-multiple",
       "tabs/remove-reindexes",
       "tabs/update-active",
+      "tabs/update-opener",
       "tabs/update-pinned",
+      "tabs/update-selected",
       "tabs/validation",
       "windows/create-incognito",
       "windows/focus"
@@ -3355,6 +3362,7 @@ export const behaviors = {
       "tabs/remove-last-closes-window",
       "tabs/remove-multiple",
       "tabs/remove-reindexes",
+      "tabs/update-opener",
       "tabs/validation"
     ]
   },
@@ -3429,7 +3437,9 @@ export const behaviors = {
       "tabs/pin-events",
       "tabs/remove-active",
       "tabs/update-active",
+      "tabs/update-opener",
       "tabs/update-pinned",
+      "tabs/update-selected",
       "tabs/update-url",
       "tabs/validation",
       "webNavigation/events",

@@ -254,10 +254,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "tabs.sendMessage": [
     "options.documentId"
   ],
-  "tabs.update": [
-    "updateProperties.openerTabId",
-    "updateProperties.selected"
-  ],
   "types.ChromeSetting.clear": [
     "details.scope=incognito_persistent",
     "details.scope=regular"
