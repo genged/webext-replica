@@ -730,23 +730,43 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       const t = tabId === undefined ? b.tabs.get(strip.resolveWindow(undefined).activeTabId!)! : strip.tab(tabId);
       if (!t) throw new Error('No active tab');
       const w = strip.window(t.windowId);
-      if (p.openerTabId !== undefined) {
-        const opener = strip.tab(p.openerTabId);
-        if (opener.windowId !== t.windowId) throw new Error('Tab opener must be in the same window as the updated tab.');
-        t.openerTabId = p.openerTabId;
-      }
-      if (p.url !== undefined) strip.navigate(t, strip.resolveUrl(p.url));
-      if (p.active === true || (p as any).selected === true) strip.activate(t);
+      // tabs/update-selected: `selected` is the old name of `active`, and `active` wins when both are given.
+      if (p.active ?? (p as { selected?: boolean }).selected) strip.activate(t);
       if (p.highlighted !== undefined) {
         // generated/tabs-seq-1: highlighting an already highlighted tab does nothing.
         if (p.highlighted && !t.highlighted) {
           // tabs/highlight-update: highlighting adds the tab to the selection and activates it.
           strip.activate(t, { addToSelection: true });
-        } else if (!p.highlighted && t.highlighted && w.activeTabId !== t.id) {
-          t.highlighted = false;
-          strip.highlighted(w);
+        } else if (!p.highlighted && t.highlighted) {
+          if (w.activeTabId !== t.id) {
+            t.highlighted = false;
+            strip.highlighted(w);
+          } else {
+            // tabs/update-selected: unselecting the active tab hands over to the lowest-index
+            // tab still selected; the only selected tab can't be unselected. What the call
+            // did before this (activating the tab) stays done.
+            const next = w.tabs.find((id) => id !== t.id && b.tabs.get(id)!.highlighted);
+            if (next === undefined) throw new Error('Cannot unhighlight all tabs.');
+            t.highlighted = false;
+            strip.activate(b.tabs.get(next)!, { addToSelection: true });
+          }
         }
       }
+      // tabs/update-opener: `muted` is applied before the opener is checked, and `pinned`,
+      // `autoDiscardable` and `url` after it, so a bad opener leaves those three undone.
+      if (p.muted !== undefined && p.muted !== t.muted) {
+        t.muted = p.muted;
+        t.mutedReason = p.muted ? 'extension' : undefined;
+        b.event('tabs.onUpdated').dispatch(t.id, { mutedInfo: toTab(t).mutedInfo }, toTab(t));
+      }
+      if (p.openerTabId !== undefined) {
+        // tabs/update-opener: no event; a cycle of openers is accepted, the tab itself is not.
+        if (p.openerTabId === t.id) throw new Error("Cannot set a tab's opener to itself.");
+        const opener = strip.tab(p.openerTabId);
+        if (opener.windowId !== t.windowId) throw new Error('Tab opener must be in the same window as the updated tab.');
+        t.openerTabId = p.openerTabId;
+      }
+      if (p.url !== undefined) strip.navigate(t, strip.resolveUrl(p.url));
       if (p.pinned !== undefined && p.pinned !== t.pinned) {
         // tabs/update-pinned: pinning moves the tab to the end of the pinned region;
         // unpinning moves it to the start of the unpinned region.
@@ -767,11 +787,6 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
           if (from !== target) b.event('tabs.onMoved').dispatch(t.id, { windowId: w.id, fromIndex: from, toIndex: target });
           b.groupPrune?.(); // a group left empty is removed, as after tabs.ungroup (tabGroups/basics)
         });
-      }
-      if (p.muted !== undefined && p.muted !== t.muted) {
-        t.muted = p.muted;
-        t.mutedReason = p.muted ? 'extension' : undefined;
-        b.event('tabs.onUpdated').dispatch(t.id, { mutedInfo: toTab(t).mutedInfo }, toTab(t));
       }
       if (p.autoDiscardable !== undefined && p.autoDiscardable !== t.autoDiscardable) {
         t.autoDiscardable = p.autoDiscardable;

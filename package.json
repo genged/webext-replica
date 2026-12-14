@@ -73,7 +73,8 @@
     "options": "tsx tools/options.ts",
     "show": "tsx tools/show.ts",
     "report": "tsx src/cli.ts report",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "safe-pr": "tsx tools/safe-pr.ts"
   },
   "peerDependencies": {
     "jest": ">=29.6",
