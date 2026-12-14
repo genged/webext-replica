@@ -1,7 +1,10 @@
 /**
- * Is the checked-out branch safe to merge without a person? Prints why not, and exits 1.
+ * Is a branch safe to merge without a person? Prints why not, and exits 1.
  *
- *   npx tsx tools/safe-pr.ts [base]      # base defaults to origin/main
+ *   npx tsx tools/safe-pr.ts [base] [head]     # defaults: origin/main, HEAD
+ *
+ * Run it from main against the PR's head (git fetch origin pull/<n>/head, then pass FETCH_HEAD),
+ * not from the PR's own checkout: the PR may predate this script, or change it.
  *
  * Only the mechanical half: the PR reviewer schedule also needs every CI check green and its
  * own reading of the diff before it merges. The rules are in tools/safe-pr-lib.ts.
@@ -10,8 +13,9 @@ import { execFileSync } from 'node:child_process';
 import { check, type FileChange } from './safe-pr-lib.js';
 
 const base = process.argv[2] ?? 'origin/main';
+const head = process.argv[3] ?? 'HEAD';
 const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28 });
-const range = `${base}...HEAD`;
+const range = `${base}...${head}`;
 
 const counts = new Map<string, [number, number]>();
 for (const line of git('diff', '--numstat', '--no-renames', range).split('\n').filter(Boolean)) {
@@ -39,9 +43,9 @@ const untested = (ref: string) => {
     return {};
   }
 };
-const mergeBase = git('merge-base', base, 'HEAD').trim();
+const mergeBase = git('merge-base', base, head).trim();
 
-const problems = check({ files, addedLines, untestedBefore: untested(mergeBase), untestedAfter: untested('HEAD') });
+const problems = check({ files, addedLines, untestedBefore: untested(mergeBase), untestedAfter: untested(head) });
 if (problems.length) {
   console.log(`Not safe to merge unattended (${problems.length}):`);
   for (const p of problems) console.log(`  ✗ ${p}`);
