@@ -1,0 +1,567 @@
+{
+  "case": "tabGroups/update-colors",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab1"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group1"
+    },
+    {
+      "args": [
+        {
+          "createProperties": {
+            "windowId": "$win1"
+          },
+          "tabIds": [
+            "$tab2"
+          ]
+        }
+      ],
+      "call": "tabs.group",
+      "result": "$group2"
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "grey"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "grey",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "grey",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "blue"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "blue",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "blue",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "red"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "red",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "red",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "yellow"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "yellow",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "yellow",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "green"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "green",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "green",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "pink"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "pink",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "pink",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "purple"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "purple",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "purple",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "cyan"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "cyan",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "cyan",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "orange"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "orange",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "orange",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "orange"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "orange",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "orange",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group2"
+      ],
+      "call": "tabGroups.get",
+      "result": {
+        "collapsed": false,
+        "color": "purple",
+        "id": "$group2",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "purple"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "purple",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "purple",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "tabGroups.query",
+      "result": [
+        {
+          "collapsed": false,
+          "color": "purple",
+          "id": "$group1",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        },
+        {
+          "collapsed": false,
+          "color": "purple",
+          "id": "$group2",
+          "shared": false,
+          "title": "",
+          "windowId": "$win1"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$group1",
+        {}
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": false,
+              "color": "purple",
+              "id": "$group1",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": false,
+        "color": "purple",
+        "id": "$group1",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "black"
+        }
+      ],
+      "call": "tabGroups.update",
+      "error": "Error in invocation of tabGroups.update(integer groupId, object updateProperties, optional function callback): Error at parameter 'updateProperties': Error at property 'color': Value must be one of blue, cyan, green, grey, orange, pink, purple, red, yellow.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": "Blue"
+        }
+      ],
+      "call": "tabGroups.update",
+      "error": "Error in invocation of tabGroups.update(integer groupId, object updateProperties, optional function callback): Error at parameter 'updateProperties': Error at property 'color': Value must be one of blue, cyan, green, grey, orange, pink, purple, red, yellow.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$group1",
+        {
+          "color": ""
+        }
+      ],
+      "call": "tabGroups.update",
+      "error": "Error in invocation of tabGroups.update(integer groupId, object updateProperties, optional function callback): Error at parameter 'updateProperties': Error at property 'color': Value must be one of blue, cyan, green, grey, orange, pink, purple, red, yellow.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$group2",
+        {
+          "collapsed": true
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": true,
+              "color": "purple",
+              "id": "$group2",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": true,
+        "color": "purple",
+        "id": "$group2",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group2",
+        {
+          "color": "yellow"
+        }
+      ],
+      "call": "tabGroups.update",
+      "events": [
+        {
+          "args": [
+            {
+              "collapsed": true,
+              "color": "yellow",
+              "id": "$group2",
+              "shared": false,
+              "title": "",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabGroups.onUpdated"
+        }
+      ],
+      "result": {
+        "collapsed": true,
+        "color": "yellow",
+        "id": "$group2",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "args": [
+        "$group2"
+      ],
+      "call": "tabGroups.get",
+      "result": {
+        "collapsed": true,
+        "color": "yellow",
+        "id": "$group2",
+        "shared": false,
+        "title": "",
+        "windowId": "$win1"
+      }
+    }
+  ]
+}

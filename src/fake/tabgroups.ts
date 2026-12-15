@@ -184,6 +184,8 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
       if (u.title !== undefined) g.title = u.title;
       if (u.color !== undefined) g.color = u.color;
       if (u.collapsed !== undefined) g.collapsed = u.collapsed;
+      // tabGroups/update-colors: onUpdated fires even when nothing changes (the same color,
+      // an empty update), and two groups in a window may share a color.
       b.event('tabGroups.onUpdated').dispatch(toGroup(g));
       return toGroup(g);
     }),

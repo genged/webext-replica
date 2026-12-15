@@ -2802,7 +2802,8 @@ export const behaviors = {
   "tabGroups.get": {
     "status": "verified",
     "cases": [
-      "tabGroups/basics"
+      "tabGroups/basics",
+      "tabGroups/update-colors"
     ]
   },
   "tabGroups.move": {
@@ -2838,6 +2839,7 @@ export const behaviors = {
     "cases": [
       "tabGroups/basics",
       "tabGroups/move-window",
+      "tabGroups/update-colors",
       "tabs/group-window"
     ]
   },
@@ -2848,6 +2850,7 @@ export const behaviors = {
       "tabGroups/colors",
       "tabGroups/move-window",
       "tabGroups/query-shared",
+      "tabGroups/update-colors",
       "tabs/group-window"
     ]
   },
@@ -2857,7 +2860,8 @@ export const behaviors = {
       "tabGroups/basics",
       "tabGroups/colors",
       "tabGroups/move-window",
-      "tabGroups/query-shared"
+      "tabGroups/query-shared",
+      "tabGroups/update-colors"
     ]
   },
   "tabs.captureVisibleTab": {
@@ -3009,6 +3013,7 @@ export const behaviors = {
       "tabGroups/colors",
       "tabGroups/move-window",
       "tabGroups/query-shared",
+      "tabGroups/update-colors",
       "tabs/group-window"
     ]
   },

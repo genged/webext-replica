@@ -219,14 +219,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "queryInfo.color=red",
     "queryInfo.color=yellow"
   ],
-  "tabGroups.update": [
-    "updateProperties.color=green",
-    "updateProperties.color=grey",
-    "updateProperties.color=orange",
-    "updateProperties.color=pink",
-    "updateProperties.color=purple",
-    "updateProperties.color=yellow"
-  ],
   "tabs.captureVisibleTab": [
     "options.rect",
     "options.rect.height",
