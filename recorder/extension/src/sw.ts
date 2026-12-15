@@ -99,7 +99,7 @@ async function reset() {
   }
 }
 
-const EXTENSION = chrome.runtime.getManifest().name.includes('minimal') ? 'minimal' : 'full';
+const EXTENSION = /\((minimal|packed)\)/.exec(chrome.runtime.getManifest().name)?.[1] ?? 'full';
 (self as any).__extension = EXTENSION;
 (self as any).__caseNames = () => cases.filter((c) => (c.options.extension ?? 'full') === EXTENSION).map((c) => c.name);
 /**

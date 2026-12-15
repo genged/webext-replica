@@ -10,7 +10,7 @@ import { workerTopLevel, type WorkerInstance } from './worker-script.js';
 import { installContentScript } from './content-script.js';
 import { downloadFixtures } from './download-files.js';
 import { recordingFile } from './normalize.js';
-import { disableExtension, enableExtension } from '../src/fake/worker.js';
+import { disableExtension, enableExtension, publishUpdate, restartBrowser } from '../src/fake/worker.js';
 import { allowSite, setSiteAccess } from '../src/fake/permissions.js';
 import { managedSchema, setManagedPolicy } from '../src/fake/storage.js';
 import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../src/fake/ui.js';
@@ -22,6 +22,7 @@ const root = new URL('..', import.meta.url).pathname;
 export const extensionManifests = {
   full: JSON.parse(readFileSync(`${root}recorder/extension/manifest.json`, 'utf8')),
   minimal: JSON.parse(readFileSync(`${root}recorder/extension/manifest.minimal.json`, 'utf8')),
+  packed: JSON.parse(readFileSync(`${root}recorder/extension/manifest.packed.json`, 'utf8')),
 };
 
 export async function runInFake(def: CaseDef, chromeVersion: string): Promise<string> {
@@ -34,17 +35,15 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
   b.lastFocusedWindowId = w.id;
   // The recorder extension's service worker: its top-level code (harness/worker-script.ts),
   // plus the onInstalled capture. Started before the case, like the real one.
+  // Each instance captures its own onInstalled (an update's reaches a later one); a wake
+  // forgets what the earlier instance got, as the recorder's worker does (sw.ts).
   let instance: WorkerInstance | undefined;
   let installedDetails: unknown = null;
-  let first = true;
   b.worker.register(() => {
     instance = workerTopLevel(chrome);
-    if (first) {
-      first = false;
-      chrome.runtime.onInstalled.addListener((d) => {
-        installedDetails = d;
-      });
-    }
+    chrome.runtime.onInstalled.addListener((d) => {
+      installedDetails = d;
+    });
   });
   await b.worker.start();
   await b.settle();
@@ -93,6 +92,9 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
       } else if (action.op === 'type') {
         if (b.omnibox!.focused) b.omnibox!.type(action.text);
         await b.settle();
+      } else if (action.op === 'publishUpdate') {
+        // The recorder publishes the packed extension's manifest with the new version.
+        publishUpdate(b, { ...extensionManifests.packed, version: action.version });
       } else if (action.op === 'setPolicy') {
         setManagedPolicy(b, parts.storage, action.values, managedSchema(b));
         await b.settle();
@@ -147,10 +149,19 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
   // The recorder extension runs cases in its service worker.
   const trace: TraceEntry[] = [];
   for (let phase = 0; phase < phaseCount(def); phase++) {
+    if (phase > 0) installedDetails = null;
     if (phase > 0 && def.options.lifecycle!.wake === 'disableEnable') {
       disableExtension(b, parts.storage.areas.session);
-      installedDetails = null; // the new instance gets no onInstalled
       await enableExtension(b);
+      trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
+    } else if (phase > 0 && def.options.lifecycle!.wake === 'reload') {
+      // As the recorder does: the worker calls runtime.reload() after the phase.
+      await b.runIn(WORKER, () => chrome.runtime.reload());
+      await b.settle();
+      trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
+    } else if (phase > 0 && def.options.lifecycle!.wake === 'restart') {
+      // Playwright's new browser opens one window with about:blank.
+      await restartBrowser(b, parts, 'about:blank', 'about:blank');
       trace.push({ note: 'service worker stopped and woken', value: def.options.lifecycle!.wake });
     } else if (phase > 0) {
       // As the recorder does: stop the worker, then wake it with a new tab.

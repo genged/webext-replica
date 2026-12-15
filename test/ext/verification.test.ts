@@ -5,9 +5,9 @@ import { statusOf } from '../../src/status.js';
 import { UnsupportedError, UnverifiedError, createReplica, replica } from '../../src/index.js';
 
 test('unsupported APIs fail loudly with a pointer to SPEC.md', async () => {
-  // runtime.reload stays unsupported: it would reload the extension under test.
-  await expect(async () => chrome.runtime.reload()).rejects.toThrow(UnsupportedError);
-  await expect(async () => chrome.runtime.reload()).rejects.toThrow(/see SPEC.md#runtime.reload/);
+  // i18n.detectLanguage stays unsupported: its answers come from Chrome's language model.
+  await expect(async () => chrome.i18n.detectLanguage('bonjour')).rejects.toThrow(UnsupportedError);
+  await expect(async () => chrome.i18n.detectLanguage('bonjour')).rejects.toThrow(/see SPEC.md#i18n.detectLanguage/);
   // The test expected both: without this, the setup fails it for the blocked calls.
   expect(replica.takeBlocked()).toEqual([expect.any(UnsupportedError), expect.any(UnsupportedError)]);
 });

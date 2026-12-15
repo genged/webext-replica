@@ -1,0 +1,91 @@
+{
+  "case": "runtime/reload",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [],
+      "call": "runtime.requestUpdateCheck",
+      "result": {
+        "status": "no_update",
+        "version": ""
+      }
+    },
+    {
+      "note": "service worker stopped and woken",
+      "value": "reload"
+    },
+    {
+      "note": "boot",
+      "value": [
+        {
+          "details": {
+            "reason": "reload"
+          },
+          "event": "runtime.onExtensionLoaded"
+        }
+      ]
+    },
+    {
+      "note": "installed",
+      "value": null
+    },
+    {
+      "note": "worker state",
+      "value": {}
+    },
+    {
+      "note": "version",
+      "value": "0.1.0"
+    },
+    {
+      "args": [
+        "kept"
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "kept": 1
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.session.get",
+      "result": {}
+    },
+    {
+      "args": [],
+      "call": "alarms.getAll",
+      "result": [
+        {
+          "name": "a1",
+          "persistAcrossSessions": true,
+          "scheduledTime": "$time"
+        }
+      ]
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "||gone.test"
+          },
+          "id": 77
+        }
+      ]
+    },
+    {
+      "args": [],
+      "call": "runtime.requestUpdateCheck",
+      "result": {
+        "status": "throttled",
+        "version": ""
+      }
+    }
+  ]
+}

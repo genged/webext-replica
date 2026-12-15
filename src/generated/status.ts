@@ -164,7 +164,12 @@ export const behaviors = {
     "cases": [
       "alarms/create-get-clear",
       "alarms/fire",
-      "runtime/disable-enable"
+      "runtime/disable-enable",
+      "runtime/reload",
+      "runtime/startup",
+      "runtime/update-available",
+      "runtime/update-on-restart",
+      "runtime/update-on-stop"
     ]
   },
   "alarms.onAlarm": {
@@ -991,7 +996,12 @@ export const behaviors = {
       "declarativeNetRequest/priority",
       "declarativeNetRequest/rules",
       "declarativeNetRequest/validation",
-      "runtime/disable-enable"
+      "runtime/disable-enable",
+      "runtime/reload",
+      "runtime/startup",
+      "runtime/update-available",
+      "runtime/update-on-restart",
+      "runtime/update-on-stop"
     ]
   },
   "declarativeNetRequest.isRegexSupported": {
@@ -2274,7 +2284,9 @@ export const behaviors = {
   "runtime.onInstalled": {
     "status": "verified",
     "cases": [
-      "runtime/on-installed"
+      "runtime/on-installed",
+      "runtime/startup",
+      "runtime/update-available"
     ]
   },
   "runtime.onMessage": {
@@ -2298,8 +2310,11 @@ export const behaviors = {
     "cases": []
   },
   "runtime.onStartup": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/startup",
+      "runtime/update-on-restart"
+    ]
   },
   "runtime.onSuspend": {
     "status": "unsupported",
@@ -2310,8 +2325,12 @@ export const behaviors = {
     "cases": []
   },
   "runtime.onUpdateAvailable": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/update-available",
+      "runtime/update-on-restart",
+      "runtime/update-on-stop"
+    ]
   },
   "runtime.onUserScriptConnect": {
     "status": "verified",
@@ -2369,13 +2388,21 @@ export const behaviors = {
     ]
   },
   "runtime.reload": {
-    "status": "unsupported",
-    "cases": []
+    "status": "verified",
+    "cases": [
+      "runtime/reload",
+      "runtime/update-available"
+    ]
   },
   "runtime.requestUpdateCheck": {
     "status": "verified",
     "cases": [
-      "runtime/misc"
+      "runtime/misc",
+      "runtime/reload",
+      "runtime/startup",
+      "runtime/update-available",
+      "runtime/update-on-restart",
+      "runtime/update-on-stop"
     ]
   },
   "runtime.restart": {
@@ -2561,6 +2588,11 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "runtime/disable-enable",
+      "runtime/reload",
+      "runtime/startup",
+      "runtime/update-available",
+      "runtime/update-on-restart",
+      "runtime/update-on-stop",
       "storage/areas",
       "storage/edge-values",
       "storage/get-keys",
@@ -2693,6 +2725,11 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "runtime/disable-enable",
+      "runtime/reload",
+      "runtime/startup",
+      "runtime/update-available",
+      "runtime/update-on-restart",
+      "runtime/update-on-stop",
       "storage/areas",
       "worker/restart-state"
     ]

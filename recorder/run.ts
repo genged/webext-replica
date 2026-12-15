@@ -19,6 +19,7 @@
  */
 import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -44,7 +45,7 @@ const filters = process.argv.slice(2);
 
 rmSync(dist, { recursive: true, force: true });
 const EXTENSIONS = { full: 'manifest.json', minimal: 'manifest.minimal.json' } as const;
-for (const [name, manifest] of Object.entries(EXTENSIONS)) {
+for (const [name, manifest] of Object.entries({ ...EXTENSIONS, packed: 'manifest.packed.json' })) {
   const out = join(dist, name);
   await build({
     entryPoints: { sw: join(extension, 'src/sw.ts'), page: join(extension, 'src/page.ts'), content: join(extension, 'src/content.ts') },
@@ -64,6 +65,39 @@ for (const [name, manifest] of Object.entries(EXTENSIONS)) {
   }
 }
 const extDirs = Object.keys(EXTENSIONS).map((n) => join(dist, n)).join(',');
+
+/**
+ * The 'packed' extension (harness/case.ts CaseOptions.extension): really installed, so that it
+ * survives a browser restart, can reload itself and gets updates. It is packed to a .crx with a
+ * fixed key (its ID: the key is in its manifest too), served with an update manifest from
+ * http://updates.test/ (through the proxy below), and force-installed by policy. DevTools may
+ * not attach to a force-installed extension unless DeveloperToolsAvailability allows it.
+ */
+const PACKED_KEY = join(extension, 'packed-key.pem');
+const packedManifest = JSON.parse(readFileSync(join(extension, 'manifest.packed.json'), 'utf8'));
+const PACKED_ID = [...createHash('sha256').update(Buffer.from(packedManifest.key, 'base64')).digest('hex').slice(0, 32)]
+  .map((c) => String.fromCharCode(97 + parseInt(c, 16)))
+  .join('');
+const POLICY_DIR = '/etc/opt/chrome_for_testing/policies/managed';
+const PACKED_POLICY = join(POLICY_DIR, 'webext-replica-packed.json');
+/** version -> its .crx */
+const crx = new Map<string, Buffer>();
+/** The version the update server offers: none outside a 'packed' case. */
+let published: string | undefined;
+/** Pack the 'packed' extension at `version` (the publishUpdate host action) and offer it. */
+function publish(version: string) {
+  if (!crx.has(version)) {
+    const dir = join(dist, `packed-${version}`);
+    rmSync(dir, { recursive: true, force: true });
+    cpSync(join(dist, 'packed'), dir, { recursive: true });
+    writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ ...packedManifest, version }, null, 2));
+    const profile = mkdtempSync(join(tmpdir(), 'webext-replica-pack-'));
+    execFileSync(binary, [`--pack-extension=${dir}`, `--pack-extension-key=${PACKED_KEY}`, `--user-data-dir=${profile}`, '--no-sandbox'], { stdio: 'ignore' });
+    rmSync(profile, { recursive: true, force: true });
+    crx.set(version, readFileSync(`${dir}.crx`));
+  }
+  published = version;
+}
 
 /** A WAV file of `samples` samples of silence, mono 8-bit at 8 kHz. */
 function silentWav(samples: number) {
@@ -86,6 +120,25 @@ function silentWav(samples: number) {
 let authChallenged = false;
 // Every http:// request goes through this proxy and gets an empty page.
 const server = createServer((req, res) => {
+  // The 'packed' extension's update server: an update manifest offering the published version.
+  if ((req.headers.host ?? '') === 'updates.test') {
+    const path = new URL(req.url!, 'http://updates.test').pathname;
+    const version = /^\/packed-(.+)\.crx$/.exec(path)?.[1];
+    if (path === '/updates.xml' && published) {
+      res.writeHead(200, { 'content-type': 'text/xml', 'cache-control': 'no-store' });
+      res.end(
+        `<?xml version='1.0' encoding='UTF-8'?><gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>` +
+          `<app appid='${PACKED_ID}'><updatecheck codebase='http://updates.test/packed-${published}.crx' version='${published}' /></app></gupdate>`,
+      );
+    } else if (version && published && crx.has(version)) {
+      res.writeHead(200, { 'content-type': 'application/x-chrome-extension', 'cache-control': 'no-store' });
+      res.end(crx.get(version));
+    } else {
+      res.writeHead(404, { 'cache-control': 'no-store' });
+      res.end();
+    }
+    return;
+  }
   // cases/webNavigation/*: a host whose requests fail, for navigation errors.
   if ((req.headers.host ?? req.url ?? '').includes('fail.test')) {
     req.socket.destroy();
@@ -199,8 +252,18 @@ if (shards > 1) {
   process.on('exit', () => rmSync(home!, { recursive: true, force: true, maxRetries: 3 }));
 }
 
-async function launch(dir: string) {
+/** The profile Chrome runs on, and whether the 'packed' extension is installed in it. */
+let profileDir!: string;
+let packedSession = false;
+
+async function launch(dir: string, packed = false) {
+  profileDir = dir;
+  packedSession = packed;
   ctx = await chromium.launchPersistentContext(dir, {
+    // The 'packed' extension is installed from the update server, which needs Chrome's
+    // background networking (also its update checks), and extensions not turned off:
+    // --disable-extensions-except turns off the force-installed one too.
+    ignoreDefaultArgs: packed ? ['--disable-background-networking', '--disable-extensions'] : undefined,
     channel: executablePath ? undefined : 'chromium',
     executablePath,
     // Headed, under Xvfb on Linux (see tools/run-recorder.mjs): headless Chrome's window focus
@@ -208,7 +271,7 @@ async function launch(dir: string) {
     headless: process.env.HEADLESS === '1',
     env: home ? ({ ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, '.config') } as Record<string, string>) : undefined,
     proxy: { server: `http://127.0.0.1:${port}` },
-    args: [`--disable-extensions-except=${extDirs}`, `--load-extension=${extDirs}`, `--remote-debugging-port=${debugPort}`],
+    args: [...(packed ? [] : [`--disable-extensions-except=${extDirs}`]), `--load-extension=${extDirs}`, `--remote-debugging-port=${debugPort}`],
   });
   while (ctx.serviceWorkers().length < Object.keys(EXTENSIONS).length) await ctx.waitForEvent('serviceworker');
   // A browser-level CDP connection: it can stop a service worker (Target.closeTarget) and
@@ -228,11 +291,12 @@ const swTargets = async (origin: string) =>
   (await cdp.send('Target.getTargets')).targetInfos.filter((t) => t.type === 'service_worker' && t.url.startsWith(origin));
 
 /** extension name -> its chrome-extension:// origin */
-const origins = new Map<string, string>();
+const origins = new Map<string, string>([['packed', `chrome-extension://${PACKED_ID}`]]);
 /** case name -> extension name */
-const owner = new Map<string, string>();
+const owner = new Map<string, string>(cases.filter((c) => c.options.extension === 'packed').map((c) => [c.name, 'packed']));
 for (const w of ctx.serviceWorkers()) {
   const extensionName: string = await w.evaluate(() => (self as any).__extension);
+  if (extensionName === 'packed') continue; // left installed by a run that crashed
   // (URL.origin is "null" for chrome-extension: URLs in Node.)
   origins.set(extensionName, `chrome-extension://${new URL(w.url()).host}`);
   for (const n of await w.evaluate(() => (self as any).__caseNames() as string[])) owner.set(n, extensionName);
@@ -241,7 +305,31 @@ for (const w of ctx.serviceWorkers()) {
 /** The onInstalled details each extension's first worker got (handed to later instances). */
 const installDetails = new Map<string, unknown>();
 for (const w of ctx.serviceWorkers()) {
-  installDetails.set(await w.evaluate(() => (self as any).__extension), await w.evaluate(() => (self as any).__installedDetails()));
+  const extensionName: string = await w.evaluate(() => (self as any).__extension);
+  if (extensionName !== 'packed') installDetails.set(extensionName, await w.evaluate(() => (self as any).__installedDetails()));
+}
+
+/**
+ * Start a run of a 'packed' case: a new profile, where the policy force-installs the extension
+ * at its first version, as published on the update server.
+ */
+async function installPacked() {
+  if (!process.listeners('exit').includes(removePolicy)) process.on('exit', removePolicy);
+  publish(packedManifest.version);
+  mkdirSync(POLICY_DIR, { recursive: true });
+  writeFileSync(PACKED_POLICY, JSON.stringify({ DeveloperToolsAvailability: 1, ExtensionInstallForcelist: [`${PACKED_ID};http://updates.test/updates.xml`] }));
+  await relaunch(freshDir(), true);
+  const w = await findWorker('packed', null);
+  installDetails.set('packed', await w.evaluate(() => (self as any).__installedDetails()));
+}
+
+const removePolicy = () => rmSync(PACKED_POLICY, { force: true });
+
+/** ...and after the case: the policy goes, and the next case gets a profile without it. */
+async function uninstallPacked() {
+  removePolicy();
+  published = undefined;
+  await relaunch(freshDir());
 }
 
 /** Each extension's current service worker handle: the launch handle until a restart. */
@@ -255,9 +343,9 @@ const adoptWorkers = () => {
 adoptWorkers();
 
 /** Quit Chrome and start it again, on the same profile or a new one. */
-async function relaunch(dir: string) {
+async function relaunch(dir: string, packed = false) {
   await shutdown();
-  await launch(dir);
+  await launch(dir, packed);
   current.clear();
   adoptWorkers();
 }
@@ -304,6 +392,20 @@ async function findWorker(extensionName: string, staleId: string | null): Promis
 async function restartWorker(extensionName: string, wake: LifecycleWake): Promise<Worker> {
   const origin = origins.get(extensionName)!;
   const instanceId = await current.get(extensionName)!.evaluate(() => (self as any).__instanceId as string);
+  if ((wake === 'restart' || wake === 'reload') && extensionName !== 'packed') {
+    // --load-extension reinstalls the extension at every launch, and leaves it disabled after it reloads itself.
+    throw new Error(`a '${wake}' lifecycle case needs extension: 'packed', not ${extensionName}`);
+  }
+  if (wake === 'restart') {
+    // Quit Chrome (cleanly) and start it again on the same profile.
+    await relaunch(profileDir, packedSession);
+    return findWorker(extensionName, instanceId);
+  }
+  if (wake === 'reload') {
+    // The extension reloads itself. Its worker goes away with the call, so don't wait for an answer.
+    void current.get(extensionName)!.evaluate(() => void chrome.runtime.reload()).catch(() => {});
+    return findWorker(extensionName, instanceId);
+  }
   if (wake === 'disableEnable') {
     const page = await ctx.newPage();
     await page.goto('chrome://extensions');
@@ -505,6 +607,11 @@ async function hostAction(extensionName: string, action: { op: string; [k: strin
     if (inPage) await cover(null);
     return null;
   }
+  if (action.op === 'publishUpdate') {
+    if (extensionName !== 'packed') throw new Error(`publishUpdate: only the 'packed' extension has an update server, not ${extensionName}`);
+    publish(action.version as string);
+    return null;
+  }
   if (action.op === 'setPolicy') {
     // An administrator's policy for the extension (chrome.storage.managed). Chrome for
     // Testing reads this directory; chrome://policy's "Reload policies" applies it now.
@@ -609,7 +716,7 @@ async function servingHost<T>(extensionName: string, worker: Worker, work: Promi
 }
 
 const names = [...owner.keys()].sort();
-const selected = casesInShard(names, filters, shard, shards);
+const selected = casesInShard(names, filters, shard, shards, [...owner].filter(([, e]) => e === 'packed').map(([n]) => n));
 mkdirSync(recordings, { recursive: true });
 mkdirSync(raw, { recursive: true });
 
@@ -625,6 +732,7 @@ for (const name of selected) {
     authChallenged = false;
     // A case that changes what the extension can't change back gets a new profile per run.
     if (def.options.freshProfile) await relaunch(freshDir());
+    if (ext === 'packed') await installPacked();
     if (def.options.userScripts) await setUserScripts(ext, true);
     let worker = await workerOf(ext);
     await worker.evaluate((d) => (self as any).__rememberInstall(d), installDetails.get(ext));
@@ -646,7 +754,8 @@ for (const name of selected) {
     mkdirSync(dirname(rawFile), { recursive: true });
     writeFileSync(rawFile, JSON.stringify(trace, null, 2));
   }
-  if (cases.find((c) => c.name === name)!.options.freshProfile) await relaunch(freshDir()); // leave a clean profile for the next case
+  if (owner.get(name) === 'packed') await uninstallPacked();
+  else if (cases.find((c) => c.name === name)!.options.freshProfile) await relaunch(freshDir()); // leave a clean profile for the next case
   const stable = outputs.every((o) => o === outputs[0]);
   const file = join(recordings, `${name}.json`);
   if (stable) {

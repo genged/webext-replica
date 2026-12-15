@@ -106,6 +106,8 @@ features.
 | `replica.external` | `sendMessage`, `connect`: another extension messaging yours. |
 | `replica.admin` | `setPolicy(values)`: an enterprise policy (`chrome.storage.managed`), checked against your managed schema. |
 | `replica.worker` | `start`, `idle`, `crash`, `wake`, `state`, `run`. Controls the MV3 service worker. |
+| `replica.restartBrowser()` | Quit the browser and start it again on the same profile: `runtime.onStartup`, windows and session state gone, local storage and alarms kept. |
+| `replica.publishUpdate({ version })` | Publish a new version on the extension's update server. `chrome.runtime.requestUpdateCheck()` finds it (`onUpdateAvailable`), and `chrome.runtime.reload()` or a restart installs it (`onInstalled` with `reason: 'update'`). |
 | `replica.clock` | `tick('5m')`, `now`, `set`. Virtual time (from 2026-01-01) for alarms, history, cookies and the like. Times you pass to `chrome` (`browsingData`'s `since`, `history.search`'s `startTime`) are in this clock: use `replica.clock.now()`, not `Date.now()`. |
 | `replica.permissions` | `grant`, `revoke`, `answerPrompt`, `requests`, `has` |
 | `replica.notifications` | `shown()`, `active()`. What the user would see. |
@@ -136,6 +138,26 @@ its own `runtime.sendMessage`.
 
 All of this is recorded in real Chrome: the recorder stops its own service worker over
 CDP and wakes it with an event (`cases/worker/*`).
+
+Browser restarts, reloads and updates work the same way:
+
+```ts
+test('migrates storage when an update is installed', async () => {
+  replica.publishUpdate({ version: '2.0.0' });
+  await replica.worker.run(() => chrome.runtime.requestUpdateCheck()); // update_available, then onUpdateAvailable
+  await replica.worker.run(() => chrome.runtime.reload()); // onInstalled({ reason: 'update', previousVersion })
+  await replica.settle();
+  expect(await chrome.storage.local.get('schema')).toEqual({ schema: 2 });
+});
+
+test('restores its state at startup', async () => {
+  await replica.restartBrowser(); // onStartup in a new worker instance; storage.session is empty
+  expect(await chrome.storage.local.get('restored')).toEqual({ restored: true });
+});
+```
+
+They are recorded with the recorder's extension installed for real, from a packed `.crx`
+force-installed by policy (`cases/runtime/startup`, `reload`, `update-*`).
 
 ## Content scripts
 

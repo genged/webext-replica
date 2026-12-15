@@ -20,7 +20,9 @@ Verified against **Chrome for Testing 159.0.8154.59** (see `recordings/chrome-ve
 2. The recorder (`recorder/run.ts`) loads two extensions into Chrome for Testing
    (headed, under Xvfb on Linux):
    `full` (tabs, storage, alarms) and `minimal` (storage, plus a host permission for
-   `http://a.test/*`). It runs each case 3 times. A recording is written only if all runs
+   `http://a.test/*`). A third, `packed` (storage, alarms, declarativeNetRequest), is
+   really installed for the cases that restart the browser, reload the extension or
+   update it: see "Installed for real" below. It runs each case 3 times. A recording is written only if all runs
    normalize to identical bytes. Otherwise the case is reported as unstable.
    Under Xvfb the cases are split between several Chromes (`JOBS`, by default one per
    CPU core, at most 4), each with its own X display, profile, home directory and copy of the extensions. A case's 3 runs stay
@@ -252,6 +254,39 @@ same top-level worker script (`harness/worker-script.ts`).
   sender's `sendMessage` rejects with `A listener indicated an asynchronous response by
   returning true, but the message channel closed before a response was received`
   (`worker/pending-response`).
+
+**Installed for real: browser restart, reload and updates**
+
+`--load-extension` reinstalls an extension at every launch, and Chrome leaves one disabled
+after it reloads itself. So cases with `extension: 'packed'` run in an extension that is
+installed the way an extension from a store or an administrator is: the recorder packs it to
+a `.crx` with a fixed key (`recorder/extension/packed-key.pem`, whose public key is the
+manifest's `key`), serves it with an update manifest from `http://updates.test/` (its
+`update_url`), and force-installs it by policy (`ExtensionInstallForcelist`, with
+`DeveloperToolsAvailability: 1`: DevTools may not attach to a force-installed extension
+otherwise). Each run gets a new profile. The policy is the machine's, so these cases all
+run in one Chrome. The `publishUpdate` host action packs the same extension at a new version
+and offers that.
+- A browser restart on the same profile (`runtime/startup`): the new worker gets
+  `runtime.onStartup`, then `tabs.onCreated` for the startup window's tab (before it has a
+  URL), then `runtime.onExtensionLoaded({ reason: 'startup' })`, and no `onInstalled`.
+  `storage.local` and alarms survive; `storage.session` and session DNR rules don't.
+- `runtime.reload()` (`runtime/reload`): the new worker gets
+  `runtime.onExtensionLoaded({ reason: 'reload' })` and no `onInstalled`. `storage.session`
+  is gone; `storage.local`, alarms and session DNR rules survive.
+- `runtime.requestUpdateCheck()` answers the first call `no_update` (nothing newer
+  published) or `update_available` with the new version, and every later call `throttled`.
+  The throttle survives a reload (`runtime/reload`) and starts over with the browser
+  (`runtime/startup`). After `update_available` Chrome downloads and unpacks the new
+  version, and only then fires `runtime.onUpdateAvailable` with its manifest. It doesn't
+  install it under the running extension (`runtime/update-available`).
+- A reload installs the found update: the new worker gets `onInstalled` and
+  `onExtensionLoaded`, both `{ previousVersion, reason: 'update' }`, and runs the new version.
+  Alarms are gone, along with `storage.session`; `storage.local` and session DNR rules survive
+  (`runtime/update-available`).
+- A browser restart installs it too, with the same events and no `onStartup`; alarms survive
+  this time (`runtime/update-on-restart`). A worker the recorder stops and wakes
+  (`Target.closeTarget`) still runs the old version (`runtime/update-on-stop`).
 
 **Content scripts**
 - `tabs.sendMessage` reaches only that tab's content scripts. A tab or frame without one,
@@ -556,6 +591,24 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ## Known limits of the evidence
 
+- **Restart, reload and updates are recorded in a force-installed extension** (see "Installed
+  for real"). Not recorded: an update that asks for new permissions (`replica.publishUpdate`
+  refuses one), an update found by Chrome's own periodic check rather than
+  `requestUpdateCheck`, what happens to an update when nothing listens to
+  `onUpdateAvailable` (the recorder's worker always does), when the throttle on
+  `requestUpdateCheck` lets a call through again (the cases see only calls seconds apart),
+  extension pages open across a reload (the replica closes them), and the windows a
+  restarted browser opens (the recorder's has one about:blank tab; `replica.restartBrowser()`
+  opens one New Tab page). Whether an update is installed when the worker stops after
+  being idle isn't recorded either: the recorder's DevTools session keeps its worker alive,
+  and `runtime/update-on-stop` stops it over DevTools.
+- **`runtime.onSuspend` and `onSuspendCanceled` never fired in an experiment** (not a case:
+  the recorder's DevTools session keeps the worker from going idle). With no DevTools
+  attached, Chrome 159 let the `packed` extension's worker go idle after about 25 seconds
+  and stopped it without dispatching `onSuspend`. A `BroadcastChannel` message to an open
+  extension page showed nothing, though the same channel carried the worker's earlier
+  messages. The replica never fires either event, and they stay unsupported.
+
 - **Window focus needs a display.** In headless Chrome, focus flips to `WINDOW_ID_NONE`
   and `windows.getCurrent()` can return a window the extension never touched. So the
   recorder runs Chrome headed, under Xvfb on Linux (`npm run record`). Every other recording
@@ -777,7 +830,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `alarms.clearAll` | verified | alarms/create-get-clear, alarms/name-in-info, alarms/validation, worker/restart-state |  |
 | `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, worker/restart-state |  |
 | `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, worker/restart-state |  |
-| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/disable-enable |  |
+| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
 ### bookmarks
@@ -945,7 +998,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/rules |  |
 | `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
 | `declarativeNetRequest.getMatchedRules` | verified | declarativeNetRequest/feedback |  |
-| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation, runtime/disable-enable |  |
+| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation, runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/regex, declarativeNetRequest/rules |  |
 | `declarativeNetRequest.onRuleMatchedDebug` | verified | declarativeNetRequest/feedback |  |
 | `declarativeNetRequest.setExtensionActionOptions` | verified | declarativeNetRequest/feedback |  |
@@ -1226,7 +1279,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 ### runtime
 
-29 verified · 0 unverified · 9 unsupported
+32 verified · 0 unverified · 6 unsupported
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
@@ -1246,14 +1299,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.onConnectNative` | unsupported | — | Fires when a native application connects to the extension (ChromeOS). |
 | `runtime.onEnabled` | verified | runtime/disable-enable |  |
 | `runtime.onExtensionLoaded` | verified | runtime/disable-enable | An enable gives `{previousVersion, reason: 'enable'}` (since Chrome 158), with the unchanged version as `previousVersion`. |
-| `runtime.onInstalled` | verified | runtime/on-installed |  |
+| `runtime.onInstalled` | verified | runtime/on-installed, runtime/startup, runtime/update-available |  |
 | `runtime.onMessage` | verified | content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
 | `runtime.onMessageExternal` | verified | runtime/external |  |
 | `runtime.onRestartRequired` | unsupported | — | ChromeOS kiosk apps only. |
-| `runtime.onStartup` | unsupported | — | Needs a real install: Chrome reinstalls a --load-extension extension at every launch (a restart gives onExtensionLoaded 'install', not onStartup), and one installed through CDP's Extensions.loadUnpacked doesn't survive a restart (both checked). |
-| `runtime.onSuspend` | unsupported | — | Fires before an idle worker is unloaded; the recorder keeps a DevTools session on the worker, which keeps it alive. |
+| `runtime.onStartup` | verified | runtime/startup, runtime/update-on-restart |  |
+| `runtime.onSuspend` | unsupported | — | Never fired in Chrome 159 when an idle worker stopped (an experiment: see Known limits). The replica never fires it. |
 | `runtime.onSuspendCanceled` | unsupported | — | See runtime.onSuspend. |
-| `runtime.onUpdateAvailable` | unsupported | — | Needs a packed, signed extension and an update server. |
+| `runtime.onUpdateAvailable` | verified | runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `runtime.onUserScriptConnect` | verified | userScripts/execute |  |
 | `runtime.onUserScriptMessage` | verified | userScripts/execute, userScripts/navigation |  |
 | `runtime.openOptionsPage` | verified | runtime/misc |  |
@@ -1261,8 +1314,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
 | `runtime.Port.onMessage` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.Port.postMessage` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.reload` | unsupported | — | Not recordable: Chrome leaves an extension loaded with --load-extension (how the recorder installs it) disabled after it reloads itself. |
-| `runtime.requestUpdateCheck` | verified | runtime/misc |  |
+| `runtime.reload` | verified | runtime/reload, runtime/update-available |  |
+| `runtime.requestUpdateCheck` | verified | runtime/misc, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `runtime.restart` | verified | runtime/misc |  |
 | `runtime.restartAfterDelay` | verified | runtime/misc |  |
 | `runtime.sendMessage` | verified | offscreen/document, ports/page-to-worker, runtime/messaging, runtime/send-message-no-receiver, worker/open-port, worker/pending-response |  |
@@ -1317,7 +1370,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `storage.local.clear` | verified | storage/areas, storage/on-changed, storage/remove-clear |  |
-| `storage.local.get` | verified | runtime/disable-enable, storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
+| `storage.local.get` | verified | runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop, storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
 | `storage.local.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/edge-values |  |
 | `storage.local.getKeys` | verified | storage/areas, storage/get-keys |  |
 | `storage.local.onChanged` | verified | storage/areas, storage/edge-values, storage/on-changed |  |
@@ -1334,7 +1387,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `storage.managed.setAccessLevel` | verified | storage/areas |  |
 | `storage.onChanged` | verified | storage/managed-policy, storage/on-changed |  |
 | `storage.session.clear` | verified | storage/areas |  |
-| `storage.session.get` | verified | runtime/disable-enable, storage/areas, worker/restart-state |  |
+| `storage.session.get` | verified | runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop, storage/areas, worker/restart-state |  |
 | `storage.session.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/session-bytes |  |
 | `storage.session.getKeys` | verified | storage/areas, storage/edge-values |  |
 | `storage.session.onChanged` | verified | storage/areas, storage/on-changed |  |

@@ -215,7 +215,7 @@ export const FIRED_EVENTS = new Set([
   'tabs.onDetached', 'tabs.onAttached', 'tabs.onRemoved', 'tabs.onReplaced', 'tabs.onZoomChange', 'windows.onBoundsChanged',
   'windows.onCreated', 'windows.onRemoved', 'windows.onFocusChanged',
   'storage.onChanged', 'storage.local.onChanged', 'storage.sync.onChanged', 'storage.session.onChanged', 'storage.managed.onChanged',
-  'runtime.onUserScriptMessage', 'runtime.onUserScriptConnect', 'runtime.onEnabled', 'runtime.onExtensionLoaded',
+  'runtime.onUserScriptMessage', 'runtime.onUserScriptConnect', 'runtime.onEnabled', 'runtime.onExtensionLoaded', 'runtime.onStartup', 'runtime.onUpdateAvailable',
   'runtime.onMessage', 'runtime.onMessageExternal', 'runtime.onInstalled', 'runtime.onConnect', 'runtime.onConnectExternal',
   'runtime.Port.onMessage', 'runtime.Port.onDisconnect',
   'alarms.onAlarm', 'notifications.onClicked', 'notifications.onClosed', 'notifications.onButtonClicked',
@@ -319,6 +319,7 @@ export function buildChrome(b: Browser): { chrome: typeof chrome; parts: FakePar
   const ui = new UiState();
   const prompt = new PermissionPrompt();
   const menus = new MenuState();
+  b.lifecycle = { storage, alarms, strip };
 
   const c: Record<string, unknown> = {};
   const groups = createGroupApis(b, strip, new GroupStore());

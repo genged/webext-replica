@@ -1,0 +1,117 @@
+{
+  "case": "runtime/update-available",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [],
+      "call": "runtime.requestUpdateCheck",
+      "events": [
+        {
+          "args": [
+            {
+              "background": {
+                "service_worker": "sw.js",
+                "type": "module"
+              },
+              "description": "Runs webext-replica cases that need a real install: packed, force-installed by policy from the recorder's update server. Never published.",
+              "key": "$string(length=392,fnv=0365731d)",
+              "manifest_version": 3,
+              "name": "webext-replica recorder (packed)",
+              "permissions": [
+                "storage",
+                "alarms",
+                "declarativeNetRequest"
+              ],
+              "update_url": "http://updates.test/updates.xml",
+              "version": "0.2.0"
+            }
+          ],
+          "event": "runtime.onUpdateAvailable"
+        }
+      ],
+      "result": {
+        "status": "update_available",
+        "version": "0.2.0"
+      }
+    },
+    {
+      "args": [],
+      "call": "runtime.requestUpdateCheck",
+      "result": {
+        "status": "throttled",
+        "version": ""
+      }
+    },
+    {
+      "note": "version",
+      "value": "0.1.0"
+    },
+    {
+      "note": "service worker stopped and woken",
+      "value": "reload"
+    },
+    {
+      "note": "boot",
+      "value": [
+        {
+          "details": {
+            "previousVersion": "0.1.0",
+            "reason": "update"
+          },
+          "event": "runtime.onExtensionLoaded"
+        }
+      ]
+    },
+    {
+      "note": "installed",
+      "value": {
+        "previousVersion": "0.1.0",
+        "reason": "update"
+      }
+    },
+    {
+      "note": "worker state",
+      "value": {}
+    },
+    {
+      "note": "version",
+      "value": "0.2.0"
+    },
+    {
+      "args": [
+        "kept"
+      ],
+      "call": "storage.local.get",
+      "result": {
+        "kept": 1
+      }
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "storage.session.get",
+      "result": {}
+    },
+    {
+      "args": [],
+      "call": "alarms.getAll",
+      "result": []
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "||gone.test"
+          },
+          "id": 77
+        }
+      ]
+    }
+  ]
+}

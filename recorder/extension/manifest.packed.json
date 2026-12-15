@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "webext-replica recorder (packed)",
+  "version": "0.1.0",
+  "description": "Runs webext-replica cases that need a real install: packed, force-installed by policy from the recorder's update server. Never published.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuLBfXN+QCdpWRzRQUFdqS3Gz4MY5WbNmdD+UUzR9AT901x4gfAAzx2JmIVlYVcd+vVNamuaR0Ks8MJAYdW1k8xy427q3hVLA1a//P2DR6C6kw0SYAnfW6e52W4IjVEBFmX4IZZPVtRNCwdU7kf5FnXn8b2C8J2Vi3JmnJeeJr0LSi5X2/ccSJ779bl3RjpQ+YxIKAfy3pd0t4jpJ2RDp0jV64Kj2ZLkCo7Fmmuh6HPqAlQZ0vEpzdZ1XmhNe/kqLZzMvljqMzlVWZgujIQcSOBq4pW85YtSaqP6zlUJjtuGunUD6dB4uitAgIRMyATwjIdfSz0Ip1m3EzfNjbQhKaQIDAQAB",
+  "update_url": "http://updates.test/updates.xml",
+  "background": {
+    "service_worker": "sw.js",
+    "type": "module"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "declarativeNetRequest"
+  ]
+}

@@ -201,8 +201,10 @@ export class Browser {
   readonly ports = new Set<import('./ports.js').FakePort>();
   /** Times of recent tabs.captureVisibleTab calls (2 per second, tabs/capture-language). */
   captureTimes: number[] = [];
-  /** runtime.requestUpdateCheck calls so far: the first says no_update, later ones throttled. */
-  updateChecks = 0;
+  /** The update channel: runtime.requestUpdateCheck, replica.publishUpdate (worker.ts). */
+  readonly updates: import('./worker.js').UpdateState = { checks: 0 };
+  /** The state a reload or a browser restart clears (set by buildChrome). */
+  lifecycle?: import('./worker.js').LifecycleParts;
   /** runtime.getContexts' contextId for the service worker. */
   workerContextId = crypto.randomUUID();
   uninstallUrl = '';
