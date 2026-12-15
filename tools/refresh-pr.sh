@@ -17,6 +17,17 @@ BASE=${1:-origin/main}
 REPORT=${REFRESH_REPORT:-.refresh-report.md}
 rm -f "$REPORT"
 
+# Giving up resets to HEAD, which discards uncommitted work: refuse to start with any.
+if ! git diff --quiet HEAD --; then
+  echo "refresh-pr: uncommitted changes; commit or stash them first" >&2
+  exit 1
+fi
+
+# Back out of the merge. Not `git merge --abort`: it refuses once the generators have
+# rewritten a file the merge touched ("Entry 'cases/index.ts' not uptodate"), and the
+# script then died without its report (refresh-prs on #36, 10 Dec).
+abort() { git reset -q --hard HEAD; }
+
 # Conflicts the script may settle by taking either side, because the steps below rewrite
 # the file from scratch.
 regenerated() {
@@ -61,7 +72,7 @@ if ! git merge --no-commit --no-ff "$BASE" > /dev/null 2>&1; then
     [ -f "$f" ] && git add -- "$f"
   done
   if [ ${#manual[@]} -gt 0 ]; then
-    git merge --abort
+    abort
     fail "Merging \`$BASE\` into this branch conflicts in files a person has to merge:" "" \
       "$(printf -- '- `%s`\n' "${manual[@]}")" "" \
       "Merge it locally, then run \`npm run gen\` and \`npm run check\`."
@@ -77,20 +88,20 @@ node -p "JSON.parse(require('fs').readFileSync('recordings/chrome-version.json',
   | tr -d '\n' > .recorder-raw/chrome-version.txt
 log=$(mktemp)
 if ! { npm run gen && npm run options -- --prune && npx tsx recorder/finish.ts; } > "$log" 2>&1; then
-  git merge --abort
+  abort
   fail "Regenerating after merging \`$BASE\` failed:" "" '```' "$(tail -40 "$log")" '```'
 fi
 git add -A cases/index.ts src/generated SPEC.md README.md untested-options.json recordings
 
 if [ "$conflicted" = 0 ] && [ "$(git write-tree)" = "$merged" ]; then
   # A clean merge the tools agree with: GitHub's "Update branch" button can do it.
-  git merge --abort
+  abort
   echo "merges cleanly; nothing to regenerate"
   exit 0
 fi
 
 if ! npm run check > "$log" 2>&1; then
-  git merge --abort
+  abort
   fail "Merged \`$BASE\` and regenerated, but the gates fail, so nothing was pushed:" "" \
     '```' "$(grep -E '✗|error|problem' "$log" | head -40 || tail -40 "$log")" '```'
 fi
