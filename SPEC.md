@@ -1409,14 +1409,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `tabGroups.get` | verified | tabGroups/basics |  |
+| `tabGroups.get` | verified | tabGroups/basics, tabGroups/update-colors |  |
 | `tabGroups.move` | verified | tabGroups/basics, tabGroups/move-window |  |
 | `tabGroups.onCreated` | verified | tabGroups/basics, tabGroups/move-window, tabs/group-window |  |
 | `tabGroups.onMoved` | verified | tabGroups/basics |  |
 | `tabGroups.onRemoved` | verified | tabGroups/basics, tabGroups/move-window |  |
-| `tabGroups.onUpdated` | verified | tabGroups/basics, tabGroups/move-window, tabs/group-window |  |
-| `tabGroups.query` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared, tabs/group-window |  |
-| `tabGroups.update` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared |  |
+| `tabGroups.onUpdated` | verified | tabGroups/basics, tabGroups/move-window, tabGroups/update-colors, tabs/group-window |  |
+| `tabGroups.query` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared, tabGroups/update-colors, tabs/group-window |  |
+| `tabGroups.update` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared, tabGroups/update-colors |  |
 
 ### tabs
 
@@ -1437,7 +1437,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.getZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.goBack` | verified | tabs/discard-history-zoom |  |
 | `tabs.goForward` | verified | tabs/discard-history-zoom |  |
-| `tabs.group` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared, tabs/group-window |  |
+| `tabs.group` | verified | tabGroups/basics, tabGroups/colors, tabGroups/move-window, tabGroups/query-shared, tabGroups/update-colors, tabs/group-window |  |
 | `tabs.highlight` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-6, tabs/highlight, tabs/highlight-update, tabs/validation |  |
 | `tabs.move` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/move-errors, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/pin-events, tabs/update-pinned, tabs/validation |  |
 | `tabs.onActivated` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/move-window, tabs/create, tabs/create-events, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/remove-multiple, tabs/update-active, tabs/update-opener, tabs/update-selected, windows/create-incognito |  |
