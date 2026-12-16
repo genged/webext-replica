@@ -141,8 +141,9 @@ function parse(ns: string, spec: Spec, v: unknown): unknown {
       return v;
     }
     case 'string': {
-      // cookies/same-site: a property declared as a named enum reports that name ("expected
-      // cookies.SameSiteStatus, found integer").
+      // cookies/same-site, tabs/validation: a value declared as a named enum reports that name
+      // ("expected cookies.SameSiteStatus, found integer"), in any API and for array items too
+      // ("Error at index 0: Invalid type: expected windows.WindowType, found integer.").
       if (typeof v !== 'string') throw spec.$ref ? new ParseError(`Invalid type: expected ${typeName(ns, spec)}, found ${foundType(v)}.`) : typeErr();
       // omnibox/default-suggestion: an empty description fails the schema's minLength.
       if (typeof s.minLength === 'number' && v.length < s.minLength) throw new ParseError(`String must have at least ${s.minLength} characters; found ${v.length}.`);

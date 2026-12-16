@@ -3685,6 +3685,7 @@ export const behaviors = {
   "windows.getAll": {
     "status": "verified",
     "cases": [
+      "tabs/validation",
       "windows/create-incognito",
       "windows/create-state",
       "windows/focus-state",

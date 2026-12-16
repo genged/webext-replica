@@ -1487,7 +1487,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `windows.create` | verified | tabs/create-events, tabs/default-urls, tabs/validation, windows/create-incognito, windows/create-remove, windows/create-state, windows/focus, windows/window-types |  |
 | `windows.get` | verified | tabs/default-urls, tabs/remove-last-closes-window, tabs/validation, windows/create-remove, windows/create-state, windows/window-types |  |
-| `windows.getAll` | verified | windows/create-incognito, windows/create-state, windows/focus-state, windows/window-types |  |
+| `windows.getAll` | verified | tabs/validation, windows/create-incognito, windows/create-state, windows/focus-state, windows/window-types |  |
 | `windows.getCurrent` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.getLastFocused` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.onBoundsChanged` | verified | windows/bounds |  |
