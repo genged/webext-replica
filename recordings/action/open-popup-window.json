@@ -1,6 +1,6 @@
 {
   "case": "action/open-popup-window",
-  "chrome": "159.0.8154.59",
+  "chrome": "159.0.8154.107",
   "trace": [
     {
       "note": "focus",

@@ -175,7 +175,7 @@ ManifestV2Error: chrome.tabs.executeScript is a Manifest V2 API. Chrome removed 
 ## Unverified behavior fails loudly
 
 ```
-✗ chrome.action.onClicked is not verified in webext-replica (Chrome 159.0.8154.59)
+✗ chrome.action.onClicked is not verified in webext-replica (Chrome 159.0.8154.107)
   Status: unverified — see SPEC.md#action.onClicked
   Allow with: replica({ allowUnverified: ['action.onClicked'] })
 ```
@@ -196,7 +196,7 @@ listed in [`untested-options.json`](https://github.com/genged/webext-replica/blo
 A call that uses one fails before it changes anything:
 
 ```
-✗ chrome.windows.create is verified in webext-replica (Chrome 159.0.8154.59), but not with this option: state=maximized
+✗ chrome.windows.create is verified in webext-replica (Chrome 159.0.8154.107), but not with this option: state=maximized
   No recording shows what Chrome does with it, so the replica's answer may be wrong. See https://github.com/genged/webext-replica/blob/main/untested-options.json
   Allow with: replica({ allowUnverified: ['windows.create:state=maximized'] })
 ```
@@ -221,14 +221,14 @@ npx webext-replica report src
 ```
 
 ```
-  ✓ chrome.tabs.query            verified (Chrome 159.0.8154.59)  src/background.ts
-  ✓ chrome.storage.local.set     verified (Chrome 159.0.8154.59)  src/background.ts
+  ✓ chrome.tabs.query            verified (Chrome 159.0.8154.107)  src/background.ts
+  ✓ chrome.storage.local.set     verified (Chrome 159.0.8154.107)  src/background.ts
   ~ chrome.action.onClicked      unverified                       src/background.ts
 ```
 
 ## What's covered
 
-Release 0.1 is verified against **Chrome for Testing 159.0.8154.59**:
+Release 0.1 is verified against **Chrome for Testing 159.0.8154.107**:
 
 - **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload,
   sendMessage, and every tab-strip event. Includes pinned regions, multi-selection,
