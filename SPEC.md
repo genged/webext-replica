@@ -390,6 +390,19 @@ same top-level worker script (`harness/worker-script.ts`).
   server is plain HTTP); the replica gives the site for them, which is not measured.
 - A page without a `<title>` shows its URL without a leading `www.` (`cookies/public-suffix`).
 
+**Cookie `sameSite`**
+
+- `cookies.set` stores `unspecified`, `lax` and `strict` as given, on `http://` and `https://`;
+  leaving `sameSite` out, or passing `null`, is `unspecified`. `no_restriction` (SameSite=None)
+  needs `secure: true`, also on an `https://` URL: without it the call fails with `Failed to
+  parse or set cookie named "<name>".` and the cookie that was there stays (`cookies/same-site`).
+- Setting a cookie again with the same value and another `sameSite` fires `overwrite` then
+  `explicit`, and the cookie keeps its place in `getAll` (its creation time is kept), while
+  `browsingData` removes it as the newest in the store (`cookies/same-site`, `browsingData/basics`).
+- A string outside the enum is `Value must be one of lax, no_restriction, strict, unspecified.`;
+  a non-string is `Invalid type: expected cookies.SameSiteStatus, found integer.`: a property
+  declared as a named enum reports the type's name (`cookies/same-site`).
+
 **Partitioned cookies and cookie stores**
 - A cookie set with `partitionKey.topLevelSite` is a different cookie from the unpartitioned
   one with the same name, and from the same name under another site; each overwrites (and
@@ -575,10 +588,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   (`identity/basics` records their errors); the `TESTING` offscreen reason needs a command-line
   switch (`offscreen/reasons` records the refusal); `downloads.download` with `saveAs: true`
   opens a file dialog; and a tab-specific side panel needs `sidePanel.setOptions` with that tab,
-  which `sidePanel/open-tab` doesn't do (`open({ tabId })` without one opens the window's panel);
-  and `state: 'locked-fullscreen'` in `windows.create` and `windows.update` needs the
-  `lockWindowFullscreenPrivate` permission, which Chrome grants only to allowlisted extensions
-  (`windows/create-state` records the refusal).
+  which `sidePanel/open-tab` doesn't do (`open({ tabId })` without one opens the window's panel).
 - **browsingData options Chrome always refuses** stay untested, since a recording counts an
   option only in a call that succeeds: `origins` and `excludeOrigins` of `removeDownloads`,
   `removeFormData` and `removeHistory` (`At least one data type doesn't support filtering by
@@ -929,13 +939,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `cookies.get` | verified | cookies/basics, cookies/partitioned, cookies/store-id |  |
-| `cookies.getAll` | verified | cookies/basics, cookies/get-all-filters, cookies/partitioned, cookies/store-id |  |
+| `cookies.get` | verified | cookies/basics, cookies/partitioned, cookies/same-site, cookies/store-id |  |
+| `cookies.getAll` | verified | cookies/basics, cookies/get-all-filters, cookies/partitioned, cookies/same-site, cookies/store-id |  |
 | `cookies.getAllCookieStores` | verified | cookies/basics, cookies/store-id |  |
 | `cookies.getPartitionKey` | verified | cookies/partition-key, cookies/public-suffix | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
-| `cookies.onChanged` | verified | browsingData/basics, cookies/basics, cookies/partitioned, cookies/store-id |  |
+| `cookies.onChanged` | verified | browsingData/basics, cookies/basics, cookies/partitioned, cookies/same-site, cookies/store-id |  |
 | `cookies.remove` | verified | cookies/basics, cookies/partitioned, cookies/store-id |  |
-| `cookies.set` | verified | cookies/basics, cookies/partitioned, cookies/public-suffix, cookies/store-id |  |
+| `cookies.set` | verified | cookies/basics, cookies/partitioned, cookies/public-suffix, cookies/same-site, cookies/store-id |  |
 
 ### declarativeNetRequest
 
@@ -1477,7 +1487,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `windows.create` | verified | tabs/create-events, tabs/default-urls, tabs/validation, windows/create-incognito, windows/create-opener, windows/create-remove, windows/create-state, windows/create-tab-id, windows/focus, windows/window-types |  |
 | `windows.get` | verified | tabs/default-urls, tabs/remove-last-closes-window, tabs/validation, windows/create-opener, windows/create-remove, windows/create-state, windows/create-tab-id, windows/window-types |  |
-| `windows.getAll` | verified | windows/create-incognito, windows/create-state, windows/focus-state, windows/window-types |  |
+| `windows.getAll` | verified | tabs/validation, windows/create-incognito, windows/create-state, windows/focus-state, windows/window-types |  |
 | `windows.getCurrent` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.getLastFocused` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.onBoundsChanged` | verified | windows/bounds |  |

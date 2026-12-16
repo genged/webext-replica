@@ -32,8 +32,13 @@ interface Cookie {
   storeId: string;
   /** cookies/partitioned: set for a partitioned (CHIPS) cookie; part of the cookie's identity. */
   partitionKey?: { hasCrossSiteAncestor: boolean; topLevelSite: string };
-  /** Creation order, for Chrome's getAll ordering. */
+  /**
+   * The order cookies entered the store. browsingData/basics: removal events come in this order,
+   * and a cookie set again with the same value moves to the end of it.
+   */
   seq: number;
+  /** Creation order, for getAll's ordering. cookies/same-site: kept by a same-value overwrite. */
+  born: number;
   /**
    * Creation time (ms), for browsingData's `since`. browsingData/basics: an overwrite with the
    * same value keeps it; one with a new value gives the cookie a new creation time.
@@ -80,7 +85,7 @@ export function createCookiesApi(b: Browser) {
   let seq = 0;
   // cookies/store-id: a result repeats the storeId that was asked for ('' stays ''); onChanged says '0'.
   const pub = (c: Cookie, storeId = '0') => {
-    const { seq: _s, created: _c, ...rest } = c;
+    const { seq: _s, born: _b, created: _c, ...rest } = c;
     return { ...rest, storeId, ...(c.session ? {} : { expirationDate: c.expirationDate }) } as chrome.cookies.Cookie;
   };
   /**
@@ -98,7 +103,7 @@ export function createCookiesApi(b: Browser) {
   const pathMatch = (cookiePath: string, path: string) => path === cookiePath || path.startsWith(cookiePath.endsWith('/') ? cookiePath : cookiePath + '/');
   const forUrl = (u: URL) => cookies.filter((c) => domainMatch(c, u.hostname) && pathMatch(c.path, u.pathname) && (!c.secure || u.protocol === 'https:'));
   /** RFC 6265 order: longer paths first, then earlier creation. */
-  const sorted = (list: Cookie[]) => [...list].sort((x, y) => y.path.length - x.path.length || x.seq - y.seq);
+  const sorted = (list: Cookie[]) => [...list].sort((x, y) => y.path.length - x.path.length || x.born - y.born);
   const alive = () => {
     const now = b.now / 1000;
     cookies = cookies.filter((c) => c.session || c.expirationDate! > now);
@@ -186,6 +191,9 @@ export function createCookiesApi(b: Browser) {
         domain = '.' + dom;
         hostOnly = false;
       }
+      // cookies/same-site: SameSite=None needs Secure, also on an https:// URL; the cookie that was
+      // there stays. null is the same as leaving sameSite out.
+      if (d.sameSite === 'no_restriction' && !d.secure) throw new Error(`Failed to parse or set cookie named "${name}".`);
       // The default path is the URL's directory (RFC 6265 default-path).
       const path = d.path ?? (u.pathname.lastIndexOf('/') > 0 ? u.pathname.slice(0, u.pathname.lastIndexOf('/')) : '/');
       const now = b.now / 1000;
@@ -215,6 +223,9 @@ export function createCookiesApi(b: Browser) {
         storeId: '0',
         value: d.value ?? '',
         seq: ++seq,
+        // cookies/same-site: a cookie set again with the same value keeps its creation time, and
+        // so its place in getAll, also when sameSite changed.
+        born: old && old.value === (d.value ?? '') ? old.born : seq,
         created: old && old.value === (d.value ?? '') ? old.created : b.now,
       };
       if (old) {
