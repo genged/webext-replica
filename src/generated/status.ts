@@ -3105,7 +3105,8 @@ export const behaviors = {
       "tabs/update-active",
       "tabs/update-opener",
       "tabs/update-selected",
-      "windows/create-incognito"
+      "windows/create-incognito",
+      "windows/create-tab-id"
     ]
   },
   "tabs.onAttached": {
@@ -3119,7 +3120,8 @@ export const behaviors = {
       "generated/windows-seq-6",
       "tabGroups/move-window",
       "tabs/group-window",
-      "tabs/move-to-window"
+      "tabs/move-to-window",
+      "windows/create-tab-id"
     ]
   },
   "tabs.onCreated": {
@@ -3148,7 +3150,8 @@ export const behaviors = {
       "tabs/create-events",
       "tabs/create-split-with",
       "tabs/duplicate",
-      "windows/create-incognito"
+      "windows/create-incognito",
+      "windows/create-tab-id"
     ]
   },
   "tabs.onDetached": {
@@ -3162,7 +3165,8 @@ export const behaviors = {
       "generated/windows-seq-6",
       "tabGroups/move-window",
       "tabs/group-window",
-      "tabs/move-to-window"
+      "tabs/move-to-window",
+      "windows/create-tab-id"
     ]
   },
   "tabs.onHighlighted": {
@@ -3195,7 +3199,8 @@ export const behaviors = {
       "tabs/highlight-update",
       "tabs/remove-active",
       "tabs/update-active",
-      "tabs/update-selected"
+      "tabs/update-selected",
+      "windows/create-tab-id"
     ]
   },
   "tabs.onMoved": {
@@ -3275,7 +3280,8 @@ export const behaviors = {
       "tabs/on-updated-load",
       "tabs/pin-events",
       "tabs/reload-bypass",
-      "tabs/update-opener"
+      "tabs/update-opener",
+      "windows/create-tab-id"
     ]
   },
   "tabs.onZoomChange": {
@@ -3333,6 +3339,7 @@ export const behaviors = {
       "tabs/update-selected",
       "tabs/validation",
       "windows/create-incognito",
+      "windows/create-tab-id",
       "windows/focus"
     ]
   },
@@ -3452,7 +3459,8 @@ export const behaviors = {
       "tabs/update-url",
       "tabs/validation",
       "webNavigation/events",
-      "webRequest/events"
+      "webRequest/events",
+      "windows/create-tab-id"
     ]
   },
   "topSites.get": {
@@ -3665,8 +3673,10 @@ export const behaviors = {
       "tabs/default-urls",
       "tabs/validation",
       "windows/create-incognito",
+      "windows/create-opener",
       "windows/create-remove",
       "windows/create-state",
+      "windows/create-tab-id",
       "windows/focus",
       "windows/window-types"
     ]
@@ -3677,8 +3687,10 @@ export const behaviors = {
       "tabs/default-urls",
       "tabs/remove-last-closes-window",
       "tabs/validation",
+      "windows/create-opener",
       "windows/create-remove",
       "windows/create-state",
+      "windows/create-tab-id",
       "windows/window-types"
     ]
   },
@@ -3719,7 +3731,9 @@ export const behaviors = {
     "cases": [
       "tabs/create-events",
       "windows/create-incognito",
-      "windows/create-remove"
+      "windows/create-opener",
+      "windows/create-remove",
+      "windows/create-tab-id"
     ]
   },
   "windows.onFocusChanged": {
@@ -3733,7 +3747,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "tabs/remove-last-closes-window",
-      "windows/create-remove"
+      "windows/create-remove",
+      "windows/create-tab-id"
     ]
   },
   "windows.remove": {
