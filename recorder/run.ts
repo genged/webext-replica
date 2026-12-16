@@ -252,6 +252,31 @@ if (shards > 1) {
   process.on('exit', () => rmSync(home!, { recursive: true, force: true, maxRetries: 3 }));
 }
 
+/**
+ * Replaces Playwright's own --disable-features (Chrome uses the last one given), so that a
+ * Playwright update can't change what Chrome does. This is Playwright 1.66's list, less its two
+ * Edge-only features and HttpsFirstBalancedModeAutoEnable, which 1.66 started to disable: with
+ * it off, cookies.getPartitionKey on an http:// page returns a key instead of failing with
+ * "PartitionKey requested is not serializable." (cookies/public-suffix). Chrome has it on by
+ * default.
+ */
+const DISABLED_FEATURES = [
+  'AvoidUnnecessaryBeforeUnloadCheckSync',
+  'DestroyProfileOnBrowserClose',
+  'HttpsUpgrades',
+  'LensOverlay',
+  'MediaRouter',
+  'PaintHolding',
+  'SuppressFullscreenFromUnfocusedView',
+  'ThirdPartyStoragePartitioning',
+  'AvoidCorsURLLoaderRestartOnRedirect',
+  'TcpPortRandomizationWin',
+  'OptimizationHints',
+  'NetworkTimeServiceQuerying',
+  'AimEnabled',
+  'PreconnectToSearch',
+];
+
 /** The profile Chrome runs on, and whether the 'packed' extension is installed in it. */
 let profileDir!: string;
 let packedSession = false;
@@ -271,7 +296,7 @@ async function launch(dir: string, packed = false) {
     headless: process.env.HEADLESS === '1',
     env: home ? ({ ...process.env, HOME: home, XDG_CONFIG_HOME: join(home, '.config') } as Record<string, string>) : undefined,
     proxy: { server: `http://127.0.0.1:${port}` },
-    args: [...(packed ? [] : [`--disable-extensions-except=${extDirs}`]), `--load-extension=${extDirs}`, `--remote-debugging-port=${debugPort}`],
+    args: [...(packed ? [] : [`--disable-extensions-except=${extDirs}`]), `--load-extension=${extDirs}`, `--remote-debugging-port=${debugPort}`, `--disable-features=${DISABLED_FEATURES.join(',')}`],
   });
   while (ctx.serviceWorkers().length < Object.keys(EXTENSIONS).length) await ctx.waitForEvent('serviceworker');
   // A browser-level CDP connection: it can stop a service worker (Target.closeTarget) and
