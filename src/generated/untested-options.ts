@@ -55,10 +55,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "cookies.getPartitionKey": [
     "details.documentId"
   ],
-  "cookies.set": [
-    "details.sameSite=strict",
-    "details.sameSite=unspecified"
-  ],
   "declarativeNetRequest.getMatchedRules": [
     "filter.minTimeStamp"
   ],
@@ -282,11 +278,9 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "scripts[].worldId"
   ],
   "windows.create": [
-    "createData.setSelfAsOpener",
     "createData.state=locked-fullscreen",
     "createData.state=maximized",
-    "createData.state=minimized",
-    "createData.tabId"
+    "createData.state=minimized"
   ],
   "windows.update": [
     "updateInfo.state=locked-fullscreen",

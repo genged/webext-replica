@@ -6,6 +6,14 @@ export default defineCase('tabs/validation', async (chrome, t) => {
   await t.attempt(() => c.tabs.query({ bogus: 1 }));
   await t.attempt(() => c.tabs.query({ status: 'nope' }));
   await t.attempt(() => c.tabs.query({ windowType: 'nope' }));
+  // A non-string for a property declared as a named enum (TabStatus, WindowType), and for
+  // items of an array of one (windows.QueryOptions.windowTypes).
+  await t.attempt(() => c.tabs.query({ status: 1 }));
+  await t.attempt(() => c.tabs.query({ windowType: {} }));
+  await t.attempt(() => c.windows.getAll({ windowTypes: [1] }));
+  await t.attempt(() => c.windows.getAll({ windowTypes: ['normal', true] }));
+  await t.attempt(() => c.windows.getAll({ windowTypes: ['nope'] }));
+  await t.attempt(() => c.windows.create({ type: 1 }));
   await t.attempt(() => c.tabs.query({ active: 'yes' }));
   await t.attempt(() => c.tabs.query({ index: 1.5 }));
   await t.attempt(() => c.tabs.query({ index: -1 }));
