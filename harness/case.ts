@@ -41,9 +41,12 @@ export interface CaseOptions {
   coversOptions?: Record<string, string[]>;
   /**
    * Which recorder extension runs the case. 'full' holds tabs, storage and alarms.
-   * 'minimal' holds only storage and a host permission for http://a.test/*.
+   * 'minimal' holds only storage and a host permission for http://a.test/*. 'packed' holds
+   * storage, alarms and declarativeNetRequest, and is really installed: packed to a .crx,
+   * force-installed by policy from the recorder's update server, on a new profile each run.
+   * Only it survives a browser restart, can reload itself and receive updates.
    */
-  extension?: 'full' | 'minimal';
+  extension?: 'full' | 'minimal' | 'packed';
   /**
    * Turn on "Allow User Scripts" for the extension during the case (chrome.userScripts is
    * hidden until the user does). The recorder flips the toggle through chrome://extensions.
@@ -106,12 +109,12 @@ export interface World {
 /**
  * How a lifecycle case gets from one phase to the next: 'tab' stops the worker and wakes it
  * with a new tab; 'disableEnable' turns the extension off and on again, as the user does on
- * chrome://extensions. (runtime.reload() and a browser restart can't be recorded faithfully:
- * Chrome disables a --load-extension extension that reloads itself and reinstalls it at every
- * launch, and an extension installed through CDP's Extensions.loadUnpacked doesn't survive a
- * restart. Both need a real install, e.g. force-installed by policy from an update server.)
+ * chrome://extensions; 'reload' has the worker call chrome.runtime.reload(); 'restart' quits
+ * the browser and starts it again on the same profile. 'reload' and 'restart' need the
+ * 'packed' extension: Chrome disables a --load-extension extension that reloads itself and
+ * reinstalls it at every launch.
  */
-export type LifecycleWake = 'tab' | 'disableEnable';
+export type LifecycleWake = 'tab' | 'disableEnable' | 'reload' | 'restart';
 
 /**
  * What a 'contextMenu' host action right-clicks instead of the page itself. For the ones in the
@@ -140,7 +143,8 @@ export type HostAction =
   | { op: 'type'; text: string } // real key presses (XTEST) typing lowercase text, digits and spaces into what has focus
   | { op: 'contextMenu'; keys: string[]; link?: string; on?: MenuTarget } // a real right-click in the focused window's page (on a link to `link`, or on `on`, if given), then keys in the menu
   | { op: 'clickNotification'; at: 'body' | { button: number } } // a real click on the notification popup
-  | { op: 'notificationSettings'; choices: Array<'block' | 'allow'> }; // the popup's gear, then its inline settings, then Done
+  | { op: 'notificationSettings'; choices: Array<'block' | 'allow'> } // the popup's gear, then its inline settings, then Done
+  | { op: 'publishUpdate'; version: string }; // the developer publishes the 'packed' extension again, with this version, on its update server
 
 export interface CaseContext {
   /** Record every firing of this event into the trace. Pass an event reached through the case's `chrome`. */

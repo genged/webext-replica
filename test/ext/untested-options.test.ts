@@ -270,7 +270,7 @@ describe('blocked calls the code caught', () => {
   });
 
   test("the plugin's replica: a test that expects a block takes it", async () => {
-    await expect(async () => chrome.runtime.reload()).rejects.toThrow(UnsupportedError);
+    await expect(async () => chrome.i18n.detectLanguage('bonjour')).rejects.toThrow(UnsupportedError);
     expect(replica.takeBlocked()).toHaveLength(1);
   });
 });

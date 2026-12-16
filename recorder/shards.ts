@@ -22,15 +22,23 @@ const OTHERS = 8;
 
 /**
  * One shard's cases. The slowest are dealt first, each to the shard with the least to do.
- * The same cases always run in the same shards, in the same order.
+ * The same cases always run in the same shards, in the same order. Cases in `together` go
+ * to one shard as a block: the 'packed' extension's cases, because the force-install policy
+ * they write is the whole machine's, and one shard removing it would uninstall the
+ * extension from another's browser.
  */
-export function casesInShard(names: string[], filters: string[], shard: number, shards: number) {
+export function casesInShard(names: string[], filters: string[], shard: number, shards: number, together: string[] = []) {
   const seconds = (n: string) => SECONDS[n] ?? OTHERS;
+  const selected = selectCases(names, filters);
+  const block = selected.filter((n) => together.includes(n));
+  const units = selected.filter((n) => !together.includes(n)).map((n) => [n]);
+  if (block.length) units.push(block);
+  const unitSeconds = (u: string[]) => u.reduce((t, n) => t + seconds(n), 0);
   const load = Array.from({ length: shards }, () => ({ total: 0, names: [] as string[] }));
-  for (const n of selectCases(names, filters).sort((a, b) => seconds(b) - seconds(a))) {
+  for (const u of units.sort((a, b) => unitSeconds(b) - unitSeconds(a))) {
     const least = load.reduce((x, y) => (y.total < x.total ? y : x));
-    least.total += seconds(n);
-    least.names.push(n);
+    least.total += unitSeconds(u);
+    least.names.push(...u);
   }
   return load[shard].names.sort();
 }

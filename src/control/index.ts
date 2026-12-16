@@ -9,7 +9,7 @@ import { convert } from '../fake/storage.js';
 import { advanceClock } from '../fake/alarms.js';
 import { allowSite, grant, revoke, toPermissions } from '../fake/permissions.js';
 import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../fake/ui.js';
-import { disableExtension, enableExtension } from '../fake/worker.js';
+import { disableExtension, enableExtension, publishUpdate, restartBrowser } from '../fake/worker.js';
 import { clickMenuItem, menuItemBlocked, type MenuClickOptions } from '../fake/menus.js';
 import { managedSchema, setManagedPolicy } from '../fake/storage.js';
 import { connectExternal, sendExternalMessage } from '../fake/external.js';
@@ -160,6 +160,30 @@ export class Replica {
   private seededWindow(id: number): SeededWindow {
     const w = this.browser.windows.get(id)!;
     return { id: w.id, focused: w.focused, tabs: w.tabs.map((t) => this.seededTab(this.browser.tabs.get(t)!)) };
+  }
+
+  /**
+   * Quit the browser and start it again on the same profile (runtime/startup). Windows,
+   * extension pages, session storage and session DNR rules are gone; local storage and alarms
+   * stay. The worker gets runtime.onStartup, then tabs.onCreated for the one New Tab page
+   * the browser opens, then runtime.onExtensionLoaded({ reason: 'startup' }). An update that
+   * requestUpdateCheck found is installed instead: onInstalled({ reason: 'update' }) and no
+   * onStartup (runtime/update-on-restart). requestUpdateCheck's throttle starts over.
+   */
+  async restartBrowser(): Promise<void> {
+    await this.settle();
+    await restartBrowser(this.browser, this.parts, NEW_TAB_URL, defaultTitle(NEW_TAB_URL));
+  }
+
+  /**
+   * Publish a new version of the extension on its update server: `changes` over the current
+   * manifest, e.g. { version: '1.1' }. The extension finds it with chrome.runtime.requestUpdateCheck()
+   * (runtime/update-available), which fires runtime.onUpdateAvailable, and runs it after
+   * chrome.runtime.reload() or replica.restartBrowser(). Chrome's own periodic update checks are
+   * not modeled, and an update that changes permissions is unsupported (not recorded).
+   */
+  publishUpdate(changes: Partial<Manifest> & { version: string }): void {
+    publishUpdate(this.browser, { ...this.browser.manifest, ...changes });
   }
 
   /** Wait until pending browser work (page loads, woken workers, listener chains) is done. */

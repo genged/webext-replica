@@ -8,6 +8,7 @@ import { BROWSER, type Browser } from './browser.js';
 import { WORKER } from './context.js';
 import { isContentContext } from './content.js';
 import { FakePort, fireDisconnect, openPort } from './ports.js';
+import { reloadExtension, requestUpdateCheck } from './worker.js';
 
 export const NO_RECEIVER = 'Could not establish connection. Receiving end does not exist.';
 /** worker/pending-response: the receiver promised a response (returned true), then its context went away. */
@@ -161,8 +162,13 @@ export function createRuntimeApi(b: Browser) {
       b.uninstallUrl = url;
       return undefined;
     }),
-    // runtime/misc: an unpacked extension has no update: no_update first, then throttled.
-    requestUpdateCheck: api('runtime', 'requestUpdateCheck', () => ({ status: b.updateChecks++ === 0 ? 'no_update' : 'throttled', version: '' })),
+    // runtime/misc, runtime/startup, runtime/update-available (worker.ts).
+    requestUpdateCheck: api('runtime', 'requestUpdateCheck', () => requestUpdateCheck(b)),
+    // runtime/reload: the extension unloads after the call returns (worker.ts).
+    reload: api('runtime', 'reload', () => {
+      b.network(() => b.track(reloadExtension(b, b.lifecycle!)));
+      return undefined;
+    }),
     restart: api('runtime', 'restart', () => undefined), // no-op outside ChromeOS kiosk mode (runtime/misc)
     restartAfterDelay: api('runtime', 'restartAfterDelay', () => {
       throw new Error('API available only for ChromeOS kiosk mode.');
