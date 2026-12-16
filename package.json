@@ -90,16 +90,16 @@
   },
   "devDependencies": {
     "@jest/globals": "^30.5.2",
-    "@types/chrome": "^0.3.7",
-    "@types/node": "^22.20.5",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^22.20.8",
     "esbuild": "^0.28.2",
-    "fast-check": "^4.10.2",
+    "fast-check": "^4.11.0",
     "jest": "^30.5.2",
-    "playwright": "^1.63.0",
+    "playwright": "^1.66.0",
     "ts-jest": "^29.4.15",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "repository": {
     "type": "git",
