@@ -1,6 +1,6 @@
 {
   "case": "permissions/host-access-requests",
-  "chrome": "159.0.8154.59",
+  "chrome": "159.0.8154.107",
   "trace": [
     {
       "note": "the tab has a document",
