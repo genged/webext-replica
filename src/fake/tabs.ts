@@ -6,6 +6,7 @@ import { Browser, isValidPattern, matchPattern, type TabState, type WindowState 
 import { deliver, senderFor } from './runtime.js';
 import { openPort } from './ports.js';
 import { chromeZoomRoundTrip } from './libm.js';
+import { WORKER } from './context.js';
 
 export const TAB_WIDTH = 1280;
 export const TAB_HEIGHT = 633;
@@ -995,6 +996,9 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
       if (stateWithBounds(d)) throw new Error('Invalid value for state');
       // windows/create-state: locking needs a permission only allowlisted extensions get.
       if ((d.state as string | undefined) === 'locked-fullscreen') throw new Error('Cannot lock window to fullscreen or close a locked fullscreen window without lockWindowFullscreenPrivate manifest permission');
+      // windows/create-opener: a service worker has no window to be the opener. From a page,
+      // true and false look the same to the API (no event, no openerTabId).
+      if (d.setSelfAsOpener && b.currentContext() === WORKER) throw new Error('Cannot specify setSelfAsOpener Service Worker extension.');
       const urls = d.url === undefined ? [] : Array.isArray(d.url) ? d.url : [d.url];
       const moving = d.tabId !== undefined ? strip.tab(d.tabId) : undefined;
       if (d.incognito) {
@@ -1018,10 +1022,7 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
       const focused = d.focused ?? true;
       // windows/create-remove: onCreated reports the window before it takes focus.
       b.event('windows.onCreated').dispatch(strip.toWindow(w, false));
-      if (moving) {
-        strip.moveAcross(moving, w, 0);
-        strip.activate(moving, { silent: false });
-      } else {
+      if (!moving || urls.length) {
         // tabs/create-events: each tab is created active (its opener is the previous tab),
         // then the first tab is activated again.
         const list = urls.length ? urls.map((u) => strip.resolveUrl(u)) : [NEW_TAB_URL];
@@ -1041,6 +1042,21 @@ export function createWindowsApi(b: Browser, strip: TabStrip) {
           b.event('tabs.onHighlighted').dispatch({ windowId: w.id, tabIds: [t.id] });
         });
         if (first && first !== prev) strip.activate(first);
+      }
+      if (moving) {
+        // windows/create-tab-id: the tab moves in after the URLs' tabs, and is active only
+        // without them. A window left without tabs closes after the tab is activated.
+        const src = strip.window(moving.windowId);
+        // windows/create-tab-id: a pinned tab is unpinned as it leaves its window, before
+        // onDetached; onUpdated shows it out of the strip (index -1), active, not highlighted.
+        strip.detach(moving, () => {
+          if (!moving.pinned) return;
+          moving.pinned = false;
+          b.event('tabs.onUpdated').dispatch(moving.id, { pinned: false }, { ...strip.toTab(moving), active: true, selected: true });
+        });
+        strip.attach(moving, w, urls.length);
+        if (!urls.length) strip.activate(moving, { silent: false });
+        if (!src.tabs.length) strip.closeWindow(src, false);
       }
       if (focused) strip.focusWindow(w);
       return strip.toWindow(w, true);
