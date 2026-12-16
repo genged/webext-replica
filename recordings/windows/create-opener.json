@@ -1,0 +1,255 @@
+{
+  "case": "windows/create-opener",
+  "chrome": "159.0.8154.59",
+  "trace": [
+    {
+      "args": [
+        {
+          "setSelfAsOpener": true,
+          "url": "http://a.test/"
+        }
+      ],
+      "call": "windows.create",
+      "error": "Cannot specify setSelfAsOpener Service Worker extension."
+    },
+    {
+      "args": [
+        {
+          "setSelfAsOpener": true
+        }
+      ],
+      "call": "windows.create",
+      "error": "Cannot specify setSelfAsOpener Service Worker extension."
+    },
+    {
+      "args": [
+        {
+          "setSelfAsOpener": false,
+          "url": "http://a.test/"
+        }
+      ],
+      "call": "windows.create",
+      "events": [
+        {
+          "args": [
+            {
+              "alwaysOnTop": false,
+              "focused": false,
+              "id": "$win2",
+              "incognito": false,
+              "state": "normal",
+              "type": "normal"
+            }
+          ],
+          "event": "windows.onCreated"
+        }
+      ],
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win1",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab1",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pendingUrl": "http://a.test/",
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "loading",
+            "title": "",
+            "url": "",
+            "windowId": "$win1"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "note": "page, true",
+      "value": {
+        "result": {
+          "alwaysOnTop": false,
+          "focused": true,
+          "id": "$win2",
+          "incognito": false,
+          "state": "normal",
+          "tabs": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab2",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pendingUrl": "http://b.test/",
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "",
+              "url": "",
+              "windowId": "$win2"
+            }
+          ],
+          "type": "normal"
+        }
+      }
+    },
+    {
+      "args": [
+        "$win2",
+        {
+          "populate": true
+        }
+      ],
+      "call": "windows.get",
+      "events": [
+        {
+          "args": [
+            {
+              "alwaysOnTop": false,
+              "focused": false,
+              "id": "$win3",
+              "incognito": false,
+              "state": "normal",
+              "type": "normal"
+            }
+          ],
+          "event": "windows.onCreated"
+        }
+      ],
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win2",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab2",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "b.test",
+            "url": "http://b.test/",
+            "windowId": "$win2"
+          }
+        ],
+        "type": "normal"
+      }
+    },
+    {
+      "note": "page, false",
+      "value": {
+        "result": {
+          "alwaysOnTop": false,
+          "focused": true,
+          "id": "$win3",
+          "incognito": false,
+          "state": "normal",
+          "tabs": [
+            {
+              "active": true,
+              "audible": false,
+              "autoDiscardable": true,
+              "discarded": false,
+              "frozen": false,
+              "groupId": -1,
+              "highlighted": true,
+              "id": "$tab3",
+              "incognito": false,
+              "index": 0,
+              "mutedInfo": {
+                "muted": false
+              },
+              "pendingUrl": "http://b.test/",
+              "pinned": false,
+              "selected": true,
+              "splitViewId": -1,
+              "status": "loading",
+              "title": "",
+              "url": "",
+              "windowId": "$win3"
+            }
+          ],
+          "type": "normal"
+        }
+      }
+    },
+    {
+      "args": [
+        "$win3",
+        {
+          "populate": true
+        }
+      ],
+      "call": "windows.get",
+      "result": {
+        "alwaysOnTop": false,
+        "focused": true,
+        "id": "$win3",
+        "incognito": false,
+        "state": "normal",
+        "tabs": [
+          {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab3",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "b.test",
+            "url": "http://b.test/",
+            "windowId": "$win3"
+          }
+        ],
+        "type": "normal"
+      }
+    }
+  ]
+}
