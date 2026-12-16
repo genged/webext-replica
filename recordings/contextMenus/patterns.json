@@ -1,6 +1,6 @@
 {
   "case": "contextMenus/patterns",
-  "chrome": "159.0.8154.59",
+  "chrome": "159.0.8154.107",
   "trace": [
     {
       "note": "create: invalid document pattern",
