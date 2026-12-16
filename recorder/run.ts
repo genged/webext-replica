@@ -201,27 +201,27 @@ if (shards > 1) {
 
 /**
  * Replaces Playwright's own --disable-features (Chrome uses the last one given), so that a
- * Playwright update can't change what Chrome does. This is Playwright 1.66's list, less its two
- * Edge-only features and HttpsFirstBalancedModeAutoEnable, which 1.66 started to disable: with
- * it off, cookies.getPartitionKey on an http:// page returns a key instead of failing with
- * "PartitionKey requested is not serializable." (cookies/public-suffix). Chrome has it on by
- * default.
+ * Playwright update can't change what Chrome does. Real Chrome is the judge, so this keeps only
+ * features that reach Google's servers or show Google UI, none of which an extension can see.
+ * Every feature Playwright turns off that production Chrome has on, and that an extension could
+ * observe (ThirdPartyStoragePartitioning, HttpsUpgrades, PaintHolding, ...), stays on: see
+ * SPEC.md, "Known limits of the evidence". Playwright 1.66 also disables
+ * HttpsFirstBalancedModeAutoEnable, which changes cookies.getPartitionKey on an http:// page
+ * (cookies/public-suffix).
  */
 const DISABLED_FEATURES = [
-  'AvoidUnnecessaryBeforeUnloadCheckSync',
-  'DestroyProfileOnBrowserClose',
-  'HttpsUpgrades',
-  'LensOverlay',
-  'MediaRouter',
-  'PaintHolding',
-  'SuppressFullscreenFromUnfocusedView',
-  'ThirdPartyStoragePartitioning',
-  'AvoidCorsURLLoaderRestartOnRedirect',
-  'TcpPortRandomizationWin',
+  // Fetches page hints from Google's optimization guide service.
   'OptimizationHints',
+  // Asks a Google server for the time, to check certificate dates.
   'NetworkTimeServiceQuerying',
+  // Google's AI Mode entry points in the omnibox and new tab page.
   'AimEnabled',
+  // Opens a connection to the default search engine (Google) at startup.
   'PreconnectToSearch',
+  // Google Lens overlay UI.
+  'LensOverlay',
+  // Cast device discovery on the local network, and its permission prompt.
+  'MediaRouter',
 ];
 
 async function launch(dir: string) {

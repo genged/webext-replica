@@ -569,6 +569,23 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   `normal`, `fullscreen`, and the errors for bounds with a state and for a minimized window
   taking focus). A window created fullscreen reports `normal` in Chrome once other windows
   open; the case closes it at once, and the replica keeps it fullscreen.
+- **Chrome's built-in feature defaults, not Google's live experiments.** The recorder replaces
+  Playwright's `--disable-features` with its own short list (`DISABLED_FEATURES` in
+  `recorder/run.ts`): only features that reach Google's servers or show Google UI. Every
+  feature that production Chrome has on and an extension could observe stays on. That
+  includes `ThirdPartyStoragePartitioning`, `HttpsUpgrades`, `HttpsFirstBalancedModeAutoEnable`
+  and `PaintHolding`. Turning them back on changed no recording. Playwright's
+  `--disable-field-trial-config` stays, so no field trial applies: production Chrome
+  differs from one user to the next by the experiments Google's variations server gives it,
+  and a recording has to be the same on every run. Playwright's
+  `--enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies` stays too:
+  the first only changes DevTools screenshots, and the second only skips a request to
+  accounts.google.com for a profile that isn't signed in. Playwright's other switches also
+  stay, and some of them could be visible to an extension: `--disable-back-forward-cache`,
+  `--disable-popup-blocking`, `--disable-background-timer-throttling`,
+  `--disable-renderer-backgrounding`, `--disable-backgrounding-occluded-windows`,
+  `--disable-component-extensions-with-background-pages` and `--disable-default-apps`. The
+  recordings show Chrome with those switches set.
 - **Options that can't be recorded here**, so they stay in `untested-options.json` and need an
   opt-in: `identity.getAuthToken` and `launchWebAuthFlow` succeed only for a signed-in profile
   with an `oauth2` manifest key or a reachable sign-in page, which the recorder doesn't have
