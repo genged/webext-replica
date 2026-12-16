@@ -35,6 +35,73 @@
     {
       "args": [
         {
+          "status": 1
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'status': Invalid type: expected tabs.TabStatus, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "windowType": {}
+        }
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): Error at parameter 'queryInfo': Error at property 'windowType': Invalid type: expected tabs.WindowType, found object.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            1
+          ]
+        }
+      ],
+      "call": "windows.getAll",
+      "error": "Error in invocation of windows.getAll(optional windows.QueryOptions queryOptions, optional function callback): Error at parameter 'queryOptions': Error at property 'windowTypes': Error at index 0: Invalid type: expected windows.WindowType, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "normal",
+            true
+          ]
+        }
+      ],
+      "call": "windows.getAll",
+      "error": "Error in invocation of windows.getAll(optional windows.QueryOptions queryOptions, optional function callback): Error at parameter 'queryOptions': Error at property 'windowTypes': Error at index 1: Invalid type: expected windows.WindowType, found boolean.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "windowTypes": [
+            "nope"
+          ]
+        }
+      ],
+      "call": "windows.getAll",
+      "error": "Error in invocation of windows.getAll(optional windows.QueryOptions queryOptions, optional function callback): Error at parameter 'queryOptions': Error at property 'windowTypes': Error at index 0: Value must be one of app, custom-tab, devtools, normal, panel, popup.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "type": 1
+        }
+      ],
+      "call": "windows.create",
+      "error": "Error in invocation of windows.create(optional object createData, optional function callback): Error at parameter 'createData': Error at property 'type': Invalid type: expected windows.CreateType, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
           "active": "yes"
         }
       ],

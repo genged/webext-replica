@@ -899,6 +899,7 @@ export const behaviors = {
     "cases": [
       "cookies/basics",
       "cookies/partitioned",
+      "cookies/same-site",
       "cookies/store-id"
     ]
   },
@@ -908,6 +909,7 @@ export const behaviors = {
       "cookies/basics",
       "cookies/get-all-filters",
       "cookies/partitioned",
+      "cookies/same-site",
       "cookies/store-id"
     ]
   },
@@ -931,6 +933,7 @@ export const behaviors = {
       "browsingData/basics",
       "cookies/basics",
       "cookies/partitioned",
+      "cookies/same-site",
       "cookies/store-id"
     ]
   },
@@ -948,6 +951,7 @@ export const behaviors = {
       "cookies/basics",
       "cookies/partitioned",
       "cookies/public-suffix",
+      "cookies/same-site",
       "cookies/store-id"
     ]
   },
@@ -3681,6 +3685,7 @@ export const behaviors = {
   "windows.getAll": {
     "status": "verified",
     "cases": [
+      "tabs/validation",
       "windows/create-incognito",
       "windows/create-state",
       "windows/focus-state",
