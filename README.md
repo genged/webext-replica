@@ -250,7 +250,7 @@ npx webext-replica report src
 
 ## What's covered
 
-Release 0.1 is verified against **Chrome for Testing 159.0.8154.107**:
+Release 0.2 is verified against **Chrome for Testing 159.0.8154.107**:
 
 - **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload,
   sendMessage, and every tab-strip event. Includes pinned regions, multi-selection,
