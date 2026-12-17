@@ -1,7 +1,7 @@
 /**
  * chrome.scripting, measured by cases/scripting/execute, scripting/targets,
  * scripting/inject-immediately, scripting/registered, scripting/register-options,
- * scripting/register-injects and scripting/update-validates.
+ * scripting/register-injects, scripting/update-validates and scripting/update-options.
  * An injected function runs in the tab's content-script context (so its chrome calls come
  * from the tab); `files` run the content script loader registered for that path.
  */
@@ -208,7 +208,12 @@ export function createScriptingApi(b: Browser) {
         if (!reg.has(id)) throw new Error(`Script with ID '${id}' does not exist or is not fully registered`);
       });
       // scripting/registered: an update that doesn't mention persistAcrossSessions turns it off.
-      const next = scripts.map((s) => normalizeScript({ ...reg.get(s.id)!, ...structuredClone(s), persistAcrossSessions: s.persistAcrossSessions ?? false }));
+      // scripting/update-options: every other option left out keeps its value, and `world` is
+      // ignored: the script stays in the world it was registered with.
+      const next = scripts.map((s) => {
+        const old = reg.get(s.id)!;
+        return normalizeScript({ ...old, ...structuredClone(s), world: old.world, persistAcrossSessions: s.persistAcrossSessions ?? false });
+      });
       checkScriptFiles(next);
       // scripting/update-validates: an updated script moves to the end of the list.
       for (const s of next) {
