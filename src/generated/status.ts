@@ -2458,6 +2458,7 @@ export const behaviors = {
     "cases": [
       "scripting/register-options",
       "scripting/registered",
+      "scripting/update-options",
       "scripting/update-validates"
     ]
   },
@@ -2473,7 +2474,8 @@ export const behaviors = {
     "cases": [
       "scripting/register-injects",
       "scripting/register-options",
-      "scripting/registered"
+      "scripting/registered",
+      "scripting/update-options"
     ]
   },
   "scripting.removeCSS": {
@@ -2494,6 +2496,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "scripting/registered",
+      "scripting/update-options",
       "scripting/update-validates"
     ]
   },
@@ -3427,7 +3430,8 @@ export const behaviors = {
       "ports/content-script",
       "scripting/files",
       "scripting/register-injects",
-      "scripting/registered"
+      "scripting/registered",
+      "scripting/update-options"
     ]
   },
   "tabs.setZoom": {

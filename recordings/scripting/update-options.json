@@ -1,0 +1,1849 @@
+{
+  "case": "scripting/update-options",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": false,
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matchOriginAsFallback": true
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matchOriginAsFallback": false
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "persistAcrossSessions": true
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "persistAcrossSessions": false
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "persistAcrossSessions": true
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_start"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_end",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_end",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_idle"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "ISOLATED"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "css": [
+            "style.css"
+          ],
+          "excludeMatches": [
+            "http://upd-options.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": false,
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "css": [
+            "style.css"
+          ],
+          "excludeMatches": [
+            "http://upd-options.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_idle"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "css": [
+            "style.css"
+          ],
+          "excludeMatches": [
+            "http://upd-options.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "ISOLATED"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "css": [
+            "style.css"
+          ],
+          "excludeMatches": [
+            "http://upd-options.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              "content.js",
+              "content.js"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "css": [
+            "style.css"
+          ],
+          "excludeMatches": [
+            "http://upd-options.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            "content.js",
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "http://other.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "css": [
+            "style.css"
+          ],
+          "excludeMatches": [
+            "http://upd-options.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://other.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "css": [
+              "style.css"
+            ],
+            "excludeMatches": [
+              "http://upd-options.test/no*"
+            ],
+            "id": "s",
+            "matchOriginAsFallback": true,
+            "persistAcrossSessions": true,
+            "runAt": "document_start",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "css": [
+            "style.css"
+          ],
+          "excludeMatches": [
+            "http://upd-options.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_start",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "css": [
+            "style.css"
+          ],
+          "excludeMatches": [
+            "http://upd-options.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matchOriginAsFallback": true,
+            "matches": [
+              "http://upd-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "http://upd-options.test/path"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "The path component for scripts with 'match_origin_as_fallback' must be '*'."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": true,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matchOriginAsFallback": false,
+            "matches": [
+              "http://upd-options.test/path"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/path"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_later"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Error in invocation of scripting.updateContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'runAt': Value must be one of document_end, document_idle, document_start.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "USER_SCRIPT"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Error in invocation of scripting.updateContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'world': Value must be one of ISOLATED, MAIN.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": "yes",
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Error in invocation of scripting.updateContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'allFrames': Invalid type: expected boolean, found string.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "persistAcrossSessions": 1
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Error in invocation of scripting.updateContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'persistAcrossSessions': Invalid type: expected boolean, found integer.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": null,
+            "id": "s",
+            "matchOriginAsFallback": null,
+            "runAt": null,
+            "world": null
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "b",
+            "runAt": "document_start"
+          },
+          {
+            "id": "a",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "a",
+            "world": "ISOLATED"
+          },
+          {
+            "id": "gone",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script with ID 'gone' does not exist or is not fully registered"
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "c"
+          },
+          {
+            "id": "b",
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "error": "Script with ID 'b' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": true,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_start",
+          "world": "ISOLATED"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            "content.js"
+          ],
+          "matchOriginAsFallback": false,
+          "matches": [
+            "http://upd-options.test/*"
+          ],
+          "persistAcrossSessions": false,
+          "runAt": "document_idle",
+          "world": "ISOLATED"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              "content.js"
+            ],
+            "matches": [
+              "http://upd-options.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "/registered"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "/registered",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "/registered, after the update"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "/registered, after the update",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "/main"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "/main",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "ISOLATED"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "/main, after the update"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "/main, after the update",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "/isolated"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "/isolated",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://upd-options.test/no*"
+            ],
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "/no"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "/yes"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "/yes",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "http://other.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "scripting.updateContentScripts",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "/yes"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    }
+  ]
+}
