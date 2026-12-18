@@ -201,14 +201,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "sidePanel.close": [
     "options.tabId"
   ],
-  "tabGroups.query": [
-    "queryInfo.color=blue",
-    "queryInfo.color=green",
-    "queryInfo.color=orange",
-    "queryInfo.color=purple",
-    "queryInfo.color=red",
-    "queryInfo.color=yellow"
-  ],
   "tabs.captureVisibleTab": [
     "options.rect",
     "options.rect.height",
