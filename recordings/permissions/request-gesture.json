@@ -1,6 +1,6 @@
 {
   "case": "permissions/request-gesture",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "note": "request a required permission",
