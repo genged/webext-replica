@@ -2889,6 +2889,7 @@ export const behaviors = {
       "tabGroups/basics",
       "tabGroups/colors",
       "tabGroups/move-window",
+      "tabGroups/query-colors",
       "tabGroups/query-shared",
       "tabGroups/update-colors",
       "tabs/group-window"
@@ -2900,6 +2901,7 @@ export const behaviors = {
       "tabGroups/basics",
       "tabGroups/colors",
       "tabGroups/move-window",
+      "tabGroups/query-colors",
       "tabGroups/query-shared",
       "tabGroups/update-colors"
     ]
@@ -3052,6 +3054,7 @@ export const behaviors = {
       "tabGroups/basics",
       "tabGroups/colors",
       "tabGroups/move-window",
+      "tabGroups/query-colors",
       "tabGroups/query-shared",
       "tabGroups/update-colors",
       "tabs/group-window"

@@ -172,7 +172,10 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
       return [...store.groups.values()]
         .sort((x, y) => rank(y) - rank(x))
         .filter((g) => q.windowId === undefined || g.windowId === (q.windowId === -2 ? current : q.windowId))
-        .filter((g) => q.title === undefined || (g.title ?? '') === q.title)
+        // tabGroups/query-colors: title is a pattern, `*` any run and `?` one character, and
+        // case counts ('G-RED' finds no 'g-red').
+        .filter((g) => q.title === undefined || titlePattern(q.title).test(g.title ?? ''))
+        // tabGroups/query-colors: every color filters alone and with the other filters.
         .filter((g) => q.color === undefined || g.color === q.color)
         .filter((g) => q.collapsed === undefined || g.collapsed === q.collapsed)
         // tabGroups/query-shared: no group here is shared, so `shared: true` finds none.
@@ -209,4 +212,9 @@ export function createGroupApis(b: Browser, strip: TabStrip, store: GroupStore) 
     onRemoved: b.event('tabGroups.onRemoved'),
   };
   return { tabs, tabGroups };
+}
+
+function titlePattern(pattern: string): RegExp {
+  const body = [...pattern].map((c) => (c === '*' ? '.*' : c === '?' ? '.' : c.replace(/[.+^${}()|[\]\\]/g, '\\$&'))).join('');
+  return new RegExp('^' + body + '$', 's');
 }
