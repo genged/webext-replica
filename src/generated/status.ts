@@ -273,6 +273,7 @@ export const behaviors = {
   "bookmarks.search": {
     "status": "verified",
     "cases": [
+      "bookmarks/search-query",
       "bookmarks/tree"
     ]
   },

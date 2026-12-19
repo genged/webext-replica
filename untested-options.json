@@ -5,10 +5,6 @@
   "action.getPopup": [
     "details.tabId"
   ],
-  "bookmarks.search": [
-    "query.query",
-    "query.title"
-  ],
   "browsingData.removeDownloads": [
     "options.excludeOrigins",
     "options.origins"

@@ -888,7 +888,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `bookmarks.onRemoved` | verified | bookmarks/tree |  |
 | `bookmarks.remove` | verified | bookmarks/tree |  |
 | `bookmarks.removeTree` | verified | bookmarks/tree |  |
-| `bookmarks.search` | verified | bookmarks/tree |  |
+| `bookmarks.search` | verified | bookmarks/search-query, bookmarks/tree |  |
 | `bookmarks.update` | verified | bookmarks/tree |  |
 
 ### browsingData
