@@ -7,10 +7,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "action.getPopup": [
     "details.tabId"
   ],
-  "bookmarks.search": [
-    "query.query",
-    "query.title"
-  ],
   "browsingData.removeDownloads": [
     "options.excludeOrigins",
     "options.origins"

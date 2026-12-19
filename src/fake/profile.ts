@@ -381,11 +381,28 @@ export function createBookmarksApi(b: Browser) {
         .map((x) => view(x)),
     ),
     search: b.api('bookmarks', 'search', (q: string | { query?: string; url?: string; title?: string }) => {
-      const all = [...nodes.values()].filter((n) => n.url !== undefined);
-      const words = (typeof q === 'string' ? q : (q.query ?? '')).toLowerCase().split(/\s+/).filter(Boolean);
-      return all
-        .filter((n) => words.every((w) => n.title.toLowerCase().includes(w) || n.url!.toLowerCase().includes(w)))
-        .filter((n) => typeof q === 'string' || ((q.url === undefined || n.url === q.url) && (q.title === undefined || n.title === q.title)))
+      const p = typeof q === 'string' ? { query: q } : q;
+      // bookmarks/search-query: the query splits into words at anything but letters and digits
+      // (quotes make no phrase); every word must be in the title or the URL, ignoring case and
+      // accents, anywhere in it. A query with no words finds nothing; no query, everything.
+      const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+      const words = p.query === undefined ? undefined : fold(p.query).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+      if (words && !words.length) return [];
+      // bookmarks/search-query: url is canonicalized first, and one that isn't a URL matches nothing.
+      const url = p.url === undefined ? undefined : parseUrl(p.url)?.href ?? null;
+      if (url === null) return [];
+      // bookmarks/search-query: folders match too, never the roots, in tree order.
+      const out: BookmarkNode[] = [];
+      const walk = (n: BookmarkNode) => {
+        if (!ROOTS.includes(n.id)) out.push(n);
+        for (const c of n.children ?? []) walk(nodes.get(c)!);
+      };
+      walk(nodes.get('0')!);
+      return out
+        .filter((n) => !words || words.every((w) => fold(n.title).includes(w) || (n.url !== undefined && fold(n.url).includes(w))))
+        .filter((n) => url === undefined || n.url === url)
+        // bookmarks/search-query: title is the whole title, case and all.
+        .filter((n) => p.title === undefined || n.title === p.title)
         .map((n) => view(n));
     }),
     create: b.api('bookmarks', 'create', (d: { parentId?: string; index?: number; title?: string; url?: string }) => {

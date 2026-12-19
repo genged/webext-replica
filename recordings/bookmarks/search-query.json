@@ -1,0 +1,1349 @@
+{
+  "case": "bookmarks/search-query",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "args": [
+        {
+          "query": "apple"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm1",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple tart",
+          "url": "http://tart.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm7",
+          "index": 0,
+          "parentId": "$bm8",
+          "syncing": false,
+          "title": "Apple crumble",
+          "url": "http://crumble.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "APPLE"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm1",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple tart",
+          "url": "http://tart.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm7",
+          "index": 0,
+          "parentId": "$bm8",
+          "syncing": false,
+          "title": "Apple crumble",
+          "url": "http://crumble.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "pple"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm1",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple tart",
+          "url": "http://tart.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm7",
+          "index": 0,
+          "parentId": "$bm8",
+          "syncing": false,
+          "title": "Apple crumble",
+          "url": "http://crumble.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "app"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm1",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple tart",
+          "url": "http://tart.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm7",
+          "index": 0,
+          "parentId": "$bm8",
+          "syncing": false,
+          "title": "Apple crumble",
+          "url": "http://crumble.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "apple pie"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "pie apple"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "\"apple pie\""
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "recipes"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "dateGroupModified": "$time",
+          "id": "$bm2",
+          "index": 0,
+          "parentId": "$bm9",
+          "syncing": false,
+          "title": "Recipes folder"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm10",
+          "index": 7,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Recipes",
+          "url": "http://other.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "food"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "food.test"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "cake"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "http"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm1",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple tart",
+          "url": "http://tart.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm11",
+          "index": 4,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Crème brûlée",
+          "url": "http://dessert.test/creme"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm12",
+          "index": 6,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "News \"today\"",
+          "url": "http://news.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm10",
+          "index": 7,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Recipes",
+          "url": "http://other.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm7",
+          "index": 0,
+          "parentId": "$bm8",
+          "syncing": false,
+          "title": "Apple crumble",
+          "url": "http://crumble.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "creme"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm11",
+          "index": 4,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Crème brûlée",
+          "url": "http://dessert.test/creme"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "crème"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm11",
+          "index": 4,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Crème brûlée",
+          "url": "http://dessert.test/creme"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "brûlée"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm11",
+          "index": 4,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Crème brûlée",
+          "url": "http://dessert.test/creme"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "today"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm12",
+          "index": 6,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "News \"today\"",
+          "url": "http://news.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "\"today\""
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm12",
+          "index": 6,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "News \"today\"",
+          "url": "http://news.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "notes"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "\"pie apple\""
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "\"apple recipes\""
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "apple,pie"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "apple-pie"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "food test"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "test.food"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "brulee"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm11",
+          "index": 4,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Crème brûlée",
+          "url": "http://dessert.test/creme"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "CRÈME"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm11",
+          "index": 4,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Crème brûlée",
+          "url": "http://dessert.test/creme"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "http://food"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "/cake"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "bookmarks"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "query": "other"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm10",
+          "index": 7,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Recipes",
+          "url": "http://other.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": ""
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "query": "   "
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "query": "nothing-matches-this"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "title": "apple"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "title": "Apple"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "title": "Recipes"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm10",
+          "index": 7,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Recipes",
+          "url": "http://other.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "title": "Recipes folder"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "dateGroupModified": "$time",
+          "id": "$bm2",
+          "index": 0,
+          "parentId": "$bm9",
+          "syncing": false,
+          "title": "Recipes folder"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "title": "Apple pie"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "title": ""
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "title": "Other bookmarks"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "title": "Crème brûlée"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm11",
+          "index": 4,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Crème brûlée",
+          "url": "http://dessert.test/creme"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "apple",
+          "title": "apple"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "query": "pie",
+          "title": "apple"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "title": "Recipes",
+          "url": "http://other.test/"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm10",
+          "index": 7,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Recipes",
+          "url": "http://other.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "title": "Recipes",
+          "url": "http://food.test/pie"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "query": "food",
+          "url": "http://food.test/cake"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "http://FRUIT.test/"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "dateGroupModified": "$time",
+          "id": "$bm2",
+          "index": 0,
+          "parentId": "$bm9",
+          "syncing": false,
+          "title": "Recipes folder"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm1",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple tart",
+          "url": "http://tart.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm11",
+          "index": 4,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Crème brûlée",
+          "url": "http://dessert.test/creme"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm12",
+          "index": 6,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "News \"today\"",
+          "url": "http://news.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm10",
+          "index": 7,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Recipes",
+          "url": "http://other.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm7",
+          "index": 0,
+          "parentId": "$bm8",
+          "syncing": false,
+          "title": "Apple crumble",
+          "url": "http://crumble.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "url": "not a url"
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "url": ""
+        }
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    },
+    {
+      "args": [
+        "APPLE"
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "id": "$bm1",
+          "index": 0,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple tart",
+          "url": "http://tart.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm4",
+          "index": 2,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Pineapple cake",
+          "url": "http://food.test/cake"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm5",
+          "index": 3,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "apple",
+          "url": "http://fruit.test/"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm6",
+          "index": 5,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "",
+          "url": "http://untitled.test/apple-notes"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm7",
+          "index": 0,
+          "parentId": "$bm8",
+          "syncing": false,
+          "title": "Apple crumble",
+          "url": "http://crumble.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        "recipes"
+      ],
+      "call": "bookmarks.search",
+      "result": [
+        {
+          "dateAdded": "$time",
+          "dateGroupModified": "$time",
+          "id": "$bm2",
+          "index": 0,
+          "parentId": "$bm9",
+          "syncing": false,
+          "title": "Recipes folder"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm3",
+          "index": 1,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Apple pie Recipes",
+          "url": "http://food.test/pie"
+        },
+        {
+          "dateAdded": "$time",
+          "id": "$bm10",
+          "index": 7,
+          "parentId": "$bm2",
+          "syncing": false,
+          "title": "Recipes",
+          "url": "http://other.test/"
+        }
+      ]
+    },
+    {
+      "args": [
+        ""
+      ],
+      "call": "bookmarks.search",
+      "result": []
+    }
+  ]
+}
