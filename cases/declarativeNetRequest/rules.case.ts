@@ -44,12 +44,14 @@ export default defineCase('declarativeNetRequest/rules', async (chrome, t) => {
   const win = await t.createWindow();
   t.listen(chrome.tabs.onUpdated);
   const tab = await chrome.tabs.create({ windowId: win.id, url: t.url('blocked.test'), active: false });
-  await t.wait(1000);
+  // Wait for the load, not a fixed time: a slow runner can take longer than a second, and the
+  // load events would then land on the tabs.get below.
+  await t.waitForLoad(tab.id!);
   await chrome.tabs.get(tab.id!);
   await dnr.updateDynamicRules({ addRules: [{ id: 3, priority: 1, action: { type: 'redirect', redirect: { url: 'http://target.test/landing' } }, condition: { urlFilter: '||redirect.test', resourceTypes: ['main_frame'] } } as any] });
   for (const ev of [chrome.webRequest.onBeforeRequest, chrome.webRequest.onBeforeRedirect]) t.listen(ev as any, { urls: ['http://redirect.test/*', 'http://target.test/*'] });
   const moved = await chrome.tabs.create({ windowId: win.id, url: t.url('redirect.test', '/from'), active: false });
-  await t.wait(1000);
+  await t.waitForLoad(moved.id!);
   await chrome.tabs.get(moved.id!);
   await dnr.updateDynamicRules({ removeRuleIds: [3] });
   await dnr.updateDynamicRules({ removeRuleIds: [1, 99] });

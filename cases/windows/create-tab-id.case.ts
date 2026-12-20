@@ -19,8 +19,12 @@ export default defineCase('windows/create-tab-id', async (chrome, t) => {
   await chrome.windows.create({ tabId: d.id, focused: false });
   await chrome.tabs.query({ windowId: w1.id });
   // A URL beside the tab, a popup window, a pinned tab.
-  await t.attempt(() => chrome.windows.create({ tabId: b.id, url: t.url('b.test') }));
-  await t.wait(300);
+  let withUrl: chrome.windows.Window | undefined;
+  await t.attempt(async () => {
+    withUrl = await chrome.windows.create({ tabId: b.id, url: t.url('b.test') });
+  });
+  // The new b.test tab's load events must land on this create: wait for the load, not a fixed time.
+  for (const tab of withUrl?.tabs ?? []) await t.waitForLoad(tab.id!);
   await t.attempt(() => chrome.windows.create({ tabId: b.id, type: 'popup' }));
   await t.wait(300);
   await chrome.tabs.update(c.id!, { pinned: true });
