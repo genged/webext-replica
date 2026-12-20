@@ -13,7 +13,7 @@ import { recordingFile } from './normalize.js';
 import { disableExtension, enableExtension, publishUpdate, restartBrowser } from '../src/fake/worker.js';
 import { allowSite, setSiteAccess } from '../src/fake/permissions.js';
 import { managedSchema, setManagedPolicy } from '../src/fake/storage.js';
-import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked } from '../src/fake/ui.js';
+import { clickNotification, pinAction, pressShortcut, setNotificationsBlocked, userActivate } from '../src/fake/ui.js';
 import { contextMenuKeys, type MenuTarget as FakeMenuTarget } from '../src/fake/menus.js';
 import { OTHER_EXTENSION_ID, connectExternal, sendExternalMessage } from '../src/fake/external.js';
 import { fragment, historyState, openFromPage } from '../src/fake/pagescript.js';
@@ -87,7 +87,7 @@ export async function runInFake(def: CaseDef, chromeVersion: string): Promise<st
         // Ctrl+L focuses the address bar; keys then go to it (omnibox/input).
         if (action.keys.toLowerCase() === 'control+l') b.omnibox!.focus();
         else if (b.omnibox!.focused) b.omnibox!.key(action.keys);
-        else pressShortcut(b, parts.ui, parts.strip, action.keys);
+        else if (pressShortcut(b, parts.ui, parts.strip, action.keys) === undefined) userActivate(b, parts.strip);
         await b.settle();
       } else if (action.op === 'type') {
         if (b.omnibox!.focused) b.omnibox!.type(action.text);
