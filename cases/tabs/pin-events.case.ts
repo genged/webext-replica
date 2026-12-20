@@ -13,6 +13,9 @@ export default defineCase('tabs/pin-events', async (chrome, t) => {
   await chrome.tabs.query({ windowId: win.id });
   await chrome.tabs.update(c.id!, { pinned: false });
   await chrome.tabs.query({ windowId: win.id });
-  await chrome.tabs.create({ windowId: win.id, url: t.url('p.test'), pinned: true, active: false, index: 3 });
+  const p = await chrome.tabs.create({ windowId: win.id, url: t.url('p.test'), pinned: true, active: false, index: 3 });
+  // Its load events must land on the create, not on the query below (the race in
+  // tabs/create-split-with and tabs/duplicate, which were UNSTABLE on CI).
+  await t.waitForLoad(p.id!);
   await chrome.tabs.query({ windowId: win.id });
 });
