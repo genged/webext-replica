@@ -355,3 +355,13 @@ export function pressShortcut(b: Browser, s: UiState, strip: TabStrip, keys: str
   b.contexts.withGesture(() => b.event('commands.onCommand').dispatch(name, t && strip.toTab(t)));
   return name;
 }
+
+/**
+ * A key press no shortcut takes goes to the page in the focused window's active tab and gives
+ * it user activation, so its history entry isn't skipped later (tabs/go-back-forward).
+ */
+export function userActivate(b: Browser, strip: TabStrip) {
+  const t = b.tabs.get(strip.resolveWindow(undefined).activeTabId!);
+  const entry = t?.history?.entries[t.history.index];
+  if (entry) entry.activated = true;
+}

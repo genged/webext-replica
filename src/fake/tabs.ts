@@ -210,6 +210,10 @@ export class TabStrip {
     // Session history: a new navigation drops forward entries; reload and back/forward don't add one.
     if (kind === 'create' || kind === 'navigate') {
       const h = (t.history ??= { entries: [], index: -1 });
+      // tabs/go-back-forward: leaving a page that never had user activation, by a navigation
+      // the user didn't make, marks its entry skippable (Chrome's history intervention).
+      const left = h.entries[h.index];
+      if (left) left.skip = !opts.user && !left.activated;
       h.entries = h.entries.slice(0, h.index + 1);
       h.entries.push({ url, user: !!opts.user });
       h.index = h.entries.length - 1;
@@ -619,16 +623,19 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
     return b.tabs.get(w.activeTabId!)!;
   };
 
-  /** tabs/discard-history-zoom: Back and Forward skip entries made without a user gesture. */
+  /**
+   * Back and Forward go to the nearest entry that isn't skippable, in the given tab or the
+   * active one (tabs/go-back-forward: both skip second.test, a page left without activation);
+   * none fails (tabs/discard-history-zoom).
+   */
   const historyMove = (tabId: number | undefined, step: number) => {
     const t = activeOr(tabId);
     const h = t.history;
-    const target = h && h.index + step;
-    // The entry being left (back) or entered (forward) must come from a user navigation.
-    const ok = h && target! >= 0 && target! < h.entries.length && (step < 0 ? h.entries[h.index].user : h.entries[target!].user);
-    if (!ok) throw new Error('Cannot find a next page in history.');
-    h.index = target!;
-    strip.navigate(t, h.entries[target!].url, 'history');
+    let target = h ? h.index + step : -1;
+    while (h && target >= 0 && target < h.entries.length && h.entries[target].skip) target += step;
+    if (!h || target < 0 || target >= h.entries.length) throw new Error('Cannot find a next page in history.');
+    h.index = target;
+    strip.navigate(t, h.entries[target].url, 'history');
     return undefined;
   };
 

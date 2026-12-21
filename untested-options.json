@@ -209,12 +209,6 @@
   "tabs.create": [
     "createProperties.selected"
   ],
-  "tabs.goBack": [
-    "tabId"
-  ],
-  "tabs.goForward": [
-    "tabId"
-  ],
   "tabs.sendMessage": [
     "options.documentId"
   ],

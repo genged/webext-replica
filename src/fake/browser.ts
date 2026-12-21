@@ -39,8 +39,11 @@ export interface TabState {
   /** Zoom factor and settings (tabs/discard-history-zoom). */
   zoom?: number;
   zoomSettings?: { mode: string; scope: string };
-  /** Session history: entries and whether a user gesture made each navigation. */
-  history?: { entries: Array<{ url: string; user: boolean }>; index: number };
+  /**
+   * Session history. Per entry: whether the user made the navigation to it, whether its page
+   * got user activation (a key press), and whether Back and Forward skip it (tabs/go-back-forward).
+   */
+  history?: { entries: Array<{ url: string; user: boolean; activated?: boolean; skip?: boolean }>; index: number };
   /** Tab group (-1 for none). */
   groupId?: number;
   /** The current document's ID (a new one per navigation). */

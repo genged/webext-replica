@@ -211,12 +211,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "tabs.create": [
     "createProperties.selected"
   ],
-  "tabs.goBack": [
-    "tabId"
-  ],
-  "tabs.goForward": [
-    "tabId"
-  ],
   "tabs.sendMessage": [
     "options.documentId"
   ],

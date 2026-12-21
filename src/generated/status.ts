@@ -3007,6 +3007,7 @@ export const behaviors = {
       "tabs/default-urls",
       "tabs/discard-history-zoom",
       "tabs/get-errors",
+      "tabs/go-back-forward",
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
       "tabs/update-opener",
@@ -3040,13 +3041,15 @@ export const behaviors = {
   "tabs.goBack": {
     "status": "verified",
     "cases": [
-      "tabs/discard-history-zoom"
+      "tabs/discard-history-zoom",
+      "tabs/go-back-forward"
     ]
   },
   "tabs.goForward": {
     "status": "verified",
     "cases": [
-      "tabs/discard-history-zoom"
+      "tabs/discard-history-zoom",
+      "tabs/go-back-forward"
     ]
   },
   "tabs.group": {
@@ -3492,6 +3495,7 @@ export const behaviors = {
       "tabs/create-split-with",
       "tabs/discard-history-zoom",
       "tabs/get-errors",
+      "tabs/go-back-forward",
       "tabs/highlight-update",
       "tabs/no-tabs-permission",
       "tabs/on-updated-load",
