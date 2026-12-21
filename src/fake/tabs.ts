@@ -7,15 +7,19 @@ import { deliver, senderFor } from './runtime.js';
 import { openPort } from './ports.js';
 import { chromeZoomRoundTrip } from './libm.js';
 import { WORKER } from './context.js';
+import { blankJpeg, blankPng } from './image.js';
 
 export const TAB_WIDTH = 1280;
 export const TAB_HEIGHT = 633;
 export const WINDOW_WIDTH = 1280;
 export const WINDOW_HEIGHT = 720;
 export const NEW_TAB_URL = 'chrome://newtab/';
-const PNG_1X1 = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
-const JPEG_1X1 =
-  '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
+/**
+ * What captureVisibleTab captures: the recorder's Chrome shows every new window's page at
+ * 1280x720 (tabs/capture-rect), whatever the window's size.
+ */
+const CAPTURE_WIDTH = 1280;
+const CAPTURE_HEIGHT = 720;
 
 export function randomDocumentId(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -871,18 +875,35 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       return undefined;
     }),
 
-    captureVisibleTab: api('tabs', 'captureVisibleTab', (windowId?: number, options?: { format?: string }) => {
+    captureVisibleTab: api('tabs', 'captureVisibleTab', (windowId?: number, options?: { format?: string; rect?: { x: number; y: number; width: number; height: number }; scale?: number }) => {
       strip.resolveWindow(windowId);
       if (!b.hasHostAccess('https://any.test/') && !b.hasPermission('activeTab')) {
         throw new Error("Either the '<all_urls>' or 'activeTab' permission is required.");
       }
       // tabs/capture-language: at most MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND (2) per second.
+      // tabs/capture-rect: a capture that fails counts too.
       b.captureTimes = b.captureTimes.filter((t) => b.now - t < 1000);
       if (b.captureTimes.length >= 2) throw new Error('This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota.');
       b.captureTimes.push(b.now);
-      const format = options?.format ?? 'jpeg'; // jpeg by default
-      // The replica renders nothing: a 1x1 image of the right format.
-      return format === 'png' ? `data:image/png;base64,${PNG_1X1}` : `data:image/jpeg;base64,${JPEG_1X1}`;
+      // tabs/capture-rect: the image is `rect` times `scale`, in 32-bit floats, rounded outward
+      // to whole pixels, and then cut to the view. Nothing left: the capture fails. A rect that
+      // is empty (no width or height, or a scale of 0) is no rect, and so is `scale` without one:
+      // those capture the whole view at its own size.
+      let [width, height] = [CAPTURE_WIDTH, CAPTURE_HEIGHT];
+      const r = options?.rect;
+      if (r) {
+        const scale = Math.fround(options?.scale ?? 1);
+        const low = (n: number) => Math.floor(Math.fround(n * scale));
+        const high = (n: number) => Math.ceil(Math.fround(n * scale));
+        const [left, top, right, bottom] = [low(r.x), low(r.y), high(r.x + r.width), high(r.y + r.height)];
+        if (right > left && bottom > top) {
+          width = Math.min(right, CAPTURE_WIDTH) - left;
+          height = Math.min(bottom, CAPTURE_HEIGHT) - top;
+          if (width <= 0 || height <= 0) throw new Error('Failed to capture tab: image readback failed');
+        }
+      }
+      // The replica renders nothing: a blank image of that size. jpeg by default (tabs/capture-language).
+      return (options?.format ?? 'jpeg') === 'png' ? `data:image/png;base64,${blankPng(width, height)}` : `data:image/jpeg;base64,${blankJpeg(width, height)}`;
     }),
 
     // tabs/split: two tabs share a split view; unsplit puts both back to -1.

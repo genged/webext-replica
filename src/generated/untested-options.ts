@@ -197,14 +197,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "sidePanel.close": [
     "options.tabId"
   ],
-  "tabs.captureVisibleTab": [
-    "options.rect",
-    "options.rect.height",
-    "options.rect.width",
-    "options.rect.x",
-    "options.rect.y",
-    "options.scale"
-  ],
   "tabs.connect": [
     "connectInfo.documentId"
   ],

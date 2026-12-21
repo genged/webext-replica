@@ -635,6 +635,15 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   `normal`, `fullscreen`, and the errors for bounds with a state and for a minimized window
   taking focus). A window created fullscreen reports `normal` in Chrome once other windows
   open; the case closes it at once, and the replica keeps it fullscreen.
+- **A captured tab is 1280x720, and blank.** In the recorder's Chrome, `tabs.captureVisibleTab`
+  gives a 1280x720 image for every new window, whatever its size: a normal window of 800x500,
+  a popup, a fullscreen one (experiments while writing `tabs/capture-rect`). That is the size
+  Playwright shows a new page at, not the window's. After `windows.update` resized a window, its
+  capture followed the window's content area (900x764 in a 900x851 window); that isn't recorded,
+  and the replica keeps 1280x720. `rect` and `scale` are recorded against that view
+  (`tabs/capture-rect`), at a device pixel ratio of 1. The replica renders nothing: its image has
+  the size Chrome's would have, and is white (PNG) or grey (JPEG) all over. `quality` changes
+  nothing in it.
 - **Chrome's built-in feature defaults, not Google's live experiments.** The recorder replaces
   Playwright's `--disable-features` with its own short list (`DISABLED_FEATURES` in
   `recorder/run.ts`): only features that reach Google's servers or show Google UI. Every
@@ -1457,7 +1466,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
+| `tabs.captureVisibleTab` | verified | tabs/capture-language, tabs/capture-rect |  |
 | `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
 | `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/create-split-with, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/query-state, tabs/split, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
 | `tabs.createSplit` | verified | tabs/split |  |
