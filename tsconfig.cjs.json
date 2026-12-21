@@ -4,7 +4,7 @@
     "rootDir": "src",
     "outDir": "dist/cjs",
     "module": "commonjs",
-    "moduleResolution": "node10",
+    "moduleResolution": "bundler",
     "declaration": true,
     "sourceMap": false
   },

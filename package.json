@@ -98,7 +98,7 @@
     "playwright": "^1.66.1",
     "ts-jest": "^29.4.15",
     "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   },
   "repository": {
