@@ -250,7 +250,7 @@ npx webext-replica report src
 
 ## What's covered
 
-Release 0.1 is verified against **Chrome for Testing 159.0.8154.107**:
+Release 0.2 is verified against **Chrome for Testing 159.0.8154.107**:
 
 - **tabs**: create, get, query, update, move, remove, duplicate, highlight, reload,
   sendMessage, and every tab-strip event. Includes pinned regions, multi-selection,
@@ -285,6 +285,8 @@ feature detection works: every other namespace (`tts`, `proxy`, …). Calling an
 `UnsupportedError` pointing at SPEC.md. See [SPEC.md](SPEC.md)
 for each behavior, the case that measured it, and what surprised us. For example,
 `storage.session.getBytesInUse({k: 'v'})` is `0`.
+
+What changed in each release is in [CHANGELOG.md](CHANGELOG.md).
 
 ## How it's verified
 
@@ -337,10 +339,6 @@ npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, stat
 
 To add a behavior: write a case in `cases/`, run the recorder, make the match gate pass, then run
 `npm run gen`. The SPEC.md row promotes itself to verified.
-
-To release: set `version` in package.json, merge, then push the tag `v<version>`. The release
-workflow runs every gate, publishes to npm with provenance (needs the `NPM_TOKEN` secret) and
-creates the GitHub release.
 
 ## License
 

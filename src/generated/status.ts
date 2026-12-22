@@ -2259,6 +2259,7 @@ export const behaviors = {
   "runtime.onConnect": {
     "status": "verified",
     "cases": [
+      "content/document-id",
       "ports/content-script",
       "ports/page-to-worker",
       "ports/worker-to-page"
@@ -2297,6 +2298,7 @@ export const behaviors = {
   "runtime.onMessage": {
     "status": "verified",
     "cases": [
+      "content/document-id",
       "content/send-message",
       "offscreen/document",
       "runtime/messaging",
@@ -2359,6 +2361,7 @@ export const behaviors = {
   "runtime.Port.disconnect": {
     "status": "verified",
     "cases": [
+      "content/document-id",
       "ports/content-script",
       "ports/page-to-worker",
       "ports/worker-to-page"
@@ -2367,6 +2370,7 @@ export const behaviors = {
   "runtime.Port.onDisconnect": {
     "status": "verified",
     "cases": [
+      "content/document-id",
       "ports/content-script",
       "ports/no-receiver",
       "ports/page-to-worker",
@@ -2378,6 +2382,7 @@ export const behaviors = {
   "runtime.Port.onMessage": {
     "status": "verified",
     "cases": [
+      "content/document-id",
       "ports/content-script",
       "ports/page-to-worker",
       "ports/worker-to-page"
@@ -2386,6 +2391,7 @@ export const behaviors = {
   "runtime.Port.postMessage": {
     "status": "verified",
     "cases": [
+      "content/document-id",
       "ports/content-script",
       "ports/no-receiver",
       "ports/page-to-worker",
@@ -2917,6 +2923,7 @@ export const behaviors = {
   "tabs.connect": {
     "status": "verified",
     "cases": [
+      "content/document-id",
       "ports/content-script",
       "ports/no-receiver"
     ]
@@ -3433,6 +3440,7 @@ export const behaviors = {
   "tabs.sendMessage": {
     "status": "verified",
     "cases": [
+      "content/document-id",
       "content/send-message",
       "content/sender-and-navigation",
       "ports/content-script",

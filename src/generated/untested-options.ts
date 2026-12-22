@@ -197,14 +197,8 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "sidePanel.close": [
     "options.tabId"
   ],
-  "tabs.connect": [
-    "connectInfo.documentId"
-  ],
   "tabs.create": [
     "createProperties.selected"
-  ],
-  "tabs.sendMessage": [
-    "options.documentId"
   ],
   "types.ChromeSetting.clear": [
     "details.scope=incognito_persistent",

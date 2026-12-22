@@ -1,45 +1,169 @@
 name: release
 
-# Pushing a tag vX.Y.Z publishes that version to npm, after every CI gate passes.
-# Needs the NPM_TOKEN secret (an npm automation token for webext-replica).
+# Pushing a tag vX.Y.Z stages that version on npm, after every CI gate passes. Nothing is public
+# until a maintainer approves the staged version on npmjs.com with 2FA.
+#
+# There is no npm token. npm trusts this workflow, running in the `npm` environment, to stage a
+# version and nothing else (trusted publishing over OIDC). Three things here must match the
+# package's trusted publisher on npmjs.com: this file's name, the environment name, and the
+# command `npm stage publish`.
+#
+# The jobs are split so that no code from this repository or its dependencies runs in a job that
+# can publish. `build` has no credentials. `publish` runs only npm, on the tarball `build` made,
+# after checking it against the hash `build` reported. Actions are pinned to commits, nothing is
+# restored from a cache, and dependencies install without their install scripts.
+#
+# A pull request that changes this file rehearses it: `build`, then `rehearse`, which does what
+# `publish` does except that npm only pretends to stage. What a rehearsal can't reach is the
+# environment's approval and npm accepting the workflow's identity.
 
 on:
   push:
     tags: ['v*']
+  pull_request:
+    paths: ['.github/workflows/release.yml']
 
-permissions:
-  contents: write
-  id-token: write # npm provenance
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  # A release that has started is never cut short.
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
+    name: gates and tarball (no credentials)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read # check out the repository
+    outputs:
+      chrome: ${{ steps.chrome.outputs.version }}
+      tarball: ${{ steps.pack.outputs.tarball }}
+      sha256: ${{ steps.pack.outputs.sha256 }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v5
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
-          cache: npm
-          registry-url: https://registry.npmjs.org
-      - name: The tag names package.json's version
+          package-manager-cache: false
+      # Guards against a mistaken tag, not a hostile one: whoever pushes a tag also chooses the
+      # workflow file at that commit. The `npm` environment's reviewer and the approval on npm
+      # are what stop a hostile tag.
+      - name: The tag names package.json's version, on a commit that is on main
+        if: github.event_name == 'push'
         run: |
           VERSION=$(node -p "require('./package.json').version")
           if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
             echo "Tag $GITHUB_REF_NAME doesn't match package.json version $VERSION"; exit 1
           fi
-      - run: npm ci
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "Tag $GITHUB_REF_NAME is on $GITHUB_SHA, which is not on main"; exit 1
+          fi
+      # No dependency needs its install script: every gate below passes without them.
+      - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npx vitest run
       - run: npm run test:examples
-      - run: npm publish --provenance --access public
+      - name: Pack
+        id: pack
+        run: |
+          npm run build
+          # npm pack doesn't create the destination.
+          mkdir -p "$RUNNER_TEMP/package"
+          npm pack --pack-destination "$RUNNER_TEMP/package"
+          TARBALL="webext-replica-$(node -p "require('./package.json').version").tgz"
+          cd "$RUNNER_TEMP/package"
+          echo "tarball=$TARBALL" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$TARBALL" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          sha256sum "$TARBALL"
+      - id: chrome
+        run: echo "version=$(node -p "require('./recordings/chrome-version.json').chrome")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: ${{ runner.temp }}/package/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+
+  # Keep these steps the same as `publish`, apart from --dry-run.
+  rehearse:
+    name: rehearse staging (pull requests)
+    if: github.event_name == 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: package
+      - name: Stage on npm (dry run)
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          TARBALL: ${{ needs.build.outputs.tarball }}
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          npm --version
+          echo "$SHA256  package/$TARBALL" | sha256sum --check --strict -
+          npm stage publish "./package/$TARBALL" --access public --dry-run
+
+  publish:
+    name: stage on npm
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Protected in the repository's settings: a required reviewer, and only v* tags may deploy.
+    environment: npm
+    permissions:
+      id-token: write # npm trusted publishing
+    steps:
+      # Node 26 for its npm: staging needs npm 11.15 or later, and Node 22 ships npm 10.
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: package
+      - name: Stage on npm
+        env:
+          TARBALL: ${{ needs.build.outputs.tarball }}
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          npm --version
+          echo "$SHA256  package/$TARBALL" | sha256sum --check --strict -
+          npm stage publish "./package/$TARBALL" --access public
+          echo "Staged. Approve it at https://www.npmjs.com/package/webext-replica (Staged Packages) or with \`npm stage approve\`." >> "$GITHUB_STEP_SUMMARY"
+
+  github-release:
+    name: GitHub release
+    if: github.event_name == 'push'
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # create the release
+    steps:
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          CHROME: ${{ needs.build.outputs.chrome }}
         run: |
-          CHROME=$(node -p "require('./recordings/chrome-version.json').chrome")
-          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --verify-tag \
+          # A tag made from GitHub's "new release" page already has its release.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists."; exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --verify-tag \
             --notes "Verified against Chrome for Testing $CHROME. See [SPEC.md](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/SPEC.md) for every behavior and its evidence."
