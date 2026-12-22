@@ -18,10 +18,13 @@ Verified against Chrome for Testing **159.0.8154.107** (0.1.0: 158.0.8127.91).
   changes permissions is not supported yet.
 - **`runtime.reload()`** works. It used to throw `UnsupportedError`.
 - **More options work without `allowUnverified`**:
+  - `bookmarks.search`: `query`, `title`
   - `cookies.getAll`: `path`, `secure`, `session`
   - `cookies.set`: `sameSite` `strict` and `unspecified`
   - `scripting.registerContentScripts` and `updateContentScripts`: every option
+  - `tabGroups.query`: every color
   - `tabGroups.update`: every color
+  - `tabs.goBack` and `tabs.goForward`: `tabId`
   - `tabs.update`: `openerTabId`, `selected`
   - `windows.create`: `tabId`, `setSelfAsOpener`
 
@@ -34,6 +37,11 @@ Verified against Chrome for Testing **159.0.8154.107** (0.1.0: 158.0.8127.91).
 
 ### Fixed: the replica now does what Chrome does
 
+- **bookmarks.search**:
+  - A query is split into words at spaces and punctuation, and each word may be anywhere in the
+    title or the URL, ignoring case and accents. A query with no words in it finds nothing.
+  - Folders are found too, never the root folders, and results come in tree order.
+  - `url` is compared in its normalized form, and a value that isn't a URL finds nothing.
 - **cookies.set** refuses `sameSite: 'no_restriction'` without `secure: true`. Setting a cookie
   again with the same value keeps its place in `cookies.getAll`.
 - **Registered content scripts**:
@@ -45,6 +53,11 @@ Verified against Chrome for Testing **159.0.8154.107** (0.1.0: 158.0.8127.91).
 - **Content scripts** with `run_at: 'document_end'` run once the page has parsed, not as soon as
   it starts loading.
 - **Match patterns** can name a port, such as `http://localhost:3000/*`.
+- **tabGroups.query** treats `title` as a pattern: `*` is any run of characters, `?` is one, and
+  case counts. It used to compare the whole title.
+- **tabs.goBack** and **tabs.goForward** skip a page that a script or the extension navigated
+  away from before the user interacted with it, as Chrome does, and go to the nearest page that
+  isn't skipped. They fail only when there is none.
 - **tabs.update** applies its changes in Chrome's order, so a call that fails on a bad
   `openerTabId` leaves the same changes behind as in Chrome. Unselecting the active tab activates
   another selected tab, or fails if there is none.
@@ -56,4 +69,6 @@ Verified against Chrome for Testing **159.0.8154.107** (0.1.0: 158.0.8127.91).
 
 ## 0.1.0
 
-The first version, verified against Chrome for Testing 158.0.8127.91.
+The first version, verified against Chrome for Testing 158.0.8127.91. It was tagged but never
+published to npm, so 0.2.0 is the first version you can install. The changes listed under 0.2.0
+are relative to this tag.
