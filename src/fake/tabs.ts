@@ -617,6 +617,21 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
     return out;
   };
 
+  /**
+   * The content-script contexts tabs.sendMessage and tabs.connect reach (content/document-id).
+   * The tab must exist. A documentId picks its document in whatever tab it is, in either
+   * letter case, and '' counts as none; only with a frameId as well must that document be
+   * the frame of this tab. Unknown, malformed and former IDs reach nothing.
+   */
+  const messageTargets = (tabId: number, to?: { frameId?: number; documentId?: string }): Set<string> => {
+    if (!b.tabs.has(tabId)) return new Set();
+    if (!to?.documentId) return new Set(b.content.contextsOf(tabId, to?.frameId));
+    const id = to.documentId.toUpperCase();
+    const doc = [...b.tabs.values()].filter((t) => t.documentId === id).flatMap((t) => b.content.contextsOf(t.id, 0).map((c) => b.content.doc(c)!)).find((d) => d.documentId === id);
+    if (!doc || (to.frameId !== undefined && (to.frameId !== 0 || doc.tabId !== tabId))) return new Set();
+    return new Set([doc.context]);
+  };
+
   const activeOr = (tabId?: number): TabState => {
     if (tabId !== undefined) return strip.tab(tabId);
     const w = strip.resolveWindow(undefined);
@@ -911,22 +926,14 @@ export function createTabsApi(b: Browser, strip: TabStrip) {
       // content/send-message: only that tab's content scripts receive it; a tab without one,
       // a frame without one, or a missing tab all fail with "Receiving end does not exist".
       const from = b.currentContext();
-      const targets = new Set(
-        b.content
-          .contextsOf(tabId, options?.frameId)
-          .filter((c) => options?.documentId === undefined || b.content.doc(c)?.documentId === options.documentId),
-      );
+      const targets = messageTargets(tabId, options);
       return deliver(b, 'runtime.onMessage', from, message, senderFor(b, from, { toContentScript: true }), (c) => targets.has(c));
     }),
 
     connect: api('tabs', 'connect', (tabId: number, info?: { name?: string; frameId?: number; documentId?: string }) => {
       // ports/content-script, ports/no-receiver: only that tab's (frame's) content scripts answer.
       const from = b.currentContext();
-      const targets = new Set(
-        b.content
-          .contextsOf(tabId, info?.frameId)
-          .filter((c) => info?.documentId === undefined || b.content.doc(c)?.documentId === info.documentId),
-      );
+      const targets = messageTargets(tabId, info);
       return openPort(b, from, info?.name ?? '', (c) => targets.has(c), senderFor(b, from, { toContentScript: true }));
     }),
 
