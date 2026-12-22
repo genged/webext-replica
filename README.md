@@ -286,6 +286,8 @@ feature detection works: every other namespace (`tts`, `proxy`, …). Calling an
 for each behavior, the case that measured it, and what surprised us. For example,
 `storage.session.getBytesInUse({k: 'v'})` is `0`.
 
+What changed in each release is in [CHANGELOG.md](CHANGELOG.md).
+
 ## How it's verified
 
 ```
