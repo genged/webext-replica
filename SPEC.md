@@ -292,6 +292,12 @@ and offers that.
 - `tabs.sendMessage` reaches only that tab's content scripts. A tab or frame without one,
   or a tab that doesn't exist, rejects with `Could not establish connection. Receiving end
   does not exist.` (`content/send-message`).
+- `tabs.sendMessage` and `tabs.connect` with a `documentId` reach that document's content
+  script in whatever tab it is: the `tabId` only has to name a tab that exists. With a
+  `frameId` as well, the document must be that frame of that tab. The ID matches in either
+  letter case, and `''` counts as none. An unknown, malformed or former document's ID, or a
+  document without a content script, has no receiving end; a `documentId` that isn't a
+  string is an invocation error (`content/document-id`).
 - A content script's message to the extension arrives with `tab`, `frameId: 0`,
   `documentId`, `documentLifecycle: 'active'`, the page's `url` and `origin`. A message
   from the worker to a content script carries the worker's `url` *and* `origin`, unlike
@@ -1327,13 +1333,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.getVersion` | verified | runtime/misc |  |
 | `runtime.markListenerRegistrationComplete` | unsupported | — | New in Chrome 159 (`runtime/namespaces`): present, not modeled. |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — | Deprecated; fires when a Chrome update is pending. |
-| `runtime.onConnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.onConnect` | verified | content/document-id, ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.onConnectExternal` | verified | runtime/external |  |
 | `runtime.onConnectNative` | unsupported | — | Fires when a native application connects to the extension (ChromeOS). |
 | `runtime.onEnabled` | verified | runtime/disable-enable |  |
 | `runtime.onExtensionLoaded` | verified | runtime/disable-enable | An enable gives `{previousVersion, reason: 'enable'}` (since Chrome 158), with the unchanged version as `previousVersion`. |
 | `runtime.onInstalled` | verified | runtime/on-installed, runtime/startup, runtime/update-available |  |
-| `runtime.onMessage` | verified | content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
+| `runtime.onMessage` | verified | content/document-id, content/send-message, offscreen/document, runtime/messaging, scripting/registered, worker/pending-response |  |
 | `runtime.onMessageExternal` | verified | runtime/external |  |
 | `runtime.onRestartRequired` | unsupported | — | ChromeOS kiosk apps only. |
 | `runtime.onStartup` | verified | runtime/startup, runtime/update-on-restart |  |
@@ -1343,10 +1349,10 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.onUserScriptConnect` | verified | userScripts/execute |  |
 | `runtime.onUserScriptMessage` | verified | userScripts/execute, userScripts/navigation |  |
 | `runtime.openOptionsPage` | verified | runtime/misc |  |
-| `runtime.Port.disconnect` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.Port.onDisconnect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
-| `runtime.Port.onMessage` | verified | ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.Port.postMessage` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.Port.disconnect` | verified | content/document-id, ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.Port.onDisconnect` | verified | content/document-id, ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
+| `runtime.Port.onMessage` | verified | content/document-id, ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.Port.postMessage` | verified | content/document-id, ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.reload` | verified | runtime/reload, runtime/update-available |  |
 | `runtime.requestUpdateCheck` | verified | runtime/misc, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `runtime.restart` | verified | runtime/misc |  |
@@ -1458,7 +1464,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `tabs.captureVisibleTab` | verified | tabs/capture-language |  |
-| `tabs.connect` | verified | ports/content-script, ports/no-receiver |  |
+| `tabs.connect` | verified | content/document-id, ports/content-script, ports/no-receiver |  |
 | `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/create-split-with, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/query-state, tabs/split, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
 | `tabs.createSplit` | verified | tabs/split |  |
 | `tabs.detectLanguage` | verified | tabs/capture-language |  |
@@ -1486,7 +1492,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabGroups/move-window, tabs/create, tabs/create-opener, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/query-state, tabs/query-window-type, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-opener, tabs/update-pinned, tabs/update-selected, tabs/validation, windows/create-incognito, windows/create-tab-id, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, tabs/reload-bypass, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-opener, tabs/validation |  |
-| `tabs.sendMessage` | verified | content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/register-injects, scripting/registered, scripting/update-options |  |
+| `tabs.sendMessage` | verified | content/document-id, content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/register-injects, scripting/registered, scripting/update-options |  |
 | `tabs.setZoom` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.ungroup` | verified | tabGroups/basics, tabGroups/colors |  |

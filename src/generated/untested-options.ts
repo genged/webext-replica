@@ -205,14 +205,8 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "options.rect.y",
     "options.scale"
   ],
-  "tabs.connect": [
-    "connectInfo.documentId"
-  ],
   "tabs.create": [
     "createProperties.selected"
-  ],
-  "tabs.sendMessage": [
-    "options.documentId"
   ],
   "types.ChromeSetting.clear": [
     "details.scope=incognito_persistent",

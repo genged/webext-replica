@@ -1,0 +1,956 @@
+{
+  "case": "content/document-id",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "the document"
+        },
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "the document",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "note": "sent to the document ID in lower case",
+      "value": {
+        "echo": "lower case",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "with frame 0"
+        },
+        {
+          "documentId": "$doc1",
+          "frameId": 0
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "with frame 0",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "with a frame that does not exist"
+        },
+        {
+          "documentId": "$doc1",
+          "frameId": 987654321
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "label": "another tab's document",
+          "op": "askWorker"
+        },
+        {
+          "documentId": "$doc2"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "sender": {
+          "documentId": "$doc2",
+          "documentLifecycle": "active",
+          "frameId": 0,
+          "id": "$self",
+          "origin": "http://cs.test",
+          "tab": {
+            "active": false,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": false,
+            "id": "$tab2",
+            "incognito": false,
+            "index": 1,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pinned": false,
+            "selected": false,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "cs.test",
+            "url": "http://cs.test/",
+            "windowId": "$win1"
+          },
+          "url": "http://cs.test/"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "label": "another tab's document, frame 0",
+          "op": "askWorker"
+        },
+        {
+          "documentId": "$doc2",
+          "frameId": 0
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "label": "that document with its own tab, frame 0",
+          "op": "askWorker"
+        },
+        {
+          "documentId": "$doc2",
+          "frameId": 0
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "sender": {
+          "documentId": "$doc2",
+          "documentLifecycle": "active",
+          "frameId": 0,
+          "id": "$self",
+          "origin": "http://cs.test",
+          "tab": {
+            "active": false,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": false,
+            "id": "$tab2",
+            "incognito": false,
+            "index": 1,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pinned": false,
+            "selected": false,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "cs.test",
+            "url": "http://cs.test/",
+            "windowId": "$win1"
+          },
+          "url": "http://cs.test/"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "label": "this tab's document through a tab with no content script",
+          "op": "askWorker"
+        },
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "sender": {
+          "documentId": "$doc1",
+          "documentLifecycle": "active",
+          "frameId": 0,
+          "id": "$self",
+          "origin": "http://cs.test",
+          "tab": {
+            "active": true,
+            "audible": false,
+            "autoDiscardable": true,
+            "discarded": false,
+            "frozen": false,
+            "groupId": -1,
+            "highlighted": true,
+            "id": "$tab1",
+            "incognito": false,
+            "index": 0,
+            "mutedInfo": {
+              "muted": false
+            },
+            "pinned": false,
+            "selected": true,
+            "splitViewId": -1,
+            "status": "complete",
+            "title": "cs.test",
+            "url": "http://cs.test/",
+            "windowId": "$win1"
+          },
+          "url": "http://cs.test/"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "op": "echo",
+          "value": "a document with no content script"
+        },
+        {
+          "documentId": "$doc3"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab4",
+        {
+          "op": "echo",
+          "value": "no such tab"
+        },
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "unknown"
+        },
+        {
+          "documentId": "$doc4"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "zeros"
+        },
+        {
+          "documentId": "$doc5"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "malformed"
+        },
+        {
+          "documentId": "invalid"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "empty"
+        },
+        {
+          "documentId": ""
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "empty",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "empty, with a frame that does not exist"
+        },
+        {
+          "documentId": "",
+          "frameId": 987654321
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "a number"
+        },
+        {
+          "documentId": 1
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Error in invocation of tabs.sendMessage(integer tabId, any message, optional object options, optional function callback): Error at parameter 'options': Error at property 'documentId': Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "$doc1",
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "the document",
+        "the document"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "the document",
+            {
+              "echo": "the document"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "the document"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "lower case",
+        "lower case"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "lower case",
+            {
+              "echo": "lower case"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "lower case"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "$doc1",
+          "frameId": 0,
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "with frame 0",
+        "with frame 0"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "with frame 0",
+            {
+              "echo": "with frame 0"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "with frame 0"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "$doc1",
+          "frameId": 987654321,
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "events": [
+        {
+          "args": [
+            "with a frame that does not exist",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "with a frame that does not exist",
+        "with a frame that does not exist"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "with a frame that does not exist"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "$doc2",
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "another tab's document",
+        "another tab's document"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "another tab's document",
+            {
+              "echo": "another tab's document"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "another tab's document"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "$doc2",
+          "frameId": 0,
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "events": [
+        {
+          "args": [
+            "another tab's document, frame 0",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "another tab's document, frame 0",
+        "another tab's document, frame 0"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "another tab's document, frame 0"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "",
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "empty",
+        "empty"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "empty",
+            {
+              "echo": "empty"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "empty"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "$doc4",
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "events": [
+        {
+          "args": [
+            "unknown",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "unknown",
+        "unknown"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "unknown"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "invalid",
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "events": [
+        {
+          "args": [
+            "malformed",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "malformed",
+        "malformed"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "malformed"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": 1,
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "error": "Error in invocation of tabs.connect(integer tabId, optional object connectInfo): Error at parameter 'connectInfo': Error at property 'documentId': Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "note": "this tab's content script saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": "chrome-extension://$ext1",
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "content"
+        },
+        {
+          "event": "onMessage",
+          "msg": "the document",
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": "chrome-extension://$ext1",
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "content"
+        },
+        {
+          "event": "onMessage",
+          "msg": "lower case",
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": "chrome-extension://$ext1",
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "content"
+        },
+        {
+          "event": "onMessage",
+          "msg": "with frame 0",
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": "chrome-extension://$ext1",
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "content"
+        },
+        {
+          "event": "onMessage",
+          "msg": "empty",
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "content"
+        }
+      ]
+    },
+    {
+      "note": "the other tab's content script saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": "chrome-extension://$ext1",
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "content"
+        },
+        {
+          "event": "onMessage",
+          "msg": "another tab's document",
+          "name": "echo",
+          "who": "content"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "content"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "the previous document"
+        },
+        {
+          "documentId": "$doc1"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "op": "echo",
+          "value": "the new document"
+        },
+        {
+          "documentId": "$doc6"
+        }
+      ],
+      "call": "tabs.sendMessage",
+      "result": {
+        "echo": "the new document",
+        "sender": {
+          "documentId": null,
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "origin": "chrome-extension://$ext1",
+          "url": "chrome-extension://$ext1/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "documentId": "$doc1",
+          "name": "echo"
+        }
+      ],
+      "call": "tabs.connect",
+      "events": [
+        {
+          "args": [
+            "the previous document",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "the previous document",
+        "the previous document"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "the previous document"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    }
+  ]
+}
