@@ -47,45 +47,28 @@ that goes idle loses its memory.
 
 ## Contents
 
-- [Why webext-replica](#why-webext-replica)
-- [Quick start](#quick-start)
-- [Use it with Jest](#use-it-with-jest)
-- [Other test runners](#other-test-runners)
-- [Writing tests: `chrome` and `replica`](#writing-tests-chrome-and-replica)
-- [Test the MV3 service worker lifecycle](#test-the-mv3-service-worker-lifecycle)
-- [Test content scripts, offscreen documents and i18n](#test-content-scripts-offscreen-documents-and-i18n)
-- [Options](#options)
-- [Supported Chrome APIs](#supported-chrome-apis)
-- [Unverified behavior fails loudly](#unverified-behavior-fails-loudly)
-- [Manifest V3 only](#manifest-v3-only)
-- [What still needs a real browser](#what-still-needs-a-real-browser)
-- [FAQ](#faq)
-- [For AI coding agents](#for-ai-coding-agents)
-- [How it's verified](#how-its-verified)
-- [Contributing](#contributing)
+[Why](#why-webext-replica) · [Quick start](#quick-start) · [Jest](#use-it-with-jest) ·
+[Writing tests](#writing-tests-chrome-and-replica) ·
+[Service worker lifecycle](#test-the-mv3-service-worker-lifecycle) ·
+[Content scripts](#test-content-scripts-offscreen-documents-and-i18n) · [Options](#options) ·
+[Supported APIs](#supported-chrome-apis) · [Unverified behavior](#unverified-behavior-fails-loudly) ·
+[What needs a real browser](#what-still-needs-a-real-browser) · [FAQ](#faq) ·
+[For AI agents](#for-ai-coding-agents) · [How it's verified](#how-its-verified)
 
 ## Why webext-replica
 
-Extension code calls a global `chrome` that only exists inside a browser. Until now there
-were two ways to test it:
-
-- **Stub libraries** (jest-chrome, sinon-chrome) copy the API's shape but have no
-  behavior, so every test hand-writes its own results.
-- **Real-browser tests** (Playwright, Puppeteer) are faithful, but slow and flaky.
-
-Bugs around tab indexes, event order and the MV3 service worker lifecycle slip through
-both. webext-replica combines the speed of a fake with the trust of a real browser.
+Extension code calls a global `chrome` that only exists inside a browser. Stub libraries
+(jest-chrome, sinon-chrome) copy the API's shape but have no behavior. Real-browser tests
+(Playwright, Puppeteer) are faithful, but slow. Bugs around tab indexes, event order and the
+MV3 service worker lifecycle slip through both.
 
 | | Stub libraries | Real-browser tests | webext-replica |
 | --- | --- | --- | --- |
-| Runs in | Node | Chrome | Node |
 | Speed | Milliseconds | Seconds, and can be flaky | Milliseconds |
 | What `chrome.tabs.query()` returns | What the test stubbed | What Chrome returns | What Chrome returns |
 | Events, tab indexes, quotas, permissions | Hand-written in each test | Real | Modeled, and recorded from Chrome |
 | Service worker stopping and waking | Not modeled | Real, but stopping it takes CDP | `replica.worker.idle()` and `wake()` |
 | Evidence | None | It is Chrome | Recordings of Chrome, matched byte for byte |
-
-Real Chrome is the judge: see [How it's verified](#how-its-verified).
 
 ## Quick start
 
@@ -147,14 +130,6 @@ test('counts clicks on the toolbar button', async () => {
   expect(await chrome.storage.local.get('clicks')).toEqual({ clicks: 2 });
   expect(await chrome.action.getBadgeText({})).toBe('2');
 });
-
-test('the count survives a service worker restart', async () => {
-  await replica.user.clickAction();
-  await replica.worker.idle(); // MV3: the worker stops and loses its memory
-  await replica.user.clickAction(); // the click wakes it, as in Chrome
-
-  expect(await chrome.storage.local.get('clicks')).toEqual({ clicks: 2 });
-});
 ```
 
 **4. Run it.**
@@ -192,36 +167,10 @@ work. [examples/tab-tidy-jest](examples/tab-tidy-jest) runs the demo extension's
 
 ## Other test runners
 
-The package works without a plugin. Create a browser and install `chrome` before each test,
-and do the plugins' checks after it. With `node:test`:
-
-```js
-import { afterEach, beforeEach, test } from 'node:test';
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { installChrome, replica, resetReplica } from 'webext-replica';
-
-const manifest = JSON.parse(readFileSync('./manifest.json', 'utf8'));
-
-beforeEach(() => {
-  resetReplica({ manifest }); // a fresh browser
-  installChrome();            // globalThis.chrome
-});
-
-afterEach(async () => {
-  await replica.settle();
-  assert.deepEqual(replica.listenerErrors(), []); // a chrome event listener threw
-  assert.deepEqual(replica.takeBlocked(), []);    // an unverified or unsupported call
-});
-
-test('storage round-trips', async () => {
-  await chrome.storage.local.set({ a: 1 });
-  assert.deepEqual(await chrome.storage.local.get('a'), { a: 1 });
-});
-```
-
-`resetReplica` takes loaders, not paths: `background: () => import(…)` must return a fresh
-module instance on each call. The plugins do that for you.
+The package works without a plugin. Before each test call `resetReplica(options)` and
+`installChrome()`. After it, `await replica.settle()` and check that `replica.listenerErrors()`
+and `replica.takeBlocked()` are empty, as the plugins do. `resetReplica` takes loaders, not
+paths: `background: () => import(…)` must return a fresh module instance on each call.
 
 ## Writing tests: `chrome` and `replica`
 
@@ -294,9 +243,6 @@ sender, with Chrome's message. Code started by `replica.worker` runs in the work
 context. The test body runs as an extension page. As in Chrome, a context never receives
 its own `runtime.sendMessage`.
 
-All of this is recorded in real Chrome: the recorder stops its own service worker over
-CDP and wakes it with an event (`cases/worker/*`).
-
 Browser restarts, reloads and updates work the same way:
 
 ```ts
@@ -313,9 +259,6 @@ test('restores its state at startup', async () => {
   expect(await chrome.storage.local.get('restored')).toEqual({ restored: true });
 });
 ```
-
-They are recorded with the recorder's extension installed for real, from a packed `.crx`
-force-installed by policy (`cases/runtime/startup`, `reload`, `update-*`).
 
 ## Test content scripts, offscreen documents and i18n
 
@@ -440,12 +383,7 @@ you opt in:
 ```
 
 `allowUnverified` takes names (`'action.onClicked'`), namespaces (`'action'`) or
-`'*'`. Today nothing is unverified: every behavior desktop Chrome lets the recorder produce is
-recorded, including what only a person does. Real key presses and clicks go through the X
-server (XTEST): shortcuts, the toolbar button, context menus, notification popups. The recorder
-also acts in Chrome's own pages (site access and pinning on chrome://extensions, the bookmark
-manager, policies), clicks extension pages for user gestures, messages from another extension,
-and runs a page's own script. The gate stays for whatever a new Chrome version adds.
+`'*'`. Today nothing is unverified. The gate stays for whatever a new Chrome version adds.
 
 Options are checked too. A verified function can have options no recording uses yet: they're
 listed in [`untested-options.json`](https://github.com/genged/webext-replica/blob/main/untested-options.json).
@@ -457,11 +395,9 @@ A call that uses one fails before it changes anything:
   Allow with: replica({ allowUnverified: ['windows.create:state=maximized'] })
 ```
 
-An option's name allows what is inside it (`'windows.create:state'` allows every state), and a
-function's name allows all its options. Allowing one doesn't make the answer right: if your test
-depends on it, check it in Chrome. What counts as using an option, and what isn't checked
-(combinations, numbers, URLs, `addListener` filters), is in
-[SPEC.md](SPEC.md#verified-functions-untested-options).
+An option's name allows what is inside it (`'windows.create:state'` allows every state).
+Allowing one doesn't make the answer right: if your test depends on it, check it in Chrome.
+[SPEC.md](SPEC.md#verified-functions-untested-options) says what counts as using an option.
 
 `declarativeNetRequest` regexes need opting in as well. Chrome refuses a regex that is over 2KB
 once compiled, and the replica can't tell which ones are. Check yours in Chrome, then use
@@ -508,32 +444,17 @@ Yes, for Manifest V3 extensions. It gives you the same thing, a `chrome` global 
 behavior behind it. The stubbed return values in your tests go away, because calls return
 what Chrome would.
 
-### Does it replace Playwright or Puppeteer end-to-end tests?
+### Which Chrome version does it match, and do I need Chrome installed?
 
-Not all of them. Logic that goes through `chrome.*` is faster and steadier to test here. Keep
-browser tests for [what needs a real browser](#what-still-needs-a-real-browser).
-
-### Do I need Chrome installed?
-
-No. Tests run in Node. Chrome is only needed to record new behavior when contributing.
-
-### Which Chrome version does it match?
-
-Each release is recorded from one Chrome for Testing version: this one from
-Chrome 159.0.8154.107. A daily job re-records when Chrome stable changes. A major version
-number in the `chrome` option fails the run if the installed release was recorded with another.
+You don't need Chrome: tests run in Node. Each release is recorded from one Chrome for
+Testing version, this one from Chrome 159.0.8154.107, and a daily job re-records when Chrome
+stable changes.
 
 ### Does it support Firefox, `browser.*` or Manifest V2?
 
 No. It replicates Chrome's Manifest V3 APIs and installs `globalThis.chrome` only.
 `globalThis.browser` is left alone, and MV2 APIs throw `ManifestV2Error` naming their
 replacement.
-
-### What happens when my extension uses an API the replica doesn't cover?
-
-The test fails with `UnverifiedError` or `UnsupportedError`, and the message names the
-behavior and what to do. Run `npx webext-replica report src` to see every API your extension
-uses before you start.
 
 ### Can I use fake timers?
 
@@ -545,83 +466,38 @@ browser time follow `replica.clock`: `await replica.clock.tick('5m')`.
 If you are writing tests for an extension with webext-replica:
 
 - **Don't mock `chrome`.** No `vi.mock`, no `jest.fn()` stubs, no hand-written `chrome`
-  object. The plugin installs a working one before each test. Import the controls:
+  object. The plugin installs a working one. Import the controls:
   `import { replica } from 'webext-replica'`.
-- **Seed, act, assert.** Seed with `replica.seed.*` (no events fire), act through the
-  extension's code or `replica.user.*`, assert through `chrome.*` or `replica.events()`.
-- **A fresh browser has no windows.** Seed one with `replica.seed.window([...])` before
-  anything that needs a tab, such as `replica.user.clickAction()`.
-- **Every test starts clean.** A new browser, and a fresh instance of the background script.
-  State that must survive a worker restart belongs in `chrome.storage`.
+- **Seed, act, assert.** Seed with `replica.seed.*`, act through the extension's code or
+  `replica.user.*`, assert through `chrome.*` or `replica.events()`.
+- **Every test starts clean**: a new browser with no windows, and a fresh background script.
+  Seed a window before anything that needs a tab, such as `replica.user.clickAction()`.
 - **Expect what Chrome reports.** URLs are canonical (`https://a.com/`), and a tab has no
   `url` or `title` unless the manifest has the `tabs` permission or a matching host permission.
-- **Use `replica.clock` for time**: `await replica.clock.tick('5m')`, and `replica.clock.now()`
-  for timestamps you pass to `chrome`.
-- **Wait with `await replica.settle()`**, not with sleeps, when a `chrome` call sets off
-  listeners. `replica.user.*` already waits.
-- **Don't catch `UnverifiedError` or `UnsupportedError`.** The test fails anyway. Read the
-  message: it names the behavior and the exact `allowUnverified` entry. Add that entry only
-  when the user accepts an answer Chrome hasn't confirmed, and say so. `'*'` hides every gap.
-- **Look things up locally.** The package ships this file and `SPEC.md`
-  (`node_modules/webext-replica/SPEC.md`: every behavior, its status, and what Chrome was
-  measured to do). Types are in `node_modules/webext-replica/dist/index.d.ts`.
-  `npx webext-replica report src` lists the APIs the extension uses.
+- **Time and waiting.** Use `replica.clock.tick('5m')` and `replica.clock.now()` for browser
+  time, and `await replica.settle()` instead of sleeps. `replica.user.*` already waits.
+- **Don't catch `UnverifiedError` or `UnsupportedError`.** The test fails anyway. The message
+  names the exact `allowUnverified` entry. Add it only when the user accepts an answer Chrome
+  hasn't confirmed, and say so.
+- **Look things up locally.** `node_modules/webext-replica/SPEC.md` has every behavior and
+  what Chrome was measured to do. `npx webext-replica report src` lists the APIs the
+  extension uses.
 
-If you are changing webext-replica itself, read [AGENTS.md](AGENTS.md) first. The short
-version: never edit `recordings/`, and measure Chrome before you implement.
+If you are changing webext-replica itself, read [AGENTS.md](AGENTS.md) first.
 
 ## How it's verified
 
-```
-cases/        one script per behavior, runs in both worlds
-recorder/      real Chrome: an MV3 extension driven by Playwright
-recordings/      normalized traces + chrome-version.json (Chrome version + hash)
-src/fake/     the replica
-tools/gates/  match · recordings · coverage · types (no browser)
-```
-
-1. A **case** calls the API through a recording proxy and listens to events.
-2. The **recorder** runs every case 3× in Chrome for Testing (headed under Xvfb). A recording
-   is written only if all runs agree after normalization: IDs become `$tab1`, timestamps
-   and display geometry are dropped.
-3. **Match** runs every case against the replica and requires the same bytes.
-4. A fast-check **generator** adds random tab-strip call sequences. Its first run found
-   a dozen behaviors no hand-written case covered, such as Chromium's `FixOpeners` and
-   `ForgetAllOpeners`, the index-based selection model, and how `tabs.move` places
-   several tabs.
-
-Four gates run on every push, without a browser:
-
-| Gate | Blocks |
-| --- | --- |
-| Match | Any behavior drift in the replica |
-| Recordings | Editing expected results to make tests pass |
-| Coverage | Silent gaps between Chromium's API schema, SPEC.md and the evidence, including each function's options |
-| Types | Drift between the replica's surface and `@types/chrome` |
-
-A daily workflow (`chrome-update.yml`) re-records every case when Chrome stable changes, and opens a pull request
-such as "Chrome 154 changed 3 behaviors", with the trace diffs. A maintainer hands that PR
-to an agent: `@codex` on the PR, or `codex` locally. The agent follows
-[AGENTS.md](AGENTS.md), and the gates stop it from editing expected results.
+Real Chrome is the judge. Each behavior has a **case**: a script that calls the API and
+listens to events. The recorder runs it three times in Chrome for Testing and keeps the trace
+only if all runs agree. The replica must then reproduce that trace byte for byte. Four gates
+check this on every push (match, recordings, coverage, types), and a daily job re-records
+every case when Chrome stable changes.
 
 ## Contributing
 
-```bash
-npm test               # unit tests + the fake checked against every recording
-npm run check          # the four CI gates
-npm run record        # re-record recordings in real Chrome (needs xvfb on Linux)
-npm run record -- tabs/move   # one prefix
-JOBS=1 npm run record  # in one Chrome, not one per CPU core (at most 4; about 500 MB each)
-npm run show -- tabs/move      # compact view of a recording
-npm run options        # which options of verified functions no recording tests
-npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, status
-```
-
-To add a behavior: write a case in `cases/`, run the recorder, make the match gate pass, then run
-`npm run gen`. The SPEC.md row promotes itself to verified.
-
-The rules are in [AGENTS.md](AGENTS.md), for people as much as for agents. What belongs in the
-replica, and what belongs in a browser test, is in [ARCHITECTURE.md](ARCHITECTURE.md).
+[CONTRIBUTING.md](CONTRIBUTING.md) has the commands and the verification pipeline in detail.
+[AGENTS.md](AGENTS.md) has the rules, and [ARCHITECTURE.md](ARCHITECTURE.md) says what belongs
+in the replica and what belongs in a browser test.
 
 ## License
 
