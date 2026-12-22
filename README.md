@@ -339,8 +339,10 @@ To add a behavior: write a case in `cases/`, run the recorder, make the match ga
 `npm run gen`. The SPEC.md row promotes itself to verified.
 
 To release: set `version` in package.json, merge, then push the tag `v<version>`. The release
-workflow runs every gate, publishes to npm with provenance (needs the `NPM_TOKEN` secret) and
-creates the GitHub release.
+workflow runs every gate and, once a reviewer approves the `npm` environment, stages the version
+on npm and creates the GitHub release. The version is public only after a maintainer approves the
+staged package on npmjs.com with 2FA. There is no npm token: npm trusts the workflow itself
+(trusted publishing), and its header comment lists what has to match npm's settings.
 
 ## License
 
