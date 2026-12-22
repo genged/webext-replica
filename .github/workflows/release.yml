@@ -53,6 +53,8 @@ jobs:
       - name: Pack
         run: |
           npm run build
+          # npm pack doesn't create the destination.
+          mkdir -p "$RUNNER_TEMP/package"
           npm pack --pack-destination "$RUNNER_TEMP/package"
       - id: chrome
         run: echo "version=$(node -p "require('./recordings/chrome-version.json').chrome")" >> "$GITHUB_OUTPUT"
@@ -88,7 +90,7 @@ jobs:
           if [ "${#TARBALL[@]}" != 1 ] || [ ! -f "${TARBALL[0]}" ]; then
             echo "Expected one tarball from the build job, found: ${TARBALL[*]}"; exit 1
           fi
-          npm stage publish "${TARBALL[0]}" --access public
+          npm stage publish "./${TARBALL[0]}" --access public
           echo "Staged. Approve it at https://www.npmjs.com/package/webext-replica (Staged Packages) or with \`npm stage approve\`." >> "$GITHUB_STEP_SUMMARY"
 
   github-release:
@@ -102,5 +104,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CHROME: ${{ needs.build.outputs.chrome }}
         run: |
+          # A tag made from GitHub's "new release" page already has its release.
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists."; exit 0
+          fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --verify-tag \
             --notes "Verified against Chrome for Testing $CHROME. See [SPEC.md](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/SPEC.md) for every behavior and its evidence."
