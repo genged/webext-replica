@@ -536,6 +536,12 @@ and offers that.
   back to the global one. The title defaults to the manifest's `default_title`. `disable()`
   applies to every tab without its own setting. `getUserSettings()` reports
   `{isOnToolbar: false}` for a freshly loaded extension (`action/badge-title-popup`).
+  `enable` and `disable` do nothing when the tab, or the global state, already reads that
+  way: `enable(tab)` on an enabled tab doesn't keep it enabled through a later `disable()`,
+  while `enable(tab)` after `disable(tab)` does, and a global `enable()` leaves a disabled
+  tab disabled. An empty popup set for a tab hides the global one there. A new document in
+  the tab (a navigation or a reload, not a fragment change) drops everything set for that
+  tab: enabled state, popup, title, badge text and color (`action/disable-tab`).
 - `permissions.request` from the service worker rejects with `This function must be called
   during a user gesture`. In the replica, `replica.user.*` actions and
   `replica.user.gesture()` provide one. Unknown permissions and malformed origins have
@@ -840,24 +846,24 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `action.disable` | verified | action/badge-title-popup |  |
-| `action.enable` | verified | action/badge-title-popup |  |
-| `action.getBadgeBackgroundColor` | verified | action/badge-title-popup, action/icon-path |  |
-| `action.getBadgeText` | verified | action/badge-title-popup, declarativeNetRequest/feedback |  |
+| `action.disable` | verified | action/badge-title-popup, action/disable-tab |  |
+| `action.enable` | verified | action/badge-title-popup, action/disable-tab |  |
+| `action.getBadgeBackgroundColor` | verified | action/badge-title-popup, action/disable-tab, action/icon-path |  |
+| `action.getBadgeText` | verified | action/badge-title-popup, action/disable-tab, declarativeNetRequest/feedback |  |
 | `action.getBadgeTextColor` | verified | action/badge-title-popup |  |
-| `action.getPopup` | verified | action/badge-title-popup |  |
-| `action.getTitle` | verified | action/badge-title-popup |  |
+| `action.getPopup` | verified | action/badge-title-popup, action/disable-tab |  |
+| `action.getTitle` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.getUserSettings` | verified | action/badge-title-popup, action/user-settings |  |
-| `action.isEnabled` | verified | action/badge-title-popup |  |
+| `action.isEnabled` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.onClicked` | verified | commands/press |  |
 | `action.onUserSettingsChanged` | verified | action/user-settings |  |
 | `action.openPopup` | verified | action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
-| `action.setBadgeBackgroundColor` | verified | action/badge-title-popup, action/icon-path |  |
-| `action.setBadgeText` | verified | action/badge-title-popup |  |
+| `action.setBadgeBackgroundColor` | verified | action/badge-title-popup, action/disable-tab, action/icon-path |  |
+| `action.setBadgeText` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.setBadgeTextColor` | verified | action/badge-title-popup |  |
 | `action.setIcon` | verified | action/icon-path, action/icon-popup |  |
-| `action.setPopup` | verified | action/badge-title-popup, action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
-| `action.setTitle` | verified | action/badge-title-popup |  |
+| `action.setPopup` | verified | action/badge-title-popup, action/disable-tab, action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
+| `action.setTitle` | verified | action/badge-title-popup, action/disable-tab |  |
 
 ### alarms
 
