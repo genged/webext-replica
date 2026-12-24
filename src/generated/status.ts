@@ -34,7 +34,8 @@ export const behaviors = {
   "action.getBadgeTextColor": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.getPopup": {
@@ -104,7 +105,8 @@ export const behaviors = {
   "action.setBadgeTextColor": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.setIcon": {

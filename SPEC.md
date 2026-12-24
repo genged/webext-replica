@@ -850,7 +850,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.enable` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.getBadgeBackgroundColor` | verified | action/badge-title-popup, action/disable-tab, action/icon-path |  |
 | `action.getBadgeText` | verified | action/badge-title-popup, action/disable-tab, declarativeNetRequest/feedback |  |
-| `action.getBadgeTextColor` | verified | action/badge-title-popup |  |
+| `action.getBadgeTextColor` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.getPopup` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.getTitle` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.getUserSettings` | verified | action/badge-title-popup, action/user-settings |  |
@@ -860,7 +860,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.openPopup` | verified | action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
 | `action.setBadgeBackgroundColor` | verified | action/badge-title-popup, action/disable-tab, action/icon-path |  |
 | `action.setBadgeText` | verified | action/badge-title-popup, action/disable-tab |  |
-| `action.setBadgeTextColor` | verified | action/badge-title-popup |  |
+| `action.setBadgeTextColor` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.setIcon` | verified | action/icon-path, action/icon-popup |  |
 | `action.setPopup` | verified | action/badge-title-popup, action/disable-tab, action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
 | `action.setTitle` | verified | action/badge-title-popup, action/disable-tab |  |

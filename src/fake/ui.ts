@@ -246,9 +246,9 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     const now = s.enabled.has(k) ? s.enabled.get(k) : (s.enabled.get('default') ?? true);
     if (now !== on) s.enabled.set(k, on);
   };
-  // action/disable-tab: a new document in a tab (a navigation or a reload, not a fragment change)
-  // drops everything set for that tab: enabled state, popup, title, badge text and colors.
-  b.commitHooks.push((t) => {
+  // action/disable-tab: a new document in a tab (a navigation, also one that fails, or a reload; not a
+  // fragment change) drops everything set for that tab: enabled state, popup, title, badge text and colors.
+  b.documentHooks.push((t) => {
     for (const m of [s.enabled, s.popup, s.title, s.badgeText, s.badgeColor, s.badgeTextColor] as Array<Map<Scope, unknown>>) m.delete(t.id);
   });
   const manifestAction = () => (b.manifest.action ?? {}) as { default_title?: string; default_popup?: string };

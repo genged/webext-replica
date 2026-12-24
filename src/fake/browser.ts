@@ -242,6 +242,8 @@ export class Browser {
   /** Called after virtual time moves (advanceClock). */
   readonly clockHooks: Array<() => void> = [];
   readonly commitHooks: Array<(t: TabState) => void> = [];
+  /** Run for every new document in a tab, also the error page of a failed load (action/disable-tab). */
+  readonly documentHooks: Array<(t: TabState) => void> = [];
   /** Called when a tab is closed on its own, not with its window (sessions). */
   readonly closeHooks: Array<(t: TabState, windowId: number, index: number) => void> = [];
   /** The open offscreen document, if any. */

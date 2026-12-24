@@ -2,8 +2,8 @@ import { defineCase } from '../../harness/case.js';
 
 /**
  * action.disable(tabId) and action.getPopup({ tabId }): a tab's own enabled state and popup
- * next to the global ones, what a fragment change, a reload and a navigation do to a tab's
- * own action state, and the errors.
+ * next to the global ones, what a fragment change, a reload, a navigation and a failed one
+ * do to a tab's own action state, and the errors.
  */
 export default defineCase('action/disable-tab', async (chrome, t) => {
   const c = chrome as any;
@@ -64,12 +64,14 @@ export default defineCase('action/disable-tab', async (chrome, t) => {
   await chrome.action.setBadgeText({ text: 'T', tabId: a.id });
   await chrome.action.setTitle({ title: 'Tab title', tabId: a.id });
   await chrome.action.setBadgeBackgroundColor({ color: '#ff0000', tabId: a.id });
+  await chrome.action.setBadgeTextColor({ color: '#00ff00', tabId: a.id });
   const state = async () => {
     await chrome.action.isEnabled(a.id);
     await chrome.action.getPopup({ tabId: a.id });
     await chrome.action.getBadgeText({ tabId: a.id });
     await chrome.action.getTitle({ tabId: a.id });
     await chrome.action.getBadgeBackgroundColor({ tabId: a.id });
+    await chrome.action.getBadgeTextColor({ tabId: a.id });
   };
   await state();
   await t.host({ op: 'pageScript', tabId: a.id!, action: 'hash', url: 'part' });
@@ -80,6 +82,13 @@ export default defineCase('action/disable-tab', async (chrome, t) => {
   await chrome.action.disable(a.id);
   await chrome.action.setPopup({ popup: 'popup.html', tabId: a.id });
   await t.quiet(() => chrome.tabs.update(a.id!, { url: t.url('next.test', '/page') }));
+  await loaded(a.id!);
+  await state();
+  // A navigation that fails.
+  await chrome.action.disable(a.id);
+  await chrome.action.setPopup({ popup: 'popup.html', tabId: a.id });
+  await chrome.action.setBadgeText({ text: 'F', tabId: a.id });
+  await t.quiet(() => chrome.tabs.update(a.id!, { url: t.url('fail.test') }));
   await loaded(a.id!);
   await state();
   // A tab that was enabled under a global disable(), navigated.
@@ -105,6 +114,8 @@ export default defineCase('action/disable-tab', async (chrome, t) => {
   await t.attempt(() => c.action.disable({ tabId: a.id }));
   await t.attempt(() => c.action.disable(-1));
   await t.attempt(() => c.action.disable(null));
+  await chrome.action.isEnabled();
+  await chrome.action.isEnabled(a.id);
   await t.attempt(() => c.action.getPopup({ tabId: '1' }));
   await t.attempt(() => c.action.getPopup());
 

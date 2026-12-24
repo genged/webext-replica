@@ -281,6 +281,16 @@
     },
     {
       "args": [
+        {
+          "color": "#00ff00",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.setBadgeTextColor",
+      "result": null
+    },
+    {
+      "args": [
         "$tab1"
       ],
       "call": "action.isEnabled",
@@ -329,6 +339,20 @@
     },
     {
       "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeTextColor",
+      "result": [
+        0,
+        255,
+        0,
+        255
+      ]
+    },
+    {
+      "args": [
         "$tab1"
       ],
       "call": "action.isEnabled",
@@ -371,6 +395,20 @@
       "result": [
         255,
         0,
+        0,
+        255
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeTextColor",
+      "result": [
+        0,
+        255,
         0,
         255
       ]
@@ -416,6 +454,20 @@
         }
       ],
       "call": "action.getBadgeBackgroundColor",
+      "result": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeTextColor",
       "result": [
         0,
         0,
@@ -481,6 +533,109 @@
         }
       ],
       "call": "action.getBadgeBackgroundColor",
+      "result": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeTextColor",
+      "result": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "action.disable",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "popup": "popup.html",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.setPopup",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "text": "F"
+        }
+      ],
+      "call": "action.setBadgeText",
+      "result": null
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "action.isEnabled",
+      "result": true
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getPopup",
+      "result": "chrome-extension://$ext1/page.html"
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeText",
+      "result": ""
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getTitle",
+      "result": "recorder"
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeBackgroundColor",
+      "result": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "action.getBadgeTextColor",
       "result": [
         0,
         0,
@@ -612,6 +767,18 @@
       ],
       "call": "action.disable",
       "result": null
+    },
+    {
+      "args": [],
+      "call": "action.isEnabled",
+      "result": false
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "action.isEnabled",
+      "result": false
     },
     {
       "args": [
