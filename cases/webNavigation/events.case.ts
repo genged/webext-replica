@@ -13,7 +13,7 @@ export default defineCase('webNavigation/events', async (chrome, t) => {
   await chrome.webNavigation.getFrame({ tabId: tab.id!, frameId: 0 });
   await chrome.webNavigation.getAllFrames({ tabId: tab.id! });
   await t.attempt(() => chrome.webNavigation.getFrame({ tabId: 987654321, frameId: 0 }));
-  await chrome.webNavigation.getFrame({ tabId: tab.id!, frameId: 7 });
+  await chrome.webNavigation.getFrame({ tabId: tab.id!, frameId: 876543210 });
   await chrome.tabs.update(tab.id!, { url: t.url('fail.test') });
   await t.wait(1500);
   await chrome.tabs.get(tab.id!);

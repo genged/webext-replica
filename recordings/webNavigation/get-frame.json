@@ -95,7 +95,7 @@
       "args": [
         {
           "documentId": "$doc1",
-          "frameId": 7,
+          "frameId": 876543210,
           "tabId": "$tab1"
         }
       ],
@@ -106,7 +106,7 @@
       "args": [
         {
           "documentId": "$doc1",
-          "frameId": 7
+          "frameId": 876543210
         }
       ],
       "call": "webNavigation.getFrame",

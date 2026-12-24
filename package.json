@@ -7,12 +7,19 @@
   "keywords": [
     "chrome",
     "extension",
+    "chrome-extension",
+    "browser-extension",
     "webextension",
+    "manifest-v3",
+    "mv3",
+    "service-worker",
+    "chrome-api",
     "testing",
+    "unit-testing",
     "mock",
     "fake",
     "vitest",
-    "mv3"
+    "jest"
   ],
   "engines": {
     "node": ">=18"

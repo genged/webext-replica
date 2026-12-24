@@ -14,6 +14,8 @@ export default defineCase('scripting/targets', async (chrome, t) => {
   await t.quiet(() => chrome.tabs.update(tabId, { url: t.url('next.test') }));
   await t.waitForLoad(tabId);
   const current = await currentDocument();
+  // Frame 876543210 doesn't exist. Not a small number: Chrome can have given that to a real frame
+  // (see content/send-message).
   const css = 'body { color: red }';
   for (const method of ['insertCSS', 'removeCSS'] as const) {
     const call = (target: object, rest: object = { css }) => t.attempt(() => c.scripting[method]({ target: { tabId, ...target }, ...rest }));
@@ -25,8 +27,8 @@ export default defineCase('scripting/targets', async (chrome, t) => {
     await call({ documentIds: ['abcdef0123456789abcdef0123456789'] });
     await call({ documentIds: [current, current] });
     await call({ frameIds: [0] });
-    await call({ frameIds: [7] });
-    await call({ frameIds: [0, 7] });
+    await call({ frameIds: [876543210] });
+    await call({ frameIds: [0, 876543210] });
     await call({ frameIds: [] });
     await call({ allFrames: true });
     await call({ allFrames: false, frameIds: [0] });
@@ -39,8 +41,8 @@ export default defineCase('scripting/targets', async (chrome, t) => {
     await call({}, { files: ['missing.css'] });
     await call({}, { files: [] });
     // Which error wins: the target's or the file's?
-    await call({ frameIds: [7] }, { files: ['missing.css'] });
-    await call({ frameIds: [7] }, { files: ['content.js'] });
+    await call({ frameIds: [876543210] }, { files: ['missing.css'] });
+    await call({ frameIds: [876543210] }, { files: ['content.js'] });
     await call({ documentIds: ['invalid'] }, { files: ['missing.css'] });
     await call({ allFrames: true, frameIds: [0] }, { files: ['missing.css'] });
     await call({ allFrames: true, frameIds: [0] }, { files: [] });
@@ -54,14 +56,14 @@ export default defineCase('scripting/targets', async (chrome, t) => {
   const run = (target: object) => t.attempt(() => c.scripting.executeScript({ target: { tabId, ...target }, func: () => 'ran' }));
   await run({ frameIds: [0] });
   await run({ frameIds: [] });
-  await run({ frameIds: [0, 7] });
+  await run({ frameIds: [0, 876543210] });
   await run({ frameIds: [0, 0] });
   await run({ allFrames: false, frameIds: [0] });
   await run({ allFrames: true, frameIds: [0] });
   await run({ tabId: 987654321, allFrames: true, frameIds: [0] });
   await run({ tabId: 987654321, documentIds: ['invalid'] });
   await t.attempt(() => c.scripting.executeScript({ target: { tabId: 987654321 }, files: ['missing.js'] }));
-  await t.attempt(() => c.scripting.executeScript({ target: { tabId, frameIds: [7] }, files: ['missing.js'] }));
+  await t.attempt(() => c.scripting.executeScript({ target: { tabId, frameIds: [876543210] }, files: ['missing.js'] }));
   await t.attempt(() => c.scripting.executeScript({ target: { tabId, allFrames: true, frameIds: [0] }, files: ['missing.js'] }));
   // Removing CSS that was never inserted.
   await chrome.scripting.removeCSS({ target: { tabId }, css: 'p { color: blue }' });
