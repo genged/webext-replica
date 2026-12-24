@@ -17,6 +17,8 @@ Verified against Chrome for Testing **159.0.8154.107**, the same as 0.2.0.
   - `action.getPopup`: `tabId`
   - `tabs.captureVisibleTab`: `rect`, `scale`
   - `tabs.connect` and `tabs.sendMessage`: `documentId`
+  - `userScripts.register`: `allFrames`, `runAt`, `world: 'MAIN'`
+  - `userScripts.update`: every option
 
 ### Fixed: the replica now does what Chrome does
 
@@ -30,6 +32,20 @@ Verified against Chrome for Testing **159.0.8154.107**, the same as 0.2.0.
 - **tabs.sendMessage** and **tabs.connect** with a `documentId` reach that document in whatever tab
   it is; `tabId` only has to name a tab that exists. With a `frameId` too, the document must be that
   frame of that tab. The ID matches in either letter case, and an empty one counts as none.
+- **tabs.captureVisibleTab** refuses a `format` other than `jpeg` and `png`. It used to return a JPEG.
+- **userScripts.register** and **userScripts.update** refuse scripts that Chrome refuses, so tests
+  that relied on the old leniency now fail:
+  - `matches` is required and can't be empty, even with `includeGlobs`, and every pattern must be
+    valid.
+  - A script's `file` must be registered as a loader or exist in the extension folder.
+  - A `worldId` can't start with `_`, be longer than 256 characters or come with `world: 'MAIN'`.
+  - One mistake, and none of the scripts in the call are registered or updated.
+- **userScripts.update** accepts `includeGlobs` and `excludeGlobs` but ignores them, as Chrome does:
+  the script keeps the globs it was registered with. To change them, unregister the script and
+  register it again.
+- **User scripts** from one call run sorted by ID when they have the same `runAt`, not in the order
+  of the call, and updated scripts run after the others. `userScripts.getScripts` returns patterns
+  normalized, sorted and without duplicates.
 
 ## 0.2.0
 
