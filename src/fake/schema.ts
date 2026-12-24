@@ -76,19 +76,25 @@ export function foundType(v: unknown): string {
 
 const isInt32 = (v: unknown) => typeof v === 'number' && Number.isInteger(v) && v >= -2147483648 && v <= 2147483647;
 
-function resolve(ns: string, spec: Spec): Spec {
+/**
+ * Follow `$ref`s to the type itself. A type's own references are looked up in the namespace
+ * that declares it: `Rect` inside extensionTypes.ImageDetails is extensionTypes.Rect, also in
+ * a call to tabs.captureVisibleTab (tabs/capture-rect).
+ */
+function resolveIn(ns: string, spec: Spec): [Spec, string] {
   let s = spec;
   for (let i = 0; s.$ref && i < 8; i++) {
     const t = lookupType(ns, s.$ref);
-    if (!t) return { type: 'any' };
+    if (!t) return [{ type: 'any' }, ns];
+    if (s.$ref.includes('.')) ns = s.$ref.slice(0, s.$ref.indexOf('.'));
     s = { ...t, optional: spec.optional };
   }
-  return s;
+  return [s, ns];
 }
 
 /** ArgumentSpec::IsCorrectType: the shallow check used for signature matching. */
-function shallow(ns: string, spec: Spec, v: unknown): boolean {
-  const s = resolve(ns, spec);
+function shallow(outer: string, spec: Spec, v: unknown): boolean {
+  const [s, ns] = resolveIn(outer, spec);
   if (s.choices) return s.choices.some((c: Spec) => shallow(ns, c, v));
   switch (s.type) {
     case 'integer':
@@ -115,8 +121,8 @@ function shallow(ns: string, spec: Spec, v: unknown): boolean {
 class ParseError extends Error {}
 
 /** ArgumentSpec::ParseArgument: deep validation. Returns the value Chrome would pass on. */
-function parse(ns: string, spec: Spec, v: unknown): unknown {
-  const s = resolve(ns, spec);
+function parse(outer: string, spec: Spec, v: unknown): unknown {
+  const [s, ns] = resolveIn(outer, spec);
   if (s.choices) {
     const candidates = s.choices.filter((c: Spec) => shallow(ns, c, v));
     if (!candidates.length) throw new ParseError(`Invalid type: expected ${typeName(ns, s)}, found ${foundType(v)}.`);
@@ -144,7 +150,7 @@ function parse(ns: string, spec: Spec, v: unknown): unknown {
       // cookies/same-site, tabs/validation: a value declared as a named enum reports that name
       // ("expected cookies.SameSiteStatus, found integer"), in any API and for array items too
       // ("Error at index 0: Invalid type: expected windows.WindowType, found integer.").
-      if (typeof v !== 'string') throw spec.$ref ? new ParseError(`Invalid type: expected ${typeName(ns, spec)}, found ${foundType(v)}.`) : typeErr();
+      if (typeof v !== 'string') throw spec.$ref ? new ParseError(`Invalid type: expected ${typeName(outer, spec)}, found ${foundType(v)}.`) : typeErr();
       // omnibox/default-suggestion: an empty description fails the schema's minLength.
       if (typeof s.minLength === 'number' && v.length < s.minLength) throw new ParseError(`String must have at least ${s.minLength} characters; found ${v.length}.`);
       if (s.enum) {
@@ -185,7 +191,7 @@ function parse(ns: string, spec: Spec, v: unknown): unknown {
         if (Array.isArray(v) && !s.properties && s.additionalProperties) return v;
         // notifications/bitmaps: a property declared as a named type reports that name
         // ("expected notifications.NotificationBitmap, found string").
-        if (spec.$ref) throw new ParseError(`Invalid type: expected ${typeName(ns, spec)}, found ${foundType(v)}.`);
+        if (spec.$ref) throw new ParseError(`Invalid type: expected ${typeName(outer, spec)}, found ${foundType(v)}.`);
         throw typeErr();
       }
       const props: Record<string, Spec> = s.properties ?? {};
