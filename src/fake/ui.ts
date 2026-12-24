@@ -240,6 +240,17 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
     if (v === undefined || (k !== 'default' && v === ('' as unknown))) m.delete(k);
     else m.set(k, v);
   };
+  const setEnabled = (tabId: number | undefined, on: boolean) => {
+    // (null is no tabId: action/disable-tab's disable(null).)
+    const k = scope(tabId ?? undefined);
+    const now = s.enabled.has(k) ? s.enabled.get(k) : (s.enabled.get('default') ?? true);
+    if (now !== on) s.enabled.set(k, on);
+  };
+  // action/disable-tab: a new document in a tab (a navigation, also one that fails, or a reload; not a
+  // fragment change) drops everything set for that tab: enabled state, popup, title, badge text and colors.
+  b.documentHooks.push((t) => {
+    for (const m of [s.enabled, s.popup, s.title, s.badgeText, s.badgeColor, s.badgeTextColor] as Array<Map<Scope, unknown>>) m.delete(t.id);
+  });
   const manifestAction = () => (b.manifest.action ?? {}) as { default_title?: string; default_popup?: string };
   // action/icon-path: setIcon doesn't check the tab (a missing one succeeds), unlike the badge setters.
   const setIcon = api('action', 'setIcon', (d: { path?: string | Record<string, string>; imageData?: unknown; tabId?: number }) => {
@@ -274,8 +285,11 @@ export function createActionApi(b: Browser, s: UiState, strip: TabStrip) {
       s.popup.set(scope(d.tabId), popupUrl(d.popup));
     }),
     getPopup: api('action', 'getPopup', (d: { tabId?: number }) => read(s.popup, d, () => popupUrl(manifestAction().default_popup ?? ''))),
-    enable: api('action', 'enable', (tabId?: number) => void s.enabled.set(scope(tabId), true)),
-    disable: api('action', 'disable', (tabId?: number) => void s.enabled.set(scope(tabId), false)),
+    // action/disable-tab: enable and disable do nothing when the tab (or the global state) already
+    // reads that way; otherwise they store the value for that scope. So enable(tab) on an enabled
+    // tab doesn't shield it from a later disable(), and enable(tab) after disable(tab) does.
+    enable: api('action', 'enable', (tabId?: number) => setEnabled(tabId, true)),
+    disable: api('action', 'disable', (tabId?: number) => setEnabled(tabId, false)),
     isEnabled: api('action', 'isEnabled', (tabId?: number) => read(s.enabled, { tabId }, () => true)),
     getUserSettings: api('action', 'getUserSettings', () => ({ isOnToolbar: s.onToolbar })),
     setIcon: Object.assign(

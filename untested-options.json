@@ -1,10 +1,4 @@
 {
-  "action.disable": [
-    "tabId"
-  ],
-  "action.getPopup": [
-    "details.tabId"
-  ],
   "browsingData.removeDownloads": [
     "options.excludeOrigins",
     "options.origins"

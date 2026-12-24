@@ -259,6 +259,7 @@ export class TabStrip {
       t.url = url;
       token.committed = true;
       if (!failure) for (const hook of this.b.commitHooks) hook(t);
+      for (const hook of this.b.documentHooks) hook(t);
       delete t.pendingUrl;
       t.title = defaultTitle(url);
       // tabs/default-urls: the New Tab page reports an empty favIconUrl once committed.
