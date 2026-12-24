@@ -3,7 +3,7 @@
  * The same seed yields the same operations in both worlds; operations name tabs by their
  * position in the window at run time, so they don't depend on IDs.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { CaseContext } from './case.js';
 
 export type Op =
@@ -33,13 +33,14 @@ const opArb: fc.Arbitrary<Op> = fc.oneof(
 
 const acrossArb: fc.Arbitrary<Op> = fc.record({ op: fc.constant('moveAcross' as const), tab: slot, index: fc.integer({ min: -1, max: 8 }) });
 
-export function sequence(seed: number, length: number, opts: { windows?: 1 | 2 } = {}): Op[] {
+export async function sequence(seed: number, length: number, opts: { windows?: 1 | 2 } = {}): Promise<Op[]> {
   const arb = opts.windows === 2 ? fc.oneof({ weight: 6, arbitrary: opArb }, { weight: 1, arbitrary: acrossArb }) : opArb;
-  return fc.sample(fc.array(arb, { minLength: length, maxLength: length }), { seed, numRuns: 1 })[0];
+  return (await fc.sample(fc.array(arb, { minLength: length, maxLength: length }), { seed, numRuns: 1 }))[0];
 }
 
 /** Run a generated sequence in one window, listening to every tab-strip event. */
-export async function runSequence(chrome: typeof globalThis.chrome, t: CaseContext, ops: Op[], opts: { windows?: 1 | 2 } = {}) {
+export async function runSequence(chrome: typeof globalThis.chrome, t: CaseContext, opsIn: Op[] | Promise<Op[]>, opts: { windows?: 1 | 2 } = {}) {
+  const ops = await opsIn;
   const win = await t.createWindow();
   await t.createTabs(win.id!, 3);
   const other = opts.windows === 2 ? await t.createWindow({ host: 'other.test' }) : undefined;

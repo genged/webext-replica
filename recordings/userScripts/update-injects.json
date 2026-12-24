@@ -1,0 +1,860 @@
+{
+  "case": "userScripts/update-injects",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "args": [
+        {
+          "messaging": true
+        }
+      ],
+      "call": "userScripts.configureWorld",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"first\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "note": "/registered",
+      "value": [
+        "first"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"second\")"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/js",
+      "value": [
+        "second"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"one\")"
+              },
+              {
+                "code": "chrome.runtime.sendMessage(\"two\")"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/two-sources",
+      "value": [
+        "one",
+        "two"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"ran\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/only*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/other",
+      "value": []
+    },
+    {
+      "note": "/only",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": [
+              "*glob-?"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/glob-1",
+      "value": []
+    },
+    {
+      "note": "/only",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "note": "/glob-12",
+      "value": []
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "*only-skip*"
+            ],
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/only-skip",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "note": "/only-this",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [],
+            "id": "s",
+            "includeGlobs": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/glob-1",
+      "value": []
+    },
+    {
+      "note": "/only-skip",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/no",
+      "value": []
+    },
+    {
+      "note": "/yes",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "args": [],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob-?"
+            ],
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"ran\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/only*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "*only-this*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*other*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/glob-1",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "note": "/other",
+      "value": []
+    },
+    {
+      "note": "/only-skip",
+      "value": []
+    },
+    {
+      "note": "/only-this",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "args": [],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"ran\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/main",
+      "value": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "USER_SCRIPT"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/user-script",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "args": [],
+      "call": "userScripts.resetWorldConfiguration",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "messaging": true,
+          "worldId": "named"
+        }
+      ],
+      "call": "userScripts.configureWorld",
+      "result": null
+    },
+    {
+      "note": "/default-world",
+      "value": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/named-world",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "args": [
+        {
+          "messaging": true
+        }
+      ],
+      "call": "userScripts.configureWorld",
+      "result": null
+    },
+    {
+      "args": [
+        "named"
+      ],
+      "call": "userScripts.resetWorldConfiguration",
+      "result": null
+    },
+    {
+      "note": "/named-world-reset",
+      "value": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": ""
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "/default-world-again",
+      "value": [
+        "ran"
+      ]
+    },
+    {
+      "args": [],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "d",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"d\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          },
+          {
+            "id": "b",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"b\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          },
+          {
+            "id": "e",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"e\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          },
+          {
+            "id": "a",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"a\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          },
+          {
+            "id": "B",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"B\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          },
+          {
+            "id": "c",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"c\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "note": "getScripts",
+      "value": [
+        "d",
+        "b",
+        "e",
+        "a",
+        "B",
+        "c"
+      ]
+    },
+    {
+      "note": "/registered-together",
+      "value": [
+        "B",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "e"
+          },
+          {
+            "allFrames": true,
+            "id": "b"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "getScripts",
+      "value": [
+        "d",
+        "a",
+        "B",
+        "c",
+        "e",
+        "b"
+      ]
+    },
+    {
+      "note": "/updated-e-b",
+      "value": [
+        "B",
+        "a",
+        "c",
+        "d",
+        "b",
+        "e"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "a"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "getScripts",
+      "value": [
+        "d",
+        "B",
+        "c",
+        "e",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "note": "/updated-a",
+      "value": [
+        "B",
+        "c",
+        "d",
+        "b",
+        "e",
+        "a"
+      ]
+    },
+    {
+      "args": [],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "b",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"b\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "a",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"a\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "note": "getScripts",
+      "value": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "note": "/registered-apart",
+      "value": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "args": [],
+      "call": "userScripts.unregister",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "a",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"a\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          },
+          {
+            "id": "b",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"b\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          },
+          {
+            "id": "c",
+            "js": [
+              {
+                "code": "chrome.runtime.sendMessage(\"c\")"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "c",
+            "runAt": "document_start"
+          },
+          {
+            "id": "b",
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "getScripts",
+      "value": [
+        "a",
+        "c",
+        "b"
+      ]
+    },
+    {
+      "note": "/c-b-a",
+      "value": [
+        "c",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "c",
+            "runAt": "document_idle"
+          },
+          {
+            "id": "b",
+            "runAt": "document_idle"
+          },
+          {
+            "id": "a",
+            "runAt": "document_start"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "getScripts",
+      "value": [
+        "c",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "note": "/a-first",
+      "value": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "a",
+            "runAt": "document_idle"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "note": "the open page, after the update",
+      "value": []
+    },
+    {
+      "note": "getScripts",
+      "value": [
+        "c",
+        "b",
+        "a"
+      ]
+    },
+    {
+      "note": "/same-time-after-updates",
+      "value": [
+        "b",
+        "c",
+        "a"
+      ]
+    }
+  ]
+}

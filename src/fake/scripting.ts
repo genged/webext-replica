@@ -66,6 +66,31 @@ export function extensionFileExists(b: Browser, file: string): boolean {
   return b.content.loaders.has(rel) || (!!b.options.extensionRoot && existsSync(join(b.options.extensionRoot, rel)));
 }
 
+/**
+ * The patterns of a registered script as Chrome keeps them: rewritten, sorted and without
+ * duplicates (scripting/register-options, userScripts/update-options).
+ */
+export function canonicalPatterns(id: string, key: 'matches' | 'exclude_matches', list: string[]): string[] {
+  const parsed = list.map((p, i) => {
+    try {
+      return canonicalPattern(p);
+    } catch (e) {
+      throw new Error(`Script with ID '${id}' has invalid value for ${key}[${i}]: ${(e as Error).message}`);
+    }
+  });
+  return [...new Set(parsed)].sort();
+}
+
+/**
+ * The path of a registered script's file as Chrome keeps it. scripting/register-options,
+ * userScripts/update-options: one leading slash is dropped; a path that climbs ('..'), has a
+ * query or still starts with a slash is accepted and comes back empty.
+ */
+export function registeredPath(file: string): string {
+  const f = file.replace(/^\//, '');
+  return f.startsWith('/') || f.includes('?') || f.split('/').includes('..') ? '' : f;
+}
+
 export function createScriptingApi(b: Browser) {
   const reg = b.content.registered;
 
@@ -115,25 +140,12 @@ export function createScriptingApi(b: Browser) {
     if (!s.matches) throw new Error(`Script with ID '${s.id}' must specify 'matches'.`);
     if (!s.js?.length && !s.css?.length) throw new Error(`Script with ID '${s.id}' must specify at least one js or css file.`);
     if (!s.matches.length) throw new Error(`Script with ID '${s.id}' must specify at least one match.`);
-    const patterns = (key: string, list: string[]) => {
-      const parsed = list.map((p, i) => {
-        try {
-          return canonicalPattern(p);
-        } catch (e) {
-          throw new Error(`Script with ID '${s.id}' has invalid value for ${key}[${i}]: ${(e as Error).message}`);
-        }
-      });
-      return [...new Set(parsed)].sort();
-    };
-    const matches = patterns('matches', s.matches);
-    const excludeMatches = patterns('exclude_matches', s.excludeMatches ?? []);
+    const matches = canonicalPatterns(s.id, 'matches', s.matches);
+    const excludeMatches = canonicalPatterns(s.id, 'exclude_matches', s.excludeMatches ?? []);
     if (s.matchOriginAsFallback && matches.some((p) => p !== '<all_urls>' && !/^[^/]*\/\/[^/]*\/\*$/.test(p))) {
       throw new Error("The path component for scripts with 'match_origin_as_fallback' must be '*'.");
     }
-    // scripting/register-options: one leading slash is dropped; a path that climbs ('..'), has a
-    // query or still starts with a slash is accepted and comes back empty.
-    const files = (list?: string[]) =>
-      list?.length ? list.map((f) => f.replace(/^\//, '')).map((f) => (f.startsWith('/') || f.includes('?') || f.split('/').includes('..') ? '' : f)) : undefined;
+    const files = (list?: string[]) => (list?.length ? list.map(registeredPath) : undefined);
     return { ...s, matches, excludeMatches: excludeMatches.length ? excludeMatches : undefined, js: files(s.js), css: files(s.css) };
   };
   const checkScriptFiles = (scripts: RegisteredScript[]) => {

@@ -17,4 +17,12 @@ export default defineCase('contentSettings/each-type', async (chrome, t) => {
     await cs[type].clear({});
     await cs[type].get({ primaryUrl: 'https://each.test/' });
   }
+  // Blocking sound everywhere marks every open tab: mutedInfo keeps reason 'user', also after the
+  // clear. Replace the tabs, or cases that run later in this Chrome see it (windows/create-state).
+  await t.quiet(async () => {
+    for (const tab of await chrome.tabs.query({})) {
+      await chrome.tabs.create({ windowId: tab.windowId, url: 'about:blank' });
+      await chrome.tabs.remove(tab.id!);
+    }
+  });
 });

@@ -306,6 +306,23 @@ and offers that.
 - Content-script match patterns appear in `permissions.getAll().origins`
   (`permissions/basics`).
 
+**Registered user scripts**
+- `userScripts.update` accepts `includeGlobs` and `excludeGlobs` and ignores them: no error, but
+  `getScripts` and the pages the script runs in keep the globs it was registered with. To change
+  them, unregister the script and register it again. Every other option replaces the script's
+  value, and an option left out (or `null`) keeps it (`userScripts/update-options`,
+  `userScripts/update-injects`).
+- `worldId: ''` takes the script back to the default world. A `worldId`, even `''`, is refused in
+  the same call as `world: 'MAIN'`, and so is `MAIN` for a script that has a `worldId`. One may
+  not start with `_` or be longer than 256 characters.
+- `matches` is required and can't be empty, even beside `includeGlobs`. Match patterns come back
+  normalized, sorted and without duplicates, and empty lists are dropped. The whole list's IDs are
+  checked first, then each script, then that the files exist; one mistake and nothing changes
+  (`userScripts/update-options`).
+- An update doesn't touch pages already open. An updated script moves after the ones that weren't.
+  `getScripts` lists the scripts of one `register` or `update` call in the call's order, but with
+  the same `runAt` they run sorted by ID (`userScripts/update-injects`).
+
 **Browsing data**
 - `browsingData.remove` and its shortcuts remove cookies (only with `originTypes.unprotectedWeb`,
   the default), history (whatever `originTypes` say) and downloads, created or visited at or
@@ -750,8 +767,9 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   A world configured with messaging can reach the extension through `runtime.sendMessage` and
   `connect`. File sources use the loader registered for that path. The replica supplies no page
   DOM or browser isolation for user scripts (`userScripts/execute`, `userScripts/navigation`).
-  The navigation case covers URL globs supplied at registration. Changing glob filters on an
-  existing registration via `userScripts.update` needs separate coverage.
+  What `allFrames` does in a page is not recorded, only that the registry keeps it: the pages have
+  one frame. A `MAIN` script is recorded as unable to message the extension
+  (`userScripts/update-injects`).
 - **Registered content scripts** (`scripting.registerContentScripts`) are recorded through the
   registry (`scripting/register-options`) and the messages the script answers
   (`scripting/register-injects`). So what `allFrames` and `matchOriginAsFallback` do in a page is
@@ -1362,7 +1380,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.onSuspendCanceled` | unsupported | — | See runtime.onSuspend. |
 | `runtime.onUpdateAvailable` | verified | runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `runtime.onUserScriptConnect` | verified | userScripts/execute |  |
-| `runtime.onUserScriptMessage` | verified | userScripts/execute, userScripts/navigation |  |
+| `runtime.onUserScriptMessage` | verified | userScripts/execute, userScripts/navigation, userScripts/update-injects |  |
 | `runtime.openOptionsPage` | verified | runtime/misc |  |
 | `runtime.Port.disconnect` | verified | content/document-id, ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.Port.onDisconnect` | verified | content/document-id, ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
@@ -1528,14 +1546,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `userScripts.configureWorld` | verified | userScripts/execute, userScripts/navigation, userScripts/register |  |
+| `userScripts.configureWorld` | verified | userScripts/execute, userScripts/navigation, userScripts/register, userScripts/update-injects |  |
 | `userScripts.execute` | verified | userScripts/execute, userScripts/inject-immediately, userScripts/targets | Runs inline code with a user-script messaging context. |
-| `userScripts.getScripts` | verified | userScripts/register |  |
+| `userScripts.getScripts` | verified | userScripts/register, userScripts/update-options |  |
 | `userScripts.getWorldConfigurations` | verified | userScripts/register |  |
-| `userScripts.register` | verified | userScripts/navigation, userScripts/register |  |
-| `userScripts.resetWorldConfiguration` | verified | userScripts/navigation, userScripts/register |  |
-| `userScripts.unregister` | verified | userScripts/navigation, userScripts/register |  |
-| `userScripts.update` | verified | userScripts/register |  |
+| `userScripts.register` | verified | userScripts/navigation, userScripts/register, userScripts/update-injects, userScripts/update-options |  |
+| `userScripts.resetWorldConfiguration` | verified | userScripts/navigation, userScripts/register, userScripts/update-injects |  |
+| `userScripts.unregister` | verified | userScripts/navigation, userScripts/register, userScripts/update-injects |  |
+| `userScripts.update` | verified | userScripts/register, userScripts/update-injects, userScripts/update-options |  |
 
 ### webNavigation
 
