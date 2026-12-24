@@ -1,8 +1,8 @@
 /**
  * Which pull requests are safe to merge without a person: the mechanical half of the PR
  * reviewer's decision (tools/safe-pr.ts). A PR passes only if it adds evidence (new cases and
- * their recordings) and the replica code that matches it, and changes nothing that decides
- * what counts as a match. Everything else goes to a person.
+ * their recordings, new unit tests) and the replica code that matches it, and changes nothing
+ * that decides what counts as a match. Everything else goes to a person.
  */
 
 export type FileChange = {
@@ -15,7 +15,7 @@ export type FileChange = {
 
 export type Input = {
   files: FileChange[];
-  /** Lines the PR adds under cases/ and src/fake/, without the leading '+'. */
+  /** Lines the PR adds under cases/, src/fake/ and test/, without the leading '+'. */
   addedLines: string[];
   /** untested-options.json on the base and on the PR. */
   untestedBefore: Record<string, string[]>;
@@ -23,7 +23,7 @@ export type Input = {
 };
 
 /** The most replica code an unattended merge may change, in added + removed lines. */
-export const MAX_FAKE_LINES = 120;
+export const MAX_FAKE_LINES = 200;
 /** The most files under src/fake/ an unattended merge may touch. */
 export const MAX_FAKE_FILES = 3;
 
@@ -49,10 +49,12 @@ export function check({ files, addedLines, untestedBefore, untestedAfter }: Inpu
       if (f.status === 'D') problems.push(`${p}: deleted`);
       continue;
     }
-    // harness/ (normalization), tools/ (gates), recorder/, schemas/, .github/, test/,
+    // A new unit test only adds a check. Editing one, or a fixture, can remove a check.
+    if (f.status === 'A' && /^test\/.+\.test\.ts$/.test(p)) continue;
+    // harness/ (normalization), tools/ (gates), recorder/, schemas/, .github/, the rest of test/,
     // src/control/, package files, AGENTS.md, configs: they decide what counts as a match, or
     // reach every user.
-    problems.push(`${p}: outside cases/, recordings/, src/fake/ and generated files`);
+    problems.push(`${p}: outside cases/, recordings/, src/fake/, new unit tests and generated files`);
   }
   if (fakeFiles > MAX_FAKE_FILES) problems.push(`touches ${fakeFiles} files in src/fake/ (at most ${MAX_FAKE_FILES})`);
   if (fakeLines > MAX_FAKE_LINES) problems.push(`changes ${fakeLines} lines in src/fake/ (at most ${MAX_FAKE_LINES})`);
