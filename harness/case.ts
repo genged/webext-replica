@@ -270,7 +270,15 @@ export async function runCase(def: CaseDef, realChrome: typeof globalThis.chrome
   };
 
   const invoke = (path: string, fn: Function, self: any, args: any[]) => {
-    if (quietDepth > 0) return fn.apply(self, args);
+    if (quietDepth > 0) {
+      const made = fn.apply(self, args);
+      // Quiet windows are closed after the case too: a leftover popup from tabs/group-window
+      // shows up in windows.getAll of the cases that run later in the same Chrome.
+      if (path === 'windows.create' && typeof made?.then === 'function') {
+        made.then((w: chrome.windows.Window | undefined) => { if (typeof w?.id === 'number') windows.push(w.id); }, () => {});
+      }
+      return made;
+    }
     const entry: TraceEntry = { call: path, args: args.map(toJson) as Json[] };
     trace.push(entry);
     let out: any;

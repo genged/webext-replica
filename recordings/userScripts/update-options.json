@@ -1,0 +1,5413 @@
+{
+  "case": "userScripts/update-options",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": false,
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_start"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_end",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_end",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_idle"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "USER_SCRIPT"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": "one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "one"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "one"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": "two"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "two"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": ""
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "2"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "2"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "2"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "content.js"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "file": "content.js"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "3"
+              },
+              {
+                "file": "content.js"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "3"
+            },
+            {
+              "file": "content.js"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "http://other.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://other.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://other.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "http://a.test/*",
+              "http://b.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://a.test/*",
+            "http://b.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": [
+              "*one*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": [
+              "*two*",
+              "*three*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "*one*"
+            ],
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "*two*"
+            ],
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [],
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [],
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "runAt": "document_start",
+            "world": "USER_SCRIPT",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "excludeGlobs": [
+            "*skip*"
+          ],
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*glob*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "runAt": "document_start",
+            "world": "USER_SCRIPT",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": false,
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeGlobs": [
+            "*skip*"
+          ],
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*glob*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "runAt": "document_start",
+            "world": "USER_SCRIPT",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_idle"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "excludeGlobs": [
+            "*skip*"
+          ],
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*glob*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "runAt": "document_start",
+            "world": "USER_SCRIPT",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "2"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "excludeGlobs": [
+            "*skip*"
+          ],
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*glob*"
+          ],
+          "js": [
+            {
+              "code": "2"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "runAt": "document_start",
+            "world": "USER_SCRIPT",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "http://other.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "excludeGlobs": [
+            "*skip*"
+          ],
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*glob*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://other.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "runAt": "document_start",
+            "world": "USER_SCRIPT",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "USER_SCRIPT"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "excludeGlobs": [
+            "*skip*"
+          ],
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*glob*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob*"
+            ],
+            "runAt": "document_start",
+            "world": "USER_SCRIPT",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": false,
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "runAt": "document_idle",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN",
+            "worldId": "one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World IDs beginning with '_' are reserved."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": "$string(length=257,fnv=0b416c87)"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World IDs must be at most 256 characters."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "worldId": "one"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "one"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN",
+            "worldId": ""
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "one"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": "one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "USER_SCRIPT",
+            "worldId": "one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "one"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": ""
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "USER_SCRIPT",
+            "worldId": "one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "one"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": ""
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "worldId": ""
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": "$string(length=256,fnv=46b491c5)"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT",
+          "worldId": "$string(length=256,fnv=46b491c5)"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "*two*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*one*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "*four*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*three*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeGlobs": [
+            "*two*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*one*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [],
+            "id": "s",
+            "includeGlobs": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeGlobs": [
+            "*two*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*one*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": [
+              "*five*"
+            ],
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeGlobs": [
+            "*two*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*one*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_end",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [],
+            "excludeMatches": [],
+            "id": "s",
+            "includeGlobs": [],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeGlobs": [
+              "",
+              "plain"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*b*",
+              "*a*",
+              "*b*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeGlobs": [
+            "",
+            "plain"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*b*",
+            "*a*",
+            "*b*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "http://z.test/*",
+              "<all_urls>",
+              "http://A.test:80/*"
+            ],
+            "id": "s",
+            "matches": [
+              "https://b.test/*",
+              "*://a.test/x",
+              "https://b.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "excludeMatches": [
+            "<all_urls>",
+            "http://a.test:80/*",
+            "http://z.test/*"
+          ],
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "*://a.test/x",
+            "https://b.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "/content.js"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "file": "content.js"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "../content.js"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "file": ""
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "//content.js"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "file": ""
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "./content.js"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "file": "./content.js"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": ""
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "file": ""
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' must specify at least one match."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": [
+              "*one*"
+            ],
+            "matches": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' must specify at least one match."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": [
+              "*one*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": null
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "User script with ID 's' must specify 'matches'."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' does not exist or is not fully registered"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' does not exist or is not fully registered"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' has invalid value for exclude_matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "User script with ID 's' must specify at least one js source."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {}
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "User script with ID 's' must specify exactly one of 'code' or 'file' as a js source."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1",
+                "file": "content.js"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "User script with ID 's' must specify exactly one of 'code' or 'file' as a js source."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "missing.js"
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Could not load javascript 'missing.js' for script."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": ""
+              }
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": ""
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": []
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Script with ID 's' must specify at least one match."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": null
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "User script with ID 's' must specify 'matches'."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Script with ID 's' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Script with ID 's' has invalid value for exclude_matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "missing.js"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Could not load javascript 'missing.js' for script."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "world": "MAIN",
+            "worldId": "one"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "World IDs beginning with '_' are reserved."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [],
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "User script with ID 's' must specify at least one js source."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [],
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "User script with ID 's' must specify at least one js source."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "User script with ID 's' must specify at least one js source."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [],
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "User script with ID 's' must specify at least one js source."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "missing.js"
+              }
+            ],
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Script with ID 's' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "missing.js"
+              }
+            ],
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "bad"
+            ],
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "World IDs beginning with '_' are reserved."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "matches": [
+              "bad"
+            ],
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World IDs beginning with '_' are reserved."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Script with ID 's' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "s",
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "world": "MAIN",
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "MAIN",
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World ID can only be specified for USER_SCRIPT worlds."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": []
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "Script with ID 's' must specify at least one match."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "excludeMatches": [
+              "bad"
+            ],
+            "id": "s",
+            "matches": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 's' must specify at least one match."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "missing.js"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "World IDs beginning with '_' are reserved."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "file": "missing.js"
+              }
+            ],
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World IDs beginning with '_' are reserved."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [],
+            "matches": null
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "User script with ID 's' must specify 'matches'."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": null,
+            "worldId": "_one"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "error": "User script with ID 's' must specify 'matches'."
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "runAt": "document_later"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Error in invocation of userScripts.update(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'runAt': Value must be one of document_end, document_idle, document_start.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "world": "ISOLATED"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Error in invocation of userScripts.update(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'world': Value must be one of MAIN, USER_SCRIPT.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": "yes",
+            "id": "s"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Error in invocation of userScripts.update(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'allFrames': Invalid type: expected boolean, found string.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "worldId": 1
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Error in invocation of userScripts.update(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'worldId': Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "s",
+            "includeGlobs": "*"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Error in invocation of userScripts.update(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Error at property 'includeGlobs': Invalid type: expected array, found string.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "s",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "excludeGlobs": [
+              "*skip*"
+            ],
+            "excludeMatches": [
+              "http://upd.test/no*"
+            ],
+            "id": "s",
+            "includeGlobs": [
+              "*glob*"
+            ],
+            "js": [
+              {
+                "code": "1"
+              }
+            ],
+            "matches": [
+              "http://upd.test/*"
+            ],
+            "runAt": "document_start",
+            "world": "USER_SCRIPT",
+            "worldId": "named"
+          }
+        ]
+      ],
+      "call": "userScripts.register",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": null,
+            "excludeGlobs": null,
+            "excludeMatches": null,
+            "id": "s",
+            "includeGlobs": null,
+            "js": null,
+            "matches": null,
+            "runAt": null,
+            "world": null,
+            "worldId": null
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": true,
+          "excludeGlobs": [
+            "*skip*"
+          ],
+          "excludeMatches": [
+            "http://upd.test/no*"
+          ],
+          "id": "s",
+          "includeGlobs": [
+            "*glob*"
+          ],
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT",
+          "worldId": "named"
+        }
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "b",
+            "runAt": "document_start"
+          },
+          {
+            "id": "a",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "allFrames": true,
+            "id": "c"
+          },
+          {
+            "id": "c",
+            "runAt": "document_end"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Duplicate script ID 'c'"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "a",
+            "world": "USER_SCRIPT"
+          },
+          {
+            "id": "gone",
+            "world": "MAIN"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 'gone' does not exist or is not fully registered"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "c",
+            "runAt": "document_start"
+          },
+          {
+            "id": "b",
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 'b' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "c",
+            "js": [
+              {
+                "file": "missing.js"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "matches": [
+              "bad"
+            ]
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 'b' has invalid value for matches[0]: Missing scheme separator."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "c",
+            "matches": [
+              "bad"
+            ]
+          },
+          {
+            "id": "gone"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script with ID 'gone' does not exist or is not fully registered"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "c"
+          },
+          {
+            "id": "c"
+          },
+          {
+            "id": "gone"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Duplicate script ID 'c'"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "gone"
+          },
+          {
+            "id": "c"
+          },
+          {
+            "id": "c"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Duplicate script ID 'c'"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "c",
+            "worldId": "_one"
+          },
+          {
+            "id": "b",
+            "js": []
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "World IDs beginning with '_' are reserved."
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": "_a"
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script's ID '_a' must not start with '_'"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    },
+    {
+      "args": [
+        [
+          {
+            "id": ""
+          }
+        ]
+      ],
+      "call": "userScripts.update",
+      "error": "Script's ID must not be empty"
+    },
+    {
+      "args": [],
+      "call": "userScripts.getScripts",
+      "result": [
+        {
+          "allFrames": false,
+          "id": "c",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "b",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_start",
+          "world": "USER_SCRIPT"
+        },
+        {
+          "allFrames": false,
+          "id": "a",
+          "js": [
+            {
+              "code": "1"
+            }
+          ],
+          "matches": [
+            "http://upd.test/*"
+          ],
+          "runAt": "document_idle",
+          "world": "MAIN"
+        }
+      ]
+    }
+  ]
+}

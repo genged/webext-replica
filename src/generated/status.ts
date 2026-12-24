@@ -2362,7 +2362,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "userScripts/execute",
-      "userScripts/navigation"
+      "userScripts/navigation",
+      "userScripts/update-injects"
     ]
   },
   "runtime.openOptionsPage": {
@@ -3545,7 +3546,8 @@ export const behaviors = {
     "cases": [
       "userScripts/execute",
       "userScripts/navigation",
-      "userScripts/register"
+      "userScripts/register",
+      "userScripts/update-injects"
     ]
   },
   "userScripts.execute": {
@@ -3559,7 +3561,8 @@ export const behaviors = {
   "userScripts.getScripts": {
     "status": "verified",
     "cases": [
-      "userScripts/register"
+      "userScripts/register",
+      "userScripts/update-options"
     ]
   },
   "userScripts.getWorldConfigurations": {
@@ -3572,27 +3575,33 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "userScripts/navigation",
-      "userScripts/register"
+      "userScripts/register",
+      "userScripts/update-injects",
+      "userScripts/update-options"
     ]
   },
   "userScripts.resetWorldConfiguration": {
     "status": "verified",
     "cases": [
       "userScripts/navigation",
-      "userScripts/register"
+      "userScripts/register",
+      "userScripts/update-injects"
     ]
   },
   "userScripts.unregister": {
     "status": "verified",
     "cases": [
       "userScripts/navigation",
-      "userScripts/register"
+      "userScripts/register",
+      "userScripts/update-injects"
     ]
   },
   "userScripts.update": {
     "status": "verified",
     "cases": [
-      "userScripts/register"
+      "userScripts/register",
+      "userScripts/update-injects",
+      "userScripts/update-options"
     ]
   },
   "webNavigation.getAllFrames": {
