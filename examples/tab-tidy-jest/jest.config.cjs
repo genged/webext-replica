@@ -6,8 +6,6 @@ module.exports = replica(
     manifest: '../tab-tidy/manifest.json',
     background: '../tab-tidy/src/background.ts',
     chrome: 'stable',
-    // action.onClicked can't be recorded in Chrome (only a user clicks the toolbar button).
-    allowUnverified: ['action.onClicked'],
   },
   {
     rootDir: __dirname,
