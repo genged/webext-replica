@@ -47,7 +47,7 @@
       "args": [
         "$tab1",
         {
-          "frameId": 7,
+          "frameId": 876543210,
           "name": "echo"
         }
       ],
@@ -55,7 +55,7 @@
       "events": [
         {
           "args": [
-            "to frame 7",
+            "to a missing frame",
             {
               "lastError": "Could not establish connection. Receiving end does not exist."
             }
@@ -72,7 +72,7 @@
     },
     {
       "args": [
-        "to frame 7",
+        "to a missing frame",
         "x"
       ],
       "call": "runtime.Port.postMessage",

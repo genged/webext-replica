@@ -31,7 +31,7 @@ const files: FileChange[] = git('diff', '--name-status', '--no-renames', range)
     return { path, status, added, removed };
   });
 
-const addedLines = git('diff', '-U0', '--no-renames', range, '--', 'cases', 'src/fake')
+const addedLines = git('diff', '-U0', '--no-renames', range, '--', 'cases', 'src/fake', 'test')
   .split('\n')
   .filter((l) => l.startsWith('+') && !l.startsWith('+++'))
   .map((l) => l.slice(1));
@@ -51,4 +51,4 @@ if (problems.length) {
   for (const p of problems) console.log(`  ✗ ${p}`);
   process.exit(1);
 }
-console.log(`Safe to merge unattended: ${files.length} files, only new cases and recordings, replica code within limits.`);
+console.log(`Safe to merge unattended: ${files.length} files, only new cases, recordings and unit tests, replica code within limits.`);

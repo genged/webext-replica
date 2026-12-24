@@ -11,7 +11,7 @@ export default defineCase(
     echo.postMessage('one');
     await t.wait(200);
     echo.disconnect();
-    const frame = t.port(chrome.tabs.connect(tabId, { name: 'echo', frameId: 7 }), 'to frame 7');
+    const frame = t.port(chrome.tabs.connect(tabId, { name: 'echo', frameId: 876543210 }), 'to a missing frame');
     await t.wait(300);
     frame.postMessage('x');
     const before = t.worker().ports.length;

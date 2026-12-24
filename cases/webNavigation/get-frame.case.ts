@@ -18,8 +18,8 @@ export default defineCase('webNavigation/get-frame', async (chrome, t) => {
   await get({ documentId, frameId: 0 });
   await get({ documentId, tabId: other.id });
   await get({ documentId, tabId: other.id, frameId: 0 });
-  await get({ documentId, tabId, frameId: 7 });
-  await get({ documentId, frameId: 7 });
+  await get({ documentId, tabId, frameId: 876543210 });
+  await get({ documentId, frameId: 876543210 });
   await get({ documentId, tabId: 987654321 });
   await get({ documentId: previous });
   await get({ documentId: previous, tabId, frameId: 0 });

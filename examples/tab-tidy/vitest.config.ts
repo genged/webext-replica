@@ -9,9 +9,6 @@ export default defineConfig({
       manifest: './manifest.json',
       background: './src/background.ts',
       chrome: 'stable',
-      // action.onClicked is implemented but not yet verified against Chrome, so the
-      // extension must opt in. Remove this line to see the failure it prevents.
-      allowUnverified: ['action.onClicked'],
     }),
   ],
   // Only needed inside this repo, where webext-replica is the source next door.
