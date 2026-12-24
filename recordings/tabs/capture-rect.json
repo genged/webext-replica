@@ -1,0 +1,270 @@
+{
+  "case": "tabs/capture-rect",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "note": "whole view",
+      "value": {
+        "height": 720,
+        "type": "image/png",
+        "width": 1280
+      }
+    },
+    {
+      "note": "rect png",
+      "value": {
+        "height": 50,
+        "type": "image/png",
+        "width": 100
+      }
+    },
+    {
+      "note": "rect jpeg",
+      "value": {
+        "height": 50,
+        "type": "image/jpeg",
+        "width": 100
+      }
+    },
+    {
+      "note": "rect, default format",
+      "value": {
+        "height": 50,
+        "type": "image/jpeg",
+        "width": 100
+      }
+    },
+    {
+      "note": "rect, scale 2",
+      "value": {
+        "height": 100,
+        "type": "image/png",
+        "width": 200
+      }
+    },
+    {
+      "note": "rect, scale 0.5",
+      "value": {
+        "height": 25,
+        "type": "image/png",
+        "width": 50
+      }
+    },
+    {
+      "note": "rect, scale 0.33",
+      "value": {
+        "height": 18,
+        "type": "image/png",
+        "width": 34
+      }
+    },
+    {
+      "note": "100x100, scale 0.07",
+      "value": {
+        "height": 7,
+        "type": "image/png",
+        "width": 7
+      }
+    },
+    {
+      "note": "rect, scale 0.001",
+      "value": {
+        "height": 1,
+        "type": "image/png",
+        "width": 1
+      }
+    },
+    {
+      "note": "scale 0.5, no rect",
+      "value": {
+        "height": 720,
+        "type": "image/png",
+        "width": 1280
+      }
+    },
+    {
+      "note": "scale 2, no rect",
+      "value": {
+        "height": 720,
+        "type": "image/png",
+        "width": 1280
+      }
+    },
+    {
+      "note": "rect, scale 0",
+      "value": {
+        "height": 720,
+        "type": "image/png",
+        "width": 1280
+      }
+    },
+    {
+      "note": "rect with no width",
+      "value": {
+        "height": 720,
+        "type": "image/png",
+        "width": 1280
+      }
+    },
+    {
+      "note": "rect with no height",
+      "value": {
+        "height": 720,
+        "type": "image/png",
+        "width": 1280
+      }
+    },
+    {
+      "note": "past the right edge",
+      "value": {
+        "height": 50,
+        "type": "image/png",
+        "width": 40
+      }
+    },
+    {
+      "note": "past the bottom edge",
+      "value": {
+        "height": 30,
+        "type": "image/png",
+        "width": 100
+      }
+    },
+    {
+      "note": "last pixel",
+      "value": {
+        "height": 1,
+        "type": "image/png",
+        "width": 1
+      }
+    },
+    {
+      "note": "larger than the view",
+      "value": {
+        "height": 720,
+        "type": "image/png",
+        "width": 1280
+      }
+    },
+    {
+      "note": "starts at the right edge",
+      "value": "error: Failed to capture tab: image readback failed"
+    },
+    {
+      "note": "outside",
+      "value": "error: Failed to capture tab: image readback failed"
+    },
+    {
+      "note": "rect, scale 12",
+      "value": {
+        "height": 480,
+        "type": "image/png",
+        "width": 1160
+      }
+    },
+    {
+      "note": "rect, scale 50",
+      "value": "error: Failed to capture tab: image readback failed"
+    },
+    {
+      "note": "corner, scale 2",
+      "value": "error: Failed to capture tab: image readback failed"
+    },
+    {
+      "note": "corner, scale 0.33",
+      "value": {
+        "height": 17,
+        "type": "image/png",
+        "width": 34
+      }
+    },
+    {
+      "note": "burst",
+      "value": [
+        "Failed to capture tab: image readback failed",
+        "Failed to capture tab: image readback failed",
+        "This request exceeds the MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND quota."
+      ]
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "rect": {
+            "height": 10,
+            "width": 10,
+            "x": -1,
+            "y": 0
+          }
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'rect': Error at property 'x': Value must be at least 0.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "rect": {
+            "height": 10,
+            "width": 10.5,
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'rect': Error at property 'width': Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "rect": {
+            "width": 10,
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'rect': Missing required property 'height'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "rect": {}
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'rect': Missing required property 'height'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "scale": -1
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'scale': Value must be at least 0.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "scale": "2"
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'scale': Invalid type: expected number, found string.",
+      "sync": true
+    }
+  ]
+}

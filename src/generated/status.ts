@@ -2930,7 +2930,8 @@ export const behaviors = {
   "tabs.captureVisibleTab": {
     "status": "verified",
     "cases": [
-      "tabs/capture-language"
+      "tabs/capture-language",
+      "tabs/capture-rect"
     ]
   },
   "tabs.connect": {
