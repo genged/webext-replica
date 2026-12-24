@@ -16,7 +16,7 @@ export default defineCase('scripting/execute', async (chrome, t) => {
   await t.attempt(() => chrome.scripting.executeScript({ target: { tabId }, func: () => 1, files: ['content.js'] } as any));
   await t.attempt(() => c.scripting.executeScript({ target: { tabId } }));
   await t.attempt(() => chrome.scripting.executeScript({ target: { tabId }, files: ['missing.js'] }));
-  await t.attempt(() => chrome.scripting.executeScript({ target: { tabId, frameIds: [7] }, func: () => 1 }));
+  await t.attempt(() => chrome.scripting.executeScript({ target: { tabId, frameIds: [876543210] }, func: () => 1 }));
   await chrome.scripting.insertCSS({ target: { tabId }, css: 'body { color: red }' });
   await chrome.scripting.removeCSS({ target: { tabId }, css: 'body { color: red }' });
   await t.attempt(() => c.scripting.insertCSS({ target: { tabId } }));

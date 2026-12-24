@@ -27,8 +27,21 @@ describe('safe-pr', () => {
     for (const path of ['harness/normalize.ts', 'tools/gates/match.ts', '.github/workflows/ci.yml', 'recorder/run.ts', 'schemas/tabs.json', 'package.json', 'AGENTS.md', 'test/match.test.ts', 'src/control/index.ts']) {
       const input = gapPr();
       input.files.push({ path, status: 'M', added: 1, removed: 1 });
-      expect(check(input)).toEqual([`${path}: outside cases/, recordings/, src/fake/ and generated files`]);
+      expect(check(input)).toEqual([`${path}: outside cases/, recordings/, src/fake/, new unit tests and generated files`]);
     }
+  });
+
+  it('passes a new unit test, but not a fixture or an edited test', () => {
+    // #65 added test/image.test.ts for the images its replica code makes.
+    const input = gapPr();
+    input.files.push({ path: 'test/image.test.ts', status: 'A', added: 21, removed: 0 });
+    expect(check(input)).toEqual([]);
+    input.files.push({ path: 'test/fixtures/ext/new.json', status: 'A', added: 1, removed: 0 });
+    input.files.push({ path: 'test/options.test.ts', status: 'M', added: 0, removed: 9 });
+    expect(check(input)).toEqual([
+      'test/fixtures/ext/new.json: outside cases/, recordings/, src/fake/, new unit tests and generated files',
+      'test/options.test.ts: outside cases/, recordings/, src/fake/, new unit tests and generated files',
+    ]);
   });
 
   it('refuses editing or deleting existing cases and recordings', () => {
@@ -44,10 +57,10 @@ describe('safe-pr', () => {
   it('refuses replica changes that reach too far', () => {
     // #40 touched five files in src/fake/, including shared content-script timing.
     const input = gapPr();
-    for (const f of ['browser', 'chrome', 'content', 'match-pattern', 'scripting']) input.files.push({ path: `src/fake/${f}.ts`, status: 'M', added: 30, removed: 5 });
+    for (const f of ['browser', 'chrome', 'content', 'match-pattern', 'scripting']) input.files.push({ path: `src/fake/${f}.ts`, status: 'M', added: 40, removed: 5 });
     const problems = check(input);
     expect(problems).toContain('touches 6 files in src/fake/ (at most 3)');
-    expect(problems).toContain(`changes 177 lines in src/fake/ (at most ${MAX_FAKE_LINES})`);
+    expect(problems).toContain(`changes 227 lines in src/fake/ (at most ${MAX_FAKE_LINES})`);
   });
 
   it('refuses skipped or focused tests, and new untested options', () => {
