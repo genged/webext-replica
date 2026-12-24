@@ -162,14 +162,14 @@
           "css": "body { color: red }",
           "target": {
             "frameIds": [
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
         }
       ],
       "call": "scripting.insertCSS",
-      "error": "No frame with id 7 in tab with id $tab1"
+      "error": "No frame with id 876543210 in tab with id $tab1"
     },
     {
       "args": [
@@ -178,14 +178,14 @@
           "target": {
             "frameIds": [
               0,
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
         }
       ],
       "call": "scripting.insertCSS",
-      "error": "No frame with id 7 in tab with id $tab1"
+      "error": "No frame with id 876543210 in tab with id $tab1"
     },
     {
       "args": [
@@ -355,7 +355,7 @@
           ],
           "target": {
             "frameIds": [
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
@@ -372,7 +372,7 @@
           ],
           "target": {
             "frameIds": [
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
@@ -648,14 +648,14 @@
           "css": "body { color: red }",
           "target": {
             "frameIds": [
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
         }
       ],
       "call": "scripting.removeCSS",
-      "error": "No frame with id 7 in tab with id $tab1"
+      "error": "No frame with id 876543210 in tab with id $tab1"
     },
     {
       "args": [
@@ -664,14 +664,14 @@
           "target": {
             "frameIds": [
               0,
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
         }
       ],
       "call": "scripting.removeCSS",
-      "error": "No frame with id 7 in tab with id $tab1"
+      "error": "No frame with id 876543210 in tab with id $tab1"
     },
     {
       "args": [
@@ -841,14 +841,14 @@
           ],
           "target": {
             "frameIds": [
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
         }
       ],
       "call": "scripting.removeCSS",
-      "error": "No frame with id 7 in tab with id $tab1"
+      "error": "No frame with id 876543210 in tab with id $tab1"
     },
     {
       "args": [
@@ -858,14 +858,14 @@
           ],
           "target": {
             "frameIds": [
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
         }
       ],
       "call": "scripting.removeCSS",
-      "error": "No frame with id 7 in tab with id $tab1"
+      "error": "No frame with id 876543210 in tab with id $tab1"
     },
     {
       "args": [
@@ -1046,14 +1046,14 @@
           "target": {
             "frameIds": [
               0,
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
         }
       ],
       "call": "scripting.executeScript",
-      "error": "No frame with id 7 in tab with id $tab1"
+      "error": "No frame with id 876543210 in tab with id $tab1"
     },
     {
       "args": [
@@ -1163,7 +1163,7 @@
           ],
           "target": {
             "frameIds": [
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
