@@ -220,29 +220,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "details.scope=incognito_session_only",
     "details.scope=regular"
   ],
-  "userScripts.register": [
-    "scripts[].allFrames",
-    "scripts[].runAt=document_idle",
-    "scripts[].runAt=document_start",
-    "scripts[].world=MAIN"
-  ],
-  "userScripts.update": [
-    "scripts[].allFrames",
-    "scripts[].excludeGlobs",
-    "scripts[].includeGlobs",
-    "scripts[].js",
-    "scripts[].js[].code",
-    "scripts[].js[].file",
-    "scripts[].matches",
-    "scripts[].runAt",
-    "scripts[].runAt=document_end",
-    "scripts[].runAt=document_idle",
-    "scripts[].runAt=document_start",
-    "scripts[].world",
-    "scripts[].world=MAIN",
-    "scripts[].world=USER_SCRIPT",
-    "scripts[].worldId"
-  ],
   "windows.create": [
     "createData.state=locked-fullscreen",
     "createData.state=maximized",

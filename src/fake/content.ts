@@ -69,6 +69,11 @@ export class ContentScripts {
   readonly userWorlds = new Map<string, chrome.userScripts.WorldProperties>();
   /** chrome.userScripts registrations; their `file` sources inject like content scripts. */
   readonly userScripts = new Map<string, UserScript>();
+  /**
+   * The order their IDs run in, which isn't the registry's (cases/userScripts/update-injects):
+   * the scripts of one register or update call go to the end, sorted by ID.
+   */
+  userScriptOrder: string[] = [];
 
   constructor(private b: Browser) {}
 
@@ -136,7 +141,9 @@ export class ContentScripts {
       const pattern = literal.replaceAll('*', '.*').replaceAll('?', '.');
       return new RegExp('^' + pattern + '$').test(t.url);
     });
-    for (const script of this.userScripts.values()) {
+    for (const id of this.userScriptOrder) {
+      const script = this.userScripts.get(id);
+      if (!script) continue;
       if (!atPhase(script.runAt) || !(matches(script.matches) || globMatches(script.includeGlobs))) continue;
       if (matches(script.excludeMatches) || globMatches(script.excludeGlobs)) continue;
       for (const source of script.js) {
