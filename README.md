@@ -427,7 +427,7 @@ don't pass these. A test that needs one creates its own browser first:
 
 ## Supported Chrome APIs
 
-Release 0.2 is verified against **Chrome for Testing 159.0.8154.107**: more than 480
+Release 0.3 is verified against **Chrome for Testing 159.0.8154.107**: more than 480
 behaviors in 34 namespaces. [SPEC.md](SPEC.md#behaviors) lists every function and event with
 its status and the case that measured it.
 
