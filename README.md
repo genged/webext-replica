@@ -405,7 +405,7 @@ don't pass these. A test that needs one creates its own browser first:
 
 ## Supported Chrome APIs
 
-Release 0.2 is verified against **Chrome for Testing 159.0.8154.107**: more than 480
+Release 0.2 is verified against **Chrome for Testing 159.0.8154.112**: more than 480
 behaviors in 34 namespaces. [SPEC.md](SPEC.md#behaviors) lists every function and event with
 its status and the case that measured it.
 
@@ -448,12 +448,12 @@ npx webext-replica report src
 ```
 
 ```
-webext-replica report — verified against Chrome 159.0.8154.107
+webext-replica report — verified against Chrome 159.0.8154.112
 
-  ✓ chrome.action.onClicked      verified (Chrome 159.0.8154.107) src/background.ts
-  ✓ chrome.action.setBadgeText   verified (Chrome 159.0.8154.107) src/background.ts
-  ✓ chrome.storage.local.get     verified (Chrome 159.0.8154.107) src/background.ts
-  ✓ chrome.storage.local.set     verified (Chrome 159.0.8154.107) src/background.ts
+  ✓ chrome.action.onClicked      verified (Chrome 159.0.8154.112) src/background.ts
+  ✓ chrome.action.setBadgeText   verified (Chrome 159.0.8154.112) src/background.ts
+  ✓ chrome.storage.local.get     verified (Chrome 159.0.8154.112) src/background.ts
+  ✓ chrome.storage.local.set     verified (Chrome 159.0.8154.112) src/background.ts
 
   4 verified · 0 unverified (fail unless allowUnverified) · 0 unsupported or unknown
 ```
@@ -487,7 +487,7 @@ listed in [`untested-options.json`](https://github.com/genged/webext-replica/blo
 A call that uses one fails before it changes anything:
 
 ```
-✗ chrome.windows.create is verified in webext-replica (Chrome 159.0.8154.107), but not with this option: state=maximized
+✗ chrome.windows.create is verified in webext-replica (Chrome 159.0.8154.112), but not with this option: state=maximized
   No recording shows what Chrome does with it, so the replica's answer may be wrong. See https://github.com/genged/webext-replica/blob/main/untested-options.json
   Allow with: replica({ allowUnverified: ['windows.create:state=maximized'] })
 ```
@@ -560,7 +560,7 @@ No. Tests run in Node. Chrome is only needed to record new behavior when contrib
 ### Which Chrome version does it match?
 
 Each release is recorded from one Chrome for Testing version: this one from
-Chrome 159.0.8154.107. A daily job re-records when Chrome stable changes. A major version
+Chrome 159.0.8154.112. A daily job re-records when Chrome stable changes. A major version
 number in the `chrome` option fails the run if the installed release was recorded with another.
 
 ### Does it support Firefox, `browser.*` or Manifest V2?

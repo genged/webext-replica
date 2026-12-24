@@ -1,6 +1,6 @@
 {
   "case": "tabs/get-errors",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "args": [
