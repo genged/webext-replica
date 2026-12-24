@@ -2,8 +2,9 @@
 
 **Unit-test Chrome extensions without a browser.** webext-replica is an in-memory replica of
 the Chrome extension APIs (`chrome.tabs`, `chrome.storage`, `chrome.runtime` and more than 30
-other namespaces) for Vitest and Jest. It is built for Manifest V3. Every behavior it supports is
-verified against real Chrome, and tests run in milliseconds.
+other namespaces) for Vitest and Jest: a fake `chrome` with real behavior, so you don't write
+mocks. It is built for Manifest V3 browser extensions. Every behavior it supports is verified
+against real Chrome, and tests run in milliseconds.
 
 [![npm version](https://img.shields.io/npm/v/webext-replica.svg)](https://www.npmjs.com/package/webext-replica)
 [![CI](https://github.com/genged/webext-replica/actions/workflows/ci.yml/badge.svg)](https://github.com/genged/webext-replica/actions/workflows/ci.yml)
@@ -71,7 +72,7 @@ were two ways to test it:
 
 - **Stub libraries** (jest-chrome, sinon-chrome) copy the API's shape but have no
   behavior, so every test hand-writes its own results.
-- **Real-browser tests** (Playwright, Puppeteer) are faithful, but slow and flaky.
+- **Real-browser tests** (Playwright, Puppeteer) are faithful, but slow, and can be flaky.
 
 Bugs around tab indexes, event order and the MV3 service worker lifecycle slip through
 both. webext-replica combines the speed of a fake with the trust of a real browser.
@@ -89,7 +90,7 @@ Real Chrome is the judge: see [How it's verified](#how-its-verified).
 
 ## Quick start
 
-You need Node 18 or later and a Manifest V3 extension.
+You need Node 18 or later, Vitest 1 or later, and a Manifest V3 extension.
 
 **1. Install.**
 
@@ -166,7 +167,7 @@ npx vitest run
 If TypeScript doesn't know `chrome`, add `"types": ["chrome"]` to `compilerOptions` in
 `tsconfig.json`.
 
-[examples/tab-tidy](examples/tab-tidy) is a complete demo extension with its tests.
+[examples/tab-tidy](https://github.com/genged/webext-replica/tree/main/examples/tab-tidy) is a complete demo extension with its tests.
 
 ## Use it with Jest
 
@@ -184,11 +185,12 @@ module.exports = replica(
 );
 ```
 
-`replica(options, config)` returns your Jest config with the setup file added. It does the
-same as the Vitest plugin and takes the same [options](#options). Each test gets a fresh
+`replica(options, config)` returns your Jest config with the setup file added. It needs Jest
+29.6 or later, does the same as the Vitest plugin, and takes the same [options](#options).
+Paths resolve against the config's `rootDir` (or a `rootDir` option), else the working directory. Each test gets a fresh
 instance of your background script (`jest.isolateModules`). CommonJS transforms (ts-jest,
 babel-jest) and Jest's native ESM mode (`jest.config.mjs`, `--experimental-vm-modules`) both
-work. [examples/tab-tidy-jest](examples/tab-tidy-jest) runs the demo extension's tests this way.
+work. [examples/tab-tidy-jest](https://github.com/genged/webext-replica/tree/main/examples/tab-tidy-jest) runs the demo extension's tests this way.
 
 ## Other test runners
 
@@ -250,12 +252,16 @@ A test usually has three steps: seed state with `replica.seed`, act through your
 
 | Control | Does |
 | --- | --- |
-| `replica.user` | `openTab`, `closeTab`, `closeWindow`, `activateTab`, `dragTab`, `navigate`, `reload`, `focusWindow`, `clickAction`, `clickNotification`, `closeNotification`, `blockNotifications`, `clickMenuItem`, `pressCommand`, `pressKeys`, `gesture`, `setIdleState`, `grantSite`, `pinAction`, `sortBookmarks`, `disableExtension`, `enableExtension`, `omnibox.type`, `omnibox.key`, `omnibox.focus` |
+| `replica.user`: tabs and windows | `openTab({ url, windowId, active, index, openerTabId })`, `closeTab(tabId)`, `activateTab(tabId)`, `dragTab(tabId, { index, windowId })`, `navigate(tabId, url)`, `reload(tabId)`, `closeWindow(windowId)`, `focusWindow(windowId)` |
+| `replica.user`: toolbar, menus, keys | `clickAction()`, `pinAction(pinned)`, `clickMenuItem(id, { linkUrl, tabId })`, `pressCommand(name)`, `pressKeys('Ctrl+Shift+Y')` |
+| `replica.user`: notifications | `clickNotification(id, buttonIndex?)`, `closeNotification(id)`, `blockNotifications(blocked?)` |
+| `replica.user`: the extension's settings | `grantSite(origin)`, `disableExtension()`, `enableExtension()` |
+| `replica.user`: the rest | `setIdleState(state)`, `sortBookmarks(folderId)`, `omnibox.type(text)`, `omnibox.key(key)`, `omnibox.focus()` |
 | `replica.user.gesture(fn)` | Run code as if the user just clicked (`permissions.request` needs it). |
 | `replica.inPage(tabId)` | `pushState`, `replaceState`, `setHash`, `open`: what the page's own script does (webNavigation events). |
 | `replica.external` | `sendMessage`, `connect`: another extension messaging yours. |
-| `replica.page(name)` | Run code as an extension page (`popup`, `options`). |
-| `replica.content.contexts(tabId)` | The content scripts running in a tab, to run code in. |
+| `replica.page(name)` | An extension page (`popup`, `options`). `page.run(fn)` runs code as that page. |
+| `replica.content.contexts(tabId)` | The content scripts running in a tab. `context.run(fn)` runs code as one. |
 
 **The browser, the worker and time**
 
@@ -275,6 +281,19 @@ A test usually has three steps: seed state with `replica.seed`, act through your
 | `replica.notifications` | `shown()`, `active()`. What the user would see. |
 | `replica.action` | `badgeText(tabId?)`, `title(tabId?)`. What the toolbar button shows. |
 | `replica.takeBlocked()` | The calls the replica blocked (`UnverifiedError`, `UnsupportedError`), which it then forgets. A test that blocked one fails unless it takes it. |
+
+`replica.page` and `replica.content.contexts` return contexts. Code passed to `run` makes its
+`chrome` calls as that page or content script, and the listeners it adds belong to it. When
+the action has a popup, `replica.user.clickAction()` opens it and returns its page.
+
+```ts
+test('the popup asks the worker for the count', async () => {
+  await replica.seed.storage({ local: { clicks: 3 } });
+  const popup = replica.page('popup');
+  const reply = await popup.run(() => chrome.runtime.sendMessage({ type: 'get-clicks' }));
+  expect(reply).toEqual({ clicks: 3 });
+});
+```
 
 ## Test the MV3 service worker lifecycle
 
@@ -332,6 +351,21 @@ and its `runtime.sendMessage` reaches the worker, with the `tab`, `frameId` and
 `documentId` Chrome reports. Navigating away tears it down. Scripts registered with
 `scripting.registerContentScripts` inject the same way, and `scripting.executeScript`
 runs its function in the tab's content-script context.
+
+```ts
+test('the content script answers, and its messages reach the worker', async () => {
+  const win = await replica.seed.window();
+  const tab = await replica.user.openTab({ windowId: win.id, url: 'https://example.com/' });
+
+  // The test body is an extension page: it can message the content script.
+  expect(await chrome.tabs.sendMessage(tab.id!, { type: 'ping' })).toBe('pong');
+
+  // Run code as the content script: its message reaches the worker, with sender.tab.
+  const [content] = replica.content.contexts(tab.id!);
+  const reply = await content.run(() => chrome.runtime.sendMessage({ type: 'get-clicks' }));
+  expect(reply).toEqual({ clicks: 0 });
+});
+```
 
 Offscreen documents work like content scripts: give a module per page, and
 `offscreen.createDocument` runs it as an extension page that receives runtime messages.
@@ -424,28 +458,29 @@ webext-replica report — verified against Chrome 159.0.8154.107
   4 verified · 0 unverified (fail unless allowUnverified) · 0 unsupported or unknown
 ```
 
-What changed in each release is in [CHANGELOG.md](CHANGELOG.md).
+What changed in each release is in [CHANGELOG.md](https://github.com/genged/webext-replica/blob/main/CHANGELOG.md).
 
 ## Unverified behavior fails loudly
 
 Every behavior in [SPEC.md](SPEC.md) is **verified** (backed by a recording from a named
 Chrome version), **unverified** (implemented, not yet verified), or **unsupported**. A test that
-touches anything but verified behavior fails with a pointer to its SPEC.md entry, unless
-you opt in:
+touches anything but verified behavior fails with a pointer to its SPEC.md entry:
 
 ```
-✗ chrome.action.onClicked is not verified in webext-replica (Chrome 159.0.8154.107)
-  Status: unverified — see SPEC.md#action.onClicked
-  Allow with: replica({ allowUnverified: ['action.onClicked'] })
+UnsupportedError: chrome.tts.speak is not supported by webext-replica
+  Status: unsupported — see SPEC.md#tts.speak
 ```
 
-`allowUnverified` takes names (`'action.onClicked'`), namespaces (`'action'`) or
-`'*'`. Today nothing is unverified: every behavior desktop Chrome lets the recorder produce is
-recorded, including what only a person does. Real key presses and clicks go through the X
-server (XTEST): shortcuts, the toolbar button, context menus, notification popups. The recorder
-also acts in Chrome's own pages (site access and pinning on chrome://extensions, the bookmark
-manager, policies), clicks extension pages for user gestures, messages from another extension,
-and runs a page's own script. The gate stays for whatever a new Chrome version adds.
+Unverified behavior fails the same way with `UnverifiedError`, unless you opt in.
+`allowUnverified` takes names (`'tabs.query'`), namespaces (`'tabs'`) or `'*'`. It can't make
+an unsupported function work.
+
+Today no function or event is unverified: every behavior desktop Chrome lets the recorder
+produce is recorded, including what only a person does. Real key presses and clicks go through
+the X server (XTEST): shortcuts, the toolbar button, context menus, notification popups. The
+recorder also acts in Chrome's own pages (site access and pinning on chrome://extensions, the
+bookmark manager, policies), clicks extension pages for user gestures, messages from another
+extension, and runs a page's own script. The gate stays for whatever a new Chrome version adds.
 
 Options are checked too. A verified function can have options no recording uses yet: they're
 listed in [`untested-options.json`](https://github.com/genged/webext-replica/blob/main/untested-options.json).
@@ -492,7 +527,7 @@ page and no network, so keep a few browser tests (Playwright, Puppeteer) for:
 - **The network.** Page loads, `webRequest` events and downloads follow recorded sequences
   and fixtures. Nothing is fetched.
 
-[ARCHITECTURE.md](ARCHITECTURE.md) explains where the line is and why.
+[ARCHITECTURE.md](https://github.com/genged/webext-replica/blob/main/ARCHITECTURE.md) explains where the line is and why.
 
 ## FAQ
 
@@ -512,6 +547,11 @@ what Chrome would.
 
 Not all of them. Logic that goes through `chrome.*` is faster and steadier to test here. Keep
 browser tests for [what needs a real browser](#what-still-needs-a-real-browser).
+
+### How do I test an MV3 service worker going idle?
+
+`await replica.worker.idle()` stops it, and the next event wakes it with fresh memory, as in
+Chrome. See [Test the MV3 service worker lifecycle](#test-the-mv3-service-worker-lifecycle).
 
 ### Do I need Chrome installed?
 
@@ -562,20 +602,20 @@ If you are writing tests for an extension with webext-replica:
 - **Don't catch `UnverifiedError` or `UnsupportedError`.** The test fails anyway. Read the
   message: it names the behavior and the exact `allowUnverified` entry. Add that entry only
   when the user accepts an answer Chrome hasn't confirmed, and say so. `'*'` hides every gap.
-- **Look things up locally.** The package ships this file and `SPEC.md`
+- **Look things up locally.** The package ships this file, `dist` and `SPEC.md`
   (`node_modules/webext-replica/SPEC.md`: every behavior, its status, and what Chrome was
   measured to do). The controls' types are in
   `node_modules/webext-replica/dist/control/index.d.ts`.
   `npx webext-replica report src` lists the APIs the extension uses.
 
-If you are changing webext-replica itself, read [AGENTS.md](AGENTS.md) first. The short
+If you are changing webext-replica itself, read [AGENTS.md](https://github.com/genged/webext-replica/blob/main/AGENTS.md) first. The short
 version: never edit `recordings/`, and measure Chrome before you implement.
 
 ## How it's verified
 
 ```
 cases/        one script per behavior, runs in both worlds
-recorder/      real Chrome: an MV3 extension driven by Playwright
+recorder/      real Chrome: MV3 extensions driven by Playwright
 recordings/      normalized traces + chrome-version.json (Chrome version + hash)
 src/fake/     the replica
 tools/gates/  match · recordings · coverage · types (no browser)
@@ -603,7 +643,7 @@ Four gates run on every push, without a browser:
 A daily workflow (`chrome-update.yml`) re-records every case when Chrome stable changes, and opens a pull request
 such as "Chrome 154 changed 3 behaviors", with the trace diffs. A maintainer hands that PR
 to an agent: `@codex` on the PR, or `codex` locally. The agent follows
-[AGENTS.md](AGENTS.md), and the gates stop it from editing expected results.
+[AGENTS.md](https://github.com/genged/webext-replica/blob/main/AGENTS.md), and the gates stop it from editing expected results.
 
 ## Contributing
 
@@ -621,8 +661,8 @@ npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, stat
 To add a behavior: write a case in `cases/`, run the recorder, make the match gate pass, then run
 `npm run gen`. The SPEC.md row promotes itself to verified.
 
-The rules are in [AGENTS.md](AGENTS.md), for people as much as for agents. What belongs in the
-replica, and what belongs in a browser test, is in [ARCHITECTURE.md](ARCHITECTURE.md).
+The rules are in [AGENTS.md](https://github.com/genged/webext-replica/blob/main/AGENTS.md), for people as much as for agents. What belongs in the
+replica, and what belongs in a browser test, is in [ARCHITECTURE.md](https://github.com/genged/webext-replica/blob/main/ARCHITECTURE.md).
 
 ## License
 

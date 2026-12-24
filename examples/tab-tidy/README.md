@@ -33,9 +33,10 @@ npm run report       # which chrome.* APIs the extension uses, and their status
   popup's next message wakes it with fresh memory. Tab Tidy keeps its stats in
   `chrome.storage`, so they survive. A counter kept in a module variable would reset,
   and that test would catch it.
-- **Loud failures:** `action.onClicked` is implemented but not yet verified against
-  Chrome, so `vitest.config.ts` opts in with `allowUnverified`. Delete that line and the
-  tests fail with a pointer to SPEC.md, instead of silently trusting a guess.
+- **Loud failures:** every API Tab Tidy uses is verified against Chrome, so
+  `vitest.config.ts` needs no `allowUnverified`. A call no recording covers, such as
+  `chrome.windows.create({ state: 'maximized' })`, would fail the test with what to do,
+  instead of silently trusting a guess.
 
 ## In your own project
 
