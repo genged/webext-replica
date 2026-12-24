@@ -87,10 +87,10 @@
         "$tab1",
         {
           "op": "echo",
-          "value": "frame 7"
+          "value": "no such frame"
         },
         {
-          "frameId": 7
+          "frameId": 987654321
         }
       ],
       "call": "tabs.sendMessage",

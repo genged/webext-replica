@@ -191,14 +191,14 @@
         {
           "target": {
             "frameIds": [
-              7
+              876543210
             ],
             "tabId": "$tab1"
           }
         }
       ],
       "call": "scripting.executeScript",
-      "error": "No frame with id 7 in tab with id $tab1"
+      "error": "No frame with id 876543210 in tab with id $tab1"
     },
     {
       "args": [
