@@ -49,6 +49,7 @@ that goes idle loses its memory.
 ## Contents
 
 - [Why webext-replica](#why-webext-replica)
+  - [How fast is it?](#how-fast-is-it)
 - [Quick start](#quick-start)
 - [Use it with Jest](#use-it-with-jest)
 - [Other test runners](#other-test-runners)
@@ -87,6 +88,27 @@ both. webext-replica combines the speed of a fake with the trust of a real brows
 | Evidence | None | It is Chrome | Recordings of Chrome, matched byte for byte |
 
 Real Chrome is the judge: see [How it's verified](#how-its-verified).
+
+### How fast is it?
+
+**16× to 38× faster per test than Playwright**, on the same 6 tests of the
+[example extension](https://github.com/genged/webext-replica/tree/main/examples/tab-tidy):
+
+| | Per test | Whole run, with startup |
+| --- | --- | --- |
+| **webext-replica** (Vitest) | **18 ms** | **0.8 s** |
+| Playwright, one Chrome for all tests | 294 ms (16×) | 2.2 s (2.7×) |
+| Playwright, a fresh Chrome per test | 695 ms (38×) | 4.7 s (5.6×) |
+
+The replica gives every test a clean browser, so the last row is the closest comparison. In a
+suite this small, most of the replica's run is Vitest starting up. That happens once, so the
+gap grows as you add tests.
+
+These are medians of 7 runs on a 2-CPU Linux VM with headless Chrome 159, and pages served from
+memory. The replica's time per test includes its setup and teardown but not Vitest's startup;
+Playwright's includes launching and closing Chrome. Your times will differ. To measure them, clone
+this repo and run `npm ci`, `npx playwright install chromium` and `npm run bench`
+([source](https://github.com/genged/webext-replica/tree/main/bench)).
 
 ## Quick start
 
@@ -655,6 +677,7 @@ npm run record -- tabs/move   # one prefix
 JOBS=1 npm run record  # in one Chrome, not one per CPU core (at most 4; about 500 MB each)
 npm run show -- tabs/move      # compact view of a recording
 npm run options        # which options of verified functions no recording tests
+npm run bench          # time the example's tests against Playwright in real Chrome
 npm run gen            # regenerate cases/index.ts, schemas, SPEC.md table, status
 ```
 

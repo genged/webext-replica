@@ -38,6 +38,7 @@ Label a PR `no-refresh` to keep it out.
 
 - `cases/`: one script per behavior, run in both worlds (`harness/case.ts`)
 - `harness/`: recording proxy, normalization, running cases in the fake, the random-sequence generator
+- `bench/`: the README's speed comparison with Playwright (`npm run bench`)
 - `recorder/`: two MV3 extensions that run cases in Chrome + the Playwright runner
 - `src/fake/`: the replica. `src/control/`: `replica.*`. `src/vitest*.ts`: the plugin.
 - `schemas/`: Chromium's API schemas at the recorded Chrome version (argument validation)
