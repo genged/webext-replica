@@ -4,19 +4,22 @@ export const behaviors = {
   "action.disable": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.enable": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.getBadgeBackgroundColor": {
     "status": "verified",
     "cases": [
       "action/badge-title-popup",
+      "action/disable-tab",
       "action/icon-path"
     ]
   },
@@ -24,25 +27,29 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "action/badge-title-popup",
+      "action/disable-tab",
       "declarativeNetRequest/feedback"
     ]
   },
   "action.getBadgeTextColor": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.getPopup": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.getTitle": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.getUserSettings": {
@@ -55,7 +62,8 @@ export const behaviors = {
   "action.isEnabled": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.onClicked": {
@@ -83,19 +91,22 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "action/badge-title-popup",
+      "action/disable-tab",
       "action/icon-path"
     ]
   },
   "action.setBadgeText": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.setBadgeTextColor": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "action.setIcon": {
@@ -109,6 +120,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "action/badge-title-popup",
+      "action/disable-tab",
       "action/icon-popup",
       "action/open-popup-window",
       "runtime/get-contexts-filters",
@@ -118,7 +130,8 @@ export const behaviors = {
   "action.setTitle": {
     "status": "verified",
     "cases": [
-      "action/badge-title-popup"
+      "action/badge-title-popup",
+      "action/disable-tab"
     ]
   },
   "alarms.clear": {
