@@ -1130,7 +1130,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `history.getVisits` | verified | history/basics |  |
 | `history.onVisited` | verified | history/basics |  |
 | `history.onVisitRemoved` | verified | history/basics |  |
-| `history.search` | verified | history/basics |  |
+| `history.search` | verified | history/basics, history/search-end-time |  |
 
 ### i18n
 

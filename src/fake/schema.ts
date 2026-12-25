@@ -142,6 +142,8 @@ function parse(outer: string, spec: Spec, v: unknown): unknown {
     case 'number': {
       if (typeof v !== 'number') throw typeErr();
       if (t === 'integer' && !isInt32(v)) throw typeErr();
+      // history/search-end-time: a number must be finite (the shared argument check, not history's own).
+      if (!Number.isFinite(v)) throw new ParseError('Value must not be NaN or Infinity.');
       if (typeof s.minimum === 'number' && v < s.minimum) throw new ParseError(`Value must be at least ${s.minimum}.`);
       if (typeof s.maximum === 'number' && v > s.maximum) throw new ParseError(`Value must be at most ${s.maximum}.`);
       return v;

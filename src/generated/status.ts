@@ -1281,7 +1281,8 @@ export const behaviors = {
   "history.search": {
     "status": "verified",
     "cases": [
-      "history/basics"
+      "history/basics",
+      "history/search-end-time"
     ]
   },
   "i18n.detectLanguage": {

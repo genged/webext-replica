@@ -1,0 +1,447 @@
+{
+  "case": "history/search-end-time",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "note": "endTime: 1 ms before \"twice 1\"",
+      "value": []
+    },
+    {
+      "note": "endTime: exactly \"twice 1\"",
+      "value": []
+    },
+    {
+      "note": "endTime: 1 ms after \"twice 1\"",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "endTime: 1 ms before \"once\"",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "endTime: exactly \"once\"",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "endTime: 1 ms after \"once\"",
+      "value": [
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        },
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "endTime: 1 ms before \"twice 2\"",
+      "value": [
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        },
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "endTime: exactly \"twice 2\"",
+      "value": [
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        },
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "endTime: 1 ms after \"twice 2\"",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        },
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "note": "endTime: 1 ms before \"last\"",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        },
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "note": "endTime: exactly \"last\"",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        },
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "note": "endTime: 1 ms after \"last\"",
+      "value": [
+        {
+          "lastVisit": "last",
+          "url": "http://last.test/",
+          "visitCount": 1
+        },
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        },
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "note": "no startTime, endTime after \"once\"",
+      "value": [
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        },
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "no startTime, endTime two days ago",
+      "value": []
+    },
+    {
+      "note": "only \"once\" in range",
+      "value": [
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "note": "only \"twice 1\" in range",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "only \"twice 2\" in range",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "between two visits",
+      "value": []
+    },
+    {
+      "note": "startTime exactly \"once\", endTime exactly \"twice 2\"",
+      "value": [
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "note": "startTime and endTime exactly \"once\"",
+      "value": []
+    },
+    {
+      "note": "startTime after endTime",
+      "value": []
+    },
+    {
+      "note": "text \"twice\", endTime after \"twice 1\"",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "text \"twice\", endTime before \"twice 1\"",
+      "value": []
+    },
+    {
+      "note": "text \"twice\", only \"once\" in range",
+      "value": []
+    },
+    {
+      "note": "text \"last\", endTime after \"once\"",
+      "value": []
+    },
+    {
+      "note": "text \"test\", endTime after \"once\"",
+      "value": [
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        },
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "note": "maxResults 1, endTime after \"once\"",
+      "value": [
+        {
+          "lastVisit": "once",
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "note": "maxResults 1, endTime after \"twice 2\"",
+      "value": [
+        {
+          "lastVisit": "twice 2",
+          "url": "http://twice.test/",
+          "visitCount": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "endTime": 4102444800000,
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": [
+        {
+          "id": "3",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://last.test/",
+          "visitCount": 1
+        },
+        {
+          "id": "1",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://twice.test/",
+          "visitCount": 2
+        },
+        {
+          "id": "2",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "endTime": 0,
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "endTime": -1,
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "endTime": 1.5,
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "endTime": "0",
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "error": "Error in invocation of history.search(object query, optional function callback): Error at parameter 'query': Error at property 'endTime': Invalid type: expected number, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "endTime": true,
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "error": "Error in invocation of history.search(object query, optional function callback): Error at parameter 'query': Error at property 'endTime': Invalid type: expected number, found boolean.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "endTime": {},
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "error": "Error in invocation of history.search(object query, optional function callback): Error at parameter 'query': Error at property 'endTime': Invalid type: expected number, found object.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "endTime": null,
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "result": [
+        {
+          "id": "3",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://last.test/",
+          "visitCount": 1
+        },
+        {
+          "id": "1",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://twice.test/",
+          "visitCount": 2
+        },
+        {
+          "id": "2",
+          "lastVisitTime": "$time",
+          "title": "",
+          "typedCount": 1,
+          "url": "http://once.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "endTime": null,
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "error": "Error in invocation of history.search(object query, optional function callback): Error at parameter 'query': Error at property 'endTime': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "endTime": null,
+          "startTime": 0,
+          "text": ""
+        }
+      ],
+      "call": "history.search",
+      "error": "Error in invocation of history.search(object query, optional function callback): Error at parameter 'query': Error at property 'endTime': Value must not be NaN or Infinity.",
+      "sync": true
+    }
+  ]
+}
