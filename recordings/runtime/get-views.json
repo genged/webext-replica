@@ -1,6 +1,6 @@
 {
   "case": "runtime/get-views",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "note": "one page in a tab",

@@ -1,6 +1,6 @@
 {
   "case": "windows/create-incognito",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "args": [
