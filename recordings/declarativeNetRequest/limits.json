@@ -1,6 +1,6 @@
 {
   "case": "declarativeNetRequest/limits",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "note": "Session: one over the limit",
