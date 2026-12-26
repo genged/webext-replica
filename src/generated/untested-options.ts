@@ -129,9 +129,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "query.danger=unwanted",
     "query.danger=url"
   ],
-  "history.search": [
-    "query.endTime"
-  ],
   "identity.getAuthToken": [
     "details",
     "details.account",

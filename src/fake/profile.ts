@@ -532,13 +532,18 @@ export function createHistoryApi(b: Browser) {
     }),
     search: b.api('history', 'search', (q: { text: string; startTime?: number; endTime?: number; maxResults?: number }) => {
       const start = q.startTime ?? b.now - 86400_000;
-      const end = q.endTime ?? b.now;
+      const end = q.endTime ?? Infinity;
       const text = q.text.toLowerCase();
+      // history/search-end-time: a page matches when any of its visits is in [startTime, endTime),
+      // and pages are ordered by their newest visit in there. lastVisitTime and visitCount still
+      // describe all visits. Visits in one millisecond of the virtual clock: the later one is newer,
+      // as in Chrome, whose visit times have fractions of a millisecond (history/search-no-wait).
       return entries
-        .map(item)
-        .filter((i) => i.lastVisitTime! >= start && i.lastVisitTime! <= end)
-        .filter((i) => !text || i.url.toLowerCase().includes(text) || i.title.toLowerCase().includes(text))
-        .sort((x, y) => y.lastVisitTime! - x.lastVisitTime! || Number(y.id) - Number(x.id))
+        .map((e) => ({ item: item(e), newest: e.visits.filter((v) => v.visitTime >= start && v.visitTime < end).at(-1) }))
+        .filter((x): x is { item: ReturnType<typeof item>; newest: Visit } => x.newest !== undefined)
+        .filter(({ item: i }) => !text || i.url.toLowerCase().includes(text) || i.title.toLowerCase().includes(text))
+        .sort((x, y) => y.newest.visitTime - x.newest.visitTime || y.newest.visitId - x.newest.visitId)
+        .map((x) => x.item)
         .slice(0, q.maxResults ?? 100);
     }),
     getVisits: b.api('history', 'getVisits', (d: { url: string }) => {

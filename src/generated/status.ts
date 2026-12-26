@@ -159,6 +159,7 @@ export const behaviors = {
       "alarms/fire",
       "alarms/name-in-info",
       "alarms/validation",
+      "runtime/non-finite-numbers",
       "worker/restart-state"
     ]
   },
@@ -178,6 +179,7 @@ export const behaviors = {
       "alarms/create-get-clear",
       "alarms/fire",
       "runtime/disable-enable",
+      "runtime/non-finite-numbers",
       "runtime/reload",
       "runtime/startup",
       "runtime/update-available",
@@ -929,7 +931,8 @@ export const behaviors = {
       "cookies/get-all-filters",
       "cookies/partitioned",
       "cookies/same-site",
-      "cookies/store-id"
+      "cookies/store-id",
+      "runtime/non-finite-numbers"
     ]
   },
   "cookies.getAllCookieStores": {
@@ -971,7 +974,8 @@ export const behaviors = {
       "cookies/partitioned",
       "cookies/public-suffix",
       "cookies/same-site",
-      "cookies/store-id"
+      "cookies/store-id",
+      "runtime/non-finite-numbers"
     ]
   },
   "declarativeNetRequest.getAvailableStaticRuleCount": {
@@ -1251,7 +1255,8 @@ export const behaviors = {
   "history.deleteRange": {
     "status": "verified",
     "cases": [
-      "history/basics"
+      "history/basics",
+      "runtime/non-finite-numbers"
     ]
   },
   "history.deleteUrl": {
@@ -1281,7 +1286,8 @@ export const behaviors = {
   "history.search": {
     "status": "verified",
     "cases": [
-      "history/basics"
+      "history/basics",
+      "history/search-end-time"
     ]
   },
   "i18n.detectLanguage": {
@@ -2930,6 +2936,7 @@ export const behaviors = {
   "tabs.captureVisibleTab": {
     "status": "verified",
     "cases": [
+      "runtime/non-finite-numbers",
       "tabs/capture-language",
       "tabs/capture-rect"
     ]
@@ -3049,6 +3056,7 @@ export const behaviors = {
   "tabs.getZoom": {
     "status": "verified",
     "cases": [
+      "runtime/non-finite-numbers",
       "tabs/discard-history-zoom",
       "tabs/zoom-modes"
     ]
@@ -3467,6 +3475,7 @@ export const behaviors = {
   "tabs.setZoom": {
     "status": "verified",
     "cases": [
+      "runtime/non-finite-numbers",
       "tabs/discard-history-zoom",
       "tabs/zoom-modes"
     ]

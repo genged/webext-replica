@@ -690,6 +690,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   `--disable-renderer-backgrounding`, `--disable-backgrounding-occluded-windows`,
   `--disable-component-extensions-with-background-pages` and `--disable-default-apps`. The
   recordings show Chrome with those switches set.
+- **`history.search` with `endTime: Date.now()` right after a visit isn't recorded: Chrome
+  finds the visit in some runs only.** `endTime` is exclusive, and visit times have fractions of
+  a millisecond while `Date.now()` is rounded down, so a visit in the current millisecond is
+  later than "now" (missed in 39 of 60 tries in an experiment while writing
+  `history/search-no-wait`). The replica's clock stands still between calls, so there a visit is
+  always in the current millisecond, and a search up to `replica.clock.now()` never finds it.
+  Searching up to `now + 1` finds it in both (recorded), and so does leaving `endTime` out.
 - **Options that can't be recorded here**, so they stay in `untested-options.json` and need an
   opt-in: `identity.getAuthToken` and `launchWebAuthFlow` succeed only for a signed-in profile
   with an `oauth2` manifest key or a reachable sign-in page, which the recorder doesn't have
@@ -900,9 +907,9 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `alarms.clear` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation |  |
 | `alarms.clearAll` | verified | alarms/create-get-clear, alarms/name-in-info, alarms/validation, worker/restart-state |  |
-| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, worker/restart-state |  |
+| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, runtime/non-finite-numbers, worker/restart-state |  |
 | `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, worker/restart-state |  |
-| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
+| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/disable-enable, runtime/non-finite-numbers, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
 ### bookmarks
@@ -1052,12 +1059,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `cookies.get` | verified | cookies/basics, cookies/partitioned, cookies/same-site, cookies/store-id |  |
-| `cookies.getAll` | verified | cookies/basics, cookies/get-all-filters, cookies/partitioned, cookies/same-site, cookies/store-id |  |
+| `cookies.getAll` | verified | cookies/basics, cookies/get-all-filters, cookies/partitioned, cookies/same-site, cookies/store-id, runtime/non-finite-numbers |  |
 | `cookies.getAllCookieStores` | verified | cookies/basics, cookies/store-id |  |
 | `cookies.getPartitionKey` | verified | cookies/partition-key, cookies/public-suffix | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
 | `cookies.onChanged` | verified | browsingData/basics, cookies/basics, cookies/partitioned, cookies/same-site, cookies/store-id |  |
 | `cookies.remove` | verified | cookies/basics, cookies/partitioned, cookies/store-id |  |
-| `cookies.set` | verified | cookies/basics, cookies/partitioned, cookies/public-suffix, cookies/same-site, cookies/store-id |  |
+| `cookies.set` | verified | cookies/basics, cookies/partitioned, cookies/public-suffix, cookies/same-site, cookies/store-id, runtime/non-finite-numbers |  |
 
 ### declarativeNetRequest
 
@@ -1125,12 +1132,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `history.addUrl` | verified | history/basics |  |
 | `history.deleteAll` | verified | history/basics |  |
-| `history.deleteRange` | verified | history/basics |  |
+| `history.deleteRange` | verified | history/basics, runtime/non-finite-numbers |  |
 | `history.deleteUrl` | verified | history/basics |  |
 | `history.getVisits` | verified | history/basics |  |
 | `history.onVisited` | verified | history/basics |  |
 | `history.onVisitRemoved` | verified | history/basics |  |
-| `history.search` | verified | history/basics |  |
+| `history.search` | verified | history/basics, history/search-end-time |  |
 
 ### i18n
 
@@ -1496,7 +1503,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `tabs.captureVisibleTab` | verified | tabs/capture-language, tabs/capture-rect |  |
+| `tabs.captureVisibleTab` | verified | runtime/non-finite-numbers, tabs/capture-language, tabs/capture-rect |  |
 | `tabs.connect` | verified | content/document-id, ports/content-script, ports/no-receiver |  |
 | `tabs.create` | verified | declarativeNetRequest/feedback, declarativeNetRequest/rules, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/create, tabs/create-events, tabs/create-opener, tabs/create-split-with, tabs/default-urls, tabs/on-updated-load, tabs/pin-events, tabs/query-state, tabs/split, tabs/validation, webNavigation/events, webRequest/auth, webRequest/events |  |
 | `tabs.createSplit` | verified | tabs/split |  |
@@ -1505,7 +1512,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.duplicate` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/duplicate |  |
 | `tabs.get` | verified | declarativeNetRequest/rules, tabs/default-urls, tabs/discard-history-zoom, tabs/get-errors, tabs/go-back-forward, tabs/no-tabs-permission, tabs/on-updated-load, tabs/update-opener, tabs/update-url, tabs/validation, webNavigation/events, webNavigation/page-script, webRequest/auth |  |
 | `tabs.getCurrent` | verified | runtime/manifest |  |
-| `tabs.getZoom` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
+| `tabs.getZoom` | verified | runtime/non-finite-numbers, tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.getZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.goBack` | verified | tabs/discard-history-zoom, tabs/go-back-forward |  |
 | `tabs.goForward` | verified | tabs/discard-history-zoom, tabs/go-back-forward |  |
@@ -1526,7 +1533,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.reload` | verified | tabs/on-updated-load, tabs/reload-bypass, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-opener, tabs/validation |  |
 | `tabs.sendMessage` | verified | content/document-id, content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/register-injects, scripting/registered, scripting/update-options |  |
-| `tabs.setZoom` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
+| `tabs.setZoom` | verified | runtime/non-finite-numbers, tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.ungroup` | verified | tabGroups/basics, tabGroups/colors |  |
 | `tabs.unsplit` | verified | tabs/split |  |
