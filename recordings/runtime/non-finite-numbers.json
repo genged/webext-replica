@@ -1,0 +1,231 @@
+{
+  "case": "runtime/non-finite-numbers",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "note": "next call",
+      "value": "delayInMinutes: NaN"
+    },
+    {
+      "args": [
+        "x",
+        {
+          "delayInMinutes": null
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): Error at parameter 'alarmInfo': Error at property 'delayInMinutes': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "zoomFactor: NaN"
+    },
+    {
+      "args": [
+        "$tab1",
+        null
+      ],
+      "call": "tabs.setZoom",
+      "error": "Error in invocation of tabs.setZoom(optional integer tabId, number zoomFactor, optional function callback): Error at parameter 'zoomFactor': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "expirationDate: NaN"
+    },
+    {
+      "args": [
+        {
+          "expirationDate": null,
+          "name": "n",
+          "url": "http://finite.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Error in invocation of cookies.set(object details, optional function callback): Error at parameter 'details': Error at property 'expirationDate': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "endTime: NaN"
+    },
+    {
+      "args": [
+        {
+          "endTime": null,
+          "startTime": 0
+        }
+      ],
+      "call": "history.deleteRange",
+      "error": "Error in invocation of history.deleteRange(object range, optional function callback): Error at parameter 'range': Error at property 'endTime': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "delayInMinutes: Infinity"
+    },
+    {
+      "args": [
+        "x",
+        {
+          "delayInMinutes": null
+        }
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): Error at parameter 'alarmInfo': Error at property 'delayInMinutes': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "zoomFactor: Infinity"
+    },
+    {
+      "args": [
+        "$tab1",
+        null
+      ],
+      "call": "tabs.setZoom",
+      "error": "Error in invocation of tabs.setZoom(optional integer tabId, number zoomFactor, optional function callback): Error at parameter 'zoomFactor': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "expirationDate: Infinity"
+    },
+    {
+      "args": [
+        {
+          "expirationDate": null,
+          "name": "n",
+          "url": "http://finite.test/",
+          "value": "v"
+        }
+      ],
+      "call": "cookies.set",
+      "error": "Error in invocation of cookies.set(object details, optional function callback): Error at parameter 'details': Error at property 'expirationDate': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "endTime: Infinity"
+    },
+    {
+      "args": [
+        {
+          "endTime": null,
+          "startTime": 0
+        }
+      ],
+      "call": "history.deleteRange",
+      "error": "Error in invocation of history.deleteRange(object range, optional function callback): Error at parameter 'range': Error at property 'endTime': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "scale: NaN"
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "rect": {
+            "height": 10,
+            "width": 10,
+            "x": 0,
+            "y": 0
+          },
+          "scale": null
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'scale': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "scale: Infinity"
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "rect": {
+            "height": 10,
+            "width": 10,
+            "x": 0,
+            "y": 0
+          },
+          "scale": null
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'scale': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "scale: -Infinity"
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "rect": {
+            "height": 10,
+            "width": 10,
+            "x": 0,
+            "y": 0
+          },
+          "scale": null
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'scale': Value must not be NaN or Infinity.",
+      "sync": true
+    },
+    {
+      "note": "next call",
+      "value": "scale: -1"
+    },
+    {
+      "args": [
+        "$win1",
+        {
+          "rect": {
+            "height": 10,
+            "width": 10,
+            "x": 0,
+            "y": 0
+          },
+          "scale": -1
+        }
+      ],
+      "call": "tabs.captureVisibleTab",
+      "error": "Error in invocation of tabs.captureVisibleTab(optional integer windowId, optional extensionTypes.ImageDetails options, optional function callback): Error at parameter 'options': Error at property 'scale': Value must be at least 0.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "alarms.getAll",
+      "result": []
+    },
+    {
+      "args": [
+        "$tab1"
+      ],
+      "call": "tabs.getZoom",
+      "result": 1
+    },
+    {
+      "args": [
+        {
+          "url": "http://finite.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "result": []
+    }
+  ]
+}

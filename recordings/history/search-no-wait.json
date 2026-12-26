@@ -1,0 +1,28 @@
+{
+  "case": "history/search-no-wait",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "note": "A, B, A back to back",
+      "value": [
+        {
+          "url": "http://a.test/",
+          "visitCount": 2
+        },
+        {
+          "url": "http://b.test/",
+          "visitCount": 1
+        }
+      ]
+    },
+    {
+      "note": "A, then at once endTime: now + 1 ms",
+      "value": [
+        {
+          "url": "http://a.test/",
+          "visitCount": 1
+        }
+      ]
+    }
+  ]
+}
