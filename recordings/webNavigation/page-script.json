@@ -1,6 +1,6 @@
 {
   "case": "webNavigation/page-script",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "args": [

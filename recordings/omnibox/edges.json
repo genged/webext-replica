@@ -1,6 +1,6 @@
 {
   "case": "omnibox/edges",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "note": "ctrl+l",
