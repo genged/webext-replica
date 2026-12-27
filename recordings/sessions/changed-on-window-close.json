@@ -1,0 +1,168 @@
+{
+  "case": "sessions/changed-on-window-close",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        "page.html"
+      ],
+      "call": "runtime.getURL",
+      "result": "chrome-extension://$ext1/page.html"
+    },
+    {
+      "args": [
+        "$win1"
+      ],
+      "call": "windows.remove",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        },
+        {
+          "args": [
+            "$tab1",
+            {
+              "isWindowClosing": true,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$tab2",
+            {
+              "isWindowClosing": true,
+              "windowId": "$win1"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$win1"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$win2"
+      ],
+      "call": "windows.remove",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        },
+        {
+          "args": [
+            "$tab3",
+            {
+              "isWindowClosing": true,
+              "windowId": "$win2"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$win2"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$win3"
+      ],
+      "call": "windows.remove",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        },
+        {
+          "args": [
+            "$tab4",
+            {
+              "isWindowClosing": true,
+              "windowId": "$win3"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$win3"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$win4"
+      ],
+      "call": "windows.remove",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        },
+        {
+          "args": [
+            "$tab5",
+            {
+              "isWindowClosing": true,
+              "windowId": "$win4"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$win4"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$win5"
+      ],
+      "call": "windows.remove",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        },
+        {
+          "args": [
+            "$tab6",
+            {
+              "isWindowClosing": true,
+              "windowId": "$win5"
+            }
+          ],
+          "event": "tabs.onRemoved"
+        },
+        {
+          "args": [
+            "$win5"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    }
+  ]
+}

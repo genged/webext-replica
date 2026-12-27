@@ -246,7 +246,7 @@ export class Browser {
   readonly documentHooks: Array<(t: TabState) => void> = [];
   /** Called when a tab is closed on its own, not with its window (sessions). */
   readonly closeHooks: Array<(t: TabState, windowId: number, index: number) => void> = [];
-  /** Called when windows.remove closes a window, with its tabs, before windows.onRemoved (sessions). */
+  /** Called when windows.remove closes a window, with its tabs, before they are removed (sessions). */
   readonly windowCloseHooks: Array<(tabs: TabState[]) => void> = [];
   /** The open offscreen document, if any. */
   offscreen?: { url: string; documentId: string; reasons: string[] };

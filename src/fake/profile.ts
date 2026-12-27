@@ -590,8 +590,9 @@ export function createSessionsApi(b: Browser, strip: TabStrip) {
     closed.unshift({ sessionId: String(nextSession++), lastModified: Math.floor(b.now / 1000), windowId, index, url: t.url, title: t.title, pinned: t.pinned });
     changed();
   });
-  // sessions/get-devices: closing a window with a web page fires onChanged once, before
-  // windows.onRemoved; a window with only the New Tab page fires none. (The closed window
+  // sessions/changed-on-window-close: closing a window with a web, extension or data: page
+  // fires onChanged once, before tabs.onRemoved and windows.onRemoved. sessions/get-devices:
+  // a window with only the New Tab page fires none. (The closed window
   // itself isn't listed by getRecentlyClosed here: not recorded.)
   b.windowCloseHooks.push((tabs) => {
     if (tabs.some(saved)) changed();

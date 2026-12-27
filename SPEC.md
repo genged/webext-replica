@@ -1369,7 +1369,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.getManifest` | verified | runtime/manifest |  |
 | `runtime.getPackageDirectoryEntry` | verified | runtime/page-only |  |
 | `runtime.getPlatformInfo` | verified | runtime/manifest |  |
-| `runtime.getURL` | verified | notifications/image-urls, runtime/manifest, tabs/validation |  |
+| `runtime.getURL` | verified | notifications/image-urls, runtime/manifest, sessions/changed-on-window-close, tabs/validation |  |
 | `runtime.getVersion` | verified | runtime/misc |  |
 | `runtime.markListenerRegistrationComplete` | unsupported | — | New in Chrome 159 (`runtime/namespaces`): present, not modeled. |
 | `runtime.onBrowserUpdateAvailable` | unsupported | — | Deprecated; fires when a Chrome update is pending. |
@@ -1423,7 +1423,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `sessions.getDevices` | verified | sessions/get-devices, sessions/recently-closed |  |
 | `sessions.getRecentlyClosed` | verified | sessions/recently-closed |  |
-| `sessions.onChanged` | verified | sessions/get-devices, sessions/recently-closed |  |
+| `sessions.onChanged` | verified | sessions/changed-on-window-close, sessions/get-devices, sessions/recently-closed |  |
 | `sessions.restore` | verified | sessions/recently-closed |  |
 
 ### sidePanel
@@ -1525,7 +1525,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.onDetached` | verified | generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/move-window, tabs/group-window, tabs/move-to-window, windows/create-tab-id |  |
 | `tabs.onHighlighted` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/move-window, tabs/create, tabs/create-events, tabs/create-split-with, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/remove-active, tabs/update-active, tabs/update-selected, windows/create-tab-id |  |
 | `tabs.onMoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabs/group-window, tabs/move-multiple, tabs/move-reindexes, tabs/pin-events, tabs/update-pinned |  |
-| `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
+| `tabs.onRemoved` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/changed-on-window-close, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, windows/create-remove |  |
 | `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
 | `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabGroups/move-window, tabs/create-events, tabs/create-split-with, tabs/discard-history-zoom, tabs/group-window, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/reload-bypass, tabs/update-opener, windows/create-tab-id |  |
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
@@ -1612,8 +1612,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `windows.onBoundsChanged` | verified | windows/bounds |  |
 | `windows.onCreated` | verified | tabs/create-events, windows/create-incognito, windows/create-opener, windows/create-remove, windows/create-tab-id |  |
 | `windows.onFocusChanged` | verified | windows/create-incognito, windows/focus |  |
-| `windows.onRemoved` | verified | sessions/get-devices, tabs/remove-last-closes-window, windows/create-remove, windows/create-tab-id |  |
-| `windows.remove` | verified | sessions/get-devices, windows/create-remove |  |
+| `windows.onRemoved` | verified | sessions/changed-on-window-close, sessions/get-devices, tabs/remove-last-closes-window, windows/create-remove, windows/create-tab-id |  |
+| `windows.remove` | verified | sessions/changed-on-window-close, sessions/get-devices, windows/create-remove |  |
 | `windows.update` | verified | windows/bounds, windows/create-incognito, windows/create-state, windows/focus, windows/focus-state, windows/window-types |  |
 
 <!-- END BEHAVIORS -->

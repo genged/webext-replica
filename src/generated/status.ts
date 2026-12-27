@@ -2258,6 +2258,7 @@ export const behaviors = {
     "cases": [
       "notifications/image-urls",
       "runtime/manifest",
+      "sessions/changed-on-window-close",
       "tabs/validation"
     ]
   },
@@ -2543,6 +2544,7 @@ export const behaviors = {
   "sessions.onChanged": {
     "status": "verified",
     "cases": [
+      "sessions/changed-on-window-close",
       "sessions/get-devices",
       "sessions/recently-closed"
     ]
@@ -3332,6 +3334,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "sessions/changed-on-window-close",
       "tabs/remove-active",
       "tabs/remove-last-closes-window",
       "tabs/remove-multiple",
@@ -3837,6 +3840,7 @@ export const behaviors = {
   "windows.onRemoved": {
     "status": "verified",
     "cases": [
+      "sessions/changed-on-window-close",
       "sessions/get-devices",
       "tabs/remove-last-closes-window",
       "windows/create-remove",
@@ -3846,6 +3850,7 @@ export const behaviors = {
   "windows.remove": {
     "status": "verified",
     "cases": [
+      "sessions/changed-on-window-close",
       "sessions/get-devices",
       "windows/create-remove"
     ]
