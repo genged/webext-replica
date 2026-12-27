@@ -1,6 +1,6 @@
 {
   "case": "history/search-no-wait",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "note": "A, B, A back to back",

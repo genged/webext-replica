@@ -1,6 +1,6 @@
 {
   "case": "history/search-end-time",
-  "chrome": "159.0.8154.107",
+  "chrome": "159.0.8154.112",
   "trace": [
     {
       "note": "endTime: 1 ms before \"twice 1\"",
