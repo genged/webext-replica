@@ -181,10 +181,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "application.androidCertificates",
     "application.application"
   ],
-  "sessions.getDevices": [
-    "filter",
-    "filter.maxResults"
-  ],
   "sidePanel.close": [
     "options.tabId"
   ],

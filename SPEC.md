@@ -1421,9 +1421,9 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `sessions.getDevices` | verified | sessions/recently-closed |  |
+| `sessions.getDevices` | verified | sessions/get-devices, sessions/recently-closed |  |
 | `sessions.getRecentlyClosed` | verified | sessions/recently-closed |  |
-| `sessions.onChanged` | verified | sessions/recently-closed |  |
+| `sessions.onChanged` | verified | sessions/get-devices, sessions/recently-closed |  |
 | `sessions.restore` | verified | sessions/recently-closed |  |
 
 ### sidePanel
@@ -1612,8 +1612,8 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `windows.onBoundsChanged` | verified | windows/bounds |  |
 | `windows.onCreated` | verified | tabs/create-events, windows/create-incognito, windows/create-opener, windows/create-remove, windows/create-tab-id |  |
 | `windows.onFocusChanged` | verified | windows/create-incognito, windows/focus |  |
-| `windows.onRemoved` | verified | tabs/remove-last-closes-window, windows/create-remove, windows/create-tab-id |  |
-| `windows.remove` | verified | windows/create-remove |  |
+| `windows.onRemoved` | verified | sessions/get-devices, tabs/remove-last-closes-window, windows/create-remove, windows/create-tab-id |  |
+| `windows.remove` | verified | sessions/get-devices, windows/create-remove |  |
 | `windows.update` | verified | windows/bounds, windows/create-incognito, windows/create-state, windows/focus, windows/focus-state, windows/window-types |  |
 
 <!-- END BEHAVIORS -->

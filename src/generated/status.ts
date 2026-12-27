@@ -2530,6 +2530,7 @@ export const behaviors = {
   "sessions.getDevices": {
     "status": "verified",
     "cases": [
+      "sessions/get-devices",
       "sessions/recently-closed"
     ]
   },
@@ -2542,6 +2543,7 @@ export const behaviors = {
   "sessions.onChanged": {
     "status": "verified",
     "cases": [
+      "sessions/get-devices",
       "sessions/recently-closed"
     ]
   },
@@ -3835,6 +3837,7 @@ export const behaviors = {
   "windows.onRemoved": {
     "status": "verified",
     "cases": [
+      "sessions/get-devices",
       "tabs/remove-last-closes-window",
       "windows/create-remove",
       "windows/create-tab-id"
@@ -3843,6 +3846,7 @@ export const behaviors = {
   "windows.remove": {
     "status": "verified",
     "cases": [
+      "sessions/get-devices",
       "windows/create-remove"
     ]
   },

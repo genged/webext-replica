@@ -584,10 +584,17 @@ export function createSessionsApi(b: Browser, strip: TabStrip) {
   const closed: ClosedTab[] = [];
   let nextSession = 1;
   const changed = () => b.event('sessions.onChanged').dispatch();
+  const saved = (t: TabState) => !!t.url && !/^(chrome|about):/.test(t.url);
   b.closeHooks.push((t, windowId, index) => {
-    if (!t.url || /^(chrome|about):/.test(t.url)) return;
+    if (!saved(t)) return;
     closed.unshift({ sessionId: String(nextSession++), lastModified: Math.floor(b.now / 1000), windowId, index, url: t.url, title: t.title, pinned: t.pinned });
     changed();
+  });
+  // sessions/get-devices: closing a window with a web page fires onChanged once, before
+  // windows.onRemoved; a window with only the New Tab page fires none. (The closed window
+  // itself isn't listed by getRecentlyClosed here: not recorded.)
+  b.windowCloseHooks.push((tabs) => {
+    if (tabs.some(saved)) changed();
   });
   // sessions/recently-closed: a closed tab is reported with windowId and groupId 0.
   const closedTab = (c: ClosedTab) => ({
@@ -626,11 +633,10 @@ export function createSessionsApi(b: Browser, strip: TabStrip) {
       changed();
       return { lastModified: Math.floor(b.now / 1000), tab: strip.toTab(t) };
     }),
-    // sessions/recently-closed: there are no synced devices; the call refreshes them (onChanged).
-    getDevices: b.api('sessions', 'getDevices', () => {
-      changed();
-      return [];
-    }),
+    // sessions/get-devices: there are no synced devices, whatever the filter, and the call fires
+    // no onChanged (the one sessions/recently-closed shows after it comes from its quiet
+    // windows.remove).
+    getDevices: b.api('sessions', 'getDevices', () => []),
     onChanged: b.event('sessions.onChanged'),
   };
 }

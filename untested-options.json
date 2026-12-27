@@ -179,10 +179,6 @@
     "application.androidCertificates",
     "application.application"
   ],
-  "sessions.getDevices": [
-    "filter",
-    "filter.maxResults"
-  ],
   "sidePanel.close": [
     "options.tabId"
   ],

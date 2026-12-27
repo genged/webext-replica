@@ -1,0 +1,124 @@
+{
+  "case": "sessions/get-devices",
+  "chrome": "159.0.8154.107",
+  "trace": [
+    {
+      "args": [
+        {}
+      ],
+      "call": "sessions.getDevices",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "maxResults": 0
+        }
+      ],
+      "call": "sessions.getDevices",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "maxResults": 1
+        }
+      ],
+      "call": "sessions.getDevices",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "maxResults": 25
+        }
+      ],
+      "call": "sessions.getDevices",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "maxResults": 26
+        }
+      ],
+      "call": "sessions.getDevices",
+      "error": "Error in invocation of sessions.getDevices(optional sessions.Filter filter, optional function callback): Error at parameter 'filter': Error at property 'maxResults': Value must be at most 25.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "maxResults": -1
+        }
+      ],
+      "call": "sessions.getDevices",
+      "error": "Error in invocation of sessions.getDevices(optional sessions.Filter filter, optional function callback): Error at parameter 'filter': Error at property 'maxResults': Value must be at least 0.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "maxResults": 1.5
+        }
+      ],
+      "call": "sessions.getDevices",
+      "error": "Error in invocation of sessions.getDevices(optional sessions.Filter filter, optional function callback): Error at parameter 'filter': Error at property 'maxResults': Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "maxResults": "1"
+        }
+      ],
+      "call": "sessions.getDevices",
+      "error": "Error in invocation of sessions.getDevices(optional sessions.Filter filter, optional function callback): Error at parameter 'filter': Error at property 'maxResults': Invalid type: expected integer, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "nope": 1
+        }
+      ],
+      "call": "sessions.getDevices",
+      "error": "Error in invocation of sessions.getDevices(optional sessions.Filter filter, optional function callback): Error at parameter 'filter': Unexpected property: 'nope'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$win1"
+      ],
+      "call": "windows.remove",
+      "events": [
+        {
+          "args": [],
+          "event": "sessions.onChanged"
+        },
+        {
+          "args": [
+            "$win1"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "$win2"
+      ],
+      "call": "windows.remove",
+      "events": [
+        {
+          "args": [
+            "$win2"
+          ],
+          "event": "windows.onRemoved"
+        }
+      ],
+      "result": null
+    }
+  ]
+}
