@@ -461,8 +461,11 @@ export class TabStrip {
 
   closeWindow(w: WindowState, removeTabs: boolean) {
     if (removeTabs) {
+      const tabs = w.tabs.map((id) => this.b.tabs.get(id)!);
+      // sessions/changed-on-window-close: sessions.onChanged fires before the tabs' onRemoved.
+      for (const hook of this.b.windowCloseHooks) hook(tabs);
       // windows/create-remove: tabs are removed last to first, then the window.
-      for (const id of [...w.tabs].reverse()) this.removeTab(this.b.tabs.get(id)!, true);
+      for (const t of [...tabs].reverse()) this.removeTab(t, true);
     }
     this.b.windows.delete(w.id);
     if (this.b.lastFocusedWindowId === w.id) {
