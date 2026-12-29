@@ -1,0 +1,276 @@
+{
+  "case": "runtime/array-as-object",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        []
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "permissions.contains",
+      "error": "Error in invocation of permissions.contains(permissions.Permissions permissions, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "windows.getAll",
+      "error": "Error in invocation of windows.getAll(optional windows.QueryOptions queryOptions, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "name",
+        []
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "bookmarks.search",
+      "error": "Error in invocation of bookmarks.search([string|object] query, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        []
+      ],
+      "call": "storage.local.set",
+      "error": "Error in invocation of storage.set(object items, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "storage.local.get",
+      "result": {}
+    },
+    {
+      "args": [
+        {
+          "partitionKey": [],
+          "url": "http://array.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Error in invocation of cookies.getAll(object details, optional function callback): Error at parameter 'details': Error at property 'partitionKey': Invalid type: expected cookies.CookiePartitionKey, found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": [],
+          "type": "main_frame",
+          "url": "http://array.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Error in invocation of declarativeNetRequest.testMatchOutcome(declarativeNetRequest.TestMatchRequestDetails request, optional function callback): Error at parameter 'request': Error at property 'responseHeaders': Invalid type: expected object, found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ids": []
+        }
+      ],
+      "call": "scripting.getRegisteredContentScripts",
+      "result": []
+    },
+    {
+      "args": [
+        [
+          []
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Error in invocation of scripting.registerContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Invalid type: expected scripting.RegisteredContentScript, found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": [],
+              "condition": {},
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.updateSessionRules(declarativeNetRequest.UpdateRuleOptions options, optional function callback): Error at parameter 'options': Error at property 'addRules': Error at index 0: Error at property 'action': Invalid type: expected declarativeNetRequest.RuleAction, found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "call": "tabs.query",
+      "error": "Error in invocation of tabs.query(object queryInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "call": "permissions.contains",
+      "error": "Error in invocation of permissions.contains(permissions.Permissions permissions, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "call": "windows.getAll",
+      "error": "Error in invocation of windows.getAll(optional windows.QueryOptions queryOptions, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "name",
+        [
+          1
+        ]
+      ],
+      "call": "alarms.create",
+      "error": "Error in invocation of alarms.create(optional string name, alarms.AlarmCreateInfo alarmInfo, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "call": "bookmarks.search",
+      "error": "Error in invocation of bookmarks.search([string|object] query, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "call": "storage.local.set",
+      "error": "Error in invocation of storage.set(object items, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "storage.local.get",
+      "result": {}
+    },
+    {
+      "args": [
+        {
+          "partitionKey": [
+            1
+          ],
+          "url": "http://array.test/"
+        }
+      ],
+      "call": "cookies.getAll",
+      "error": "Error in invocation of cookies.getAll(object details, optional function callback): Error at parameter 'details': Error at property 'partitionKey': Invalid type: expected cookies.CookiePartitionKey, found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "responseHeaders": [
+            1
+          ],
+          "type": "main_frame",
+          "url": "http://array.test/"
+        }
+      ],
+      "call": "declarativeNetRequest.testMatchOutcome",
+      "error": "Error in invocation of declarativeNetRequest.testMatchOutcome(declarativeNetRequest.TestMatchRequestDetails request, optional function callback): Error at parameter 'request': Error at property 'responseHeaders': Invalid type: expected object, found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ids": [
+            1
+          ]
+        }
+      ],
+      "call": "scripting.getRegisteredContentScripts",
+      "error": "Error in invocation of scripting.getRegisteredContentScripts(optional scripting.ContentScriptFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ids': Error at index 0: Invalid type: expected string, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "call": "scripting.registerContentScripts",
+      "error": "Error in invocation of scripting.registerContentScripts(array scripts, optional function callback): Error at parameter 'scripts': Error at index 0: Invalid type: expected scripting.RegisteredContentScript, found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": [
+                1
+              ],
+              "condition": {},
+              "id": 1
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.updateSessionRules(declarativeNetRequest.UpdateRuleOptions options, optional function callback): Error at parameter 'options': Error at property 'addRules': Error at index 0: Error at property 'action': Invalid type: expected declarativeNetRequest.RuleAction, found array.",
+      "sync": true
+    },
+    {
+      "args": [],
+      "call": "alarms.getAll",
+      "result": []
+    }
+  ]
+}

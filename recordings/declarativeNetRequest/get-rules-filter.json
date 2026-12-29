@@ -1,0 +1,1019 @@
+{
+  "case": "declarativeNetRequest/get-rules-filter",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        {
+          "ruleIds": [
+            1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "rule5"
+              },
+              "id": 5
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "rule1"
+              },
+              "id": 1
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "rule3"
+              },
+              "id": 3
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "dynamic5"
+              },
+              "id": 5
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "dynamic2"
+              },
+              "id": 2
+            }
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateDynamicRules",
+      "result": null
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule3"
+          },
+          "id": 3
+        }
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule3"
+          },
+          "id": 3
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": []
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            3,
+            2,
+            1,
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule3"
+          },
+          "id": 3
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            5,
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            99
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            99,
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            0,
+            -1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": []
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule3"
+          },
+          "id": 3
+        }
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule3"
+          },
+          "id": 3
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": null
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule3"
+          },
+          "id": 3
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": null
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule3"
+          },
+          "id": 3
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": 5
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.getSessionRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Invalid type: expected array, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            "5"
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.getSessionRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Error at index 0: Invalid type: expected integer, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            1.5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.getSessionRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Error at index 0: Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            5,
+            null
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.getSessionRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Error at index 1: Invalid type: expected integer, found null.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            2147483648
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.getSessionRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Error at index 0: Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "nope": 1
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.getSessionRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Unexpected property: 'nope'.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "error": "Error in invocation of declarativeNetRequest.getSessionRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic2"
+          },
+          "id": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic2"
+          },
+          "id": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": []
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            3,
+            2,
+            1,
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic2"
+          },
+          "id": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            5,
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            99
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": []
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            99,
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            0,
+            -1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": []
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic2"
+          },
+          "id": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        null
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic2"
+          },
+          "id": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": null
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic2"
+          },
+          "id": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": null
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic5"
+          },
+          "id": 5
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "dynamic2"
+          },
+          "id": 2
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": 5
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "error": "Error in invocation of declarativeNetRequest.getDynamicRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Invalid type: expected array, found integer.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            "5"
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "error": "Error in invocation of declarativeNetRequest.getDynamicRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Error at index 0: Invalid type: expected integer, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            1.5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "error": "Error in invocation of declarativeNetRequest.getDynamicRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Error at index 0: Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            5,
+            null
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "error": "Error in invocation of declarativeNetRequest.getDynamicRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Error at index 1: Invalid type: expected integer, found null.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            2147483648
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "error": "Error in invocation of declarativeNetRequest.getDynamicRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Error at property 'ruleIds': Error at index 0: Invalid type: expected integer, found number.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "nope": 1
+        }
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "error": "Error in invocation of declarativeNetRequest.getDynamicRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): Error at parameter 'filter': Unexpected property: 'nope'.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "call": "declarativeNetRequest.getDynamicRules",
+      "error": "Error in invocation of declarativeNetRequest.getDynamicRules(optional declarativeNetRequest.GetRulesFilter filter, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "addRules": [
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "rule4"
+              },
+              "id": 4
+            },
+            {
+              "action": {
+                "type": "block"
+              },
+              "condition": {
+                "urlFilter": "replaced5"
+              },
+              "id": 5
+            }
+          ],
+          "removeRuleIds": [
+            5
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule3"
+          },
+          "id": 3
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule4"
+          },
+          "id": 4
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "replaced5"
+          },
+          "id": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            5,
+            4,
+            1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": [
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule1"
+          },
+          "id": 1
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "rule4"
+          },
+          "id": 4
+        },
+        {
+          "action": {
+            "type": "block"
+          },
+          "condition": {
+            "urlFilter": "replaced5"
+          },
+          "id": 5
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "removeRuleIds": [
+            1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.updateSessionRules",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "ruleIds": [
+            1
+          ]
+        }
+      ],
+      "call": "declarativeNetRequest.getSessionRules",
+      "result": []
+    }
+  ]
+}

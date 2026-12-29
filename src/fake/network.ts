@@ -89,6 +89,8 @@ export function createDnrApi(b: Browser, s: RuleState) {
     s[which] = next;
     return undefined;
   };
+  // declarativeNetRequest/get-rules-filter: rules come in the order they were added, whatever the
+  // order of ruleIds; an empty list finds nothing, and IDs no rule has are ignored.
   const get = (which: 'dynamic' | 'session') => (f: { ruleIds?: number[] } = {}) =>
     structuredClone(s[which].filter((r) => !f?.ruleIds || f.ruleIds.includes(r.id)));
   return {

@@ -596,6 +596,9 @@ and offers that.
   (`declarativeNetRequest/limits`).
 - Most empty lists are refused, but empty `excluded*` lists are accepted, except
   `excludedResponseHeaders` (`declarativeNetRequest/validation`).
+- `getSessionRules` and `getDynamicRules` return rules in the order they were added, whatever
+  the order of `ruleIds`. A replaced rule moves to the end. `ruleIds: []` finds nothing, and
+  IDs no rule has are ignored (`declarativeNetRequest/get-rules-filter`).
 - A `regexSubstitution` replaces only the text that matched, and one that gives an invalid
   URL doesn't redirect. A redirect back to where the request has been ends it with
   `net::ERR_ABORTED` (`declarativeNetRequest/redirects`).
@@ -608,6 +611,8 @@ and offers that.
 **Argument validation** uses Chromium's own schemas (vendored in `schemas/`, compiled into
 `src/generated/schemas.ts`). Messages match Chrome's bindings, including enum lists sorted
 alphabetically and `null` treated as absent for optional properties (`tabs/validation`).
+An array is never accepted as an object: as a whole argument it gives "No matching signature",
+inside one "expected …, found array" (`runtime/array-as-object`).
 
 ## Manifest V3 only
 
@@ -907,9 +912,9 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `alarms.clear` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation |  |
 | `alarms.clearAll` | verified | alarms/create-get-clear, alarms/name-in-info, alarms/validation, worker/restart-state |  |
-| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, runtime/non-finite-numbers, worker/restart-state |  |
+| `alarms.create` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, runtime/array-as-object, runtime/non-finite-numbers, worker/restart-state |  |
 | `alarms.get` | verified | alarms/create-get-clear, alarms/fire, alarms/name-in-info, alarms/validation, worker/restart-state |  |
-| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/disable-enable, runtime/non-finite-numbers, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
+| `alarms.getAll` | verified | alarms/create-get-clear, alarms/fire, runtime/array-as-object, runtime/disable-enable, runtime/non-finite-numbers, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `alarms.onAlarm` | verified | alarms/fire |  |
 
 ### bookmarks
@@ -934,7 +939,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `bookmarks.onRemoved` | verified | bookmarks/tree |  |
 | `bookmarks.remove` | verified | bookmarks/tree |  |
 | `bookmarks.removeTree` | verified | bookmarks/tree |  |
-| `bookmarks.search` | verified | bookmarks/search-query, bookmarks/tree |  |
+| `bookmarks.search` | verified | bookmarks/search-query, bookmarks/tree, runtime/array-as-object |  |
 | `bookmarks.update` | verified | bookmarks/tree |  |
 
 ### browsingData
@@ -1059,7 +1064,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `cookies.get` | verified | cookies/basics, cookies/partitioned, cookies/same-site, cookies/store-id |  |
-| `cookies.getAll` | verified | cookies/basics, cookies/get-all-filters, cookies/partitioned, cookies/same-site, cookies/store-id, runtime/non-finite-numbers |  |
+| `cookies.getAll` | verified | cookies/basics, cookies/get-all-filters, cookies/partitioned, cookies/same-site, cookies/store-id, runtime/array-as-object, runtime/non-finite-numbers |  |
 | `cookies.getAllCookieStores` | verified | cookies/basics, cookies/store-id |  |
 | `cookies.getPartitionKey` | verified | cookies/partition-key, cookies/public-suffix | Needs a frame with a partitioned (CHIPS) context; the fake has no frames. |
 | `cookies.onChanged` | verified | browsingData/basics, cookies/basics, cookies/partitioned, cookies/same-site, cookies/store-id |  |
@@ -1074,17 +1079,17 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `declarativeNetRequest.getAvailableStaticRuleCount` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
 | `declarativeNetRequest.getDisabledRuleIds` | verified | declarativeNetRequest/static |  |
-| `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/rules |  |
+| `declarativeNetRequest.getDynamicRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/get-rules-filter, declarativeNetRequest/rules |  |
 | `declarativeNetRequest.getEnabledRulesets` | verified | declarativeNetRequest/rules, declarativeNetRequest/static |  |
 | `declarativeNetRequest.getMatchedRules` | verified | declarativeNetRequest/feedback |  |
-| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation, runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
+| `declarativeNetRequest.getSessionRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/get-rules-filter, declarativeNetRequest/priority, declarativeNetRequest/rules, declarativeNetRequest/validation, runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `declarativeNetRequest.isRegexSupported` | verified | declarativeNetRequest/regex, declarativeNetRequest/rules |  |
 | `declarativeNetRequest.onRuleMatchedDebug` | verified | declarativeNetRequest/feedback |  |
 | `declarativeNetRequest.setExtensionActionOptions` | verified | declarativeNetRequest/feedback |  |
-| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions, declarativeNetRequest/conditions-dynamic, declarativeNetRequest/priority, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/static, declarativeNetRequest/types-methods |  |
-| `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions-dynamic, declarativeNetRequest/priority, declarativeNetRequest/redirects-dynamic, declarativeNetRequest/rules, declarativeNetRequest/types-methods, declarativeNetRequest/validation |  |
+| `declarativeNetRequest.testMatchOutcome` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions, declarativeNetRequest/conditions-dynamic, declarativeNetRequest/priority, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/static, declarativeNetRequest/types-methods, runtime/array-as-object |  |
+| `declarativeNetRequest.updateDynamicRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions-dynamic, declarativeNetRequest/get-rules-filter, declarativeNetRequest/priority, declarativeNetRequest/redirects-dynamic, declarativeNetRequest/rules, declarativeNetRequest/types-methods, declarativeNetRequest/validation |  |
 | `declarativeNetRequest.updateEnabledRulesets` | verified | declarativeNetRequest/static |  |
-| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions, declarativeNetRequest/feedback, declarativeNetRequest/priority, declarativeNetRequest/redirects, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/types-methods, declarativeNetRequest/validation |  |
+| `declarativeNetRequest.updateSessionRules` | verified | declarativeNetRequest/actions, declarativeNetRequest/conditions, declarativeNetRequest/feedback, declarativeNetRequest/get-rules-filter, declarativeNetRequest/priority, declarativeNetRequest/redirects, declarativeNetRequest/regex, declarativeNetRequest/rules, declarativeNetRequest/types-methods, declarativeNetRequest/validation, runtime/array-as-object |  |
 | `declarativeNetRequest.updateStaticRules` | verified | declarativeNetRequest/static |  |
 
 ### downloads
@@ -1247,7 +1252,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `permissions.addHostAccessRequest` | verified | permissions/host-access, permissions/host-access-minimal, permissions/host-access-requests |  |
-| `permissions.contains` | verified | permissions/basics, permissions/request-gesture, permissions/user-grant |  |
+| `permissions.contains` | verified | permissions/basics, permissions/request-gesture, permissions/user-grant, runtime/array-as-object |  |
 | `permissions.getAll` | verified | permissions/basics, permissions/request-gesture, permissions/user-grant |  |
 | `permissions.onAdded` | verified | permissions/request-gesture, permissions/user-grant |  |
 | `permissions.onRemoved` | verified | permissions/request-gesture, permissions/user-grant |  |
@@ -1408,9 +1413,9 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `scripting.executeScript` | verified | scripting/execute, scripting/files, scripting/inject-immediately, scripting/targets |  |
-| `scripting.getRegisteredContentScripts` | verified | scripting/register-options, scripting/registered, scripting/update-options, scripting/update-validates |  |
+| `scripting.getRegisteredContentScripts` | verified | runtime/array-as-object, scripting/register-options, scripting/registered, scripting/update-options, scripting/update-validates |  |
 | `scripting.insertCSS` | verified | scripting/execute, scripting/targets |  |
-| `scripting.registerContentScripts` | verified | scripting/register-injects, scripting/register-options, scripting/registered, scripting/update-options |  |
+| `scripting.registerContentScripts` | verified | runtime/array-as-object, scripting/register-injects, scripting/register-options, scripting/registered, scripting/update-options |  |
 | `scripting.removeCSS` | verified | scripting/execute, scripting/targets |  |
 | `scripting.unregisterContentScripts` | verified | scripting/register-injects, scripting/registered |  |
 | `scripting.updateContentScripts` | verified | scripting/registered, scripting/update-options, scripting/update-validates |  |
@@ -1449,12 +1454,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `storage.local.clear` | verified | storage/areas, storage/on-changed, storage/remove-clear |  |
-| `storage.local.get` | verified | runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop, storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
+| `storage.local.get` | verified | runtime/array-as-object, runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop, storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
 | `storage.local.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/edge-values |  |
 | `storage.local.getKeys` | verified | storage/areas, storage/get-keys |  |
 | `storage.local.onChanged` | verified | storage/areas, storage/edge-values, storage/on-changed |  |
 | `storage.local.remove` | verified | storage/areas, storage/on-changed, storage/remove-clear, tabs/validation |  |
-| `storage.local.set` | verified | storage/areas, storage/bytes-in-use, storage/edge-values, storage/get-keys, storage/on-changed, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/restart-state |  |
+| `storage.local.set` | verified | runtime/array-as-object, storage/areas, storage/bytes-in-use, storage/edge-values, storage/get-keys, storage/on-changed, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/restart-state |  |
 | `storage.local.setAccessLevel` | verified | storage/areas, storage/edge-values |  |
 | `storage.managed.clear` | verified | storage/areas |  |
 | `storage.managed.get` | verified | storage/areas, storage/edge-values, storage/managed-policy |  |
@@ -1529,7 +1534,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.onReplaced` | verified | tabs/discard-history-zoom |  |
 | `tabs.onUpdated` | verified | declarativeNetRequest/rules, tabGroups/basics, tabGroups/move-window, tabs/create-events, tabs/create-split-with, tabs/discard-history-zoom, tabs/group-window, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/reload-bypass, tabs/update-opener, windows/create-tab-id |  |
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
-| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabGroups/basics, tabGroups/move-window, tabs/create, tabs/create-opener, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/query-state, tabs/query-window-type, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-opener, tabs/update-pinned, tabs/update-selected, tabs/validation, windows/create-incognito, windows/create-tab-id, windows/focus |  |
+| `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, runtime/array-as-object, sessions/recently-closed, tabGroups/basics, tabGroups/move-window, tabs/create, tabs/create-opener, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/query-state, tabs/query-window-type, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-opener, tabs/update-pinned, tabs/update-selected, tabs/validation, windows/create-incognito, windows/create-tab-id, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, tabs/reload-bypass, webNavigation/events |  |
 | `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-opener, tabs/validation |  |
 | `tabs.sendMessage` | verified | content/document-id, content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/register-injects, scripting/registered, scripting/update-options |  |
@@ -1606,7 +1611,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | --- | --- | --- | --- |
 | `windows.create` | verified | tabs/create-events, tabs/default-urls, tabs/validation, windows/create-incognito, windows/create-opener, windows/create-remove, windows/create-state, windows/create-tab-id, windows/focus, windows/window-types |  |
 | `windows.get` | verified | tabs/default-urls, tabs/remove-last-closes-window, tabs/validation, windows/create-opener, windows/create-remove, windows/create-state, windows/create-tab-id, windows/window-types |  |
-| `windows.getAll` | verified | tabs/validation, windows/create-incognito, windows/create-state, windows/focus-state, windows/window-types |  |
+| `windows.getAll` | verified | runtime/array-as-object, tabs/validation, windows/create-incognito, windows/create-state, windows/focus-state, windows/window-types |  |
 | `windows.getCurrent` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.getLastFocused` | verified | windows/create-incognito, windows/focus, windows/window-types |  |
 | `windows.onBoundsChanged` | verified | windows/bounds |  |
