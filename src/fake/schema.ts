@@ -108,7 +108,8 @@ function shallow(outer: string, spec: Spec, v: unknown): boolean {
     case 'array':
       return Array.isArray(v);
     // declarativeNetRequest/get-rules-filter, runtime/array-as-object: an array is not an object
-    // here, in any API, not even where any property is allowed (storage.set).
+    // here, in any API, not even where any property is allowed (storage.set), nor where the
+    // object is one of several types (storage.get, setIcon: runtime/array-as-object-choices).
     case 'object':
       return typeof v === 'object' && v !== null && !Array.isArray(v);
     case 'function':

@@ -113,7 +113,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "action/icon-path",
-      "action/icon-popup"
+      "action/icon-popup",
+      "runtime/array-as-object-choices"
     ]
   },
   "action.setPopup": {
@@ -2474,6 +2475,7 @@ export const behaviors = {
   "runtime.sendNativeMessage": {
     "status": "verified",
     "cases": [
+      "runtime/array-as-object-choices",
       "runtime/misc"
     ]
   },
@@ -2639,6 +2641,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "runtime/array-as-object",
+      "runtime/array-as-object-choices",
       "runtime/disable-enable",
       "runtime/reload",
       "runtime/startup",
@@ -2692,6 +2695,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "runtime/array-as-object",
+      "runtime/array-as-object-choices",
       "storage/areas",
       "storage/bytes-in-use",
       "storage/edge-values",

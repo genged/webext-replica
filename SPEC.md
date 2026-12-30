@@ -612,7 +612,9 @@ and offers that.
 `src/generated/schemas.ts`). Messages match Chrome's bindings, including enum lists sorted
 alphabetically and `null` treated as absent for optional properties (`tabs/validation`).
 An array is never accepted as an object: as a whole argument it gives "No matching signature",
-inside one "expected …, found array" (`runtime/array-as-object`).
+inside one "expected …, found array" (`runtime/array-as-object`). Where a list is one of several
+types, its items must fit: `storage.local.get(['a', undefined])` throws "Value did not match any
+choice" (`runtime/array-as-object-choices`).
 
 ## Manifest V3 only
 
@@ -900,7 +902,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `action.setBadgeBackgroundColor` | verified | action/badge-title-popup, action/disable-tab, action/icon-path |  |
 | `action.setBadgeText` | verified | action/badge-title-popup, action/disable-tab |  |
 | `action.setBadgeTextColor` | verified | action/badge-title-popup, action/disable-tab |  |
-| `action.setIcon` | verified | action/icon-path, action/icon-popup |  |
+| `action.setIcon` | verified | action/icon-path, action/icon-popup, runtime/array-as-object-choices |  |
 | `action.setPopup` | verified | action/badge-title-popup, action/disable-tab, action/icon-popup, action/open-popup-window, runtime/get-contexts-filters, runtime/get-views |  |
 | `action.setTitle` | verified | action/badge-title-popup, action/disable-tab |  |
 
@@ -1403,7 +1405,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.restart` | verified | runtime/misc |  |
 | `runtime.restartAfterDelay` | verified | runtime/misc |  |
 | `runtime.sendMessage` | verified | offscreen/document, ports/page-to-worker, runtime/messaging, runtime/send-message-no-receiver, worker/open-port, worker/pending-response |  |
-| `runtime.sendNativeMessage` | verified | runtime/misc |  |
+| `runtime.sendNativeMessage` | verified | runtime/array-as-object-choices, runtime/misc |  |
 | `runtime.setUninstallURL` | verified | runtime/misc |  |
 
 ### scripting
@@ -1454,12 +1456,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
 | `storage.local.clear` | verified | storage/areas, storage/on-changed, storage/remove-clear |  |
-| `storage.local.get` | verified | runtime/array-as-object, runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop, storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
+| `storage.local.get` | verified | runtime/array-as-object, runtime/array-as-object-choices, runtime/disable-enable, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop, storage/areas, storage/edge-values, storage/get-keys, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/pending-response, worker/restart-state |  |
 | `storage.local.getBytesInUse` | verified | storage/areas, storage/bytes-in-use, storage/edge-values |  |
 | `storage.local.getKeys` | verified | storage/areas, storage/get-keys |  |
 | `storage.local.onChanged` | verified | storage/areas, storage/edge-values, storage/on-changed |  |
 | `storage.local.remove` | verified | storage/areas, storage/on-changed, storage/remove-clear, tabs/validation |  |
-| `storage.local.set` | verified | runtime/array-as-object, storage/areas, storage/bytes-in-use, storage/edge-values, storage/get-keys, storage/on-changed, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/restart-state |  |
+| `storage.local.set` | verified | runtime/array-as-object, runtime/array-as-object-choices, storage/areas, storage/bytes-in-use, storage/edge-values, storage/get-keys, storage/on-changed, storage/remove-clear, storage/serialization, storage/set-get, tabs/validation, worker/restart-state |  |
 | `storage.local.setAccessLevel` | verified | storage/areas, storage/edge-values |  |
 | `storage.managed.clear` | verified | storage/areas |  |
 | `storage.managed.get` | verified | storage/areas, storage/edge-values, storage/managed-policy |  |
