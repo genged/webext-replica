@@ -48,10 +48,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
   "declarativeNetRequest.getMatchedRules": [
     "filter.minTimeStamp"
   ],
-  "declarativeNetRequest.getSessionRules": [
-    "filter",
-    "filter.ruleIds"
-  ],
   "declarativeNetRequest.updateDynamicRules": [
     "options.addRules[].action.redirect.transform.scheme",
     "options.addRules[].action.requestHeaders[].operation=append",

@@ -113,7 +113,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "action/icon-path",
-      "action/icon-popup"
+      "action/icon-popup",
+      "runtime/array-as-object-choices"
     ]
   },
   "action.setPopup": {
@@ -159,6 +160,7 @@ export const behaviors = {
       "alarms/fire",
       "alarms/name-in-info",
       "alarms/validation",
+      "runtime/array-as-object",
       "runtime/non-finite-numbers",
       "worker/restart-state"
     ]
@@ -178,6 +180,7 @@ export const behaviors = {
     "cases": [
       "alarms/create-get-clear",
       "alarms/fire",
+      "runtime/array-as-object",
       "runtime/disable-enable",
       "runtime/non-finite-numbers",
       "runtime/reload",
@@ -289,7 +292,8 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "bookmarks/search-query",
-      "bookmarks/tree"
+      "bookmarks/tree",
+      "runtime/array-as-object"
     ]
   },
   "bookmarks.update": {
@@ -932,6 +936,7 @@ export const behaviors = {
       "cookies/partitioned",
       "cookies/same-site",
       "cookies/store-id",
+      "runtime/array-as-object",
       "runtime/non-finite-numbers"
     ]
   },
@@ -995,6 +1000,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "declarativeNetRequest/actions",
+      "declarativeNetRequest/get-rules-filter",
       "declarativeNetRequest/rules"
     ]
   },
@@ -1015,6 +1021,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "declarativeNetRequest/actions",
+      "declarativeNetRequest/get-rules-filter",
       "declarativeNetRequest/priority",
       "declarativeNetRequest/rules",
       "declarativeNetRequest/validation",
@@ -1055,7 +1062,8 @@ export const behaviors = {
       "declarativeNetRequest/regex",
       "declarativeNetRequest/rules",
       "declarativeNetRequest/static",
-      "declarativeNetRequest/types-methods"
+      "declarativeNetRequest/types-methods",
+      "runtime/array-as-object"
     ]
   },
   "declarativeNetRequest.updateDynamicRules": {
@@ -1063,6 +1071,7 @@ export const behaviors = {
     "cases": [
       "declarativeNetRequest/actions",
       "declarativeNetRequest/conditions-dynamic",
+      "declarativeNetRequest/get-rules-filter",
       "declarativeNetRequest/priority",
       "declarativeNetRequest/redirects-dynamic",
       "declarativeNetRequest/rules",
@@ -1082,12 +1091,14 @@ export const behaviors = {
       "declarativeNetRequest/actions",
       "declarativeNetRequest/conditions",
       "declarativeNetRequest/feedback",
+      "declarativeNetRequest/get-rules-filter",
       "declarativeNetRequest/priority",
       "declarativeNetRequest/redirects",
       "declarativeNetRequest/regex",
       "declarativeNetRequest/rules",
       "declarativeNetRequest/types-methods",
-      "declarativeNetRequest/validation"
+      "declarativeNetRequest/validation",
+      "runtime/array-as-object"
     ]
   },
   "declarativeNetRequest.updateStaticRules": {
@@ -1638,7 +1649,8 @@ export const behaviors = {
     "cases": [
       "permissions/basics",
       "permissions/request-gesture",
-      "permissions/user-grant"
+      "permissions/user-grant",
+      "runtime/array-as-object"
     ]
   },
   "permissions.getAll": {
@@ -2463,6 +2475,7 @@ export const behaviors = {
   "runtime.sendNativeMessage": {
     "status": "verified",
     "cases": [
+      "runtime/array-as-object-choices",
       "runtime/misc"
     ]
   },
@@ -2484,6 +2497,7 @@ export const behaviors = {
   "scripting.getRegisteredContentScripts": {
     "status": "verified",
     "cases": [
+      "runtime/array-as-object",
       "scripting/register-options",
       "scripting/registered",
       "scripting/update-options",
@@ -2500,6 +2514,7 @@ export const behaviors = {
   "scripting.registerContentScripts": {
     "status": "verified",
     "cases": [
+      "runtime/array-as-object",
       "scripting/register-injects",
       "scripting/register-options",
       "scripting/registered",
@@ -2625,6 +2640,8 @@ export const behaviors = {
   "storage.local.get": {
     "status": "verified",
     "cases": [
+      "runtime/array-as-object",
+      "runtime/array-as-object-choices",
       "runtime/disable-enable",
       "runtime/reload",
       "runtime/startup",
@@ -2677,6 +2694,8 @@ export const behaviors = {
   "storage.local.set": {
     "status": "verified",
     "cases": [
+      "runtime/array-as-object",
+      "runtime/array-as-object-choices",
       "storage/areas",
       "storage/bytes-in-use",
       "storage/edge-values",
@@ -3394,6 +3413,7 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "runtime/array-as-object",
       "sessions/recently-closed",
       "tabGroups/basics",
       "tabGroups/move-window",
@@ -3791,6 +3811,7 @@ export const behaviors = {
   "windows.getAll": {
     "status": "verified",
     "cases": [
+      "runtime/array-as-object",
       "tabs/validation",
       "windows/create-incognito",
       "windows/create-state",

@@ -107,8 +107,11 @@ function shallow(outer: string, spec: Spec, v: unknown): boolean {
       return typeof v === 'boolean';
     case 'array':
       return Array.isArray(v);
+    // declarativeNetRequest/get-rules-filter, runtime/array-as-object: an array is not an object
+    // here, in any API, not even where any property is allowed (storage.set), nor where the
+    // object is one of several types (storage.get, setIcon: runtime/array-as-object-choices).
     case 'object':
-      return typeof v === 'object' && v !== null;
+      return typeof v === 'object' && v !== null && !Array.isArray(v);
     case 'function':
       return typeof v === 'function';
     case 'binary':
@@ -191,7 +194,6 @@ function parse(outer: string, spec: Spec, v: unknown): unknown {
     }
     case 'object': {
       if (typeof v !== 'object' || v === null || Array.isArray(v)) {
-        if (Array.isArray(v) && !s.properties && s.additionalProperties) return v;
         // notifications/bitmaps: a property declared as a named type reports that name
         // ("expected notifications.NotificationBitmap, found string").
         if (spec.$ref) throw new ParseError(`Invalid type: expected ${typeName(outer, spec)}, found ${foundType(v)}.`);

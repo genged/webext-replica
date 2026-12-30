@@ -46,10 +46,6 @@
   "declarativeNetRequest.getMatchedRules": [
     "filter.minTimeStamp"
   ],
-  "declarativeNetRequest.getSessionRules": [
-    "filter",
-    "filter.ruleIds"
-  ],
   "declarativeNetRequest.updateDynamicRules": [
     "options.addRules[].action.redirect.transform.scheme",
     "options.addRules[].action.requestHeaders[].operation=append",

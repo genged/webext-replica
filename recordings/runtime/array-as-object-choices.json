@@ -1,0 +1,122 @@
+{
+  "case": "runtime/array-as-object-choices",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        {
+          "a": 1
+        }
+      ],
+      "call": "storage.local.set",
+      "result": null
+    },
+    {
+      "args": [
+        [
+          "a",
+          null
+        ]
+      ],
+      "call": "storage.local.get",
+      "error": "Error in invocation of storage.get(optional [string|array|object] keys, optional function callback): Error at parameter 'keys': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          "a",
+          null
+        ]
+      ],
+      "call": "storage.local.get",
+      "error": "Error in invocation of storage.get(optional [string|array|object] keys, optional function callback): Error at parameter 'keys': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          "a",
+          1
+        ]
+      ],
+      "call": "storage.local.get",
+      "error": "Error in invocation of storage.get(optional [string|array|object] keys, optional function callback): Error at parameter 'keys': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          1
+        ]
+      ],
+      "call": "storage.local.get",
+      "error": "Error in invocation of storage.get(optional [string|array|object] keys, optional function callback): Error at parameter 'keys': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        [
+          [
+            "a"
+          ]
+        ]
+      ],
+      "call": "storage.local.get",
+      "error": "Error in invocation of storage.get(optional [string|array|object] keys, optional function callback): Error at parameter 'keys': Value did not match any choice.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "path": [
+            "icon.png"
+          ]
+        }
+      ],
+      "call": "action.setIcon",
+      "error": "Error in invocation of action.setIcon(object details, optional function callback): Error at parameter 'details': Error at property 'path': Invalid type: expected [string|object], found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "path": []
+        }
+      ],
+      "call": "action.setIcon",
+      "error": "Error in invocation of action.setIcon(object details, optional function callback): Error at parameter 'details': Error at property 'path': Invalid type: expected [string|object], found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "imageData": []
+        }
+      ],
+      "call": "action.setIcon",
+      "error": "Error in invocation of action.setIcon(object details, optional function callback): Error at parameter 'details': Error at property 'imageData': Invalid type: expected [extensionTypes.ImageDataType|object], found array.",
+      "sync": true
+    },
+    {
+      "args": [
+        "com.example.none",
+        [
+          1
+        ]
+      ],
+      "call": "runtime.sendNativeMessage",
+      "error": "Error in invocation of runtime.sendNativeMessage([string|runtime.NativeMessageTarget] application, object message, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "com.example.none",
+        []
+      ],
+      "call": "runtime.sendNativeMessage",
+      "error": "Error in invocation of runtime.sendNativeMessage([string|runtime.NativeMessageTarget] application, object message, optional function callback): No matching signature.",
+      "sync": true
+    }
+  ]
+}
