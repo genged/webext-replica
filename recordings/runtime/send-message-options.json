@@ -1,0 +1,676 @@
+{
+  "case": "runtime/send-message-options",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "empty options"
+        },
+        {}
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "empty options",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "false"
+        },
+        {
+          "includeTlsChannelId": false
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "false",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "true"
+        },
+        {
+          "includeTlsChannelId": true
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "true",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "op": "echo",
+          "value": "own id, empty options"
+        },
+        {}
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "own id, empty options",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "op": "echo",
+          "value": "own id, true"
+        },
+        {
+          "includeTlsChannelId": true
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "own id, true",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        null,
+        {
+          "op": "echo",
+          "value": "undefined id"
+        },
+        {
+          "includeTlsChannelId": true
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "undefined id",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        null,
+        {
+          "op": "echo",
+          "value": "null id"
+        },
+        {
+          "includeTlsChannelId": false
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "null id",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        null,
+        {
+          "op": "echo",
+          "value": "null id, no options"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "null id, no options",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        null,
+        {
+          "op": "echo",
+          "value": "undefined id, no options"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "undefined id, no options",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "null options"
+        },
+        null
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "null options",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "undefined options"
+        },
+        null
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "undefined options",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "op": "echo",
+          "value": "own id, null options"
+        },
+        null
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "own id, null options",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "text",
+        {}
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'text'",
+      "sync": true
+    },
+    {
+      "args": [
+        "text",
+        {
+          "includeTlsChannelId": true
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'text'",
+      "sync": true
+    },
+    {
+      "args": [
+        "text",
+        {
+          "op": "echo",
+          "value": "after a string"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'text'",
+      "sync": true
+    },
+    {
+      "args": [
+        "text",
+        null
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'text'",
+      "sync": true
+    },
+    {
+      "args": [
+        "$ext1",
+        {}
+      ],
+      "call": "runtime.sendMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "$ext1",
+        "text"
+      ],
+      "call": "runtime.sendMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "$ext1"
+      ],
+      "call": "runtime.sendMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "$ext2",
+        {
+          "op": "echo",
+          "value": "nobody"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "$ext2",
+        {
+          "op": "echo",
+          "value": "nobody"
+        },
+        {
+          "includeTlsChannelId": true
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "not-an-id",
+        {
+          "op": "echo",
+          "value": "invalid"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'not-an-id'",
+      "sync": true
+    },
+    {
+      "args": [
+        "not-an-id",
+        {
+          "op": "echo",
+          "value": "invalid"
+        },
+        {}
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'not-an-id'",
+      "sync": true
+    },
+    {
+      "args": [
+        "",
+        {
+          "op": "echo",
+          "value": "empty id"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "empty id",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "args": [
+        "",
+        {
+          "op": "echo",
+          "value": "empty id"
+        },
+        {}
+      ],
+      "call": "runtime.sendMessage",
+      "result": {
+        "echo": "empty id",
+        "sender": {
+          "documentId": "undefined",
+          "frameId": null,
+          "hasTab": false,
+          "id": "$self",
+          "url": "chrome-extension://$ext/sw.js"
+        }
+      }
+    },
+    {
+      "note": "own id in capitals",
+      "value": {
+        "error": "Could not establish connection. Receiving end does not exist."
+      }
+    },
+    {
+      "args": [
+        "PONMLKJIHGFEDCBAPONMLKJIHGFEDCBA",
+        {
+          "op": "echo",
+          "value": "nobody, in capitals"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Could not establish connection. Receiving end does not exist."
+    },
+    {
+      "args": [
+        "abcdefghijklmnopabcdefghijklmno",
+        {
+          "op": "echo",
+          "value": "31 letters"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'abcdefghijklmnopabcdefghijklmno'",
+      "sync": true
+    },
+    {
+      "args": [
+        "abcdefghijklmnopabcdefghijklmnopa",
+        {
+          "op": "echo",
+          "value": "33 letters"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'abcdefghijklmnopabcdefghijklmnopa'",
+      "sync": true
+    },
+    {
+      "args": [
+        "abcdefghijklmnopabcdefghijklmnoq",
+        {
+          "op": "echo",
+          "value": "a q"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'abcdefghijklmnopabcdefghijklmnoq'",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "callback"
+        },
+        {
+          "includeTlsChannelId": true
+        },
+        "$function"
+      ],
+      "call": "runtime.sendMessage",
+      "result": null
+    },
+    {
+      "note": "callback",
+      "value": {
+        "lastError": null,
+        "response": {
+          "echo": "callback",
+          "sender": {
+            "documentId": "undefined",
+            "frameId": null,
+            "hasTab": false,
+            "id": "$self",
+            "url": "chrome-extension://$ext/sw.js"
+          }
+        }
+      }
+    },
+    {
+      "args": [
+        "not-an-id",
+        {
+          "op": "echo",
+          "value": "callback, invalid"
+        },
+        "$function"
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Invalid extension id: 'not-an-id'",
+      "sync": true
+    },
+    {
+      "args": [
+        "$ext2",
+        {
+          "op": "echo",
+          "value": "callback, nobody"
+        },
+        {},
+        "$function"
+      ],
+      "call": "runtime.sendMessage",
+      "result": null
+    },
+    {
+      "note": "callback",
+      "value": {
+        "lastError": "Could not establish connection. Receiving end does not exist.",
+        "response": null
+      }
+    },
+    {
+      "args": [],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "string"
+        },
+        {
+          "includeTlsChannelId": "yes"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Error at parameter 'options': Error at property 'includeTlsChannelId': Invalid type: expected boolean, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "unknown"
+        },
+        {
+          "frameId": 0
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Error at parameter 'options': Unexpected property: 'frameId'.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "op": "echo",
+          "value": "two objects"
+        },
+        {
+          "op": "echo",
+          "value": "second"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Error at parameter 'options': Unexpected property: 'op'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "op": "echo",
+          "value": "string"
+        },
+        {
+          "includeTlsChannelId": "yes"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Error at parameter 'options': Error at property 'includeTlsChannelId': Invalid type: expected boolean, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "op": "echo",
+          "value": "unknown"
+        },
+        {
+          "frameId": 0
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Error at parameter 'options': Unexpected property: 'frameId'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "op": "echo",
+          "value": "number"
+        },
+        5
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "op": "echo",
+          "value": "array"
+        },
+        []
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        5,
+        {
+          "op": "echo",
+          "value": "number id"
+        },
+        {}
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): No matching signature.",
+      "sync": true
+    },
+    {
+      "args": [
+        5,
+        {
+          "op": "echo",
+          "value": "number id"
+        }
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): Error at parameter 'options': Unexpected property: 'op'.",
+      "sync": true
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "op": "echo",
+          "value": "four"
+        },
+        {},
+        {}
+      ],
+      "call": "runtime.sendMessage",
+      "error": "Error in invocation of runtime.sendMessage(optional string extensionId, any message, optional object options, optional function callback): No matching signature.",
+      "sync": true
+    }
+  ]
+}

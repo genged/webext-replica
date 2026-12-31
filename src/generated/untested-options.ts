@@ -161,17 +161,9 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "suggestion.descriptionStyles[].type=match",
     "suggestion.descriptionStyles[].type=url"
   ],
-  "runtime.connect": [
-    "connectInfo.includeTlsChannelId",
-    "extensionId"
-  ],
   "runtime.connectNative": [
     "application.androidCertificates",
     "application.application"
-  ],
-  "runtime.sendMessage": [
-    "options",
-    "options.includeTlsChannelId"
   ],
   "runtime.sendNativeMessage": [
     "application.androidCertificates",

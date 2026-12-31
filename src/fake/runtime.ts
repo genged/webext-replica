@@ -131,6 +131,10 @@ export function createRuntimeApi(b: Browser) {
   const contextIds = new Map<string, string>();
   const contextIdOf = (documentId: string) => contextIds.get(documentId) ?? contextIds.set(documentId, crypto.randomUUID()).get(documentId)!;
   const api = b.api.bind(b);
+  /** runtime/send-message-options, ports/connect-options: no ID, or an empty one, means this extension. */
+  const isSelf = (id: string | undefined) => !id || id === b.extensionId;
+  /** The same cases: any 32 letters a-p are an ID, capitals too, and anything else throws. */
+  const refuse = (id: string | undefined) => (isSelf(id) || /^[a-p]{32}$/i.test(id!) ? undefined : `Invalid extension id: '${id}'`);
   const runtime: Record<string, unknown> = {
     get id() {
       return b.extensionId;
@@ -150,11 +154,14 @@ export function createRuntimeApi(b: Browser) {
     }),
     getPackageDirectoryEntry: b.apiOr('runtime', 'getPackageDirectoryEntry', () => ({ isDirectory: true, isFile: false, name: 'crxfs', fullPath: '/crxfs' })),
     getPlatformInfo: api('runtime', 'getPlatformInfo', () => ({ os: 'linux', arch: 'x86-64', nacl_arch: 'x86-64' })),
+    // runtime/send-message-options: includeTlsChannelId changes nothing between the extension's
+    // own contexts, and an ID nobody has installed has no receiver.
     sendMessage: api('runtime', 'sendMessage', (extensionId: string | undefined, message: unknown) => {
       const from = b.currentContext();
-      if (extensionId !== undefined && extensionId !== b.extensionId) return deliver(b, 'runtime.onMessageExternal', from, message, senderFor(b, from));
-      return deliver(b, 'runtime.onMessage', from, message, senderFor(b, from));
-    }),
+      if (isSelf(extensionId)) return deliver(b, 'runtime.onMessage', from, message, senderFor(b, from));
+      if (b.management?.others.has(extensionId!)) throw b.unsupported('runtime.sendMessage (to another extension)');
+      throw new Error(NO_RECEIVER);
+    }, { refuse }),
     getVersion: api('runtime', 'getVersion', () => b.manifest.version),
     setUninstallURL: api('runtime', 'setUninstallURL', (url: string) => {
       // runtime/misc: empty clears it; anything but http(s) is rejected.
@@ -238,9 +245,11 @@ export function createRuntimeApi(b: Browser) {
     }),
     connect: api('runtime', 'connect', (extensionId: string | undefined, info?: { name?: string }) => {
       const from = b.currentContext();
-      if (extensionId !== undefined && extensionId !== b.extensionId) throw b.unsupported('runtime.connect (to another extension)');
-      return openPort(b, from, info?.name ?? '', (c) => c !== from && !isContentContext(c), senderFor(b, from));
-    }),
+      if (!isSelf(extensionId) && b.management?.others.has(extensionId!)) throw b.unsupported('runtime.connect (to another extension)');
+      // ports/connect-options: a port to an ID nobody has installed opens, then disconnects with NO_RECEIVER.
+      const to = isSelf(extensionId) ? (c: string) => c !== from && !isContentContext(c) : () => false;
+      return openPort(b, from, info?.name ?? '', to, senderFor(b, from));
+    }, { refuse }),
     onConnect: b.event('runtime.onConnect'),
     onMessage: b.event('runtime.onMessage'),
     onMessageExternal: b.event('runtime.onMessageExternal'),
