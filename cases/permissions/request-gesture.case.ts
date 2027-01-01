@@ -30,5 +30,8 @@ export default defineCase('permissions/request-gesture', async (chrome, t) => {
   await chrome.permissions.getAll();
 }, {
   extension: 'minimal',
+  // Once granted, alarms stays in Object.keys(chrome) after permissions.remove: without a new
+  // profile, runtime/namespaces-minimal sees it when it runs later in the same Chrome.
+  freshProfile: true,
   coversOptions: { 'permissions.request': ['permissions.permissions', 'permissions.origins'] },
 });
