@@ -250,8 +250,11 @@ export class Browser {
   readonly windowCloseHooks: Array<(tabs: TabState[]) => void> = [];
   /** The open offscreen document, if any. */
   offscreen?: { url: string; documentId: string; reasons: string[] };
-  /** Open side panels by window (sidePanel.open): the page each shows, and its document. */
-  readonly sidePanels = new Map<number, { path: string; documentId: string }>();
+  /**
+   * Side panels by window (sidePanel.open): the page each shows and its document; the window's
+   * own has no tabId. `replaced`: a tab's panel opened in place of the window's, which stays loaded.
+   */
+  readonly sidePanels = new Map<number, Array<{ path: string; documentId: string; tabId?: number; replaced?: boolean }>>();
   /** The popup action.openPopup() opened, with the window it belongs to. */
   popup?: { url: string; windowId: number; documentId: string };
   /** Message channels waiting for a response from these contexts. */

@@ -708,9 +708,16 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   opt-in: `identity.getAuthToken` and `launchWebAuthFlow` succeed only for a signed-in profile
   with an `oauth2` manifest key or a reachable sign-in page, which the recorder doesn't have
   (`identity/basics` records their errors); the `TESTING` offscreen reason needs a command-line
-  switch (`offscreen/reasons` records the refusal); `downloads.download` with `saveAs: true`
-  opens a file dialog; and a tab-specific side panel needs `sidePanel.setOptions` with that tab,
-  which `sidePanel/open-tab` doesn't do (`open({ tabId })` without one opens the window's panel).
+  switch (`offscreen/reasons` records the refusal); and `downloads.download` with `saveAs: true`
+  opens a file dialog.
+- **Side panels are recorded without switching tabs.** A tab's own panel (`sidePanel.setOptions`
+  with its `tabId` and a path) is recorded while its tab stays active (`sidePanel/close-tab`,
+  `sidePanel/close-tab-and-window`). Switching tabs moves panels in Chrome, and that isn't recorded:
+  in experiments while writing those cases, going from a tab showing its own panel to one without
+  opened the window's panel there (`onOpened`), and closing a tab's panel while another tab was
+  active changed nothing if it had been showing. The replica fires nothing on a switch, and throws
+  `UnverifiedError` for `open` of an inactive tab's own panel and for `close` of its open one. The
+  recorder's click opens a tab in the focused window, so the cases focus another window first.
 - **browsingData options Chrome always refuses** stay untested, since a recording counts an
   option only in a call that succeeds: `origins` and `excludeOrigins` of `removeDownloads`,
   `removeFormData` and `removeHistory` (`At least one data type doesn't support filtering by
@@ -1439,14 +1446,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `sidePanel.close` | verified | runtime/get-contexts-filters, sidePanel/close, sidePanel/open-close, sidePanel/open-tab | Not recorded yet. |
+| `sidePanel.close` | verified | runtime/get-contexts-filters, sidePanel/close, sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/open-close, sidePanel/open-tab | Not recorded yet. |
 | `sidePanel.getLayout` | verified | sidePanel/options |  |
 | `sidePanel.getOptions` | verified | sidePanel/options |  |
 | `sidePanel.getPanelBehavior` | verified | sidePanel/options |  |
-| `sidePanel.onClosed` | verified | sidePanel/open-close, sidePanel/open-tab | Fires when the user closes the panel; open() itself needs a user gesture. |
-| `sidePanel.onOpened` | verified | sidePanel/open-close, sidePanel/open-tab | Fires when the panel opens; open() needs a user gesture. |
+| `sidePanel.onClosed` | verified | sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/open-close, sidePanel/open-tab | Fires when the user closes the panel; open() itself needs a user gesture. |
+| `sidePanel.onOpened` | verified | sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/open-close, sidePanel/open-tab | Fires when the panel opens; open() needs a user gesture. |
 | `sidePanel.open` | verified | sidePanel/options |  |
-| `sidePanel.setOptions` | verified | sidePanel/options |  |
+| `sidePanel.setOptions` | verified | sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/options |  |
 | `sidePanel.setPanelBehavior` | verified | sidePanel/options |  |
 
 ### storage

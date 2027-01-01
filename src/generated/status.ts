@@ -2575,6 +2575,8 @@ export const behaviors = {
     "cases": [
       "runtime/get-contexts-filters",
       "sidePanel/close",
+      "sidePanel/close-tab",
+      "sidePanel/close-tab-and-window",
       "sidePanel/open-close",
       "sidePanel/open-tab"
     ]
@@ -2600,6 +2602,8 @@ export const behaviors = {
   "sidePanel.onClosed": {
     "status": "verified",
     "cases": [
+      "sidePanel/close-tab",
+      "sidePanel/close-tab-and-window",
       "sidePanel/open-close",
       "sidePanel/open-tab"
     ]
@@ -2607,6 +2611,8 @@ export const behaviors = {
   "sidePanel.onOpened": {
     "status": "verified",
     "cases": [
+      "sidePanel/close-tab",
+      "sidePanel/close-tab-and-window",
       "sidePanel/open-close",
       "sidePanel/open-tab"
     ]
@@ -2620,6 +2626,8 @@ export const behaviors = {
   "sidePanel.setOptions": {
     "status": "verified",
     "cases": [
+      "sidePanel/close-tab",
+      "sidePanel/close-tab-and-window",
       "sidePanel/options"
     ]
   },

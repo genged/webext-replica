@@ -1,0 +1,286 @@
+{
+  "case": "sidePanel/close-tab-and-window",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        {
+          "path": "/panel.html",
+          "windowId": "$win1"
+        }
+      ],
+      "event": "sidePanel.onOpened"
+    },
+    {
+      "note": "open for the window",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "path": "page.html",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open for the window of a tab with a panel",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "open panels",
+      "value": [
+        "/page.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": [
+        "/page.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": []
+    },
+    {
+      "note": "open for the second window",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "path": "page.html",
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab2",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": [
+        "/panel.html"
+      ]
+    },
+    {
+      "note": "open for its tab",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "open panels",
+      "value": [
+        "/page.html",
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": [
+        "/page.html",
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab2",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        },
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win3"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        },
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win3"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": []
+    },
+    {
+      "note": "open for the tab, then close its window",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "open panels",
+      "value": []
+    },
+    {
+      "note": "open for a third window, then close it",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "open panels",
+      "value": []
+    }
+  ]
+}
