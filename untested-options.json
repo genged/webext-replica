@@ -167,9 +167,6 @@
     "application.androidCertificates",
     "application.application"
   ],
-  "sidePanel.close": [
-    "options.tabId"
-  ],
   "tabs.create": [
     "createProperties.selected"
   ],

@@ -1,0 +1,420 @@
+{
+  "case": "sidePanel/close-tab",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        {
+          "enabled": true,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No active tab-specific side panel for tabId: $tab1"
+    },
+    {
+      "note": "open without a path",
+      "value": {
+        "error": "No active side panel for tabId: <tabId>"
+      }
+    },
+    {
+      "args": [
+        {
+          "path": "page.html",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "open panels",
+      "value": [
+        [
+          "/page.html",
+          -1,
+          -1
+        ]
+      ]
+    },
+    {
+      "note": "open it again",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": [
+        [
+          "/page.html",
+          -1,
+          -1
+        ]
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "windowId": "$win2"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "The specified tab does not belong to the specified window."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "windowId": "$win3"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "The specified tab does not belong to the specified window."
+    },
+    {
+      "note": "open with another window",
+      "value": {
+        "error": "The specified tab does not belong to the specified window."
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open with its window",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": []
+    },
+    {
+      "note": "open, then change the page",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "path": "options.html",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": [
+        [
+          "/options.html",
+          -1,
+          -1
+        ]
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/options.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/options.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open, then disable",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "args": [
+        {
+          "enabled": false,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/options.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open panels",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No active tab-specific side panel for tabId: $tab1"
+    },
+    {
+      "note": "open while disabled",
+      "value": {
+        "error": "No active side panel for tabId: <tabId>"
+      }
+    },
+    {
+      "args": [
+        {
+          "enabled": true,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/options.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        },
+        {
+          "args": [
+            {
+              "path": "/options.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open, then close the tab",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "open panels",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No tab with id: $tab1."
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1",
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No tab with id: $tab1."
+    },
+    {
+      "args": [
+        {
+          "tabId": -1
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "No tab with id: -1."
+    },
+    {
+      "args": [
+        {
+          "tabId": "x"
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "Error in invocation of sidePanel.close(sidePanel.CloseOptions options, optional function callback): Error at parameter 'options': Error at property 'tabId': Invalid type: expected integer, found string.",
+      "sync": true
+    },
+    {
+      "args": [
+        {
+          "tabId": null
+        }
+      ],
+      "call": "sidePanel.close",
+      "error": "At least one of `tabId` and `windowId` must be provided"
+    },
+    {
+      "args": [
+        {
+          "tabId": null,
+          "windowId": "$win1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    }
+  ]
+}
