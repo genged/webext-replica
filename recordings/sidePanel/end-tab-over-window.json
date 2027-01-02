@@ -1,0 +1,185 @@
+{
+  "case": "sidePanel/end-tab-over-window",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        {
+          "path": "/panel.html",
+          "windowId": "$win1"
+        }
+      ],
+      "event": "sidePanel.onOpened"
+    },
+    {
+      "note": "open for the window",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "panels after opening the window's",
+      "value": [
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "path": "page.html",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open for the tab",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "panels after opening the tab's",
+      "value": [
+        "/page.html",
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "enabled": false,
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "panels after disabling the tab's",
+      "value": []
+    },
+    {
+      "note": "open for the window",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "panels after opening the window's",
+      "value": [
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "path": "page.html",
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab2",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open for the tab",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "panels after opening the tab's",
+      "value": [
+        "/page.html",
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        "$tab2"
+      ],
+      "call": "tabs.remove",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab2",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "panels after removing the tab",
+      "value": []
+    }
+  ]
+}

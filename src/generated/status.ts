@@ -2574,11 +2574,16 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "runtime/get-contexts-filters",
+      "sidePanel/change-inactive-tab",
       "sidePanel/close",
       "sidePanel/close-tab",
       "sidePanel/close-tab-and-window",
       "sidePanel/open-close",
-      "sidePanel/open-tab"
+      "sidePanel/open-tab",
+      "sidePanel/switch-tabs",
+      "sidePanel/switch-tabs-close",
+      "sidePanel/switch-tabs-close-window",
+      "sidePanel/switch-tabs-disabled"
     ]
   },
   "sidePanel.getLayout": {
@@ -2602,19 +2607,33 @@ export const behaviors = {
   "sidePanel.onClosed": {
     "status": "verified",
     "cases": [
+      "sidePanel/change-inactive-tab",
       "sidePanel/close-tab",
       "sidePanel/close-tab-and-window",
+      "sidePanel/end-tab-over-window",
       "sidePanel/open-close",
-      "sidePanel/open-tab"
+      "sidePanel/open-tab",
+      "sidePanel/switch-tabs",
+      "sidePanel/switch-tabs-close",
+      "sidePanel/switch-tabs-close-window",
+      "sidePanel/switch-tabs-disabled",
+      "sidePanel/switch-tabs-end"
     ]
   },
   "sidePanel.onOpened": {
     "status": "verified",
     "cases": [
+      "sidePanel/change-inactive-tab",
       "sidePanel/close-tab",
       "sidePanel/close-tab-and-window",
+      "sidePanel/end-tab-over-window",
       "sidePanel/open-close",
-      "sidePanel/open-tab"
+      "sidePanel/open-tab",
+      "sidePanel/switch-tabs",
+      "sidePanel/switch-tabs-close",
+      "sidePanel/switch-tabs-close-window",
+      "sidePanel/switch-tabs-disabled",
+      "sidePanel/switch-tabs-end"
     ]
   },
   "sidePanel.open": {
@@ -2626,9 +2645,16 @@ export const behaviors = {
   "sidePanel.setOptions": {
     "status": "verified",
     "cases": [
+      "sidePanel/change-inactive-tab",
       "sidePanel/close-tab",
       "sidePanel/close-tab-and-window",
-      "sidePanel/options"
+      "sidePanel/end-tab-over-window",
+      "sidePanel/options",
+      "sidePanel/switch-tabs",
+      "sidePanel/switch-tabs-close",
+      "sidePanel/switch-tabs-close-window",
+      "sidePanel/switch-tabs-disabled",
+      "sidePanel/switch-tabs-end"
     ]
   },
   "sidePanel.setPanelBehavior": {
@@ -3483,6 +3509,9 @@ export const behaviors = {
       "generated/windows-seq-5",
       "generated/windows-seq-6",
       "sessions/recently-closed",
+      "sidePanel/change-inactive-tab",
+      "sidePanel/end-tab-over-window",
+      "sidePanel/switch-tabs-end",
       "tabs/get-errors",
       "tabs/remove-active",
       "tabs/remove-last-closes-window",
@@ -3555,6 +3584,12 @@ export const behaviors = {
       "generated/windows-seq-4",
       "generated/windows-seq-5",
       "generated/windows-seq-6",
+      "sidePanel/change-inactive-tab",
+      "sidePanel/switch-tabs",
+      "sidePanel/switch-tabs-close",
+      "sidePanel/switch-tabs-close-window",
+      "sidePanel/switch-tabs-disabled",
+      "sidePanel/switch-tabs-end",
       "tabGroups/basics",
       "tabGroups/move-window",
       "tabs/create-split-with",
@@ -3881,6 +3916,7 @@ export const behaviors = {
     "cases": [
       "sessions/changed-on-window-close",
       "sessions/get-devices",
+      "sidePanel/switch-tabs-end",
       "windows/create-remove"
     ]
   },

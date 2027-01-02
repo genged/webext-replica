@@ -248,13 +248,16 @@ export class Browser {
   readonly closeHooks: Array<(t: TabState, windowId: number, index: number) => void> = [];
   /** Called when windows.remove closes a window, with its tabs, before they are removed (sessions). */
   readonly windowCloseHooks: Array<(tabs: TabState[]) => void> = [];
+  /** Run when a window's active tab changes (tabs.onActivated). */
+  readonly activateHooks: Array<(tabId: number, windowId: number) => void> = [];
   /** The open offscreen document, if any. */
   offscreen?: { url: string; documentId: string; reasons: string[] };
   /**
    * Side panels by window (sidePanel.open): the page each shows and its document; the window's
    * own has no tabId. `replaced`: a tab's panel opened in place of the window's, which stays loaded.
+   * `closing`: sidePanel.close was called for it while another one was `shown`.
    */
-  readonly sidePanels = new Map<number, Array<{ path: string; documentId: string; tabId?: number; replaced?: boolean }>>();
+  readonly sidePanels = new Map<number, Array<{ path: string; documentId: string; tabId?: number; shown?: boolean; replaced?: boolean; closing?: boolean }>>();
   /** The popup action.openPopup() opened, with the window it belongs to. */
   popup?: { url: string; windowId: number; documentId: string };
   /** Message channels waiting for a response from these contexts. */
@@ -305,6 +308,10 @@ export class Browser {
 
   recordEvent(event: string, args: unknown[]) {
     this.eventLog.push({ event, args: args.filter((a) => typeof a !== 'function').map((a) => JSON.parse(JSON.stringify(a ?? null))) });
+    if (event === 'tabs.onActivated') {
+      const { tabId, windowId } = args[0] as { tabId: number; windowId: number };
+      for (const hook of this.activateHooks) hook(tabId, windowId);
+    }
   }
 
   listenerError(event: string, error: unknown) {

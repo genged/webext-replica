@@ -46,11 +46,7 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
   };
   const panelsOf = (windowId: number) => b.sidePanels.get(windowId) ?? [];
   const isActive = (tabId: number) => strip.window(strip.tab(tabId).windowId).activeTabId === tabId;
-  /** The panel a window shows: its active tab's own, or else the window's. */
-  const shownIn = (windowId: number) => {
-    const active = b.windows.get(windowId)?.activeTabId;
-    return panelsOf(windowId).find((p) => p.tabId !== undefined && p.tabId === active) ?? panelsOf(windowId).find((p) => p.tabId === undefined && !p.replaced);
-  };
+  const shownIn = (windowId: number) => panelsOf(windowId).find((p) => p.shown);
   /** sidePanel/close-tab: the tab is looked up first, then checked against the window, which may not exist. */
   const windowOfTab = (tabId: number, windowId?: number) => {
     const t = strip.tab(tabId);
@@ -60,27 +56,55 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
   type Panel = ReturnType<typeof panelsOf>[number];
   const closed = (windowId: number, { path, tabId }: Panel) =>
     b.event('sidePanel.onClosed').dispatch({ path, ...(tabId !== undefined ? { tabId } : {}), windowId });
-  /**
-   * sidePanel/close-tab-and-window: closing a tab's panel also unloads the window's that it
-   * replaced, without another onClosed.
-   */
-  const close = (windowId: number, panel: Panel) => {
-    b.sidePanels.set(windowId, panelsOf(windowId).filter((p) => p !== panel && !(panel.tabId !== undefined && p.replaced)));
-    closed(windowId, panel);
+  /** Show a tab's own panel, or the window's. Only one that wasn't open fires onOpened (sidePanel/switch-tabs). */
+  const show = (windowId: number, path: string, tabId?: number) => {
+    const open = panelsOf(windowId).find((p) => p.tabId === tabId);
+    const panel: Panel = open ?? { path, documentId: randomDocumentId(), tabId };
+    if (!open) b.sidePanels.set(windowId, [...panelsOf(windowId), panel]);
+    for (const p of panelsOf(windowId)) p.shown = p === panel;
+    const opened = !open || open.replaced;
+    // sidePanel/switch-tabs-close-window: showing a panel again forgets an earlier close().
+    panel.replaced = panel.closing = false;
+    if (opened) b.event('sidePanel.onOpened').dispatch({ path: panel.path, ...(tabId !== undefined ? { tabId } : {}), windowId });
   };
-  // sidePanel/close-tab, sidePanel/close-tab-and-window: closing the tab closes its panel, and
-  // closing the window closes the one it shows.
+  /**
+   * Closing the panel a window shows also closes the window's own, and those close() was called
+   * for while they weren't showing. The one showing is last (sidePanel/switch-tabs-close,
+   * sidePanel/switch-tabs-end); a replaced one had its onClosed (sidePanel/end-tab-over-window).
+   * One that isn't showing closes alone (sidePanel/change-inactive-tab).
+   */
+  const close = (windowId: number, panel: Panel, all = false) => {
+    const also = panelsOf(windowId).filter((p) => p !== panel && (all || (panel.shown && (p.closing || p.tabId === undefined))));
+    b.sidePanels.set(windowId, panelsOf(windowId).filter((p) => p !== panel && !also.includes(p)));
+    for (const p of [...also, panel]) if (!p.replaced) closed(windowId, p);
+  };
+  // sidePanel/close-tab, sidePanel/change-inactive-tab: closing the tab closes its panel.
+  // sidePanel/switch-tabs-end: closing the window closes all of them.
   b.closeHooks.push((t, windowId) => {
     const own = panelsOf(windowId).find((p) => p.tabId === t.id);
     if (own) close(windowId, own);
   });
   b.windowCloseHooks.push((tabs) => {
     const windowId = tabs[0]?.windowId;
-    const shown = windowId !== undefined ? shownIn(windowId) : undefined;
-    if (shown) closed(windowId, shown);
-    b.sidePanels.delete(windowId);
+    const last = windowId !== undefined ? (shownIn(windowId) ?? panelsOf(windowId).at(-1)) : undefined;
+    if (last) close(windowId, last, true);
+  });
+  /**
+   * sidePanel/switch-tabs: while a panel shows, the newly active tab shows its own, or else the
+   * window's, opening it if needed; nothing closes. While none shows, only a tab whose own is
+   * still open shows one. sidePanel/switch-tabs-disabled: disabling the panel for that tab makes
+   * no difference, disabling it for all tabs does.
+   */
+  b.activateHooks.push((tabId, windowId) => {
+    const own = ownPath(tabId);
+    const isOpen = panelsOf(windowId).some((p) => p.tabId === (own !== undefined ? tabId : undefined));
+    if (!shownIn(windowId) && !(own !== undefined && isOpen)) return;
+    if (own !== undefined) show(windowId, own, tabId);
+    else if (isOpen || (global.enabled !== false && windowPath() !== '/')) show(windowId, windowPath());
+    else for (const p of panelsOf(windowId)) p.shown = false;
   });
   const manifestPath = () => (b.manifest.side_panel as { default_path?: string } | undefined)?.default_path;
+  const windowPath = () => slashed(global.path ?? manifestPath() ?? '');
   return {
     getOptions: b.api('sidePanel', 'getOptions', (o: { tabId?: number }) => {
       const g = { enabled: global.enabled ?? true, ...((global.path ?? manifestPath()) !== undefined ? { path: global.path ?? manifestPath() } : {}) };
@@ -120,14 +144,13 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
       if (own !== undefined && !isActive(tabId!)) b.gateOption('sidePanel.open:inactiveTab', "opening a tab's own side panel while another tab is active isn't recorded");
       const shown = shownIn(windowId);
       if (shown && (own === undefined || shown.tabId === tabId)) return undefined;
-      const panel: Panel = own !== undefined ? { path: own, documentId: randomDocumentId(), tabId } : { path: slashed(global.path ?? manifestPath() ?? ''), documentId: randomDocumentId() };
       // sidePanel/close-tab-and-window: a tab's panel replaces the window's, which stays loaded.
       if (shown) {
         shown.replaced = true;
         closed(windowId, shown);
       }
-      b.sidePanels.set(windowId, [...panelsOf(windowId), panel]);
-      b.event('sidePanel.onOpened').dispatch({ path: panel.path, ...(own !== undefined ? { tabId } : {}), windowId });
+      if (own !== undefined) show(windowId, own, tabId);
+      else show(windowId, windowPath());
       return undefined;
     }),
     getLayout: b.apiOr('sidePanel', 'getLayout', () => ({ side: 'right' })),
@@ -144,8 +167,12 @@ export function createSidePanelApi(b: Browser, strip: TabStrip) {
       const windowId = windowOfTab(o.tabId, o.windowId);
       if (ownPath(o.tabId) === undefined) throw new Error(`No active tab-specific side panel for tabId: ${o.tabId}`);
       const panel = panelsOf(windowId).find((p) => p.tabId === o.tabId);
-      if (panel && !isActive(o.tabId)) b.gateOption('sidePanel.close:inactiveTab', "closing a tab's side panel while another tab is active isn't recorded");
-      if (panel) close(windowId, panel);
+      if (panel?.shown) close(windowId, panel);
+      else if (panel) {
+        // sidePanel/switch-tabs-close: nothing happens until the panel that is showing closes.
+        if (!shownIn(windowId)) b.gateOption('sidePanel.close:inactiveTab', "closing an inactive tab's side panel while its window shows none isn't recorded");
+        panel.closing = true;
+      }
       return undefined;
     }),
     onOpened: b.event('sidePanel.onOpened'),

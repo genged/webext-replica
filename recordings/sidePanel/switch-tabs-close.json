@@ -1,0 +1,455 @@
+{
+  "case": "sidePanel/switch-tabs-close",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        {
+          "path": "page.html",
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "result": null
+    },
+    {
+      "args": [
+        {
+          "path": "options.html",
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open for a tab",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "panels",
+      "value": [
+        "/page.html"
+      ]
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/options.html",
+              "tabId": "$tab2",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "t0.test",
+        "url": "http://t0.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "to the other tab",
+      "value": [
+        "/options.html",
+        "/page.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "note": "after closing the inactive tab's",
+      "value": [
+        "/options.html",
+        "/page.html"
+      ]
+    },
+    {
+      "args": [
+        "$tab1",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab1",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "a.test",
+        "url": "http://a.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "to the first",
+      "value": [
+        "/options.html",
+        "/page.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab1"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab1",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after closing the active tab's",
+      "value": [
+        "/options.html"
+      ]
+    },
+    {
+      "args": [
+        "$tab2",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab2",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "t0.test",
+        "url": "http://t0.test/",
+        "windowId": "$win1"
+      }
+    },
+    {
+      "note": "to the other tab again",
+      "value": [
+        "/options.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab2"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/options.html",
+              "tabId": "$tab2",
+              "windowId": "$win1"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after closing the other's",
+      "value": []
+    },
+    {
+      "note": "open for the window",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "panels",
+      "value": [
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "path": "page.html",
+          "tabId": "$tab3"
+        }
+      ],
+      "call": "sidePanel.setOptions",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab3",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "open for its tab",
+      "value": {
+        "result": null
+      }
+    },
+    {
+      "note": "panels",
+      "value": [
+        "/page.html",
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        "$tab4",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onOpened"
+        }
+      ],
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab4",
+        "incognito": false,
+        "index": 1,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "t0.test",
+        "url": "http://t0.test/",
+        "windowId": "$win2"
+      }
+    },
+    {
+      "note": "to a tab without its own",
+      "value": [
+        "/page.html",
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab3"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "note": "after closing the inactive tab's",
+      "value": [
+        "/page.html",
+        "/panel.html"
+      ]
+    },
+    {
+      "args": [
+        {
+          "windowId": "$win2"
+        }
+      ],
+      "call": "sidePanel.close",
+      "events": [
+        {
+          "args": [
+            {
+              "path": "/page.html",
+              "tabId": "$tab3",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        },
+        {
+          "args": [
+            {
+              "path": "/panel.html",
+              "windowId": "$win2"
+            }
+          ],
+          "event": "sidePanel.onClosed"
+        }
+      ],
+      "result": null
+    },
+    {
+      "note": "after closing the window's",
+      "value": []
+    },
+    {
+      "args": [
+        "$tab3",
+        {
+          "active": true
+        }
+      ],
+      "call": "tabs.update",
+      "result": {
+        "active": true,
+        "audible": false,
+        "autoDiscardable": true,
+        "discarded": false,
+        "frozen": false,
+        "groupId": -1,
+        "highlighted": true,
+        "id": "$tab3",
+        "incognito": false,
+        "index": 0,
+        "mutedInfo": {
+          "muted": false
+        },
+        "pinned": false,
+        "selected": true,
+        "splitViewId": -1,
+        "status": "complete",
+        "title": "c.test",
+        "url": "http://c.test/",
+        "windowId": "$win2"
+      }
+    },
+    {
+      "note": "back to the first",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "tabId": "$tab3"
+        }
+      ],
+      "call": "sidePanel.close",
+      "result": null
+    },
+    {
+      "note": "after closing the active tab's",
+      "value": []
+    }
+  ]
+}

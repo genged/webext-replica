@@ -710,13 +710,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   (`identity/basics` records their errors); the `TESTING` offscreen reason needs a command-line
   switch (`offscreen/reasons` records the refusal); and `downloads.download` with `saveAs: true`
   opens a file dialog.
-- **Side panels are recorded without switching tabs.** A tab's own panel (`sidePanel.setOptions`
-  with its `tabId` and a path) is recorded while its tab stays active (`sidePanel/close-tab`,
-  `sidePanel/close-tab-and-window`). Switching tabs moves panels in Chrome, and that isn't recorded:
-  in experiments while writing those cases, going from a tab showing its own panel to one without
-  opened the window's panel there (`onOpened`), and closing a tab's panel while another tab was
-  active changed nothing if it had been showing. The replica fires nothing on a switch, and throws
-  `UnverifiedError` for `open` of an inactive tab's own panel and for `close` of its open one. The
+- **Side panels are recorded with `tabs.update` as the only way to switch tabs**
+  (`sidePanel/switch-tabs*`, `sidePanel/change-inactive-tab`); the replica treats every other change
+  of the active tab the same. The replica throws `UnverifiedError` for what isn't recorded: `open` of
+  an inactive tab's own panel, and `close` of its open one while its window shows no panel. Moving a
+  tab with an open panel to another window isn't recorded either, and the replica leaves the panel
+  where it was. An extension without a default panel page (the recorder's has one) is taken to
+  behave like one whose panel is disabled for all tabs (`sidePanel/switch-tabs-disabled`). The
   recorder's click opens a tab in the focused window, so the cases focus another window first.
 - **browsingData options Chrome always refuses** stay untested, since a recording counts an
   option only in a call that succeeds: `origins` and `excludeOrigins` of `removeDownloads`,
@@ -1446,14 +1446,14 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `sidePanel.close` | verified | runtime/get-contexts-filters, sidePanel/close, sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/open-close, sidePanel/open-tab | Not recorded yet. |
+| `sidePanel.close` | verified | runtime/get-contexts-filters, sidePanel/change-inactive-tab, sidePanel/close, sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/open-close, sidePanel/open-tab, sidePanel/switch-tabs, sidePanel/switch-tabs-close, sidePanel/switch-tabs-close-window, sidePanel/switch-tabs-disabled | Not recorded yet. |
 | `sidePanel.getLayout` | verified | sidePanel/options |  |
 | `sidePanel.getOptions` | verified | sidePanel/options |  |
 | `sidePanel.getPanelBehavior` | verified | sidePanel/options |  |
-| `sidePanel.onClosed` | verified | sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/open-close, sidePanel/open-tab | Fires when the user closes the panel; open() itself needs a user gesture. |
-| `sidePanel.onOpened` | verified | sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/open-close, sidePanel/open-tab | Fires when the panel opens; open() needs a user gesture. |
+| `sidePanel.onClosed` | verified | sidePanel/change-inactive-tab, sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/end-tab-over-window, sidePanel/open-close, sidePanel/open-tab, sidePanel/switch-tabs, sidePanel/switch-tabs-close, sidePanel/switch-tabs-close-window, sidePanel/switch-tabs-disabled, sidePanel/switch-tabs-end | Fires when the user closes the panel; open() itself needs a user gesture. |
+| `sidePanel.onOpened` | verified | sidePanel/change-inactive-tab, sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/end-tab-over-window, sidePanel/open-close, sidePanel/open-tab, sidePanel/switch-tabs, sidePanel/switch-tabs-close, sidePanel/switch-tabs-close-window, sidePanel/switch-tabs-disabled, sidePanel/switch-tabs-end | Fires when the panel opens; open() needs a user gesture. |
 | `sidePanel.open` | verified | sidePanel/options |  |
-| `sidePanel.setOptions` | verified | sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/options |  |
+| `sidePanel.setOptions` | verified | sidePanel/change-inactive-tab, sidePanel/close-tab, sidePanel/close-tab-and-window, sidePanel/end-tab-over-window, sidePanel/options, sidePanel/switch-tabs, sidePanel/switch-tabs-close, sidePanel/switch-tabs-close-window, sidePanel/switch-tabs-disabled, sidePanel/switch-tabs-end |  |
 | `sidePanel.setPanelBehavior` | verified | sidePanel/options |  |
 
 ### storage
@@ -1545,13 +1545,13 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `tabs.onZoomChange` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.query` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, runtime/array-as-object, sessions/recently-closed, tabGroups/basics, tabGroups/move-window, tabs/create, tabs/create-opener, tabs/create-split-with, tabs/duplicate, tabs/group-window, tabs/highlight, tabs/highlight-update, tabs/move-multiple, tabs/move-reindexes, tabs/move-to-window, tabs/no-tabs-permission, tabs/pin-events, tabs/query-filters, tabs/query-state, tabs/query-window-type, tabs/remove-active, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-active, tabs/update-opener, tabs/update-pinned, tabs/update-selected, tabs/validation, windows/create-incognito, windows/create-tab-id, windows/focus |  |
 | `tabs.reload` | verified | tabs/on-updated-load, tabs/reload-bypass, webNavigation/events |  |
-| `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-opener, tabs/validation |  |
+| `tabs.remove` | verified | generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sessions/recently-closed, sidePanel/change-inactive-tab, sidePanel/end-tab-over-window, sidePanel/switch-tabs-end, tabs/get-errors, tabs/remove-active, tabs/remove-last-closes-window, tabs/remove-multiple, tabs/remove-reindexes, tabs/update-opener, tabs/validation |  |
 | `tabs.sendMessage` | verified | content/document-id, content/send-message, content/sender-and-navigation, ports/content-script, scripting/files, scripting/register-injects, scripting/registered, scripting/update-options |  |
 | `tabs.setZoom` | verified | runtime/non-finite-numbers, tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.setZoomSettings` | verified | tabs/discard-history-zoom, tabs/zoom-modes |  |
 | `tabs.ungroup` | verified | tabGroups/basics, tabGroups/colors |  |
 | `tabs.unsplit` | verified | tabs/split |  |
-| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, tabGroups/basics, tabGroups/move-window, tabs/create-split-with, tabs/discard-history-zoom, tabs/get-errors, tabs/go-back-forward, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-opener, tabs/update-pinned, tabs/update-selected, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events, windows/create-tab-id |  |
+| `tabs.update` | verified | content/sender-and-navigation, generated/tabs-seq-1, generated/tabs-seq-10, generated/tabs-seq-11, generated/tabs-seq-12, generated/tabs-seq-2, generated/tabs-seq-3, generated/tabs-seq-4, generated/tabs-seq-5, generated/tabs-seq-6, generated/tabs-seq-7, generated/tabs-seq-8, generated/tabs-seq-9, generated/windows-seq-1, generated/windows-seq-2, generated/windows-seq-3, generated/windows-seq-4, generated/windows-seq-5, generated/windows-seq-6, sidePanel/change-inactive-tab, sidePanel/switch-tabs, sidePanel/switch-tabs-close, sidePanel/switch-tabs-close-window, sidePanel/switch-tabs-disabled, sidePanel/switch-tabs-end, tabGroups/basics, tabGroups/move-window, tabs/create-split-with, tabs/discard-history-zoom, tabs/get-errors, tabs/go-back-forward, tabs/highlight-update, tabs/no-tabs-permission, tabs/on-updated-load, tabs/pin-events, tabs/remove-active, tabs/update-active, tabs/update-opener, tabs/update-pinned, tabs/update-selected, tabs/update-url, tabs/validation, webNavigation/events, webRequest/events, windows/create-tab-id |  |
 
 ### topSites
 
@@ -1627,7 +1627,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `windows.onCreated` | verified | tabs/create-events, windows/create-incognito, windows/create-opener, windows/create-remove, windows/create-tab-id |  |
 | `windows.onFocusChanged` | verified | windows/create-incognito, windows/focus |  |
 | `windows.onRemoved` | verified | sessions/changed-on-window-close, sessions/get-devices, tabs/remove-last-closes-window, windows/create-remove, windows/create-tab-id |  |
-| `windows.remove` | verified | sessions/changed-on-window-close, sessions/get-devices, windows/create-remove |  |
+| `windows.remove` | verified | sessions/changed-on-window-close, sessions/get-devices, sidePanel/switch-tabs-end, windows/create-remove |  |
 | `windows.update` | verified | windows/bounds, windows/create-incognito, windows/create-state, windows/focus, windows/focus-state, windows/window-types |  |
 
 <!-- END BEHAVIORS -->
