@@ -177,9 +177,6 @@ export const untestedOptions: Readonly<Record<string, readonly string[]>> = {
     "application.androidCertificates",
     "application.application"
   ],
-  "sidePanel.close": [
-    "options.tabId"
-  ],
   "tabs.create": [
     "createProperties.selected"
   ],

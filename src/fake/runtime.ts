@@ -204,8 +204,8 @@ export function createRuntimeApi(b: Browser) {
       if (b.offscreen) document('OFFSCREEN_DOCUMENT', b.offscreen.documentId, b.offscreen.url);
       // A side panel and a popup have no tab and no window either (-1), though each belongs to
       // a window: closing the window, or sidePanel.close, ends them.
-      for (const [windowId, panel] of b.sidePanels) {
-        if (b.windows.has(windowId)) document('SIDE_PANEL', panel.documentId, origin + panel.path);
+      for (const [windowId, panels] of b.sidePanels) {
+        if (b.windows.has(windowId)) for (const panel of panels) document('SIDE_PANEL', panel.documentId, origin + panel.path);
       }
       if (b.popup && b.windows.has(b.popup.windowId)) document('POPUP', b.popup.documentId, b.popup.url);
       // Each list holds exact values (URLs with their query and fragment, IDs in the letter case
