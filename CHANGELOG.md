@@ -3,6 +3,35 @@
 Each release is verified against one version of Chrome for Testing: every behavior marked
 verified in [SPEC.md](SPEC.md) matches a recording of that Chrome.
 
+## 0.4.0
+
+Verified against Chrome for Testing **159.0.8154.112** (0.3.0: 159.0.8154.107). No recorded
+behavior changed between the two.
+
+### New
+
+- **More options work without `allowUnverified`**:
+  - `declarativeNetRequest.getSessionRules`: `ruleIds`
+  - `history.search`: `endTime`. It is exclusive, and `startTime` is inclusive. The replica's clock
+    stands still between calls, so a search up to `replica.clock.now()` right after a visit doesn't
+    find that visit: search up to `now + 1`, or leave `endTime` out.
+  - `sessions.getDevices`: `maxResults`. The list is always empty, as there are no synced devices.
+
+### Fixed: the replica now does what Chrome does
+
+- **An array is no longer accepted where an API takes an object**, so tests that relied on the old
+  leniency now fail. `storage.local.set([1])` throws `No matching signature`; it used to be
+  accepted. Calls that already threw, such as `tabs.query([1])`, now throw Chrome's message.
+- **`NaN` and `Infinity` are refused** for number arguments, such as `delayInMinutes` in
+  `alarms.create`, `zoomFactor` in `tabs.setZoom` and `expirationDate` in `cookies.set`, with
+  `Value must not be NaN or Infinity.`
+- **history.search** matches a page when any of its visits is in the time range, and orders pages by
+  their newest visit in it. It used to look only at each page's last visit. `lastVisitTime` and
+  `visitCount` still describe all visits.
+- **sessions.onChanged** fires once when `windows.remove` closes a window that had a web page, an
+  extension page or a `data:` page open, before `tabs.onRemoved` and `windows.onRemoved`. It no
+  longer fires when you call `sessions.getDevices`.
+
 ## 0.3.0
 
 Verified against Chrome for Testing **159.0.8154.107**, the same as 0.2.0.
