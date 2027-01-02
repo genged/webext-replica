@@ -723,6 +723,12 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
   `removeFormData` and `removeHistory` (`At least one data type doesn't support filtering by
   origin.`), and every option of `removePasswords` (`Requested data type is deprecated.`). The
   replica refuses them the same way (`browsingData/filters-each`).
+- **Messages to another installed extension aren't recorded.** `runtime.sendMessage` and
+  `runtime.connect` are recorded to this extension's own ID and to IDs nobody has installed
+  (`runtime/send-message-options`, `ports/connect-options`). To an extension listed in
+  `ReplicaOptions.extensions` they throw `UnsupportedError`: what it answers depends on its code,
+  which the replica doesn't run. `includeTlsChannelId` is recorded only between the extension's
+  own contexts, where it changes nothing.
 - **What a person does is recorded through Chrome's own input and pages:** real key presses
   and clicks go through the X server's XTEST extension (`recorder/xinput.ts`: shortcuts, the
   context menu, notification popups), and chrome://extensions, chrome://bookmarks and
@@ -1376,7 +1382,7 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 
 | Behavior | Status | Evidence (cases) | Notes |
 | --- | --- | --- | --- |
-| `runtime.connect` | verified | ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.connect` | verified | ports/connect-options, ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.connectNative` | verified | runtime/misc |  |
 | `runtime.getBackgroundPage` | verified | runtime/page-only |  |
 | `runtime.getContexts` | verified | runtime/get-contexts-filters, runtime/misc |  |
@@ -1403,15 +1409,15 @@ Some members exist on MV3 extension pages but not in the worker (`extension.getV
 | `runtime.onUserScriptConnect` | verified | userScripts/execute |  |
 | `runtime.onUserScriptMessage` | verified | userScripts/execute, userScripts/navigation, userScripts/update-injects |  |
 | `runtime.openOptionsPage` | verified | runtime/misc |  |
-| `runtime.Port.disconnect` | verified | content/document-id, ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.Port.onDisconnect` | verified | content/document-id, ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
-| `runtime.Port.onMessage` | verified | content/document-id, ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
-| `runtime.Port.postMessage` | verified | content/document-id, ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.Port.disconnect` | verified | content/document-id, ports/connect-options, ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.Port.onDisconnect` | verified | content/document-id, ports/connect-options, ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page, runtime/misc, worker/open-port |  |
+| `runtime.Port.onMessage` | verified | content/document-id, ports/connect-options, ports/content-script, ports/page-to-worker, ports/worker-to-page |  |
+| `runtime.Port.postMessage` | verified | content/document-id, ports/connect-options, ports/content-script, ports/no-receiver, ports/page-to-worker, ports/worker-to-page |  |
 | `runtime.reload` | verified | runtime/reload, runtime/update-available |  |
 | `runtime.requestUpdateCheck` | verified | runtime/misc, runtime/reload, runtime/startup, runtime/update-available, runtime/update-on-restart, runtime/update-on-stop |  |
 | `runtime.restart` | verified | runtime/misc |  |
 | `runtime.restartAfterDelay` | verified | runtime/misc |  |
-| `runtime.sendMessage` | verified | offscreen/document, ports/page-to-worker, runtime/messaging, runtime/send-message-no-receiver, worker/open-port, worker/pending-response |  |
+| `runtime.sendMessage` | verified | offscreen/document, ports/page-to-worker, runtime/messaging, runtime/send-message-no-receiver, runtime/send-message-options, worker/open-port, worker/pending-response |  |
 | `runtime.sendNativeMessage` | verified | runtime/array-as-object-choices, runtime/misc |  |
 | `runtime.setUninstallURL` | verified | runtime/misc |  |
 

@@ -2222,6 +2222,7 @@ export const behaviors = {
   "runtime.connect": {
     "status": "verified",
     "cases": [
+      "ports/connect-options",
       "ports/content-script",
       "ports/no-receiver",
       "ports/page-to-worker",
@@ -2395,6 +2396,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "content/document-id",
+      "ports/connect-options",
       "ports/content-script",
       "ports/page-to-worker",
       "ports/worker-to-page"
@@ -2404,6 +2406,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "content/document-id",
+      "ports/connect-options",
       "ports/content-script",
       "ports/no-receiver",
       "ports/page-to-worker",
@@ -2416,6 +2419,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "content/document-id",
+      "ports/connect-options",
       "ports/content-script",
       "ports/page-to-worker",
       "ports/worker-to-page"
@@ -2425,6 +2429,7 @@ export const behaviors = {
     "status": "verified",
     "cases": [
       "content/document-id",
+      "ports/connect-options",
       "ports/content-script",
       "ports/no-receiver",
       "ports/page-to-worker",
@@ -2468,6 +2473,7 @@ export const behaviors = {
       "ports/page-to-worker",
       "runtime/messaging",
       "runtime/send-message-no-receiver",
+      "runtime/send-message-options",
       "worker/open-port",
       "worker/pending-response"
     ]

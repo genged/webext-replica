@@ -1,0 +1,1073 @@
+{
+  "case": "ports/connect-options",
+  "chrome": "159.0.8154.112",
+  "trace": [
+    {
+      "args": [
+        "$ext1"
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "own id",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "own id"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "own id and name",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "own id and name",
+            {
+              "echo": "hello"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "own id and name"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "echo",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "includeTlsChannelId": true,
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "own id and true",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "own id and true",
+            {
+              "echo": "hello"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "own id and true"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "echo",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "includeTlsChannelId": false,
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "false",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "false",
+            {
+              "echo": "hello"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "false"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "echo",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        {
+          "includeTlsChannelId": true,
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "true",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "true",
+            {
+              "echo": "hello"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "true"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "echo",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        {}
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "empty info",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "empty info"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [],
+      "call": "runtime.connect",
+      "result": {
+        "name": "",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "nothing",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "nothing"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        null,
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "null id",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "null id",
+            {
+              "echo": "hello"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "null id"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "echo",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        null,
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "undefined id",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "undefined id",
+            {
+              "echo": "hello"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "undefined id"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "echo",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$ext1",
+        null
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "null info",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "result": null
+    },
+    {
+      "args": [
+        "null info"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        "$ext2",
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "events": [
+        {
+          "args": [
+            "nobody",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "nobody",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "nobody"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        "$ext2",
+        {
+          "includeTlsChannelId": true,
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "events": [
+        {
+          "args": [
+            "nobody, true",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "nobody, true",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "nobody, true"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        "not-an-id",
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): Invalid extension id: 'not-an-id'",
+      "sync": true
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        "",
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "empty id",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "events": [
+        {
+          "args": [
+            "empty id",
+            {
+              "echo": "hello"
+            }
+          ],
+          "event": "runtime.Port.onMessage"
+        }
+      ],
+      "result": null
+    },
+    {
+      "args": [
+        "empty id"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": [
+        {
+          "event": "onConnect",
+          "name": "echo",
+          "sender": {
+            "documentId": null,
+            "frameId": null,
+            "id": "$self",
+            "origin": null,
+            "tabId": null,
+            "url": "chrome-extension://$ext1/sw.js"
+          },
+          "who": "page"
+        },
+        {
+          "event": "onMessage",
+          "msg": "hello",
+          "name": "echo",
+          "who": "page"
+        },
+        {
+          "event": "onDisconnect",
+          "lastError": null,
+          "name": "echo",
+          "who": "page"
+        }
+      ]
+    },
+    {
+      "args": [
+        "PONMLKJIHGFEDCBAPONMLKJIHGFEDCBA",
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "events": [
+        {
+          "args": [
+            "nobody, in capitals",
+            {
+              "lastError": "Could not establish connection. Receiving end does not exist."
+            }
+          ],
+          "event": "runtime.Port.onDisconnect"
+        }
+      ],
+      "result": {
+        "name": "echo",
+        "onDisconnect": {},
+        "onMessage": {},
+        "sender": null
+      }
+    },
+    {
+      "note": "port",
+      "value": {
+        "name": "echo",
+        "sender": null
+      }
+    },
+    {
+      "args": [
+        "nobody, in capitals",
+        "hello"
+      ],
+      "call": "runtime.Port.postMessage",
+      "error": "Attempting to use a disconnected port object",
+      "sync": true
+    },
+    {
+      "args": [
+        "nobody, in capitals"
+      ],
+      "call": "runtime.Port.disconnect",
+      "result": null
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        "abcdefghijklmnopabcdefghijklmnopa",
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): Invalid extension id: 'abcdefghijklmnopabcdefghijklmnopa'",
+      "sync": true
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "includeTlsChannelId": "yes"
+        }
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): Error at parameter 'connectInfo': Error at property 'includeTlsChannelId': Invalid type: expected boolean, found string.",
+      "sync": true
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "frameId": 0
+        }
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): Error at parameter 'connectInfo': Unexpected property: 'frameId'.",
+      "sync": true
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        5,
+        {
+          "name": "echo"
+        }
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): No matching signature.",
+      "sync": true
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        {
+          "name": "echo"
+        },
+        "$ext1"
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): No matching signature.",
+      "sync": true
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    },
+    {
+      "args": [
+        "$ext1",
+        {
+          "name": "echo"
+        },
+        {}
+      ],
+      "call": "runtime.connect",
+      "error": "Error in invocation of runtime.connect(optional string extensionId, optional object connectInfo): No matching signature.",
+      "sync": true
+    },
+    {
+      "note": "the page saw",
+      "value": []
+    }
+  ]
+}

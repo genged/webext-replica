@@ -5,7 +5,7 @@
  * `browser.chrome` is what extension code sees; `createControls(browser)` is `replica`.
  */
 import { FakeEvent } from './events.js';
-import { signature, validate } from './schema.js';
+import { fail, signature, validate } from './schema.js';
 import { schemas } from '../generated/schemas.js';
 import { statusOf, type BehaviorStatus } from '../status.js';
 import { UnsupportedError, UnverifiedError, UnverifiedOptionsError } from '../errors.js';
@@ -491,15 +491,18 @@ export class Browser {
 
   /**
    * Define a schema-validated, promise-or-callback API function.
-   * `impl` receives the validated arguments (one per schema parameter).
+   * `impl` receives the validated arguments (one per schema parameter). `refuse` checks them
+   * further before the call starts: a message it returns is thrown like a schema error.
    */
-  api(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { owner?: string; displayOwner?: boolean; behavior?: string; sync?: boolean } = {}) {
+  api(ns: string, fn: string, impl: (...args: any[]) => unknown, opts: { owner?: string; displayOwner?: boolean; behavior?: string; sync?: boolean; refuse?: (...args: any[]) => string | undefined } = {}) {
     const sig = signature(ns, fn, opts.owner, opts.displayOwner);
     const behavior = opts.behavior ?? sig.qualified;
     const browser = this;
     const f = function (this: unknown, ...raw: unknown[]) {
       browser.gate(behavior);
       const { args, callback } = validate(sig, raw);
+      const refused = opts.refuse?.(...args);
+      if (refused !== undefined) fail(sig, refused);
       browser.checkOptions(behavior, args);
       if (opts.sync || !sig.async) return impl(...args);
       const context = browser.currentContext();

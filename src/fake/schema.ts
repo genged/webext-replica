@@ -281,6 +281,7 @@ function match(sig: Signature, params: Param[], args: unknown[], ai: number, pi:
   return null;
 }
 
-function fail(sig: Signature, msg: string): never {
+/** Refuse a call the way Chrome's bindings do: "Error in invocation of <sig>: <msg>". */
+export function fail(sig: Signature, msg: string): never {
   throw new TypeError(`Error in invocation of ${sig.display}: ${msg}`);
 }
